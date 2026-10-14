@@ -34,6 +34,20 @@ export const initAnalytics = () => {
   document.head.appendChild(script);
 };
 
+// Booking calendar reached. The calendar is a GHL iframe, so the site cannot see the
+// booking itself: this records intent only. Real bookings need the Meta Pixel configured
+// inside the GHL calendar.
+export const trackBookingView = ({ source }) => {
+  if (typeof window === 'undefined' || isAutomated()) return;
+  if (typeof window.fbq === 'function') {
+    window.fbq('track', 'ViewContent', {
+      content_name: 'strategy_session_calendar',
+      content_category: source,
+    });
+  }
+  trackEvent('view_booking_calendar', { booking_source: source });
+};
+
 // Core event tracking function
 export const trackEvent = (eventName, eventParams = {}) => {
   if (typeof window !== 'undefined' && window.gtag && !isAutomated()) {

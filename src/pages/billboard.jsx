@@ -1,17 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
 import { usePageMeta, breadcrumb } from '@/hooks/usePageMeta';
-import { getBookingEndpoint } from '@/lib/booking-api';
-import { trackLead } from '@/lib/analytics';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import GhlCalendarEmbed from '@/components/shared/GhlCalendarEmbed';
 import {
-  CheckCircle, Search, Crosshair, Cpu, Rocket, SlidersHorizontal,
+  Search, Crosshair, Cpu, Rocket, SlidersHorizontal,
   Globe, Zap, TrendingUp, Eye, Shield, ArrowUpRight, Brain
 } from 'lucide-react';
 import FastVideo from '@/components/shared/FastVideo';
@@ -119,54 +113,6 @@ export default function Billboard() {
     path: '/billboard',
     jsonLd: breadcrumb('Billboard', '/billboard'),
   });
-  // ─── Booking Form State ───────────────────────────────────────────
-  const [formData, setFormData] = useState({
-    fullName: '', businessName: '', email: '', phone: '',
-    website: '', monthlyRevenue: '', notes: '',
-  });
-  const [isSubmitted, setIsSubmitted] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [error, setError] = useState('');
-  const [bookingUrl, setBookingUrl] = useState('');
-
-  useEffect(() => {
-    if (bookingUrl) {
-      const script = document.createElement('script');
-      script.src = 'https://link.msgsndr.com/js/form_embed.js';
-      script.type = 'text/javascript';
-      document.body.appendChild(script);
-      return () => document.body.removeChild(script);
-    }
-  }, [bookingUrl]);
-
-  const handleInputChange = (field, value) => {
-    setFormData(prev => ({ ...prev, [field]: value }));
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    setError('');
-    try {
-      const response = await fetch(getBookingEndpoint(), {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...formData, source: 'billboard_landing_page' }),
-      });
-      if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.message || 'Failed to submit booking request');
-      }
-      const data = await response.json();
-      if (data.bookingUrl) setBookingUrl(data.bookingUrl);
-      setIsSubmitted(true);
-      trackLead({ source: 'billboard_landing_page', formName: 'strategy_session' });
-    } catch (err) {
-      setError('Something went wrong. Please try again or contact us directly.');
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
 
   return (
     <div className="bg-black text-white">
@@ -571,166 +517,8 @@ export default function Billboard() {
             viewport={{ once: true }}
             className="bg-gray-900/90 backdrop-blur-md rounded-3xl p-8 sm:p-12 border border-[#BF953F]/20"
           >
-            {isSubmitted ? (
-              <div className="text-center py-8">
-                <CheckCircle className="w-16 h-16 icon-gold-shine mx-auto mb-6" />
-                <h3 className="text-2xl font-bold text-white mb-4">Thank You!</h3>
-                <p className="text-gray-400 mb-8">
-                  Our team will reach out within 24 hours to schedule your strategy session.
-                </p>
-
-                {/* What's Next card */}
-                <div className="bg-black/40 border border-[#BF953F]/20 rounded-2xl p-6 max-w-md mx-auto mb-8">
-                  <h4 className="font-semibold text-white mb-3">What's Next?</h4>
-                  <ul className="text-sm text-gray-400 space-y-2 text-left">
-                    <li className="flex items-center gap-2">
-                      <CheckCircle className="w-4 h-4 text-[#BF953F] flex-shrink-0" />
-                      We'll email you within 24 hours
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle className="w-4 h-4 text-[#BF953F] flex-shrink-0" />
-                      Schedule a 45-minute strategy call
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle className="w-4 h-4 text-[#BF953F] flex-shrink-0" />
-                      Receive a custom growth roadmap
-                    </li>
-                  </ul>
-                </div>
-
-                {/* GHL Calendar */}
-                {bookingUrl && (
-                  <div className="mt-6">
-                    <h4 className="text-center font-semibold text-white mb-4">
-                      Select Your Preferred Time
-                    </h4>
-                    <div className="bg-white rounded-2xl overflow-hidden" style={{ minHeight: '700px' }}>
-                      <iframe
-                        src={bookingUrl}
-                        style={{ width: '100%', border: 'none', overflow: 'hidden', minHeight: '700px' }}
-                        scrolling="no"
-                        id="ghl-calendar-billboard"
-                        title="Book Strategy Session Calendar"
-                      />
-                    </div>
-                    <p className="text-xs text-gray-500 mt-4 text-center">
-                      Can't see the calendar?{' '}
-                      <a href={bookingUrl} target="_blank" rel="noopener noreferrer" className="text-[#BF953F] hover:underline">
-                        Click here to book in a new window
-                      </a>
-                    </p>
-                  </div>
-                )}
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-6">
-                {/* Row 1: Name */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                  <div>
-                    <Label htmlFor="bb-fullName" className="text-gray-300 font-semibold">Full Name *</Label>
-                    <Input
-                      id="bb-fullName" type="text" required
-                      value={formData.fullName}
-                      onChange={(e) => handleInputChange('fullName', e.target.value)}
-                      className="mt-2 bg-black/40 border-[#BF953F]/30 text-white placeholder-gray-500 focus:border-[#BF953F]"
-                      placeholder="John Doe"
-                    />
-                  </div>
-                  <div>
-                    <Label htmlFor="bb-businessName" className="text-gray-300 font-semibold">Business Name</Label>
-                    <Input
-                      id="bb-businessName" type="text"
-                      value={formData.businessName}
-                      onChange={(e) => handleInputChange('businessName', e.target.value)}
-                      className="mt-2 bg-black/40 border-[#BF953F]/30 text-white placeholder-gray-500 focus:border-[#BF953F]"
-                      placeholder="Your Company, Inc."
-                    />
-                  </div>
-                </div>
-
-                {/* Row 2: Email & Phone */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                  <div>
-                    <Label htmlFor="bb-email" className="text-gray-300 font-semibold">Email Address *</Label>
-                    <Input
-                      id="bb-email" type="email" required
-                      value={formData.email}
-                      onChange={(e) => handleInputChange('email', e.target.value)}
-                      className="mt-2 bg-black/40 border-[#BF953F]/30 text-white placeholder-gray-500 focus:border-[#BF953F]"
-                      placeholder="you@company.com"
-                    />
-                  </div>
-                  <div>
-                    <Label htmlFor="bb-phone" className="text-gray-300 font-semibold">Phone Number</Label>
-                    <Input
-                      id="bb-phone" type="tel"
-                      value={formData.phone}
-                      onChange={(e) => handleInputChange('phone', e.target.value)}
-                      className="mt-2 bg-black/40 border-[#BF953F]/30 text-white placeholder-gray-500 focus:border-[#BF953F]"
-                      placeholder="(555) 123-4567"
-                    />
-                  </div>
-                </div>
-
-                {/* Row 3: Website & Revenue */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                  <div>
-                    <Label htmlFor="bb-website" className="text-gray-300 font-semibold">Business Website</Label>
-                    <Input
-                      id="bb-website" type="url"
-                      value={formData.website}
-                      onChange={(e) => handleInputChange('website', e.target.value)}
-                      className="mt-2 bg-black/40 border-[#BF953F]/30 text-white placeholder-gray-500 focus:border-[#BF953F]"
-                      placeholder="https://yourcompany.com"
-                    />
-                  </div>
-                  <div>
-                    <Label htmlFor="bb-revenue" className="text-gray-300 font-semibold">Monthly Revenue</Label>
-                    <Select onValueChange={(value) => handleInputChange('monthlyRevenue', value)}>
-                      <SelectTrigger className="mt-2 bg-black/40 border-[#BF953F]/30 text-white focus:border-[#BF953F]">
-                        <SelectValue placeholder="Select revenue range" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="0-10k">$0 - $10K</SelectItem>
-                        <SelectItem value="10k-50k">$10K - $50K</SelectItem>
-                        <SelectItem value="50k-100k">$50K - $100K</SelectItem>
-                        <SelectItem value="100k-500k">$100K - $500K</SelectItem>
-                        <SelectItem value="500k+">$500K+</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-                </div>
-
-                {/* Row 4: Challenge */}
-                <div>
-                  <Label htmlFor="bb-notes" className="text-gray-300 font-semibold">
-                    Your Biggest Marketing Challenge
-                  </Label>
-                  <Textarea
-                    id="bb-notes"
-                    value={formData.notes}
-                    onChange={(e) => handleInputChange('notes', e.target.value)}
-                    className="mt-2 h-24 bg-black/40 border-[#BF953F]/30 text-white placeholder-gray-500 focus:border-[#BF953F]"
-                    placeholder="What's your biggest struggle with lead generation, operations, or growth?"
-                  />
-                </div>
-
-                {error && <p className="text-red-400 text-sm">{error}</p>}
-
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full py-6 bg-[#BF953F] hover:bg-[#AA771C] disabled:opacity-50 text-black font-bold rounded-lg transition-colors text-lg"
-                >
-                  {isSubmitting ? 'Submitting...' : 'Book My Free Strategy Session'}
-                </button>
-
-                <p className="text-xs text-gray-500 text-center">
-                  By submitting, you consent to us contacting you to schedule your session.
-                  We respect your privacy and will never share your information.
-                </p>
-              </form>
-            )}
+            {/* Booking calendar - visitors enter their details once, inside the calendar */}
+            <GhlCalendarEmbed source="billboard" />
           </motion.div>
         </div>
       </section>
