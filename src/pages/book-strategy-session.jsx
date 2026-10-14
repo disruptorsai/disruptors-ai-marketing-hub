@@ -28,7 +28,7 @@ export default function BookStrategySession() {
             </h1>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
               Pick a time below and we&apos;ll dig into your marketing together.
-              This 45-minute session will give you actionable insights whether we work together or not.
+              This 30-minute session will give you actionable insights whether we work together or not.
             </p>
           </div>
 
@@ -59,7 +59,7 @@ export default function BookStrategySession() {
               </div>
               <div className="bg-white/80 backdrop-blur-md rounded-2xl p-6">
                 <h4 className="font-semibold mb-2">How long is the session?</h4>
-                <p className="text-gray-600 text-sm">45 minutes. We&apos;ll dive deep into your challenges and provide a clear action plan you can implement immediately.</p>
+                <p className="text-gray-600 text-sm">30 minutes. We&apos;ll dive deep into your challenges and provide a clear action plan you can implement immediately.</p>
               </div>
             </div>
           </div>

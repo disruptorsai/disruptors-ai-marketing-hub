@@ -506,7 +506,7 @@ export default function Billboard() {
             </h2>
             <p className="text-gray-400 text-lg max-w-xl mx-auto">
               Let's discuss how we can tailor an AI-powered growth strategy for your business.
-              This 45-minute session will give you actionable insights whether we work together or not.
+              This 30-minute session will give you actionable insights whether we work together or not.
             </p>
           </motion.div>
 
