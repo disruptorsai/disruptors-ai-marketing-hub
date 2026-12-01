@@ -53,14 +53,13 @@ const appTree = (
   </ChunkErrorBoundary>
 );
 
-// Prerendered marketing routes (see scripts/prerender.js) ship real HTML inside #root.
-// Hydrate those snapshots; fall back to a fresh client render for non-prerendered routes.
-if (rootElement.hasChildNodes()) {
-  console.log('💧 [MAIN.JSX] Prerendered HTML detected — hydrating...');
-  ReactDOM.hydrateRoot(rootElement, appTree);
-} else {
-  ReactDOM.createRoot(rootElement).render(appTree);
-}
+// Prerendered routes (scripts/prerender.mjs) ship real HTML inside #root so crawlers and
+// first paint get content. We deliberately do NOT hydrate it: the snapshots are taken
+// after scroll/in-view animations and lazy sections have run, so they never match the
+// first client render exactly (React #418/#423 on every page). createRoot clears the
+// snapshot on its first commit and renders fresh. This also covers routes that aren't
+// prerendered, which receive the homepage snapshot via the SPA fallback.
+ReactDOM.createRoot(rootElement).render(appTree);
 
 console.log('✅ [MAIN.JSX] App rendered successfully!');
 

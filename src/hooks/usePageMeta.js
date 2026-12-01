@@ -8,7 +8,7 @@ import { useEffect } from 'react';
  * and Open Graph / Twitter tags, and optionally injects page-level JSON-LD.
  *
  * It updates the EXISTING tags from index.html (no duplicates) and cleans up any
- * injected JSON-LD on route change. The build-time prerender (scripts/prerender.js)
+ * injected JSON-LD on route change. The build-time prerender (scripts/prerender.mjs)
  * runs the real app and snapshots the resulting <head>, so each prerendered marketing
  * route ships its own title/description/canonical in raw HTML.
  *
@@ -77,6 +77,11 @@ export function usePageMeta({
         console.warn(`[usePageMeta] Description is ${description.length} characters (max 160) on ${path}`);
       }
     }
+
+    // The build-time prerender (scripts/prerender.mjs) bakes this route's JSON-LD into the
+    // raw HTML, marked data-prerendered. Drop it once React is running so the schema below
+    // isn't duplicated, and so it doesn't linger after a client-side route change.
+    document.head.querySelectorAll('script[data-prerendered]').forEach((el) => el.remove());
 
     if (title) {
       document.title = title;
