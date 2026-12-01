@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence, useInView, useMotionValue, useTransform, animate } from 'framer-motion';
+import { motion, useInView, useMotionValue, useTransform, animate } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import FastVideo from '@/components/shared/FastVideo';
@@ -361,7 +361,7 @@ export default function ServicePagePro({ service }) {
     const [openFaq, setOpenFaq] = useState(null);
 
     const metaPath = typeof window !== 'undefined' ? window.location.pathname : '/';
-    const metaDescription = service ? truncateDescription(service.subhead || '') : '';
+    const metaDescription = service ? truncateDescription(service.seoDescription || service.subhead || '') : '';
     const jsonLd = service ? [
         {
             '@context': 'https://schema.org', '@type': 'Service', name: service.title,
@@ -404,6 +404,7 @@ export default function ServicePagePro({ service }) {
         outcomesEyebrow = '02 · Outcomes', outcomesTitle = 'What it changes.', outcomes = [],
         processEyebrow = '03 · Process', processTitle = 'How we install it.', process = [],
         video, successStory, faqsEyebrow = '04 · Questions', faqsTitle = 'Frequently asked.', faqs = [],
+        explainer, related,
         cta_label = 'Book a Strategy Session', cta_link = 'book-strategy-session',
     } = service;
 
@@ -623,6 +624,10 @@ export default function ServicePagePro({ service }) {
                 </section>
             )}
 
+            {/* ===== EXPLAINER (paper) — optional long-form guide; carries the page's definition
+                 and supporting search terms so the page can stand on its own for them ===== */}
+            {explainer?.sections?.length > 0 && <Explainer explainer={explainer} paperBg={paperBg} />}
+
             {/* ===== PROOF ===== */}
             {successStory && (
                 <section className="text-[#0b0b0c] py-[clamp(56px,9vw,110px)]" style={paperBg}>
@@ -657,13 +662,17 @@ export default function ServicePagePro({ service }) {
                                             <h3 className="text-[clamp(16px,2.2vw,22px)] font-bold tracking-tight text-[#fafafa] transition-colors group-hover:text-[#BF953F]">{faq.question}</h3>
                                             <span className="flex-shrink-0 text-2xl leading-none text-[#BF953F] transition-transform duration-300" style={{ transform: isOpen ? 'rotate(45deg)' : 'none' }}>+</span>
                                         </button>
-                                        <AnimatePresence>
-                                            {isOpen && (
-                                                <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3 }} className="overflow-hidden">
-                                                    <p className="max-w-[46rem] pb-6 text-[15px] leading-relaxed text-white/70">{faq.answer}</p>
-                                                </motion.div>
-                                            )}
-                                        </AnimatePresence>
+                                        {/* Answer stays in the DOM when collapsed (height 0) so it is in the
+                                            prerendered HTML for crawlers; only the visual state toggles. */}
+                                        <motion.div
+                                            initial={false}
+                                            animate={isOpen ? { height: 'auto', opacity: 1 } : { height: 0, opacity: 0 }}
+                                            transition={{ duration: 0.3 }}
+                                            className="overflow-hidden"
+                                            aria-hidden={!isOpen}
+                                        >
+                                            <p className="max-w-[46rem] pb-6 text-[15px] leading-relaxed text-white/70">{faq.answer}</p>
+                                        </motion.div>
                                     </div>
                                 );
                             })}
@@ -672,7 +681,112 @@ export default function ServicePagePro({ service }) {
                 </section>
             )}
 
+            {/* ===== RELATED (dark) — optional internal links to sibling services and guides ===== */}
+            {related?.links?.length > 0 && (
+                <section id="related" className="pb-[clamp(48px,8vw,90px)]">
+                    <div className="mx-auto max-w-6xl px-[clamp(18px,5vw,24px)]">
+                        <motion.div {...reveal} className="max-w-[44rem]">
+                            <Eyebrow>{related.eyebrow || 'Keep reading'}</Eyebrow>
+                            <h2 className="mt-3.5 text-[clamp(24px,3.2vw,34px)] font-bold tracking-tight text-[#fafafa]">{related.title || 'Related services and guides.'}</h2>
+                        </motion.div>
+                        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
+                            {related.links.map((l) => (
+                                <Link
+                                    key={l.to} to={l.to}
+                                    className="group flex flex-col rounded-[16px] border border-white/10 p-6 transition-colors hover:border-[#BF953F]/60 hover:bg-white/[0.02]"
+                                >
+                                    {l.kind && <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#BF953F]">{l.kind}</span>}
+                                    <span className="mt-2 text-lg font-bold tracking-tight text-[#fafafa] transition-colors group-hover:text-[#BF953F]">{l.label}</span>
+                                    {l.desc && <span className="mt-2 text-sm leading-relaxed text-white/60">{l.desc}</span>}
+                                </Link>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            )}
+
             <div className="h-6" />
         </div>
+    );
+}
+
+// Inline links in explainer copy: "[anchor text](/path)". Internal paths use the router;
+// anything else opens as a normal link. Keeps page configs as plain strings.
+const INLINE_LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+function RichText({ text }) {
+    const parts = [];
+    let last = 0;
+    for (const m of text.matchAll(INLINE_LINK)) {
+        if (m.index > last) parts.push(text.slice(last, m.index));
+        const [, label, href] = m;
+        parts.push(href.startsWith('/')
+            ? <Link key={m.index} to={href} className="font-medium underline decoration-[#8a6a1f]/50 underline-offset-[3px] hover:text-[#8a6a1f]">{label}</Link>
+            : <a key={m.index} href={href} className="font-medium underline decoration-[#8a6a1f]/50 underline-offset-[3px] hover:text-[#8a6a1f]">{label}</a>);
+        last = m.index + m[0].length;
+    }
+    if (last < text.length) parts.push(text.slice(last));
+    return <>{parts}</>;
+}
+
+/**
+ * Long-form explainer on the paper background.
+ * explainer = { eyebrow?, title, intro?, sections: [{ heading, body?: string[], list?: string[],
+ *               table?: { head: string[], rows: string[][] }, wide?: boolean }] }
+ * Sections flow in two columns on desktop; a section with a table (or wide: true) spans both.
+ */
+function Explainer({ explainer, paperBg }) {
+    const { eyebrow, title, intro, sections } = explainer;
+    return (
+        <section id="guide" className="border-t border-black/10 py-[clamp(56px,9vw,110px)] text-[#0b0b0c]" style={paperBg}>
+            <div className="mx-auto max-w-6xl px-[clamp(18px,5vw,24px)]">
+                <motion.div {...reveal} className="max-w-[46rem]">
+                    {eyebrow && <Eyebrow light>{eyebrow}</Eyebrow>}
+                    <h2 className="mt-3.5 text-[clamp(28px,4.4vw,54px)] font-bold tracking-tight">{title}</h2>
+                    {intro && <p className="mt-5 text-[clamp(16px,2vw,18px)] leading-relaxed text-black/70"><RichText text={intro} /></p>}
+                </motion.div>
+                <div className="mt-12 grid grid-cols-1 gap-x-14 gap-y-12 md:grid-cols-2">
+                    {sections.map((s, i) => (
+                        <motion.div key={i} {...reveal} className={s.table || s.wide ? 'md:col-span-2' : ''}>
+                            <h3 className="text-[clamp(20px,2.4vw,26px)] font-bold tracking-tight">{s.heading}</h3>
+                            {(s.body || []).map((p, j) => (
+                                <p key={j} className="mt-3.5 text-[15.5px] leading-relaxed text-black/70"><RichText text={p} /></p>
+                            ))}
+                            {s.list?.length > 0 && (
+                                <ul className="mt-4 space-y-2.5">
+                                    {s.list.map((item, j) => (
+                                        <li key={j} className="flex gap-3 text-[15.5px] leading-relaxed text-black/70">
+                                            <span aria-hidden="true" className="mt-[9px] h-1.5 w-1.5 flex-shrink-0 rounded-full" style={{ backgroundColor: GOLD_DEEP }} />
+                                            <span><RichText text={item} /></span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            )}
+                            {s.table && (
+                                <div className="mt-5 overflow-x-auto rounded-[14px] border border-black/10 bg-white/45 backdrop-blur-sm">
+                                    <table className="w-full min-w-[560px] border-collapse text-left text-[14.5px]">
+                                        <thead>
+                                            <tr>
+                                                {s.table.head.map((h, j) => (
+                                                    <th key={j} scope="col" className="border-b border-black/15 px-5 py-3.5 font-mono text-[11px] font-normal uppercase tracking-[0.12em] text-black/55">{h}</th>
+                                                ))}
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {s.table.rows.map((row, j) => (
+                                                <tr key={j} className="border-b border-black/10 last:border-b-0">
+                                                    {row.map((cell, k) => k === 0
+                                                        ? <th key={k} scope="row" className="px-5 py-3.5 align-top font-medium text-[#0b0b0c]">{cell}</th>
+                                                        : <td key={k} className="px-5 py-3.5 align-top leading-relaxed text-black/70">{cell}</td>)}
+                                                </tr>
+                                            ))}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            )}
+                        </motion.div>
+                    ))}
+                </div>
+            </div>
+        </section>
     );
 }

@@ -7,11 +7,19 @@ import ServicePagePro from '../components/solutions/ServicePagePro';
 // cites — is the modern edge. Positioning: fractional Chief AI Officer applying an AI lens to
 // search. SEO/GEO: "SEO and GEO" leads the subhead's first sentence; Utah long-tail woven in;
 // FAQs are self-contained, liftable answers.
+//
+// Keyword map row 5 (Rico, SOP-SEO-01, 2026-11-24): primary "ai seo services" (5.3K, KD 15);
+// secondaries "ai seo agency", "ai search optimization services", "ai search optimization agency".
+// "ai seo services" and "generative engine optimization services" share only 1 top-10 URL, so
+// GEO now has its own page (/solutions-geo) and this page links to it rather than targeting it.
+// URL kept as /solutions-seo-geo to preserve existing links and rankings.
 const service = {
-  title: 'SEO & GEO',
-  seoTitle: 'SEO & GEO: Rank on Google & AI Answers | Disruptors Media',
-  eyebrow: 'Fractional Chief AI Officer',
-  headline: 'Get found in Google and in AI answers.',
+  title: 'AI SEO Services',
+  seoTitle: 'AI SEO Services for Google & AI Search | Disruptors Media',
+  seoDescription:
+    'AI SEO services that rank your business on Google and get it named in AI search: technical fixes, keyword-mapped pages, answer-first content, schema.',
+  eyebrow: 'AI SEO Agency',
+  headline: 'AI SEO services that get you found.',
   headlineAccent: 'found',
   heroImage: 'https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-assets/videos/v1/dmsite/services/seo-geo.jpg',
   heroVideo: '/site-assets/videos/dmsite/services/seo-geo.mp4',
@@ -22,7 +30,7 @@ const service = {
     { value: 100, suffix: '%', label: 'Owned by you' },
   ],
   subhead:
-    'SEO and GEO are how your business gets found now — ranking on Google and getting cited inside AI answers like ChatGPT, Perplexity, and Google AI Overviews. Buyers ask a question and pick from what shows up. We make sure that answer is you.',
+    'Our AI SEO services get your business ranked on Google and named in AI search — ChatGPT, Perplexity, Gemini, and Google AI Overviews. Buyers ask a question and pick from what shows up. We fix the foundation, build pages around what they actually search, and make sure that answer is you.',
 
   chips: ['Traditional SEO', 'Generative Engine Optimization', 'AI Overviews', 'Local & Utah Search', 'Content', 'Schema'],
 
@@ -61,9 +69,55 @@ const service = {
 
   // successStory intentionally omitted — pending a real SEO/GEO-specific client story (do not reuse another page's review).
 
+  explainer: {
+    eyebrow: 'The guide',
+    title: 'What our AI SEO services include.',
+    intro:
+      '"AI SEO" means two things, and you need both. It\'s using AI to do SEO work faster and more consistently, and it\'s optimizing your site so AI search tools can find, understand, and recommend you. Our AI SEO services cover both, built inside your own accounts.',
+    sections: [
+      {
+        heading: 'What\'s included',
+        list: [
+          'Technical SEO audit and fixes: crawlability, indexing, page speed, and making sure search engines and AI crawlers can read every page',
+          'Keyword research mapped to pages: one primary search term per page, so your pages don\'t compete with each other',
+          'On-page optimization: titles, headings, internal links, and answer-first copy',
+          'An AI-assisted content system that publishes consistently around the questions your buyers ask',
+          'Schema markup and llms.txt, so machines can read who you are and what you do',
+          'Local SEO: Google Business Profile, location pages, and "near me" signals',
+          'Tracking: rankings, AI citations, and the leads they produce',
+        ],
+      },
+      {
+        heading: 'AI SEO agency vs. a traditional SEO agency',
+        body: [
+          'A traditional SEO agency optimizes for blue links and keeps the playbook in its own accounts. An AI SEO agency optimizes for Google and for AI answers, uses AI to produce and update content at a pace a manual team can\'t match, and — with us — builds everything in your accounts so you keep it.',
+        ],
+      },
+      {
+        heading: 'Where generative engine optimization fits',
+        body: [
+          'Ranking on Google and being cited by ChatGPT draw on different signals. If being named in AI answers is your main goal, our [generative engine optimization services](/solutions-geo) go deeper on citations, answer-first content, and the outside signals AI models trust.',
+          'For the background, see [the difference between SEO, AEO, and GEO](/blog/what-is-the-difference-between-seo-aeo-and-geo) and [how to rank in ChatGPT](/blog/how-to-rank-in-chatgpt-the-playbook-for-getting-recommended-by-ai-search).',
+        ],
+      },
+    ],
+  },
+
+  related: {
+    links: [
+      { kind: 'Service', label: 'Generative engine optimization (GEO)', to: '/solutions-geo', desc: 'Get named and cited in ChatGPT, Perplexity, Gemini and AI Overviews.' },
+      { kind: 'Guide', label: 'AI search optimization for service businesses', to: '/blog/ai-search-optimization-for-service-businesses-show-up-when-buyers-ask-ai-who-to-', desc: 'Show up when buyers ask AI who to hire.' },
+      { kind: 'Guide', label: 'How to rank in ChatGPT', to: '/blog/how-to-rank-in-chatgpt-the-playbook-for-getting-recommended-by-ai-search', desc: 'The playbook for getting recommended by AI search.' },
+    ],
+  },
+
   faqsEyebrow: '04 · Questions',
   faqsTitle: 'Frequently asked.',
   faqs: [
+    {
+      question: 'What are AI SEO services?',
+      answer: 'AI SEO services combine traditional search engine optimization with optimization for AI search. That means fixing your site\'s technical foundation, targeting the terms your buyers search, publishing answer-first content consistently, and adding structured data, so your business ranks on Google and gets named when someone asks ChatGPT, Perplexity, Gemini, or Google AI Overviews for a recommendation.',
+    },
     {
       question: 'What is GEO, and how is it different from SEO?',
       answer: 'GEO — Generative Engine Optimization — is the practice of getting your business referenced inside AI-generated answers from tools like ChatGPT, Perplexity, Google Gemini, and Google AI Overviews. SEO gets you ranked on a search results page; GEO gets you cited as the trusted source when an AI answers the question directly. Both matter now, because buyers split their time between clicking links on Google and taking the first answer an AI hands them.',

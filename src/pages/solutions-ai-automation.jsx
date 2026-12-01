@@ -6,12 +6,20 @@ import ServicePagePro from '../components/solutions/ServicePagePro';
 // ops, support); revenue is a downstream outcome, not the headline. Positioning: fractional
 // Chief AI Officer, systems built in + owned by the client. SEO/GEO: "AI automation" leads the
 // subhead's first sentence; FAQs are self-contained, liftable answers.
+//
+// Keyword map row 4 (Rico, SOP-SEO-01, 2026-11-24): primary "ai automation agency" (3.3K, KD 6);
+// secondaries "ai automation services", "ai automation agency services", "ai automation
+// consulting services". The definition query "what is ai automation" belongs to the blog post
+// /blog/what-ai-automation-really-is-…, so this page leads with the agency/service angle and
+// links to that post instead of competing with it.
 const service = {
-  title: 'AI Automation & Infrastructure',
-  seoTitle: 'AI Automation Services for Business | Disruptors Media',
-  eyebrow: 'Fractional Chief AI Officer',
-  headline: 'Automate the busywork. Focus on what matters.',
-  headlineAccent: 'Focus',
+  title: 'AI Automation Agency Services',
+  seoTitle: 'AI Automation Agency & Services | Disruptors Media',
+  seoDescription:
+    'Disruptors Media is an AI automation agency: we find the repetitive work in your business, automate it, and install it in your own accounts so you own it.',
+  eyebrow: 'AI Automation Agency',
+  headline: 'An AI automation agency that builds systems you own.',
+  headlineAccent: 'own',
   heroImage: 'https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-assets/videos/v1/dmsite/services/ai-automation.jpg',
   // heroVideo omitted — no ai-automation.mp4 exists (404 on Supabase); uses the poster image.
   stats: [
@@ -21,7 +29,7 @@ const service = {
     { value: 100, suffix: '%', label: 'Owned by you' },
   ],
   subhead:
-    'AI automation is simply software that handles your repetitive, manual work — across marketing, sales, operations, and support — so your team spends time on the things that actually move the business forward. We build it into your business, and you own it.',
+    'We\'re an AI automation agency: we find the repetitive, manual work across your marketing, sales, operations, and support, build automations that handle it, and install them in your own accounts — so your team spends time on the work that moves the business forward, and you own everything we build.',
 
   chips: ['Marketing', 'Sales', 'Operations', 'Customer Support', 'Content', 'Reporting'],
 
@@ -63,6 +71,54 @@ const service = {
     quote: 'They optimized our go-to-market strategy, overdelivering beyond forecasts by large margins.',
     name: 'Alde Nguyen',
     company: 'Google Review',
+  },
+
+  explainer: {
+    eyebrow: 'The guide',
+    title: 'What our AI automation services include.',
+    intro:
+      'An AI automation agency designs, builds, and maintains automations for your business. That\'s different from a software vendor, which sells you a tool and leaves the setup to you, and from doing it yourself, which costs your team the time you were trying to save. If you\'re new to the topic, start with [what AI automation is](/blog/what-ai-automation-really-is-and-the-busywork-it-kills-in-your-first-30-days).',
+    sections: [
+      {
+        heading: 'AI automation services we build',
+        list: [
+          'Lead follow-up and speed to lead: instant replies to new inquiries and missed calls, then timed follow-up',
+          'CRM updates: new leads, notes, and pipeline stages entered automatically, not by hand',
+          'Booking and reminders: scheduling, confirmations, and no-show reminders',
+          'Lead routing: every lead, ticket, or task sent to the right person based on intent and priority',
+          'Content production and publishing workflows',
+          'Reporting: the numbers you check every week, pulled together automatically',
+        ],
+      },
+      {
+        heading: 'AI automation consulting, then done for you',
+        body: [
+          'Every engagement starts with the consulting part: we audit where your team\'s time goes and rank what to automate by impact. You don\'t need to arrive with a plan.',
+          'Then we build it. Automations are wired into the tools you already use (GoHighLevel, n8n, Make, Zapier, your CRM, and custom AI models), tested end to end, documented, and handed over with training.',
+        ],
+      },
+      {
+        heading: 'Why ownership matters',
+        body: [
+          'Many agencies build automations inside their own accounts, so the day you stop paying, the system stops running. We build inside your accounts. If the engagement ends, the automations, the data, and the documentation stay with you.',
+        ],
+      },
+      {
+        heading: 'How to choose an AI automation agency',
+        body: [
+          'Ask whose accounts the systems will live in, what the first 30 days deliver, which tools they build on, and what happens when something breaks. We wrote a full checklist: [how to choose an AI automation agency](/blog/how-to-vet-an-ai-automation-agency-before-you-hand-over-50k).',
+          'Not sure whether you need simple automation or an AI agent that makes decisions? See [AI agents vs. automation](/blog/ai-agents-vs-automation-which-one-your-business-actually-needs-and-when-you-need).',
+        ],
+      },
+    ],
+  },
+
+  related: {
+    links: [
+      { kind: 'Service', label: 'AI agent development', to: '/solutions-ai-agents', desc: 'Custom AI agents that take multi-step action inside your tools.' },
+      { kind: 'Service', label: 'CRM automation', to: '/solutions-crm-management', desc: 'CRM setup, automated follow-up, and a live pipeline.' },
+      { kind: 'Guide', label: 'How to choose an AI automation agency', to: '/blog/how-to-vet-an-ai-automation-agency-before-you-hand-over-50k', desc: 'The questions to ask before you sign.' },
+    ],
   },
 
   faqsEyebrow: '04 · Questions',

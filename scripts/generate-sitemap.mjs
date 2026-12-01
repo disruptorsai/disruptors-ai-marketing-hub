@@ -23,7 +23,26 @@ if (!existsSync(SITEMAP)) {
 const posts = await fetchPublishedPosts();
 let xml = readFileSync(SITEMAP, 'utf8');
 
+// Posts that are 301'd elsewhere (merged into another page) stay published in Supabase but
+// must not be listed in the sitemap, or prerendered by scripts/prerender.mjs, which reads it.
+const REDIRECTS = join(dirname(SITEMAP), '_redirects');
+const redirected = new Set(
+  existsSync(REDIRECTS)
+    ? readFileSync(REDIRECTS, 'utf8')
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter((line) => line && !line.startsWith('#'))
+        .map((line) => line.split(/\s+/)[0])
+    : [],
+);
+
+const skipped = [];
 const entries = posts
+  .filter((p) => {
+    const isRedirected = redirected.has(`/blog/${p.slug}`);
+    if (isRedirected) skipped.push(p.slug);
+    return !isRedirected;
+  })
   .map((p) => ({ ...p, loc: escapeXml(`${SITE_URL}/blog/${encodeURI(p.slug)}`) }))
   .filter((p) => !xml.includes(`<loc>${p.loc}</loc>`))
   .map((p) => {
@@ -43,3 +62,4 @@ if (entries.length) {
   writeFileSync(SITEMAP, xml, 'utf8');
 }
 console.log(`[sitemap] added ${entries.length} blog URL(s) to dist/sitemap.xml.`);
+if (skipped.length) console.log(`[sitemap] left out ${skipped.length} redirected post(s): ${skipped.join(', ')}`);

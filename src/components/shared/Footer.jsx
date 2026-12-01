@@ -99,13 +99,15 @@ export default function Footer() {
     { name: 'AI Agents', path: 'solutions-ai-agents' },
     { name: 'AI Automation', path: 'solutions-ai-automation' },
     { name: 'Social Media', path: 'solutions-social-media' },
-    { name: 'SEO & Local SEO', path: 'solutions-seo-geo' },
+    { name: 'AI SEO & Local SEO', path: 'solutions-seo-geo' },
+    { name: 'GEO (AI Search)', path: 'solutions-geo' },
     { name: 'Lead Generation', path: 'solutions-lead-generation' },
     { name: 'Paid Advertising', path: 'solutions-paid-advertising' },
     { name: 'Podcasting', path: 'solutions-podcasting' },
     { name: 'Custom Apps', path: 'solutions-custom-apps' },
     { name: 'CRM Management', path: 'solutions-crm-management' },
     { name: 'Fractional CMO', path: 'solutions-fractional-cmo' },
+    { name: 'Fractional Chief AI Officer', path: 'solutions-fractional-caio' },
   ];
 
   const company = [

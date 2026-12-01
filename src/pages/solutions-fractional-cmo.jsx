@@ -6,12 +6,21 @@ import ServicePagePro from '../components/solutions/ServicePagePro';
 // a modern CMO who brings AI systems and execution, not just strategy decks — an extension of the
 // fractional Chief AI Officer offering. SEO/GEO: "A fractional CMO" leads the subhead's first
 // sentence; Utah long-tail woven naturally; FAQs are self-contained, liftable answers.
+//
+// Keyword map row 1 (Rico, SOP-SEO-01, 2026-11-24): primary "fractional cmo" (8.5K, KD 7).
+// "fractional cmo" and "what is a fractional cmo" share 6 top-10 URLs, so this one page owns
+// both: service copy up top, the definition guide (explainer) below. The explainer absorbs the
+// blog post "What a Fractional CMO Actually Does…", which now 301s here (public/_redirects).
+// Chief AI Officer has its own page now (/solutions-fractional-caio), so the title and eyebrow
+// no longer claim it.
 const service = {
-  title: 'Fractional CMO',
-  seoTitle: 'Fractional CMO & Chief AI Officer | Disruptors Media',
-  eyebrow: 'Fractional Chief AI Officer',
-  headline: 'Executive marketing leadership. Without the executive salary.',
-  headlineAccent: 'Without',
+  title: 'Fractional CMO Services',
+  seoTitle: 'Fractional CMO Services | Disruptors Media',
+  seoDescription:
+    'A fractional CMO is a part-time chief marketing officer who owns your strategy, team and results. What a fractional CMO does and when to hire one.',
+  eyebrow: 'Fractional CMO',
+  headline: 'Fractional CMO leadership, without the executive salary.',
+  headlineAccent: 'without',
   heroImage: 'https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-assets/images/v1/dmsite/services/fractional-cmo.jpg',
   stats: [
     { value: 200, prefix: '$', suffix: 'K+', label: 'Salary you skip' },
@@ -58,6 +67,86 @@ const service = {
   ],
 
   // successStory intentionally omitted — pending a real fractional-CMO client story (do not reuse another page's review).
+
+  explainer: {
+    eyebrow: 'The guide',
+    title: 'What is a fractional CMO?',
+    intro:
+      'A fractional CMO (fractional chief marketing officer) is a senior marketing executive who leads your marketing on a part-time or contract basis. You get C-suite strategy, decisions and accountability for results, without the cost of a full-time executive hire.',
+    sections: [
+      {
+        heading: 'Fractional CMO meaning',
+        body: [
+          'The word "fractional" means you get a fraction of a senior leader\'s time, not a cheaper or junior version of the role. Done right, a fractional CMO is your head of marketing: they set the strategy, manage execution, own the metrics and make the calls.',
+          'They are not a consultant who hands you a slide deck and leaves, and they are not an agency account manager reporting on impressions. What sets the role apart from a freelancer, coordinator or agency is authority and accountability: a fractional CMO is responsible for the outcome, not just the output.',
+        ],
+      },
+      {
+        heading: 'What a fractional CMO owns',
+        list: [
+          'Go-to-market strategy and positioning',
+          'Channel selection and budget allocation',
+          'Content, SEO and demand generation',
+          'Sales and marketing alignment',
+          'Vendor and team management',
+          'Reporting tied to revenue, not vanity metrics',
+        ],
+      },
+      {
+        heading: 'What does a fractional CMO do, week to week?',
+        list: [
+          'Weeks 1–4, audit and strategy: lead flow, conversion points, content, paid spend, response times and competitors, to find where revenue is leaking and where the best returns are.',
+          'Ongoing, build and install: the SEO content system, follow-up sequences, paid media structure or full funnel the plan calls for, installed in your own accounts.',
+          'Month to month, track and optimize: keep what works, cut what doesn\'t, adjust spend and messaging, and tie marketing activity to revenue.',
+          'Across teams, align sales and marketing so leads don\'t stall between the two.',
+        ],
+      },
+      {
+        heading: 'Fractional CMO vs. fractional marketing director',
+        body: [
+          'A fractional marketing director works at a more tactical layer: they manage the team and channels executing a strategy that already exists. A fractional CMO designs the strategy and owns the relationship between marketing and revenue.',
+          'The question that decides it: do you need someone to run the plays, or someone to design them? If marketing isn\'t producing predictable revenue yet, you need the CMO level.',
+        ],
+      },
+      {
+        heading: 'When to hire a fractional CMO',
+        body: ['A fractional CMO is usually the right fit when your business:'],
+        list: [
+          'Generates revenue but doesn\'t grow it predictably',
+          'Spends on marketing without a clear system connecting spend to leads and closed deals',
+          'Needs senior strategy but can\'t yet justify a full-time CMO salary',
+          'Depends on referrals and word of mouth with no other reliable lead source',
+          'Has tried agencies and ended up with deliverables instead of results',
+        ],
+      },
+      {
+        heading: 'Questions to ask before you hire a fractional CMO',
+        list: [
+          'Do the systems you build live in my accounts? Anything other than yes is a warning sign.',
+          'Which metrics will you own? Look for revenue, lead volume and cost per acquisition, not impressions.',
+          'What do the first 30 days look like? You should hear audit, strategy and early execution.',
+          'How are you incentivized? A fractional CMO paid per deliverable is an agency in disguise.',
+          'What does success look like at 90 days? Expect specific outcomes tied to your business.',
+        ],
+      },
+      {
+        heading: 'Fractional CMO cost and the alternatives',
+        wide: true,
+        body: [
+          'A fractional CMO costs a fraction of a full-time executive because you pay for senior hours, not a full-time salary, benefits and equity. For a breakdown of how pricing works and what to watch for, see [what a fractional CMO really costs](/blog/what-a-fractional-cmo-really-costs-in-2026-and-how-to-tell-if-you-re-overpaying). If you\'re weighing the options, read [fractional CMO vs. full-time CMO vs. agency](/blog/fractional-cmo-vs-full-time-vs-agency-which-one-your-business-actually-needs). Our current packages are on the [pricing page](/pricing).',
+          'If your bigger gap is installing AI across marketing, sales and operations rather than marketing leadership alone, a [fractional Chief AI Officer](/solutions-fractional-caio) is the closer fit.',
+        ],
+      },
+    ],
+  },
+
+  related: {
+    links: [
+      { kind: 'Service', label: 'Fractional Chief AI Officer', to: '/solutions-fractional-caio', desc: 'Senior AI leadership that installs systems across marketing, sales and operations.' },
+      { kind: 'Guide', label: 'What a fractional CMO really costs', to: '/blog/what-a-fractional-cmo-really-costs-in-2026-and-how-to-tell-if-you-re-overpaying', desc: 'How pricing works and how to tell if you\'re overpaying.' },
+      { kind: 'Guide', label: 'Fractional CMO vs. full-time CMO vs. agency', to: '/blog/fractional-cmo-vs-full-time-vs-agency-which-one-your-business-actually-needs', desc: 'Which model fits your stage of growth.' },
+    ],
+  },
 
   faqsEyebrow: '04 · Questions',
   faqsTitle: 'Frequently asked.',

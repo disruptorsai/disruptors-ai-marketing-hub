@@ -10,3 +10,10 @@
 
 /free-business-audit   /marketing-audit   301
 /gallery               /work              301
+
+# Blog merges from the SEO keyword map (Rico, SOP-SEO-01, decided by Camilo 2026-11-21 to 11-25).
+# The source posts compete for the same searches as their targets. scripts/generate-sitemap.mjs
+# reads this file and leaves redirected posts out of the sitemap (and so out of the prerender).
+/blog/what-a-fractional-cmo-actually-does-and-why-founders-are-skipping-the-full-time-   /solutions-fractional-cmo   301
+/blog/geo-vs-seo-why-ranking-1-on-google-won-t-save-you-in-the-ai-search-era   /blog/what-is-the-difference-between-seo-aeo-and-geo   301
+/blog/the-role-of-a-chief-ai-officer-what-every-business-owner-needs-to-know   /blog/meet-the-fractional-chief-ai-officer-the-role-every-smb-will-wish-it-hired-first   301
