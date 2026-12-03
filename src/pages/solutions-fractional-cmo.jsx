@@ -146,15 +146,11 @@ const service = {
   },
 
   faqsEyebrow: '04 · Questions',
-  faqsTitle: 'Frequently asked.',
+  faqsTitle: 'Working with us.',
   faqs: [
     {
-      question: 'What is a fractional CMO?',
-      answer: 'A fractional CMO is a senior marketing executive who leads your marketing part-time as a member of your leadership team. Instead of paying a six-figure salary for a full-time chief marketing officer, you get their strategy, decision-making, team leadership, and accountability for results on a fraction of the hours — and cost. They own the marketing plan and are measured on the same outcomes a full-time CMO would be.',
-    },
-    {
-      question: 'How is this different from hiring a full-time CMO or an agency?',
-      answer: 'A full-time CMO costs $200K+ in salary plus equity and benefits, and takes months to hire. An agency rents you services but keeps the strategy and systems, so you stay dependent on them. A fractional CMO sits inside your leadership team, owns the plan, and builds AI systems and processes you keep — executive-level leadership without the full-time payroll or the agency lock-in.',
+      question: 'How is working with you different from hiring an agency?',
+      answer: 'An agency rents you services but keeps the strategy and systems, so you stay dependent on them. We sit inside your leadership team, own the plan, and build AI systems and processes you keep — executive-level leadership without the agency lock-in.',
     },
     {
       question: 'What makes your Fractional CMO service AI-forward?',
@@ -165,8 +161,12 @@ const service = {
       answer: 'Most engagements run 10-20 hours per week, covering strategic planning, team and vendor management, and executive reporting. Engagements typically last 6-12 months to implement meaningful change, and many clients keep us on indefinitely as their ongoing marketing leader. The commitment scales up or down as your needs and growth stage shift.',
     },
     {
-      question: 'What kind of companies benefit most, and do you work with Utah businesses?',
+      question: 'Who do you typically work with, and do you work with Utah businesses?',
       answer: 'Companies roughly in the $2M-$50M revenue range benefit most: you need real marketing leadership but cannot yet justify a full-time CMO. We work with founders and executive teams across the country and are based in Utah, so Salt Lake City and Utah-based businesses also get local, in-market leadership. Startups preparing to scale and established companies looking to level up both see strong value.',
+    },
+    {
+      question: 'How do we get started?',
+      answer: 'Book a strategy session. We look at your current marketing and pipeline and tell you where we would start. If it is a fit, the first weeks are the strategic assessment and roadmap described above.',
     },
   ],
 

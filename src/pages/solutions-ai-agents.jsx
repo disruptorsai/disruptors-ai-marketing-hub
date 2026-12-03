@@ -76,7 +76,7 @@ const service = {
       'An AI agent development agency turns one of your real workflows into software that carries it out: it gets a goal, works through your tools, and hands off to a person when needed.',
     sections: [
       {
-        heading: 'Common first builds',
+        heading: 'What agents can handle',
         list: [
           'Lead qualification: asks the right questions, scores the lead',
           'Follow-up: keeps every lead and estimate moving',
@@ -118,27 +118,23 @@ const service = {
   },
 
   faqsEyebrow: '04 · Questions',
-  faqsTitle: 'Frequently asked.',
+  faqsTitle: 'Working with us.',
   faqs: [
     {
-      question: 'What is an AI agent, really?',
-      answer: "An AI agent is software that can take a goal, break it into steps, use tools (like your CRM or calendar) to complete them, and adjust when something changes — instead of just replying to one message at a time. It's \"agentic\" because it can act, not just respond.",
-    },
-    {
-      question: 'Is this different from a chatbot?',
-      answer: 'Yes. A chatbot answers a question in a chat window. An agent is connected to your actual systems, so it can look up a record, update it, book a meeting, or escalate to a person — all as part of completing a task.',
-    },
-    {
-      question: 'What can an agent do on its own, versus needing a human?',
-      answer: 'That boundary is something we define with you up front. Common pattern: agents qualify and route leads, draft follow-ups, and handle scheduling on their own, while anything involving a judgment call, a price exception, or a sensitive situation gets escalated to your team.',
-    },
-    {
-      question: 'How is this different from hiring a marketing agency?',
-      answer: 'A traditional agency rents you services and keeps the systems. We act as your fractional Chief AI Officer and build the agent infrastructure inside your business — you own everything we install.',
+      question: 'Which agent should we build first?',
+      answer: 'Usually the workflow that costs you the most leads or hours today — often lead follow-up, intake, or scheduling. We pick it with you on the first call.',
     },
     {
       question: 'How long does it take to get an agent live?',
       answer: 'A single, well-scoped agent (like lead follow-up) is typically live in 2–4 weeks. A multi-agent system spanning several workflows takes 4–8 weeks depending on how many tools it needs to connect to.',
+    },
+    {
+      question: 'Which tools can an agent connect to?',
+      answer: 'The ones your team already works in — your CRM, calendar, and inbox — so the agent can look up a record, update it, or book a meeting itself instead of just chatting.',
+    },
+    {
+      question: 'How is this different from hiring a marketing agency?',
+      answer: 'A traditional agency rents you services and keeps the systems. We act as your fractional Chief AI Officer and build the agent infrastructure inside your business — you own everything we install.',
     },
   ],
 

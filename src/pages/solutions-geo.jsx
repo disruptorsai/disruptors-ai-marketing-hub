@@ -110,19 +110,11 @@ const service = {
   // successStory intentionally omitted — pending a verified GEO-specific client result.
 
   faqsEyebrow: '04 · Questions',
-  faqsTitle: 'Frequently asked.',
+  faqsTitle: 'Working with us.',
   faqs: [
     {
-      question: 'What are generative engine optimization services?',
-      answer: 'Generative engine optimization services are the work of getting a business named and cited in AI-generated answers from ChatGPT, Perplexity, Gemini, and Google AI Overviews. They typically cover an AI visibility audit, making the site readable to AI crawlers, schema and llms.txt, answer-first content, building third-party signals like reviews and directory listings, and tracking citations over time.',
-    },
-    {
-      question: 'Is GEO the same as answer engine optimization (AEO)?',
-      answer: 'They overlap heavily. Answer engine optimization focuses on being the direct answer to a question, in featured snippets, voice assistants, or AI answers. Generative engine optimization focuses on being cited by generative AI tools specifically. In practice the work is largely the same, and agencies use both names.',
-    },
-    {
-      question: 'Do I still need SEO if I invest in GEO?',
-      answer: 'Yes. GEO builds on SEO rather than replacing it. AI tools lean on web search results and on the same signals search engines use — a technically sound site, relevant content, and links. Most businesses need both: rankings for buyers who click, and citations for buyers who take the AI\'s answer.',
+      question: 'Where do we start?',
+      answer: 'With an AI visibility audit. We ask ChatGPT, Perplexity, Gemini, and Google the questions your buyers ask, record who gets named today, and show you why — before we change anything.',
     },
     {
       question: 'Can you guarantee ChatGPT will recommend my business?',
@@ -131,6 +123,10 @@ const service = {
     {
       question: 'How do you measure GEO results?',
       answer: 'We keep a fixed set of the questions your buyers ask, run them across ChatGPT, Perplexity, Gemini, and Google over time, and record whether and how your business is named. We track that alongside rankings, traffic from AI tools, and the leads it produces.',
+    },
+    {
+      question: 'Do we own what you build?',
+      answer: 'Yes. Schema, llms.txt, rewritten pages, and business profiles are built in your own accounts and stay yours, whether or not you keep working with us.',
     },
   ],
 

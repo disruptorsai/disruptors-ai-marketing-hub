@@ -77,7 +77,7 @@ const service = {
     eyebrow: 'The guide',
     title: 'What our AI automation services include.',
     intro:
-      'An AI automation agency designs, builds and maintains automations for your business, in your own accounts. New to the topic? Start with [what AI automation is](/blog/what-ai-automation-really-is-and-the-busywork-it-kills-in-your-first-30-days).',
+      'An AI automation agency designs, builds and maintains automations for your business, in your own accounts — from the consulting audit through to done-for-you builds. New to the topic? Start with [what AI automation is](/blog/what-ai-automation-really-is-and-the-busywork-it-kills-in-your-first-30-days).',
     sections: [
       {
         heading: 'What we automate',
@@ -100,12 +100,6 @@ const service = {
             ['Do it yourself', 'Your team', 'Yours', 'Everything, minus the time it took'],
           ],
         },
-      },
-      {
-        heading: 'Consulting or done for you?',
-        body: [
-          'Both. The audit is the consulting: we rank what to automate by impact, so you don\'t need to arrive with a plan. Then we build it on the tools you already use — GoHighLevel, n8n, Make, Zapier, your CRM — and hand it over documented.',
-        ],
       },
       {
         heading: 'How to choose an AI automation agency',
@@ -135,12 +129,8 @@ const service = {
   },
 
   faqsEyebrow: '04 · Questions',
-  faqsTitle: 'Frequently asked.',
+  faqsTitle: 'Working with us.',
   faqs: [
-    {
-      question: 'What is AI automation, exactly?',
-      answer: "It's intelligent software that runs repetitive business tasks — things like lead follow-up, data entry, content, scheduling, and reporting — without anyone doing them by hand. It works across marketing, sales, operations, and support, so your team can focus on the work that needs a human.",
-    },
     {
       question: "I'm not sure what I'd even automate. Can you help?",
       answer: "That's exactly what the first call is for. We audit where your team's time goes, then show you the highest-impact things to automate first. You don't need to arrive with a plan — that's our job.",

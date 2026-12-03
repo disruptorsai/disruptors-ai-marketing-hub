@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion, useInView, useMotionValue, useTransform, animate } from 'framer-motion';
+import { motion, AnimatePresence, useInView, useMotionValue, useTransform, useReducedMotion, animate } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import FastVideo from '@/components/shared/FastVideo';
@@ -776,9 +776,37 @@ function GuideTable({ table }) {
     );
 }
 
+const PANEL_CLASS = 'rounded-[20px] border border-black/10 bg-white/50 p-[clamp(22px,4vw,36px)] backdrop-blur-sm';
+
+function GuidePanel({ section: s }) {
+    return (
+        <>
+            <h3 className="text-[clamp(20px,2.4vw,26px)] font-bold tracking-tight">{s.heading}</h3>
+            {(s.body || []).map((p, j) => (
+                <p key={j} className="mt-3 max-w-[40rem] text-[15.5px] leading-relaxed text-black/70"><RichText text={p} /></p>
+            ))}
+            {s.list?.length > 0 && (
+                <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    {s.list.map((item, j) => {
+                        const [label, text] = splitLabel(item);
+                        return (
+                            <li key={j} className="rounded-[14px] border border-black/10 bg-white/60 p-4">
+                                {label && <span className="block text-[14.5px] font-semibold tracking-tight text-[#0b0b0c]">{label}</span>}
+                                <span className={`block text-[14px] leading-relaxed ${label ? 'mt-1 text-black/60' : 'text-black/75'}`}><RichText text={text} /></span>
+                            </li>
+                        );
+                    })}
+                </ul>
+            )}
+            {s.table && <GuideTable table={s.table} />}
+        </>
+    );
+}
+
 function Explainer({ explainer, paperBg }) {
     const { eyebrow, title, intro, sections } = explainer;
     const [active, setActive] = useState(0);
+    const reduceMotion = useReducedMotion();
     const tabRefs = useRef([]);
     const id = (kind, i) => `guide-${kind}-${i}`;
 
@@ -825,7 +853,7 @@ function Explainer({ explainer, paperBg }) {
                                     role="tab"
                                     id={id('tab', i)}
                                     aria-selected={isActive}
-                                    aria-controls={id('panel', i)}
+                                    aria-controls={isActive ? id('panel', i) : undefined}
                                     tabIndex={isActive ? 0 : -1}
                                     onClick={() => setActive(i)}
                                     onKeyDown={(e) => onTabKey(e, i)}
@@ -838,35 +866,27 @@ function Explainer({ explainer, paperBg }) {
                         })}
                     </div>
 
-                    {/* Panels: all rendered, inactive ones hidden */}
+                    {/* Active panel cross-fades on tab change (fade out, then fade in). The other
+                        topics are rendered below as hidden copies so the whole guide is in the
+                        prerendered HTML; only the animated panel carries the tabpanel role/id. */}
                     <div className="md:col-span-8">
-                        {sections.map((s, i) => (
-                            <div
-                                key={i}
+                        <AnimatePresence mode="wait" initial={false}>
+                            <motion.div
+                                key={active}
                                 role="tabpanel"
-                                id={id('panel', i)}
-                                aria-labelledby={id('tab', i)}
-                                hidden={i !== active}
-                                className="rounded-[20px] border border-black/10 bg-white/50 p-[clamp(22px,4vw,36px)] backdrop-blur-sm"
+                                id={id('panel', active)}
+                                aria-labelledby={id('tab', active)}
+                                initial={{ opacity: 0, y: reduceMotion ? 0 : 10 }}
+                                animate={{ opacity: 1, y: 0, transition: { duration: reduceMotion ? 0 : 0.26, ease: [0.16, 1, 0.3, 1] } }}
+                                exit={{ opacity: 0, y: reduceMotion ? 0 : -6, transition: { duration: reduceMotion ? 0 : 0.16, ease: 'easeIn' } }}
+                                className={PANEL_CLASS}
                             >
-                                <h3 className="text-[clamp(20px,2.4vw,26px)] font-bold tracking-tight">{s.heading}</h3>
-                                {(s.body || []).map((p, j) => (
-                                    <p key={j} className="mt-3 max-w-[40rem] text-[15.5px] leading-relaxed text-black/70"><RichText text={p} /></p>
-                                ))}
-                                {s.list?.length > 0 && (
-                                    <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                                        {s.list.map((item, j) => {
-                                            const [label, text] = splitLabel(item);
-                                            return (
-                                                <li key={j} className="rounded-[14px] border border-black/10 bg-white/60 p-4">
-                                                    {label && <span className="block text-[14.5px] font-semibold tracking-tight text-[#0b0b0c]">{label}</span>}
-                                                    <span className={`block text-[14px] leading-relaxed ${label ? 'mt-1 text-black/60' : 'text-black/75'}`}><RichText text={text} /></span>
-                                                </li>
-                                            );
-                                        })}
-                                    </ul>
-                                )}
-                                {s.table && <GuideTable table={s.table} />}
+                                <GuidePanel section={sections[active]} />
+                            </motion.div>
+                        </AnimatePresence>
+                        {sections.map((s, i) => i !== active && (
+                            <div key={i} hidden className={PANEL_CLASS}>
+                                <GuidePanel section={s} />
                             </div>
                         ))}
                     </div>

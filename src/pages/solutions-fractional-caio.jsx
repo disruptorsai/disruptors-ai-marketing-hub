@@ -117,19 +117,11 @@ const service = {
   },
 
   faqsEyebrow: '04 · Questions',
-  faqsTitle: 'Frequently asked.',
+  faqsTitle: 'Working with us.',
   faqs: [
     {
-      question: 'What does a fractional Chief AI Officer do?',
-      answer: 'A fractional Chief AI Officer leads AI across your business on a part-time, month-to-month basis. They audit where leads, time, and revenue are leaking, build a prioritized AI roadmap, install the systems inside your own accounts — content and SEO, lead follow-up, booking, CRM — train your team to run them, and report on results.',
-    },
-    {
-      question: 'What does CAIO stand for?',
-      answer: 'CAIO stands for Chief AI Officer: the executive responsible for a company\'s AI strategy and its implementation. A fractional CAIO fills that role part-time for businesses that need the leadership but not a full-time executive.',
-    },
-    {
-      question: 'How is a Chief AI Officer different from a CTO?',
-      answer: 'Both roles focus on technology, but a Chief Technology Officer oversees the company\'s whole technology landscape, while a Chief AI Officer concentrates on AI strategy and implementation: where AI fits, what to build, and whether it pays off.',
+      question: 'How do we get started?',
+      answer: "Book a strategy session. We look at your lead flow, your tools, and the manual work eating your team's week, and tell you what we would build first.",
     },
     {
       question: 'Do we own what you build?',
@@ -138,6 +130,10 @@ const service = {
     {
       question: 'How is a fractional CAIO priced?',
       answer: 'Pricing is monthly, with no long-term contracts. Current packages are listed on our pricing page, and the first call is where we scope what your business actually needs.',
+    },
+    {
+      question: 'How is a Chief AI Officer different from a CTO?',
+      answer: "Both roles focus on technology, but a Chief Technology Officer oversees the company's whole technology landscape, while a Chief AI Officer concentrates on AI strategy and implementation: where AI fits, what to build, and whether it pays off.",
     },
   ],
 

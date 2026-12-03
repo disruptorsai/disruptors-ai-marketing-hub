@@ -117,31 +117,23 @@ const service = {
   },
 
   faqsEyebrow: '04 · Questions',
-  faqsTitle: 'Frequently asked.',
+  faqsTitle: 'Working with us.',
   faqs: [
-    {
-      question: 'What are AI SEO services?',
-      answer: 'AI SEO services combine traditional search engine optimization with optimization for AI search. That means fixing your site\'s technical foundation, targeting the terms your buyers search, publishing answer-first content consistently, and adding structured data, so your business ranks on Google and gets named when someone asks ChatGPT, Perplexity, Gemini, or Google AI Overviews for a recommendation.',
-    },
-    {
-      question: 'What is GEO, and how is it different from SEO?',
-      answer: 'GEO — Generative Engine Optimization — is the practice of getting your business referenced inside AI-generated answers from tools like ChatGPT, Perplexity, Google Gemini, and Google AI Overviews. SEO gets you ranked on a search results page; GEO gets you cited as the trusted source when an AI answers the question directly. Both matter now, because buyers split their time between clicking links on Google and taking the first answer an AI hands them.',
-    },
     {
       question: 'Why should I care about being cited by AI search?',
       answer: 'More people now ask ChatGPT or Perplexity a question and act on the single answer they get back, without ever scrolling a results page. If your business is the source that AI quotes, you win the recommendation before a competitor is even seen. That is the modern edge — and most businesses have not optimized for it yet, so the window to get ahead is open right now.',
     },
     {
-      question: 'How is this different from a traditional agency?',
-      answer: 'A traditional agency rents you rankings and keeps the playbook. We act as your fractional Chief AI Officer — applying an AI lens to your search strategy and building the content, schema, and assets inside your business, which you own outright. You get full-agency SEO and GEO output without the endless retainer or the dependency, and everything we create stays yours.',
+      question: 'How long does it take to see results?',
+      answer: 'Early traction usually shows within 3 to 4 months, with meaningful, compounding growth by 6 to 12 months. SEO and GEO are long-term plays: unlike paid ads that stop the moment you stop spending, ranked pages and AI citations keep working and building on each other for years after the work is done.',
     },
     {
       question: 'Do you do local SEO for businesses in Utah?',
       answer: 'Yes. We optimize your Google Business Profile, local landing pages, and location signals so you dominate map results and "near me" searches across Utah — from Salt Lake City to Provo and beyond. We also structure that local content so AI answers surface you when someone asks an assistant to recommend a business in your area.',
     },
     {
-      question: 'How long does it take to see results?',
-      answer: 'Early traction usually shows within 3 to 4 months, with meaningful, compounding growth by 6 to 12 months. SEO and GEO are long-term plays: unlike paid ads that stop the moment you stop spending, ranked pages and AI citations keep working and building on each other for years after the work is done.',
+      question: 'Do we own the pages and content you create?',
+      answer: 'Yes. The pages, content, schema, and tracking we set up live in your own accounts and stay yours, whether or not you keep working with us.',
     },
   ],
 
