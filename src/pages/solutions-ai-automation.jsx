@@ -77,37 +77,50 @@ const service = {
     eyebrow: 'The guide',
     title: 'What our AI automation services include.',
     intro:
-      'An AI automation agency designs, builds, and maintains automations for your business. That\'s different from a software vendor, which sells you a tool and leaves the setup to you, and from doing it yourself, which costs your team the time you were trying to save. If you\'re new to the topic, start with [what AI automation is](/blog/what-ai-automation-really-is-and-the-busywork-it-kills-in-your-first-30-days).',
+      'An AI automation agency designs, builds and maintains automations for your business, in your own accounts. New to the topic? Start with [what AI automation is](/blog/what-ai-automation-really-is-and-the-busywork-it-kills-in-your-first-30-days).',
     sections: [
       {
-        heading: 'AI automation services we build',
+        heading: 'What we automate',
         list: [
-          'Lead follow-up and speed to lead: instant replies to new inquiries and missed calls, then timed follow-up',
-          'CRM updates: new leads, notes, and pipeline stages entered automatically, not by hand',
-          'Booking and reminders: scheduling, confirmations, and no-show reminders',
-          'Lead routing: every lead, ticket, or task sent to the right person based on intent and priority',
-          'Content production and publishing workflows',
-          'Reporting: the numbers you check every week, pulled together automatically',
+          'Speed to lead: instant replies to new inquiries and missed calls',
+          'Follow-up: timed messages so no lead goes quiet',
+          'CRM updates: leads, notes and stages entered automatically',
+          'Booking: scheduling, confirmations and no-show reminders',
+          'Routing: every lead and task to the right person',
+          'Content & reporting: publishing workflows and weekly numbers',
         ],
       },
       {
-        heading: 'AI automation consulting, then done for you',
-        body: [
-          'Every engagement starts with the consulting part: we audit where your team\'s time goes and rank what to automate by impact. You don\'t need to arrive with a plan.',
-          'Then we build it. Automations are wired into the tools you already use (GoHighLevel, n8n, Make, Zapier, your CRM, and custom AI models), tested end to end, documented, and handed over with training.',
-        ],
+        heading: 'Agency vs. software vs. DIY',
+        table: {
+          head: ['', 'Who builds it', 'Whose accounts', 'What you keep'],
+          rows: [
+            ['AI automation agency (us)', 'We do', 'Yours', 'Everything we build'],
+            ['Software vendor', 'You do', 'Theirs', 'Access while you subscribe'],
+            ['Do it yourself', 'Your team', 'Yours', 'Everything, minus the time it took'],
+          ],
+        },
       },
       {
-        heading: 'Why ownership matters',
+        heading: 'Consulting or done for you?',
         body: [
-          'Many agencies build automations inside their own accounts, so the day you stop paying, the system stops running. We build inside your accounts. If the engagement ends, the automations, the data, and the documentation stay with you.',
+          'Both. The audit is the consulting: we rank what to automate by impact, so you don\'t need to arrive with a plan. Then we build it on the tools you already use — GoHighLevel, n8n, Make, Zapier, your CRM — and hand it over documented.',
         ],
       },
       {
         heading: 'How to choose an AI automation agency',
+        body: ['Ask every agency you talk to:'],
+        list: [
+          'Whose accounts will the systems live in?',
+          'What will the first 30 days deliver?',
+          'Which tools do you build on?',
+          'What happens when something breaks?',
+        ],
+      },
+      {
+        heading: 'Read more',
         body: [
-          'Ask whose accounts the systems will live in, what the first 30 days deliver, which tools they build on, and what happens when something breaks. We wrote a full checklist: [how to choose an AI automation agency](/blog/how-to-vet-an-ai-automation-agency-before-you-hand-over-50k).',
-          'Not sure whether you need simple automation or an AI agent that makes decisions? See [AI agents vs. automation](/blog/ai-agents-vs-automation-which-one-your-business-actually-needs-and-when-you-need).',
+          'The full checklist: [how to choose an AI automation agency](/blog/how-to-vet-an-ai-automation-agency-before-you-hand-over-50k). Not sure if you need automation or an agent? See [AI agents vs. automation](/blog/ai-agents-vs-automation-which-one-your-business-actually-needs-and-when-you-need).',
         ],
       },
     ],

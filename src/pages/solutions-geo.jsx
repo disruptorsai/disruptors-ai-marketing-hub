@@ -63,47 +63,45 @@ const service = {
     eyebrow: 'The guide',
     title: 'What is generative engine optimization?',
     intro:
-      'Generative engine optimization (GEO) is the practice of getting your business referenced inside AI-generated answers from tools like ChatGPT, Perplexity, Google Gemini, and Google AI Overviews. SEO gets you ranked on a results page; GEO gets you cited as a trusted source when an AI answers the question directly.',
+      'Generative engine optimization (GEO) gets your business cited in AI-generated answers from ChatGPT, Perplexity, Gemini and Google AI Overviews. SEO gets you ranked; GEO gets you named.',
     sections: [
       {
         heading: 'GEO vs. AEO vs. SEO',
-        body: [
-          'The three overlap, and the names are often used loosely. In short:',
-        ],
+        body: ['The three overlap, and the names are used loosely.'],
         table: {
-          head: ['', 'What it optimizes for', 'What a win looks like'],
+          head: ['', 'Optimizes for', 'A win looks like'],
           rows: [
-            ['SEO', 'Ranking in search engine results', 'Your page earns the click from a results page'],
-            ['AEO', 'Being the direct answer to a question (answer engine optimization)', 'Your answer is the one shown or read out — in a featured snippet, voice result, or AI answer'],
-            ['GEO', 'Being cited by generative AI tools', 'ChatGPT, Perplexity, Gemini, or AI Overviews name your business as a source or recommendation'],
+            ['SEO', 'Ranking in search results', 'Your page earns the click'],
+            ['AEO', 'Being the direct answer to a question', 'Your answer is the one shown or read out'],
+            ['GEO', 'Being cited by generative AI tools', 'AI names your business as a source or pick'],
           ],
         },
       },
       {
-        heading: 'The signals AI models rely on',
+        heading: 'What AI models look for',
         list: [
-          'Answer-first content: the answer in the first sentence, headings that mirror real questions, specific facts rather than vague claims',
-          'Third-party mentions: reviews, directory listings, your Google Business Profile, and press — what the rest of the web says about you',
-          'Structured, specific information: schema markup, clear service and location pages, and FAQs',
-          'Topical depth and consistency: covering your subject thoroughly and publishing on it regularly',
+          'Direct answers: the answer first, headings that match real questions',
+          'Outside mentions: reviews, directories, Google Business Profile, press',
+          'Structured facts: schema, clear service and location pages, FAQs',
+          'Depth: thorough coverage of your subject, published consistently',
         ],
       },
       {
-        heading: 'What our GEO services include',
+        heading: 'What\'s included',
         list: [
-          'An AI visibility audit across ChatGPT, Perplexity, Gemini, and Google AI Overviews',
-          'A crawler access check: robots.txt, firewall bot rules, and whether your pages are readable without JavaScript',
-          'Schema markup and an llms.txt file',
-          'Answer-first rewrites of your service, location, and FAQ pages',
-          'Entity and citation building: Google Business Profile, directories, and reviews',
-          'Ongoing tracking of citations alongside rankings and leads',
+          'AI visibility audit: ChatGPT, Perplexity, Gemini and AI Overviews',
+          'Crawler access: robots.txt, bot rules, pages readable without JavaScript',
+          'Schema & llms.txt: your services, locations and contact details, unambiguous',
+          'Answer-first rewrites: service, location and FAQ pages',
+          'Citation building: Google Business Profile, directories, reviews',
+          'Tracking: citations alongside rankings and leads',
         ],
       },
       {
-        heading: 'GEO doesn\'t replace SEO',
+        heading: 'GEO builds on SEO',
         body: [
-          'Generative engine optimization is an extension of SEO, not a replacement. You still need a fast, technically sound site, the right keywords, and links — AI search tools lean heavily on web search results to decide what to cite. Most businesses need both, which is why GEO sits alongside our [AI SEO services](/solutions-seo-geo).',
-          'Going deeper: [generative engine optimization explained](/blog/generative-engine-optimization-how-to-get-your-business-cited-by-chatgpt-not-jus), [answer engine optimization](/blog/answer-engine-optimization-the-skill-that-decides-whether-ai-names-you-or-your-c), and [the difference between SEO, AEO, and GEO](/blog/what-is-the-difference-between-seo-aeo-and-geo).',
+          'You still need a sound site, the right keywords and links — AI search tools lean heavily on web search results to decide what to cite. That\'s why GEO sits alongside our [AI SEO services](/solutions-seo-geo).',
+          'Go deeper: [GEO explained](/blog/generative-engine-optimization-how-to-get-your-business-cited-by-chatgpt-not-jus), [answer engine optimization](/blog/answer-engine-optimization-the-skill-that-decides-whether-ai-names-you-or-your-c), and [SEO vs. AEO vs. GEO](/blog/what-is-the-difference-between-seo-aeo-and-geo).',
         ],
       },
     ],

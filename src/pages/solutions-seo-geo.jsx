@@ -73,31 +73,36 @@ const service = {
     eyebrow: 'The guide',
     title: 'What our AI SEO services include.',
     intro:
-      '"AI SEO" means two things, and you need both. It\'s using AI to do SEO work faster and more consistently, and it\'s optimizing your site so AI search tools can find, understand, and recommend you. Our AI SEO services cover both, built inside your own accounts.',
+      '"AI SEO" means two things, and you need both: using AI to do SEO work faster, and optimizing so AI search tools can find and recommend you.',
     sections: [
       {
         heading: 'What\'s included',
         list: [
-          'Technical SEO audit and fixes: crawlability, indexing, page speed, and making sure search engines and AI crawlers can read every page',
-          'Keyword research mapped to pages: one primary search term per page, so your pages don\'t compete with each other',
-          'On-page optimization: titles, headings, internal links, and answer-first copy',
-          'An AI-assisted content system that publishes consistently around the questions your buyers ask',
-          'Schema markup and llms.txt, so machines can read who you are and what you do',
-          'Local SEO: Google Business Profile, location pages, and "near me" signals',
-          'Tracking: rankings, AI citations, and the leads they produce',
+          'Technical fixes: crawlability, indexing, speed, readable by AI crawlers',
+          'Keyword map: one target search per page, so pages don\'t compete',
+          'On-page: titles, headings, internal links, answer-first copy',
+          'Content system: steady publishing around your buyers\' questions',
+          'Schema & llms.txt: machine-readable facts about your business',
+          'Local SEO: Google Business Profile and location pages',
+          'Tracking: rankings, AI citations and the leads they bring',
         ],
       },
       {
-        heading: 'AI SEO agency vs. a traditional SEO agency',
-        body: [
-          'A traditional SEO agency optimizes for blue links and keeps the playbook in its own accounts. An AI SEO agency optimizes for Google and for AI answers, uses AI to produce and update content at a pace a manual team can\'t match, and — with us — builds everything in your accounts so you keep it.',
-        ],
+        heading: 'AI SEO vs. traditional SEO',
+        table: {
+          head: ['', 'Traditional SEO agency', 'AI SEO (us)'],
+          rows: [
+            ['Optimizes for', 'Google rankings', 'Google rankings and AI answers'],
+            ['Content', 'Written by hand, as budget allows', 'AI-assisted, published consistently'],
+            ['Where it lives', 'Often the agency\'s accounts', 'Your accounts'],
+          ],
+        },
       },
       {
-        heading: 'Where generative engine optimization fits',
+        heading: 'Where GEO fits',
         body: [
-          'Ranking on Google and being cited by ChatGPT draw on different signals. If being named in AI answers is your main goal, our [generative engine optimization services](/solutions-geo) go deeper on citations, answer-first content, and the outside signals AI models trust.',
-          'For the background, see [the difference between SEO, AEO, and GEO](/blog/what-is-the-difference-between-seo-aeo-and-geo) and [how to rank in ChatGPT](/blog/how-to-rank-in-chatgpt-the-playbook-for-getting-recommended-by-ai-search).',
+          'Ranking on Google and being cited by ChatGPT use different signals. If being named in AI answers is the main goal, our [generative engine optimization services](/solutions-geo) go deeper.',
+          'Background reading: [SEO vs. AEO vs. GEO](/blog/what-is-the-difference-between-seo-aeo-and-geo) and [how to rank in ChatGPT](/blog/how-to-rank-in-chatgpt-the-playbook-for-getting-recommended-by-ai-search).',
         ],
       },
     ],

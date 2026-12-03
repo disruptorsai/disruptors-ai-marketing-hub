@@ -64,63 +64,53 @@ const service = {
     eyebrow: 'The guide',
     title: 'What is a Chief AI Officer?',
     intro:
-      'A Chief AI Officer (CAIO) is the executive responsible for a company\'s AI strategy: deciding where AI fits the business, overseeing the projects that put it to work, making sure it is used responsibly, and measuring whether it pays off. "CAIO" simply stands for Chief AI Officer.',
+      'A Chief AI Officer (CAIO) owns a company\'s AI strategy: where AI fits, what to build, and whether it pays off. A fractional CAIO does that part-time, month to month, without a full-time executive hire.',
     sections: [
-      {
-        heading: 'What makes it fractional',
-        body: [
-          'Large companies hire a full-time CAIO. Small and mid-size businesses rarely need one full-time, but they need the same decisions made well. A fractional Chief AI Officer gives you that leadership part-time, month to month, without a full-time executive salary, an equity negotiation, or a months-long search.',
-          'The model works because AI has changed what one senior operator can deploy: work that used to take a team — content production, lead qualification, booking, follow-up, reporting — can now run as systems.',
-        ],
-      },
       {
         heading: 'What a fractional CAIO installs',
         list: [
-          'AI content and SEO systems that publish around what your customers search for',
-          'Speed-to-lead: 24/7 AI receptionists and instant text follow-up, so every inquiry gets a fast reply',
-          'Lead prioritization: high-value work routed to the right person and follow-up sequence automatically',
-          'Automated intake and booking that collects project details before the call',
-          'Structured follow-up cadences, so no estimate or bid goes quiet',
-          'All of it inside your own CRM, website, and accounts',
+          'Content & SEO: systems that publish around what customers search',
+          'Speed to lead: 24/7 AI receptionist and instant text replies',
+          'Lead triage: high-value work routed to the right person first',
+          'Intake & booking: project details collected before the call',
+          'Follow-up: structured cadences so no estimate goes quiet',
+          'Your stack: all of it in your CRM, website and accounts',
         ],
       },
       {
         heading: 'Fractional CAIO vs. fractional CMO',
+        body: ['Many businesses need both. See our [fractional CMO services](/solutions-fractional-cmo).'],
         table: {
           head: ['', 'Fractional CAIO', 'Fractional CMO'],
           rows: [
-            ['Focus', 'AI systems across marketing, sales, and operations', 'Marketing strategy, team, and channels'],
-            ['Main output', 'Installed automations, agents, and content systems', 'A marketing plan, priorities, and an aligned team'],
-            ['Best when', 'You lose leads to slow follow-up, manual work, or tools nobody uses', 'Marketing isn\'t producing predictable revenue and needs a leader'],
+            ['Focus', 'AI systems across marketing, sales and operations', 'Marketing strategy, team and channels'],
+            ['Main output', 'Installed automations, agents and content systems', 'A marketing plan and an aligned team'],
+            ['Best when', 'Leads slip through slow follow-up or manual work', 'Marketing isn\'t producing predictable revenue'],
           ],
         },
-        body: [
-          'The two roles overlap, but they solve different problems, and many businesses need some of both. Our [fractional CMO services](/solutions-fractional-cmo) cover the marketing-leadership side.',
-        ],
       },
       {
-        heading: 'Do you need a fractional CAIO?',
-        body: ['You probably do if:'],
+        heading: 'Do you need one?',
+        body: ['Probably, if you recognize these:'],
         list: [
-          'You generate leads but lose them to slow responses or no follow-up system',
-          'You pay for marketing but can\'t clearly trace what\'s working',
-          'Your CRM isn\'t used properly, or at all',
-          'Your team spends hours on data entry, confirmations, and scheduling',
-          'You rely on referrals with no second lead source',
+          'Leads go cold: slow replies, or no follow-up system',
+          'Untraceable spend: you can\'t tell what\'s working',
+          'An unused CRM: or one used only half the time',
+          'Manual work: data entry, confirmations, scheduling',
+          'One lead source: referrals and nothing else',
         ],
       },
       {
-        heading: 'You might not need one yet if',
+        heading: 'Not yet, if…',
         list: [
           'You\'re at capacity and not focused on growth right now',
-          'You already have an in-house team with clear ownership of AI systems',
+          'You already have an in-house team that owns AI systems',
         ],
       },
       {
-        heading: 'Read more',
-        wide: true,
+        heading: 'Why fractional works',
         body: [
-          'For the longer version, with what the role looks like inside a real business, read [meet the fractional Chief AI Officer](/blog/meet-the-fractional-chief-ai-officer-the-role-every-smb-will-wish-it-hired-first).',
+          'Work that used to take a team — content, lead qualification, booking, follow-up, reporting — can now run as systems, so one senior operator can deploy it. Read more: [meet the fractional Chief AI Officer](/blog/meet-the-fractional-chief-ai-officer-the-role-every-smb-will-wish-it-hired-first).',
         ],
       },
     ],

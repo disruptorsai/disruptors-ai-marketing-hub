@@ -73,35 +73,37 @@ const service = {
     eyebrow: 'The guide',
     title: 'How AI agent development works.',
     intro:
-      'An AI agent development agency turns one of your real workflows into software that can carry it out: it gets a goal, uses your tools to complete each step, and knows when to hand off to a person. Here\'s what that involves and where agents make sense.',
+      'An AI agent development agency turns one of your real workflows into software that carries it out: it gets a goal, works through your tools, and hands off to a person when needed.',
     sections: [
       {
-        heading: 'Custom AI agents for business: common first builds',
+        heading: 'Common first builds',
         list: [
-          'Lead qualification: asks the right questions and scores the lead before your team spends time on it',
-          'Follow-up: keeps every lead and estimate moving with timed, personalized messages',
-          'Scheduling: books, confirms, and reschedules appointments on your calendar',
-          'CRM updates: records every conversation and moves deals through the pipeline',
-          'Support triage: answers routine questions and routes the rest to the right person',
-          'Reporting: pulls the numbers together and flags what needs attention',
+          'Lead qualification: asks the right questions, scores the lead',
+          'Follow-up: keeps every lead and estimate moving',
+          'Scheduling: books, confirms and reschedules',
+          'CRM updates: logs conversations, moves deals forward',
+          'Support triage: answers routine questions, routes the rest',
+          'Reporting: pulls the numbers, flags what needs attention',
         ],
       },
       {
-        heading: 'What we build vs. what you get off the shelf',
+        heading: 'Agent, chatbot or automation?',
         body: [
-          'Off-the-shelf chatbots answer questions in a chat window. A custom agent is connected to your CRM, calendar, and inbox, so it can act on what it learns. We design it around how your business already works rather than forcing you into a vendor\'s template — the difference between [an AI agent and a chatbot](/blog/ai-agents-aren-t-chatbots-what-they-actually-do-and-why-your-competitors-are-alr).',
+          'More on the differences: [AI agent vs. chatbot](/blog/ai-agents-aren-t-chatbots-what-they-actually-do-and-why-your-competitors-are-alr) and [AI agents vs. automation](/blog/ai-agents-vs-automation-which-one-your-business-actually-needs-and-when-you-need). Simpler cases are covered by our [AI automation agency](/solutions-ai-automation) services.',
         ],
+        table: {
+          head: ['', 'What it does', 'Acts in your tools', 'Best for'],
+          rows: [
+            ['Chatbot', 'Answers questions in a chat window', 'Rarely', 'FAQs'],
+            ['Automation', 'Runs the same steps every time', 'Yes', 'Predictable, repeatable tasks'],
+            ['AI agent', 'Decides the next step, then acts', 'Yes', 'Work that needs judgment'],
+          ],
+        },
       },
       {
-        heading: 'Guardrails and human handoff',
+        heading: 'Guardrails',
         body: [
-          'Before an agent goes live, we agree with you on exactly what it can decide on its own and what it must escalate. Judgment calls, price exceptions, and sensitive situations go to your team. We watch its decisions closely after launch and tighten the rules where needed.',
-        ],
-      },
-      {
-        heading: 'Agent or automation?',
-        body: [
-          'If a task follows the same steps every time, plain automation is cheaper and more predictable. Agents earn their place when the work needs judgment: reading a reply, deciding what to ask next, choosing which tool to use. More on that in [AI agents vs. automation](/blog/ai-agents-vs-automation-which-one-your-business-actually-needs-and-when-you-need), or see our [AI automation agency](/solutions-ai-automation) services.',
+          'Before launch we agree what the agent decides on its own and what goes to your team: judgment calls, price exceptions and sensitive situations always escalate. We watch its decisions closely after launch and tighten the rules where needed.',
         ],
       },
     ],

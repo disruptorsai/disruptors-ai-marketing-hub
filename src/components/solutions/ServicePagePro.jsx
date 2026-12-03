@@ -729,63 +729,148 @@ function RichText({ text }) {
 }
 
 /**
- * Long-form explainer on the paper background.
+ * Guide section on the paper background: a short definition callout, then the topics as tabs.
+ *
  * explainer = { eyebrow?, title, intro?, sections: [{ heading, body?: string[], list?: string[],
- *               table?: { head: string[], rows: string[][] }, wide?: boolean }] }
- * Sections flow in two columns on desktop; a section with a table (or wide: true) spans both.
+ *               table?: { head: string[], rows: string[][] } }] }
+ *
+ * - intro: the answer-first definition, shown as a callout. Keep it to one or two sentences.
+ * - list items written "Label: short line" render as cards (bold label + muted line);
+ *   items without a colon render as plain cards.
+ * - body: one or two short sentences per section; supports [anchor](/path) links.
+ *
+ * Every panel stays in the DOM (inactive ones carry the `hidden` attribute), so the whole guide
+ * is in the prerendered HTML for crawlers; only the visible tab changes.
  */
+function splitLabel(item) {
+    const i = item.indexOf(': ');
+    if (i > 0 && i <= 40 && !item.slice(0, i).includes('](')) {
+        const text = item.slice(i + 2);
+        return [item.slice(0, i), text.charAt(0).toUpperCase() + text.slice(1)];
+    }
+    return [null, item];
+}
+
+function GuideTable({ table }) {
+    return (
+        <div className="mt-6 overflow-x-auto rounded-[14px] border border-black/10 bg-white/60">
+            <table className="w-full min-w-[520px] border-collapse text-left text-[14.5px]">
+                <thead>
+                    <tr>
+                        {table.head.map((h, j) => (
+                            <th key={j} scope="col" className="border-b border-black/15 px-5 py-3.5 font-mono text-[11px] font-normal uppercase tracking-[0.12em] text-black/55">{h}</th>
+                        ))}
+                    </tr>
+                </thead>
+                <tbody>
+                    {table.rows.map((row, j) => (
+                        <tr key={j} className="border-b border-black/10 last:border-b-0">
+                            {row.map((cell, k) => k === 0
+                                ? <th key={k} scope="row" className="px-5 py-3.5 align-top font-semibold text-[#0b0b0c]">{cell}</th>
+                                : <td key={k} className="px-5 py-3.5 align-top leading-relaxed text-black/70">{cell}</td>)}
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </div>
+    );
+}
+
 function Explainer({ explainer, paperBg }) {
     const { eyebrow, title, intro, sections } = explainer;
+    const [active, setActive] = useState(0);
+    const tabRefs = useRef([]);
+    const id = (kind, i) => `guide-${kind}-${i}`;
+
+    const onTabKey = (e, i) => {
+        const next = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: sections.length - 1 }[e.key];
+        if (next === undefined) return;
+        e.preventDefault();
+        const n = (next + sections.length) % sections.length;
+        setActive(n);
+        tabRefs.current[n]?.focus();
+    };
+
     return (
         <section id="guide" className="border-t border-black/10 py-[clamp(56px,9vw,110px)] text-[#0b0b0c]" style={paperBg}>
             <div className="mx-auto max-w-6xl px-[clamp(18px,5vw,24px)]">
-                <motion.div {...reveal} className="max-w-[46rem]">
-                    {eyebrow && <Eyebrow light>{eyebrow}</Eyebrow>}
-                    <h2 className="mt-3.5 text-[clamp(28px,4.4vw,54px)] font-bold tracking-tight">{title}</h2>
-                    {intro && <p className="mt-5 text-[clamp(16px,2vw,18px)] leading-relaxed text-black/70"><RichText text={intro} /></p>}
+                {/* Title + definition callout */}
+                <motion.div {...reveal} className="grid grid-cols-1 gap-x-12 gap-y-6 md:grid-cols-12 md:items-end">
+                    <div className="md:col-span-5">
+                        {eyebrow && <Eyebrow light>{eyebrow}</Eyebrow>}
+                        <h2 className="mt-3.5 text-[clamp(28px,4.4vw,50px)] font-bold leading-[1.05] tracking-tight">{title}</h2>
+                    </div>
+                    {intro && (
+                        <p className="border-l-2 pl-5 text-[clamp(17px,2vw,20px)] leading-relaxed text-black/80 md:col-span-7" style={{ borderColor: GOLD_DEEP }}>
+                            <RichText text={intro} />
+                        </p>
+                    )}
                 </motion.div>
-                <div className="mt-12 grid grid-cols-1 gap-x-14 gap-y-12 md:grid-cols-2">
-                    {sections.map((s, i) => (
-                        <motion.div key={i} {...reveal} className={s.table || s.wide ? 'md:col-span-2' : ''}>
-                            <h3 className="text-[clamp(20px,2.4vw,26px)] font-bold tracking-tight">{s.heading}</h3>
-                            {(s.body || []).map((p, j) => (
-                                <p key={j} className="mt-3.5 text-[15.5px] leading-relaxed text-black/70"><RichText text={p} /></p>
-                            ))}
-                            {s.list?.length > 0 && (
-                                <ul className="mt-4 space-y-2.5">
-                                    {s.list.map((item, j) => (
-                                        <li key={j} className="flex gap-3 text-[15.5px] leading-relaxed text-black/70">
-                                            <span aria-hidden="true" className="mt-[9px] h-1.5 w-1.5 flex-shrink-0 rounded-full" style={{ backgroundColor: GOLD_DEEP }} />
-                                            <span><RichText text={item} /></span>
-                                        </li>
-                                    ))}
-                                </ul>
-                            )}
-                            {s.table && (
-                                <div className="mt-5 overflow-x-auto rounded-[14px] border border-black/10 bg-white/45 backdrop-blur-sm">
-                                    <table className="w-full min-w-[560px] border-collapse text-left text-[14.5px]">
-                                        <thead>
-                                            <tr>
-                                                {s.table.head.map((h, j) => (
-                                                    <th key={j} scope="col" className="border-b border-black/15 px-5 py-3.5 font-mono text-[11px] font-normal uppercase tracking-[0.12em] text-black/55">{h}</th>
-                                                ))}
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            {s.table.rows.map((row, j) => (
-                                                <tr key={j} className="border-b border-black/10 last:border-b-0">
-                                                    {row.map((cell, k) => k === 0
-                                                        ? <th key={k} scope="row" className="px-5 py-3.5 align-top font-medium text-[#0b0b0c]">{cell}</th>
-                                                        : <td key={k} className="px-5 py-3.5 align-top leading-relaxed text-black/70">{cell}</td>)}
-                                                </tr>
-                                            ))}
-                                        </tbody>
-                                    </table>
-                                </div>
-                            )}
-                        </motion.div>
-                    ))}
-                </div>
+
+                <motion.div {...reveal} className="mt-[clamp(32px,5vw,56px)] grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-8">
+                    {/* Topics: vertical list on desktop, swipeable row on mobile */}
+                    <div
+                        role="tablist"
+                        aria-label={title}
+                        aria-orientation="vertical"
+                        className="-mx-[clamp(18px,5vw,24px)] flex gap-2 overflow-x-auto px-[clamp(18px,5vw,24px)] pb-1 md:col-span-4 md:mx-0 md:flex-col md:overflow-visible md:px-0"
+                    >
+                        {sections.map((s, i) => {
+                            const isActive = i === active;
+                            return (
+                                <button
+                                    key={i}
+                                    ref={(el) => { tabRefs.current[i] = el; }}
+                                    type="button"
+                                    role="tab"
+                                    id={id('tab', i)}
+                                    aria-selected={isActive}
+                                    aria-controls={id('panel', i)}
+                                    tabIndex={isActive ? 0 : -1}
+                                    onClick={() => setActive(i)}
+                                    onKeyDown={(e) => onTabKey(e, i)}
+                                    className={`group flex flex-shrink-0 items-baseline gap-3 rounded-[12px] border px-4 py-3 text-left transition-colors md:py-3.5 ${isActive ? 'border-[#8a6a1f]/40 bg-white/70' : 'border-black/10 bg-white/25 hover:bg-white/50 md:border-transparent md:bg-transparent'}`}
+                                >
+                                    <span className="font-mono text-[11px]" style={{ color: GOLD_DEEP }}>{String(i + 1).padStart(2, '0')}</span>
+                                    <span className={`whitespace-nowrap text-[15px] font-semibold tracking-tight md:whitespace-normal ${isActive ? 'text-[#0b0b0c]' : 'text-black/60 group-hover:text-[#0b0b0c]'}`}>{s.heading}</span>
+                                </button>
+                            );
+                        })}
+                    </div>
+
+                    {/* Panels: all rendered, inactive ones hidden */}
+                    <div className="md:col-span-8">
+                        {sections.map((s, i) => (
+                            <div
+                                key={i}
+                                role="tabpanel"
+                                id={id('panel', i)}
+                                aria-labelledby={id('tab', i)}
+                                hidden={i !== active}
+                                className="rounded-[20px] border border-black/10 bg-white/50 p-[clamp(22px,4vw,36px)] backdrop-blur-sm"
+                            >
+                                <h3 className="text-[clamp(20px,2.4vw,26px)] font-bold tracking-tight">{s.heading}</h3>
+                                {(s.body || []).map((p, j) => (
+                                    <p key={j} className="mt-3 max-w-[40rem] text-[15.5px] leading-relaxed text-black/70"><RichText text={p} /></p>
+                                ))}
+                                {s.list?.length > 0 && (
+                                    <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                                        {s.list.map((item, j) => {
+                                            const [label, text] = splitLabel(item);
+                                            return (
+                                                <li key={j} className="rounded-[14px] border border-black/10 bg-white/60 p-4">
+                                                    {label && <span className="block text-[14.5px] font-semibold tracking-tight text-[#0b0b0c]">{label}</span>}
+                                                    <span className={`block text-[14px] leading-relaxed ${label ? 'mt-1 text-black/60' : 'text-black/75'}`}><RichText text={text} /></span>
+                                                </li>
+                                            );
+                                        })}
+                                    </ul>
+                                )}
+                                {s.table && <GuideTable table={s.table} />}
+                            </div>
+                        ))}
+                    </div>
+                </motion.div>
             </div>
         </section>
     );
