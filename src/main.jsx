@@ -71,8 +71,14 @@ initAnalytics();
 // Register service worker for Presentation Mode
 import { registerServiceWorker } from '@/lib/register-sw';
 
+// presentation-sw.js self-destructs on these hosts (unregisters and reloads every open tab),
+// so registering it there — e.g. a production build served locally with `vite preview` —
+// loops forever: register → activate → unregister + reload → register… Must match
+// IS_DEV_HOST in public/presentation-sw.js.
+const isDevHost = ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname);
+
 if ('serviceWorker' in navigator) {
-  if (import.meta.env.PROD) {
+  if (import.meta.env.PROD && !isDevHost) {
     window.addEventListener('load', () => {
       registerServiceWorker().then((registered) => {
         if (registered) {
@@ -81,7 +87,7 @@ if ('serviceWorker' in navigator) {
       });
     });
   } else {
-    // In dev, the presentation service worker caches JS modules cache-first and serves
+    // In dev (and on localhost), the presentation service worker caches JS modules cache-first and serves
     // stale Vite dev bundles — this breaks HMR and causes "does not provide an export
     // named X" errors. Tear down any previously-registered SW and clear its caches so
     // the dev server is always the source of truth.
