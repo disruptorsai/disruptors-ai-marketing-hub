@@ -53,13 +53,33 @@ export default function BlogDetail() {
     // Many posts open with a markdown "# Title" line that repeats the page's H1. Drop it so the
     // page has a single H1 and the derived description doesn't start with the title.
     const content = post ? String(post.content || '').replace(/^\s*#\s+[^\n]*(\n+|$)/, '') : '';
-    // Stored descriptions can exceed 160 characters, so every source goes through truncation.
+    // The blog pipeline fills seo_description/excerpt with the first ~160 characters of the post,
+    // which usually repeat the title (38 of 50 posts on 2026-12-03) or start with a "By Disruptors
+    // Media · date · N min read" byline. Use a stored description only when it was written by
+    // hand; otherwise build one from the post's first real paragraph. Every source is truncated
+    // at a word boundary.
+    const isAutoDescription = (s) => {
+        const text = String(s || '').trim().toLowerCase();
+        const title = String(post?.title || '').trim().toLowerCase();
+        return !text || /^by disruptors media\b/.test(text) || (title && text.startsWith(title.slice(0, 30)));
+    };
+    const titleStart = String(post?.title || '').trim().toLowerCase().slice(0, 30);
+    const bodyText = content
+        .split('\n')
+        .map((line) => line.trim())
+        .filter((line) => {
+            if (!line || /^#{1,6}\s/.test(line) || /^[-*_]{3,}$/.test(line)) return false;
+            // Bylines and repeated titles are often wrapped in markdown (*By …*, **Title?**).
+            const plain = line.replace(/^[*_>\s]+/, '').toLowerCase();
+            return !plain.startsWith('by disruptors media') && !(titleStart && plain.startsWith(titleStart));
+        })
+        .join(' ')
+        .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+        .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+        .replace(/[#*_`>~]/g, '');
     const metaDescription = post
         ? truncateDescription(
-            post.meta_description || post.seo_description || post.excerpt ||
-            content
-                .replace(/[#*_`>\[\]!~]/g, '')
-                .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+            [post.meta_description, post.seo_description, post.excerpt].find((s) => !isAutoDescription(s)) || bodyText
           )
         : '';
     // Keep the <title> within 60 characters: drop the brand suffix when it would overflow.
