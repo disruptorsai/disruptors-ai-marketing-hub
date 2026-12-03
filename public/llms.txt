@@ -24,6 +24,7 @@
 - [Custom Apps](https://disruptorsmedia.com/solutions-custom-apps): Bespoke software and tools
 - [CRM Management](https://disruptorsmedia.com/solutions-crm-management): CRM setup, automation, and follow-up
 - [Fractional CMO](https://disruptorsmedia.com/solutions-fractional-cmo): Part-time executive marketing leadership: what a fractional CMO is, does, and costs
+- [AI Marketing Glossary](https://disruptorsmedia.com/glossary): Plain-English definitions of AI search, AI agents, fractional leadership, CRM and content terms
 
 ## Locations
 - [Utah](https://disruptorsmedia.com/utah): Fractional Chief AI Officer (CAIO) and CMO based in North Salt Lake, serving Salt Lake City and Utah businesses

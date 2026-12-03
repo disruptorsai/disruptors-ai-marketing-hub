@@ -122,6 +122,7 @@ const SolutionsFractionalCmo = lazyWithRetry(() => import('./solutions-fractiona
 const SolutionsAiAgents = lazyWithRetry(() => import('./solutions-ai-agents.jsx'));
 const SolutionsGeo = lazyWithRetry(() => import('./solutions-geo.jsx'));
 const SolutionsFractionalCaio = lazyWithRetry(() => import('./solutions-fractional-caio.jsx'));
+const Glossary = lazyWithRetry(() => import('./glossary.jsx'));
 const Utah = lazyWithRetry(() => import('./utah.jsx'));
 
 // Billboard funnel - lazy loaded with retry
@@ -253,6 +254,8 @@ const PAGES = {
     "solutions-geo": SolutionsGeo,
 
     "solutions-fractional-caio": SolutionsFractionalCaio,
+
+    "glossary": Glossary,
 
     "utah": Utah,
 
@@ -436,6 +439,7 @@ function PagesContent() {
                             <Route path="/solutions-ai-agents" element={<SolutionsAiAgents />} />
                             <Route path="/solutions-geo" element={<SolutionsGeo />} />
                             <Route path="/solutions-fractional-caio" element={<SolutionsFractionalCaio />} />
+                            <Route path="/glossary" element={<Glossary />} />
                             <Route path="/utah" element={<Utah />} />
 
                             <Route path="/podcast" element={<Podcast />} />

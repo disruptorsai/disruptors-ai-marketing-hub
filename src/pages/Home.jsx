@@ -12,9 +12,12 @@ import { faqPageSchema } from '@/data/faqContent';
 
 export default function Home() {
   usePageMeta({
-    title: 'Disruptors Media — AI Marketing & Fractional CAIO/CMO',
+    // Keyword map row 23 (Rico, 2026-11-24): "ai marketing agency" (3.4K, KD 34; above the KD-30
+    // ceiling, kept on purpose for the homepage). Secondaries: ai digital marketing agency, ai
+    // powered marketing agency. Brand stays in the title; CAIO/CMO positioning stays in both.
+    title: 'AI Marketing Agency & Fractional CAIO/CMO | Disruptors Media',
     description:
-      'A fractional Chief AI Officer (CAIO) & CMO service that builds AI-powered marketing systems — content, SEO, lead gen, and follow-up — inside your business.',
+      'Disruptors Media is an AI marketing agency and fractional CAIO/CMO service. We build AI-powered content, SEO, lead gen and follow-up inside your business.',
     path: '/',
     // The four process steps stay visible in the FAQ ("How does Disruptors Media work?").
     // HowTo structured data was removed: Google retired HowTo rich results in 2023.
@@ -88,7 +91,7 @@ export default function Home() {
 
             <h1 className="font-sans text-4xl sm:text-6xl lg:text-8xl font-bold mb-6 tracking-tight">
               {/* Canonical page subject for SEO/GEO + screen readers (visual styling preserved below) */}
-              <span className="sr-only">Disruptors Media — AI-Powered Marketing &amp; Fractional CAIO/CMO</span>
+              <span className="sr-only">Disruptors Media — AI Marketing Agency &amp; Fractional CAIO/CMO</span>
               <span aria-hidden="true">
                 Digital Marketing
                 <br />

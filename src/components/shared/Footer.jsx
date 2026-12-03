@@ -117,6 +117,7 @@ export default function Footer() {
     { name: 'Podcast', path: 'podcast' },
     // { name: 'AI Tools', path: 'ai-tools' }, // Temporarily disabled
     { name: 'FAQ', path: 'faq' },
+    { name: 'Glossary', path: 'glossary' },
     { name: 'Billboard', path: 'billboard' },
     { name: 'Utah', path: 'utah' },
   ];
