@@ -121,8 +121,28 @@ async function launch() {
   return chromium.launch({ headless: true, ...(channel ? { channel } : {}) });
 }
 
+// Cloudflare Workers Builds runs on a Linux image without Chromium's system libraries
+// (libnss3, libatk, libasound2…) and can't apt-install them, so Playwright's own Chromium
+// fails host validation there (seen on the 2026-12-03 production build). @sparticuz/chromium
+// ships a self-contained Chromium with those libraries; 140.0.0 matches Playwright 1.55's
+// Chromium 140. Its default args include --single-process, which breaks the parallel browser
+// contexts used here, so that (and its own headless flag) is dropped.
+async function launchSelfContained() {
+  const { default: sparticuz } = await import('@sparticuz/chromium');
+  const args = sparticuz.args.filter((a) => a !== '--single-process' && !a.startsWith('--headless'));
+  return chromium.launch({ headless: true, executablePath: await sparticuz.executablePath(), args });
+}
+
 let browser;
-try {
+if (process.platform === 'linux' && !process.env.PRERENDER_BROWSER_CHANNEL) {
+  try {
+    browser = await launchSelfContained();
+    log('using the self-contained Chromium (@sparticuz/chromium).');
+  } catch (err) {
+    warn(`self-contained Chromium failed (${err.message.split('\n')[0]}); trying Playwright's Chromium.`);
+  }
+}
+if (!browser) try {
   browser = await launch();
 } catch (err) {
   // Most likely the browser binary isn't downloaded yet (fresh build image). Try once.
