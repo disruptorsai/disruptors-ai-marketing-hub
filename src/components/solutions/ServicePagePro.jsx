@@ -393,14 +393,15 @@ export default function ServicePagePro({ service }) {
         title: service.seoTitle || `${service.title} | Disruptors Media`,
         description: metaDescription,
         path: metaPath,
-        ogImage: service.heroImage,
+        // ogImage must be an absolute URL; use it when heroImage is a local /site-assets path.
+        ogImage: service.ogImage || service.heroImage,
         jsonLd,
     } : {});
 
     if (!service) return <div>Loading service details...</div>;
 
     const {
-        eyebrow, headline, headlineAccent, subhead, heroImage, heroVideo, stats = [], chips = [], platform = {},
+        eyebrow, headline, headlineAccent, subhead, heroImage, heroVideo, heroPosition, stats = [], chips = [], platform = {},
         outcomesEyebrow = '02 · Outcomes', outcomesTitle = 'What it changes.', outcomes = [],
         processEyebrow = '03 · Process', processTitle = 'How we install it.', process = [],
         video, successStory, faqsEyebrow = '04 · Questions', faqsTitle = 'Frequently asked.', faqs = [],
@@ -437,9 +438,18 @@ export default function ServicePagePro({ service }) {
                                 preload="metadata"
                                 lazy={false}
                                 className="h-full w-full object-cover opacity-[0.78] grayscale-[.3] contrast-105"
+                                // heroPosition = CSS object-position for the crop (e.g. '40% 60%'), so the
+                                // subject stays in frame on wide desktop and tall mobile heroes. Passed
+                                // through FastVideo's ...props to the <video> element.
+                                style={heroPosition ? { objectPosition: heroPosition } : undefined}
                             />
                         ) : (
-                            <img src={optimizeSupabaseImage(heroImage, { width: 1200, height: 1200, quality: 72 })} alt="" className="h-full w-full object-cover opacity-[0.78] grayscale-[.3] contrast-105" />
+                            <img
+                                src={optimizeSupabaseImage(heroImage, { width: 1200, height: 1200, quality: 72 })}
+                                alt=""
+                                className="h-full w-full object-cover opacity-[0.78] grayscale-[.3] contrast-105"
+                                style={heroPosition ? { objectPosition: heroPosition } : undefined}
+                            />
                         )}
                         <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(8,10,13,.24) 0%, rgba(8,10,13,.56) 55%, #080a0d 100%)' }} />
                     </div>

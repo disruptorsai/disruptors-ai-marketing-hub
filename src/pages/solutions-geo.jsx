@@ -20,7 +20,13 @@ const service = {
   eyebrow: 'GEO & AEO Agency',
   headline: 'Generative engine optimization that gets you cited.',
   headlineAccent: 'cited',
-  heroImage: 'https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-assets/videos/v1/dmsite/services/seo-geo.jpg',
+  // Hero: the "ancient scribe" clip from the August service-video set (never used live) — a
+  // scribe whose writing is carried off by messengers, i.e. content written to be quoted.
+  // Encoded to match the other service videos (1080², H.264, 24 fps, ~2.3 Mbps, no audio).
+  heroImage: '/site-assets/images/dmsite/services/geo.jpg',
+  heroVideo: '/site-assets/videos/dmsite/services/geo.mp4',
+  heroPosition: '40% 38%',
+  ogImage: 'https://disruptorsmedia.com/site-assets/images/dmsite/services/geo.jpg',
   subhead:
     'Generative engine optimization (GEO) gets your business named when people ask ChatGPT, Perplexity, Gemini, or Google\'s AI Overviews who to hire. Our GEO services — also called answer engine optimization — make your site readable to AI, structure your content as direct answers, and build the outside signals AI models trust.',
 

@@ -21,7 +21,13 @@ const service = {
   eyebrow: 'Fractional CAIO',
   headline: 'A fractional Chief AI Officer who builds, not advises.',
   headlineAccent: 'builds',
-  heroImage: 'https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-assets/images/v1/dmsite/services/fractional-cmo.jpg',
+  // Hero: the "survey device" clip from the August service-video set (never used live) — a team
+  // setting up and running a new instrument, i.e. an operator who builds, not advises.
+  // Encoded to match the other service videos (1080², H.264, 24 fps, ~2.3 Mbps, no audio).
+  heroImage: '/site-assets/images/dmsite/services/fractional-caio.jpg',
+  heroVideo: '/site-assets/videos/dmsite/services/fractional-caio.mp4',
+  heroPosition: '50% 50%',
+  ogImage: 'https://disruptorsmedia.com/site-assets/images/dmsite/services/fractional-caio.jpg',
   subhead:
     'A fractional Chief AI Officer (CAIO) is a senior AI and marketing operator who works inside your business part-time, month to month. Instead of a strategy deck, you get AI systems installed in your own stack — content and SEO, lead follow-up, booking, and CRM — and a leader who trains your team to run them.',
 
