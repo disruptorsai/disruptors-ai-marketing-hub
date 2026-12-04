@@ -1,58 +1,33 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import MAP from '@/data/service-areas-map.json';
+import L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
+import STATES from '@/data/service-areas-map.json';
 import { LIVE_CITIES, HQ, cityPath, fmt } from '@/lib/service-areas';
 
-// Interactive U.S. map for /service-areas (Tyler, 3 Dec 2026: "make the map so they zoom in and
-// select a certain area"). Click a state (or pick one from the list) to zoom to it and list its
-// cities; +/− and drag to explore; Reset to see the whole country. Shapes and city positions are
-// pre-projected (Albers USA, 975×610) by scripts/data/build-service-areas.mjs.
+// Street-level service-area map for /service-areas, modelled on Tyler's SegPro map
+// (segprosolutions.com/cities: Leaflet + OpenStreetMap tiles, pins, searchable city list).
+// Mouse wheel / pinch / +− to zoom, drag to move, click a state to zoom to it, click a city dot to
+// open its page. The side panel searches and lists cities; the pin button flies the map there.
+// Tiles: OpenStreetMap (attribution required, shown bottom-right), toned dark with a CSS filter
+// (.dm-dark-tiles in the style block below) to match the site.
 
-const W = MAP.width;
-const H = MAP.height;
-const FULL = [0, 0, W, H];
 const GOLD = '#BF953F';
-const MIN_W = 60; // most zoomed-in: ~16x
+const LOWER_48 = [[24.4, -124.9], [49.5, -66.9]];
+const STATE_ZOOM_MAX = 6.5; // above this, clicking the map no longer selects a state
 
-const radius = (pop) => Math.max(2.6, Math.min(9, Math.sqrt(pop) / 140));
-const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
-
-// `ar` = the map box's width/height: W/H on desktop, square on phones so a zoomed state fills the
-// screen instead of a thin strip.
-const MOBILE_AR = 1;
-function fullFor(ar) {
-    return ar >= W / H ? FULL : [0, (H - W / ar) / 2, W, W / ar];
-}
-
-function fitBox([x0, y0, x1, y1], ar, padRatio = 0.18) {
-    const pad = Math.max(x1 - x0, y1 - y0) * padRatio;
-    let w = x1 - x0 + pad * 2;
-    let h = y1 - y0 + pad * 2;
-    if (w / h > ar) h = w / ar;
-    else w = h * ar;
-    if (w < MIN_W * 1.6) {
-        w = MIN_W * 1.6;
-        h = w / ar;
-    }
-    const cx = (x0 + x1) / 2;
-    const cy = (y0 + y1) / 2;
-    return [cx - w / 2, cy - h / 2, w, h];
-}
+const baseRadius = (pop) => Math.max(4, Math.min(11, Math.sqrt(pop) / 110));
+const radiusAt = (pop, z) => baseRadius(pop) * Math.min(1.8, Math.max(0.85, 0.7 + (z - 4) * 0.18));
 
 export default function InteractiveMap() {
     const navigate = useNavigate();
-    const svgRef = useRef(null);
-    const boxRef = useRef(null);
-    const [ar, setAr] = useState(W / H);
-    const arRef = useRef(W / H);
-    const [view, setView] = useState(FULL);
-    const viewRef = useRef(FULL);
-    const anim = useRef(0);
-    const drag = useRef(null);
+    const elRef = useRef(null);
+    const mapRef = useRef(null);
+    const markersRef = useRef(new Map());
     const [selected, setSelected] = useState(null);
-    const [hoverSt, setHoverSt] = useState(null);
-    const [hoverCity, setHoverCity] = useState(null);
+    const [query, setQuery] = useState('');
 
+    const stateBySt = useMemo(() => new Map(STATES.features.map((f) => [f.properties.st, f.properties])), []);
     const byState = useMemo(() => {
         const m = new Map();
         for (const c of LIVE_CITIES) {
@@ -61,363 +36,220 @@ export default function InteractiveMap() {
         }
         return m;
     }, []);
-    const shapes = MAP.stateShapes;
-    const shapeBySt = useMemo(() => new Map(shapes.map((s) => [s.st, s])), [shapes]);
-    const liveStates = useMemo(
-        () => shapes.filter((s) => byState.has(s.st)).sort((a, b) => a.name.localeCompare(b.name)),
-        [shapes, byState],
-    );
-    const dots = useMemo(() => LIVE_CITIES.filter((c) => c.x != null).slice().sort((a, b) => b.pop - a.pop), []);
 
-    const apply = (v) => {
-        viewRef.current = v;
-        setView(v);
-    };
-
-    const animateTo = useCallback((target, ms = 550) => {
-        cancelAnimationFrame(anim.current);
-        const from = viewRef.current;
-        const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-        if (reduce) {
-            apply(target);
-            return;
-        }
-        const t0 = performance.now();
-        const step = (now) => {
-            const t = Math.min(1, (now - t0) / ms);
-            const k = ease(t);
-            apply(from.map((f, i) => f + (target[i] - f) * k));
-            if (t < 1) anim.current = requestAnimationFrame(step);
-        };
-        anim.current = requestAnimationFrame(step);
-    }, []);
-
-    useEffect(() => () => cancelAnimationFrame(anim.current), []);
-
-    const selectedRef = useRef(null);
+    // ---------- map setup (once) ----------
     useEffect(() => {
-        selectedRef.current = selected;
-    }, [selected]);
-
-    // Square map on narrow screens; re-fit the current view when the shape changes.
-    useEffect(() => {
-        const el = boxRef.current;
-        if (!el || !('ResizeObserver' in window)) return undefined;
-        const ro = new ResizeObserver(([entry]) => {
-            const next = entry.contentRect.width < 640 ? MOBILE_AR : W / H;
-            if (next === arRef.current) return;
-            arRef.current = next;
-            setAr(next);
-            cancelAnimationFrame(anim.current);
-            const s = selectedRef.current && shapeBySt.get(selectedRef.current);
-            apply(s ? fitBox(s.bbox, next) : fullFor(next));
+        const el = elRef.current;
+        if (!el || mapRef.current) return undefined;
+        const map = L.map(el, {
+            zoomControl: false,
+            scrollWheelZoom: true,
+            wheelPxPerZoomLevel: 90,
+            zoomSnap: 0.25,
+            zoomDelta: 0.75,
+            minZoom: 3,
+            maxZoom: 16,
+            maxBounds: [[5, -190], [75, -45]],
+            maxBoundsViscosity: 0.8,
         });
-        ro.observe(el);
-        return () => ro.disconnect();
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []);
+        mapRef.current = map;
+        map.fitBounds(LOWER_48, { padding: [10, 10] });
+        L.control.zoom({ position: 'topright' }).addTo(map);
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            className: 'dm-dark-tiles',
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors',
+        }).addTo(map);
 
-    const selectState = useCallback(
-        (st) => {
-            const s = shapeBySt.get(st);
-            if (!s) return;
-            setSelected(st);
-            animateTo(fitBox(s.bbox, arRef.current));
-        },
-        [shapeBySt, animateTo],
-    );
+        // State outlines: hover highlight, click to zoom (only while zoomed out).
+        const baseStyle = { color: GOLD, weight: 0, opacity: 0, fillColor: GOLD, fillOpacity: 0 };
+        const states = L.geoJSON(STATES, {
+            style: baseStyle,
+            onEachFeature: (f, layer) => {
+                layer.on({
+                    mouseover: () => {
+                        if (map.getZoom() <= STATE_ZOOM_MAX) layer.setStyle({ weight: 1.5, opacity: 0.9, fillOpacity: 0.1 });
+                    },
+                    mouseout: () => layer.setStyle(baseStyle),
+                    click: () => {
+                        if (map.getZoom() <= STATE_ZOOM_MAX) {
+                            setSelected(f.properties.st);
+                            map.flyToBounds(f.properties.bounds, { padding: [24, 24], duration: 0.8 });
+                        }
+                    },
+                });
+            },
+        }).addTo(map);
+        states.bringToBack();
 
+        // City dots.
+        const z0 = map.getZoom();
+        for (const c of LIVE_CITIES) {
+            const m = L.circleMarker([c.lat, c.lon], {
+                radius: radiusAt(c.pop, z0),
+                color: '#0b0d10',
+                weight: 1.2,
+                fillColor: GOLD,
+                fillOpacity: 0.92,
+                bubblingMouseEvents: false,
+            })
+                .bindTooltip(`<strong>${c.name}, ${c.st}</strong><br/>Pop. ${fmt(c.pop)}`, { direction: 'top', offset: [0, -6], className: 'dm-map-tip' })
+                .on('click', () => navigate(cityPath(c)))
+                .on('mouseover', function over() {
+                    this.setStyle({ fillColor: '#ffffff' });
+                })
+                .on('mouseout', function out() {
+                    this.setStyle({ fillColor: GOLD });
+                })
+                .addTo(map);
+            markersRef.current.set(c.slug, m);
+        }
+
+        // Office marker.
+        if (HQ) {
+            L.circleMarker([HQ.lat, HQ.lon], { radius: 14, color: '#ffffff', weight: 1.5, fill: false, interactive: false })
+                .bindTooltip('HQ · North Salt Lake', { permanent: true, direction: 'right', offset: [12, 0], className: 'dm-map-hq' })
+                .addTo(map);
+        }
+
+        map.on('zoomend', () => {
+            const z = map.getZoom();
+            for (const c of LIVE_CITIES) markersRef.current.get(c.slug)?.setRadius(radiusAt(c.pop, z));
+        });
+
+        // Leaflet measures its box once; re-measure if the layout changes (fonts, panel, rotate).
+        const ro = 'ResizeObserver' in window ? new ResizeObserver(() => map.invalidateSize()) : null;
+        ro?.observe(el);
+        return () => {
+            ro?.disconnect();
+            map.remove();
+            mapRef.current = null;
+            markersRef.current.clear();
+        };
+    }, [navigate]);
+
+    // ---------- panel actions ----------
+    const showState = (st) => {
+        const s = stateBySt.get(st);
+        if (!s) return;
+        setSelected(st);
+        setQuery('');
+        mapRef.current?.flyToBounds(s.bounds, { padding: [24, 24], duration: 0.8 });
+    };
     const reset = () => {
         setSelected(null);
-        animateTo(fullFor(arRef.current));
+        setQuery('');
+        mapRef.current?.flyToBounds(LOWER_48, { padding: [10, 10], duration: 0.8 });
+    };
+    const showCity = (c) => {
+        const map = mapRef.current;
+        if (!map) return;
+        // Regional zoom: dots sit on the Census "internal point" of each city, which for oddly
+        // shaped cities (Denver, with its airport arm) isn't downtown, so don't zoom to street level.
+        map.flyTo([c.lat, c.lon], 9, { duration: 0.9 });
+        map.once('moveend', () => markersRef.current.get(c.slug)?.openTooltip());
+        elRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     };
 
-    const zoomBy = (f) => {
-        const [x, y, w, h] = viewRef.current;
-        const nw = Math.min(W, Math.max(MIN_W, w / f));
-        const nh = nw / arRef.current;
-        const cx = x + w / 2;
-        const cy = y + h / 2;
-        animateTo(nw >= W ? fullFor(arRef.current) : [cx - nw / 2, cy - nh / 2, nw, nh], 300);
-    };
-
-    // Drag to pan (only once zoomed in). A drag of more than a few pixels doesn't count as a click.
-    const onPointerDown = (e) => {
-        if (viewRef.current[2] >= W - 1) return;
-        drag.current = { x: e.clientX, y: e.clientY, view: viewRef.current, moved: false, id: e.pointerId };
-    };
-    const onPointerMove = (e) => {
-        const d = drag.current;
-        if (!d) return;
-        const dx = e.clientX - d.x;
-        const dy = e.clientY - d.y;
-        if (!d.moved && Math.hypot(dx, dy) < 5) return;
-        if (!d.moved) {
-            d.moved = true;
-            svgRef.current?.setPointerCapture?.(d.id);
-            cancelAnimationFrame(anim.current);
-        }
-        const rect = svgRef.current.getBoundingClientRect();
-        const k = d.view[2] / rect.width;
-        const [x, y, w, h] = d.view;
-        apply([Math.min(W - w * 0.3, Math.max(-w * 0.7, x - dx * k)), Math.min(H - h * 0.3, Math.max(-h * 0.7, y - dy * k)), w, h]);
-    };
-    const endDrag = () => {
-        const d = drag.current;
-        drag.current = null;
-        if (d?.moved) {
-            // swallow the click that follows a drag
-            const stop = (ev) => {
-                ev.stopPropagation();
-                ev.preventDefault();
-            };
-            window.addEventListener('click', stop, { capture: true, once: true });
-            setTimeout(() => window.removeEventListener('click', stop, { capture: true }), 0);
-        }
-    };
-
-    const scale = W / view[2];
-    const zoomed = scale > 1.05;
-    const dotR = (c) => radius(c.pop) / scale ** 0.75;
-    const inView = (c) => c.x >= view[0] && c.x <= view[0] + view[2] && c.y >= view[1] && c.y <= view[1] + view[3];
-    // City labels once zoomed: largest cities first, skipping any label that would overlap one
-    // already placed, so clusters like the Wasatch Front stay readable and fill in as you zoom.
-    const labelled = useMemo(() => {
-        if (scale < 2.5) return [];
-        const fs = 12 / scale;
-        const placed = [];
-        const out = [];
-        const pool = dots
-            .filter(inView)
-            .filter((c) => !selected || c.st === selected || scale >= 5)
-            .slice()
-            .sort((a, b) => b.pop - a.pop);
-        for (const c of pool) {
-            const x0 = c.x + dotR(c) + 3 / scale;
-            const box = [x0 - 1 / scale, c.y - fs * 0.8, x0 + c.name.length * fs * 0.56, c.y + fs * 0.45];
-            const hit = placed.some((b) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1]);
-            if (hit) continue;
-            placed.push(box);
-            out.push(c);
-            if (out.length >= 40) break;
-        }
-        return out;
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [scale, view, selected, dots]);
-
-    const sel = selected ? shapeBySt.get(selected) : null;
-    const selCities = selected ? byState.get(selected) || [] : [];
+    const q = query.trim().toLowerCase();
+    const list = useMemo(() => {
+        let cities = selected ? byState.get(selected) || [] : LIVE_CITIES;
+        if (q) cities = LIVE_CITIES.filter((c) => `${c.name} ${c.st} ${c.state}`.toLowerCase().includes(q));
+        return cities.slice().sort((a, b) => (selected && !q ? b.pop - a.pop : a.name.localeCompare(b.name)));
+    }, [selected, q, byState]);
+    const sel = selected ? stateBySt.get(selected) : null;
 
     return (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-            {/* ===== MAP ===== */}
-            <div className="lg:col-span-8">
-                <div ref={boxRef} className="relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.02]">
-                    <svg
-                        ref={svgRef}
-                        viewBox={view.map((n) => n.toFixed(2)).join(' ')}
-                        className={`block h-auto w-full select-none ${zoomed ? 'cursor-grab active:cursor-grabbing' : ''}`}
-                        style={{ touchAction: zoomed ? 'none' : 'pan-y', aspectRatio: `${ar}` }}
-                        role="img"
-                        aria-labelledby="sa-map-title"
-                        onPointerDown={onPointerDown}
-                        onPointerMove={onPointerMove}
-                        onPointerUp={endDrag}
-                        onPointerCancel={endDrag}
-                        onMouseLeave={() => setHoverSt(null)}
-                    >
-                        <title id="sa-map-title">
-                            Interactive map of the {LIVE_CITIES.length} U.S. cities with a Disruptors Media service-area page. Select a state to zoom in.
-                        </title>
-                        {shapes.map((s) => {
-                            const has = byState.has(s.st);
-                            const isSel = s.st === selected;
-                            const fill = isSel ? 'rgba(191,149,63,0.16)' : hoverSt === s.st ? 'rgba(255,255,255,0.10)' : has ? 'rgba(255,255,255,0.055)' : 'rgba(255,255,255,0.02)';
-                            return (
-                                <path
-                                    key={s.st}
-                                    d={s.d}
-                                    fill={fill}
-                                    stroke={isSel ? GOLD : 'rgba(255,255,255,0.26)'}
-                                    strokeWidth={(isSel ? 1.4 : 0.7) / scale}
-                                    strokeLinejoin="round"
-                                    className="cursor-pointer transition-[fill] duration-150"
-                                    onMouseEnter={() => setHoverSt(s.st)}
-                                    onClick={() => selectState(s.st)}
-                                >
-                                    <title>{s.name}</title>
-                                </path>
-                            );
-                        })}
-                        {dots.map((c) => {
-                            const active = hoverCity === c;
-                            return (
-                                <a
-                                    key={c.slug}
-                                    href={cityPath(c)}
-                                    onClick={(e) => {
-                                        e.preventDefault();
-                                        e.stopPropagation();
-                                        navigate(cityPath(c));
-                                    }}
-                                    onMouseEnter={() => setHoverCity(c)}
-                                    onMouseLeave={() => setHoverCity((h) => (h === c ? null : h))}
-                                    onFocus={() => setHoverCity(c)}
-                                    onBlur={() => setHoverCity(null)}
-                                    aria-label={`${c.name}, ${c.st}`}
-                                >
-                                    <circle
-                                        cx={c.x}
-                                        cy={c.y}
-                                        r={dotR(c) * (active ? 1.35 : 1)}
-                                        fill={active ? '#ffffff' : GOLD}
-                                        fillOpacity={active ? 1 : 0.82}
-                                        stroke="#080a0d"
-                                        strokeWidth={0.8 / scale}
-                                        className="cursor-pointer"
-                                    />
-                                </a>
-                            );
-                        })}
-                        {labelled.map((c) => (
-                            <text
-                                key={`l-${c.slug}`}
-                                x={c.x + (dotR(c) + 3 / scale)}
-                                y={c.y + 4 / scale}
-                                fontSize={12 / scale}
-                                fontWeight="600"
-                                fill="#ffffff"
-                                stroke="#080a0d"
-                                strokeWidth={3 / scale}
-                                paintOrder="stroke"
-                                pointerEvents="none"
-                            >
-                                {c.name}
-                            </text>
-                        ))}
-                        {HQ && (
-                            <g pointerEvents="none">
-                                <circle cx={HQ.x} cy={HQ.y} r={12 / scale ** 0.75} fill="none" stroke="#ffffff" strokeOpacity="0.9" strokeWidth={1.3 / scale} />
-                                {scale < 2.5 && (
-                                    <text x={HQ.x + 16 / scale} y={HQ.y - 11 / scale} fill="#ffffff" fontSize={11 / scale} fontFamily="ui-monospace, monospace" letterSpacing={1 / scale} stroke="#080a0d" strokeWidth={3 / scale} paintOrder="stroke">
-                                        HQ · NORTH SALT LAKE
-                                    </text>
-                                )}
-                            </g>
-                        )}
-                        {hoverCity && (
-                            <g pointerEvents="none">
-                                <rect
-                                    x={hoverCity.x + 8 / scale}
-                                    y={hoverCity.y - 32 / scale}
-                                    width={196 / scale}
-                                    height={24 / scale}
-                                    rx={6 / scale}
-                                    fill="#ffffff"
-                                />
-                                <text x={hoverCity.x + 16 / scale} y={hoverCity.y - 15.5 / scale} fill="#0b0b0c" fontSize={12.5 / scale} fontWeight="700">
-                                    {hoverCity.name}, {hoverCity.st} · {fmt(hoverCity.pop)}
-                                </text>
-                            </g>
-                        )}
-                    </svg>
+        <div className="grid grid-cols-1 overflow-hidden rounded-3xl border border-white/10 bg-[#0d0f13] lg:grid-cols-12">
+            <style>{`
+                .dm-dark-tiles { filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.92) saturate(0.55); }
+                .dm-map .leaflet-container { background: #0b0d10; font-family: inherit; }
+                .dm-map .leaflet-control-zoom a { background: #0d0f13; color: #fff; border-color: rgba(255,255,255,0.15); }
+                .dm-map .leaflet-control-zoom a:hover { color: ${GOLD}; background: #15181d; }
+                .dm-map .leaflet-control-attribution { background: rgba(11,13,16,0.75); color: rgba(255,255,255,0.6); }
+                .dm-map .leaflet-control-attribution a { color: rgba(255,255,255,0.8); }
+                .dm-map-tip { background: #fff; color: #0b0b0c; border: 0; border-radius: 8px; font-size: 13px; padding: 6px 9px; box-shadow: 0 6px 18px rgba(0,0,0,0.35); }
+                .dm-map-hq { background: transparent; border: 0; box-shadow: none; color: #fff; font: 600 11px ui-monospace, monospace; letter-spacing: 0.08em; text-shadow: 0 0 3px #000, 0 0 6px #000; }
+                .dm-map-hq::before { display: none; }
+            `}</style>
 
-                    {/* Controls */}
-                    <div className="absolute right-3 top-3 flex flex-col gap-1.5">
-                        <button type="button" onClick={() => zoomBy(1.8)} aria-label="Zoom in" className="h-9 w-9 rounded-lg border border-white/15 bg-[#0d0f13]/90 text-lg font-bold text-white hover:border-[#BF953F] hover:text-[#BF953F]">+</button>
-                        <button type="button" onClick={() => zoomBy(1 / 1.8)} aria-label="Zoom out" className="h-9 w-9 rounded-lg border border-white/15 bg-[#0d0f13]/90 text-lg font-bold text-white hover:border-[#BF953F] hover:text-[#BF953F]">−</button>
-                    </div>
-                    {(zoomed || selected) && (
-                        <button
-                            type="button"
-                            onClick={reset}
-                            className="absolute left-3 top-3 rounded-full border border-white/15 bg-[#0d0f13]/90 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-white hover:border-[#BF953F] hover:text-[#BF953F]"
-                        >
-                            ← All states
-                        </button>
-                    )}
-                    <p className="pointer-events-none absolute bottom-3 left-4 hidden font-mono text-[10.5px] uppercase tracking-[0.12em] text-white/55 sm:block">
-                        {zoomed ? 'Drag to move · click a city to open its page' : 'Click a state to zoom in'}
-                    </p>
-                </div>
-                <label className="mt-4 flex items-center gap-3">
-                    <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/60">Jump to a state</span>
-                    <select
-                        value={selected || ''}
-                        onChange={(e) => (e.target.value ? selectState(e.target.value) : reset())}
-                        className="min-w-0 flex-1 rounded-lg border border-white/15 bg-[#0d0f13] px-3 py-2 text-[15px] text-white focus:border-[#BF953F] focus:outline-none sm:max-w-xs"
+            {/* ===== MAP ===== */}
+            <div className="dm-map relative lg:col-span-8">
+                <div ref={elRef} className="h-[420px] w-full sm:h-[520px] lg:h-[600px]" role="region" aria-label="Map of the cities with a service-area page. Scroll or pinch to zoom, drag to move." />
+                {selected && (
+                    <button
+                        type="button"
+                        onClick={reset}
+                        className="absolute left-3 top-3 z-[500] rounded-full border border-white/15 bg-[#0d0f13]/95 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-white hover:border-[#BF953F] hover:text-[#BF953F]"
                     >
-                        <option value="">All states</option>
-                        {liveStates.map((s) => (
-                            <option key={s.st} value={s.st}>
-                                {s.name} ({byState.get(s.st).length})
-                            </option>
-                        ))}
-                    </select>
-                </label>
+                        ← All states
+                    </button>
+                )}
             </div>
 
             {/* ===== PANEL ===== */}
-            <aside className="lg:col-span-4" aria-live="polite">
-                <div className="h-full rounded-3xl border border-white/10 bg-[#0d0f13] p-6">
-                    {sel ? (
-                        <>
-                            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#BF953F]">Selected state</span>
-                            <h3 className="mt-2 text-[28px] font-bold leading-tight tracking-tight text-white">{sel.name}</h3>
-                            {selCities.length > 0 ? (
-                                <>
-                                    <p className="mt-2 text-[15px] text-white/75">
-                                        {selCities.length} {selCities.length === 1 ? 'city' : 'cities'} with a page. Pick one to see its local market figures.
-                                    </p>
-                                    <ul className="mt-5 flex max-h-[360px] flex-wrap gap-2 overflow-y-auto pr-1">
-                                        {selCities.map((c) => (
-                                            <li key={c.slug}>
-                                                <Link
-                                                    to={cityPath(c)}
-                                                    onMouseEnter={() => setHoverCity(c)}
-                                                    onMouseLeave={() => setHoverCity(null)}
-                                                    className="inline-flex rounded-full border border-white/20 bg-white/[0.04] px-3.5 py-1.5 text-[14.5px] font-medium text-white transition-colors hover:border-[#BF953F] hover:text-[#BF953F]"
-                                                >
-                                                    {c.name}
-                                                </Link>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </>
-                            ) : (
-                                <p className="mt-3 text-[15px] leading-relaxed text-white/75">
-                                    We don&rsquo;t have city pages in {sel.name} yet, but we work with businesses there remotely.{' '}
-                                    <a href="#book" className="font-semibold text-[#BF953F] underline underline-offset-4">Book a call with Kyle</a>.
-                                </p>
-                            )}
-                            <button type="button" onClick={reset} className="mt-6 font-mono text-[11px] uppercase tracking-[0.14em] text-white/60 hover:text-[#BF953F]">
-                                ← Back to all states
-                            </button>
-                        </>
-                    ) : (
-                        <>
-                            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#BF953F]">Explore the map</span>
-                            <h3 className="mt-2 text-[26px] font-bold leading-tight tracking-tight text-white">Select a state to zoom in.</h3>
-                            <p className="mt-3 text-[15px] leading-relaxed text-white/75">
-                                {LIVE_CITIES.length} cities across {liveStates.length} states, run from our office in North Salt Lake, Utah. Circle size shows each city&rsquo;s population.
-                            </p>
-                            <div className="mt-5 flex flex-wrap gap-2">
-                                {['UT', 'TX', 'CA', 'FL', 'AZ', 'CO']
-                                    .filter((st) => byState.has(st))
-                                    .map((st) => (
-                                        <button
-                                            key={st}
-                                            type="button"
-                                            onClick={() => selectState(st)}
-                                            className="rounded-full border border-white/20 bg-white/[0.04] px-3.5 py-1.5 text-[14.5px] font-medium text-white hover:border-[#BF953F] hover:text-[#BF953F]"
-                                        >
-                                            {shapeBySt.get(st)?.name}
-                                        </button>
-                                    ))}
-                            </div>
-                        </>
-                    )}
+            <aside className="flex flex-col border-t border-white/10 lg:col-span-4 lg:h-[600px] lg:border-l lg:border-t-0">
+                <div className="border-b border-white/10 p-4">
+                    <label className="block">
+                        <span className="sr-only">Search a city</span>
+                        <input
+                            type="search"
+                            value={query}
+                            onChange={(e) => setQuery(e.target.value)}
+                            placeholder="Search a city…"
+                            className="w-full rounded-lg border border-white/15 bg-white/[0.06] px-3.5 py-2.5 text-[15px] text-white placeholder:text-white/45 focus:border-[#BF953F] focus:outline-none"
+                        />
+                    </label>
+                    <div className="mt-3 flex flex-wrap items-center gap-2">
+                        {sel && !q ? (
+                            <>
+                                <span className="text-[15px] font-bold text-white">{sel.name}</span>
+                                <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-white/60">{list.length} {list.length === 1 ? 'city' : 'cities'}</span>
+                                <button type="button" onClick={reset} className="ml-auto font-mono text-[11px] uppercase tracking-[0.12em] text-white/65 hover:text-[#BF953F]">All states</button>
+                            </>
+                        ) : (
+                            ['UT', 'TX', 'CA', 'FL', 'AZ', 'CO']
+                                .filter((st) => byState.has(st))
+                                .map((st) => (
+                                    <button
+                                        key={st}
+                                        type="button"
+                                        onClick={() => showState(st)}
+                                        className="rounded-full border border-white/20 px-3 py-1 text-[13px] font-medium text-white/90 hover:border-[#BF953F] hover:text-[#BF953F]"
+                                    >
+                                        {stateBySt.get(st)?.name}
+                                    </button>
+                                ))
+                        )}
+                    </div>
                 </div>
+                <ul className="max-h-[420px] flex-1 overflow-y-auto lg:max-h-none" aria-live="polite">
+                    {list.length === 0 && (
+                        <li className="p-4 text-[15px] text-white/70">
+                            No page for that city yet, but we work with businesses there.{' '}
+                            <a href="#book" className="font-semibold text-[#BF953F] underline underline-offset-4">Book a call with Kyle</a>.
+                        </li>
+                    )}
+                    {list.map((c) => (
+                        <li key={c.slug} className="flex items-stretch border-b border-white/[0.07]">
+                            <Link to={cityPath(c)} className="flex flex-1 items-baseline gap-2 px-4 py-3 text-[15px] text-white/90 transition-colors hover:bg-white/[0.04] hover:text-[#BF953F]">
+                                {c.name}, {c.st}
+                                <span className="font-mono text-[11px] text-white/45">{fmt(c.pop)}</span>
+                            </Link>
+                            <button
+                                type="button"
+                                onClick={() => showCity(c)}
+                                aria-label={`Show ${c.name} on the map`}
+                                title="Show on map"
+                                className="flex w-12 items-center justify-center border-l border-white/[0.07] text-white/55 transition-colors hover:bg-white/[0.04] hover:text-[#BF953F]"
+                            >
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                                    <path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
+                                </svg>
+                            </button>
+                        </li>
+                    ))}
+                </ul>
             </aside>
         </div>
     );

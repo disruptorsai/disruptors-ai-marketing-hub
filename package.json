@@ -182,6 +182,7 @@
     "jsdom": "^27.0.0",
     "jszip": "^3.10.1",
     "languagetool-api": "^1.1.2",
+    "leaflet": "1.9.4",
     "leva": "^0.10.0",
     "lucide-react": "^0.475.0",
     "metascraper": "^5.49.4",

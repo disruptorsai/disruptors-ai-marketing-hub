@@ -61,7 +61,7 @@ export default function ServiceAreas() {
                         Where we <em className="text-gold-shine italic font-normal inline-block pr-[0.08em] -mr-[0.08em]">work</em>.
                     </h1>
                     <p className="mt-[18px] max-w-[40rem] text-[clamp(16px,2.2vw,19px)] leading-relaxed text-white/80">
-                        We&rsquo;re based in North Salt Lake, Utah, and build AI marketing systems for service businesses across the country: local and AI search, lead follow-up, CRM and automation, set up in your own accounts. Select a state to zoom in, then open a city for its local market figures.
+                        We&rsquo;re based in North Salt Lake, Utah, and build AI marketing systems for service businesses across the country: local and AI search, lead follow-up, CRM and automation, set up in your own accounts. Scroll or pinch to zoom, pick a state to jump to it, then open a city for its local market figures.
                     </p>
                     <div className="mt-10">
                         <InteractiveMap />

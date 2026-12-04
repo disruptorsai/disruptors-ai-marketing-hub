@@ -12,7 +12,7 @@
  *
  * Writes:
  *   - src/data/service-areas.json      every city page: Census figures, ranks, nearby cities, wave
- *   - src/data/service-areas-map.json  US outline + state borders (Albers USA, 975x610)
+ *   - src/data/service-areas-map.json  state outlines as GeoJSON (lon/lat) for the Leaflet map
  *
  * Selection (Camilo, 3 Dec 2026, from Tyler's "service areas map of 250-500 locations"):
  * the 300 largest incorporated US cities by 2025 population, plus every Utah city of 10,000+.
@@ -22,7 +22,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { geoAlbersUsa, geoPath } from 'd3-geo';
+import { geoBounds } from 'd3-geo';
 import { feature } from 'topojson-client';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -200,26 +200,43 @@ if (!hq) throw new Error('North Salt Lake not found');
 for (const p of list) p.hqMi = Math.round(miles(p, hq));
 
 // ---------- map ----------
-const projection = geoAlbersUsa().scale(1300).translate([487.5, 305]);
-for (const p of list) {
-  const xy = projection([p.lon, p.lat]);
-  p.x = xy ? Math.round(xy[0] * 10) / 10 : null;
-  p.y = xy ? Math.round(xy[1] * 10) / 10 : null;
-}
-const us = JSON.parse(readFileSync(join(ROOT, 'node_modules', 'us-atlas', 'states-albers-10m.json'), 'utf8'));
-const path = geoPath(null).digits(1);
+// The /service-areas map is a Leaflet street map (OpenStreetMap tiles), modelled on Tyler's
+// SegPro service-area map. It needs real coordinates: cities keep lat/lon, and each state is a
+// GeoJSON outline (for hover / click-to-zoom) with its [[south, west], [north, east]] bounds.
+const round = (n, d) => Math.round(n * 10 ** d) / 10 ** d;
+const us = JSON.parse(readFileSync(join(ROOT, 'node_modules', 'us-atlas', 'states-10m.json'), 'utf8'));
 // State FIPS -> USPS code, from the Gazetteer GEOIDs (first two digits).
 const fipsToSt = new Map([...gaz.values()].map((g) => [g.GEOID.slice(0, 2), g.USPS]));
+// 1 decimal (~10 km): the tiles draw the real borders; these outlines only need to be close enough
+// to hover and click, and this keeps the file small.
+function simplifyRing(ring) {
+  const out = [];
+  for (const [x, y] of ring) {
+    const pt = [round(x, 1), round(y, 1)];
+    const last = out[out.length - 1];
+    if (!last || last[0] !== pt[0] || last[1] !== pt[1]) out.push(pt);
+  }
+  return out.length >= 4 ? out : null;
+}
+function simplifyGeometry(g) {
+  if (g.type === 'Polygon') return { type: 'Polygon', coordinates: g.coordinates.map(simplifyRing).filter(Boolean) };
+  return { type: 'MultiPolygon', coordinates: g.coordinates.map((poly) => poly.map(simplifyRing).filter(Boolean)).filter((p) => p.length) };
+}
 const map = {
-  width: 975,
-  height: 610,
-  // One shape per state for the interactive map (hover, click to zoom). bbox = [x0, y0, x1, y1].
-  stateShapes: feature(us, us.objects.states).features.map((f) => ({
-    st: fipsToSt.get(String(f.id).padStart(2, '0')),
-    name: f.properties.name,
-    d: path(f),
-    bbox: path.bounds(f).flat().map((n) => Math.round(n * 10) / 10),
-  })),
+  type: 'FeatureCollection',
+  features: feature(us, us.objects.states).features.filter((f) => Number(f.id) <= 56).map((f) => {
+    let [[w, s], [e, n]] = geoBounds(f);
+    if (w > e) w -= 360; // Alaska crosses the antimeridian
+    return {
+      type: 'Feature',
+      properties: {
+        st: fipsToSt.get(String(f.id).padStart(2, '0')),
+        name: f.properties.name,
+        bounds: [[round(s, 2), round(w, 2)], [round(n, 2), round(e, 2)]],
+      },
+      geometry: simplifyGeometry(f.geometry),
+    };
+  }),
 };
 
 // ---------- write ----------
@@ -238,8 +255,8 @@ const cities = list.map((p) => ({
   rankUS: p.rankUS,
   rankState: p.rankState,
   placesInState: placesInState[p.st],
-  x: p.x,
-  y: p.y,
+  lat: round(p.lat, 4),
+  lon: round(p.lon, 4),
   hqMi: p.hqMi,
   wave: p.wave,
   nearby: p.nearby,
@@ -247,7 +264,7 @@ const cities = list.map((p) => ({
 const out = {
   liveWave,
   updated: existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')).updated ?? new Date().toISOString().slice(0, 10) : new Date().toISOString().slice(0, 10),
-  hq: { x: projection([hq.lon, hq.lat])[0], y: projection([hq.lon, hq.lat])[1] },
+  hq: { lat: round(hq.lat, 4), lon: round(hq.lon, 4) },
   source: 'U.S. Census Bureau, Vintage 2025 population estimates (sub-est2025) and 2025 Gazetteer place file',
   popYear: 2025,
   cities,
@@ -257,6 +274,6 @@ writeFileSync(MAP_OUT, `${JSON.stringify(map)}\n`);
 
 const waves = cities.reduce((m, c) => ({ ...m, [c.wave]: (m[c.wave] || 0) + 1 }), {});
 console.log(`[service-areas] ${cities.length} cities (${utah.length} in Utah), waves ${JSON.stringify(waves)}, liveWave ${liveWave}`);
-console.log(`[service-areas] map: ${map.stateShapes.length} state shapes, ${JSON.stringify(map).length} chars`);
-const odd = cities.filter((c) => /county|government|\(|\)/i.test(c.name) || c.x == null);
+console.log(`[service-areas] map: ${map.features.length} state outlines, ${JSON.stringify(map).length} chars`);
+const odd = cities.filter((c) => /county|government|\(|\)/i.test(c.name) || c.lat == null);
 if (odd.length) console.log('[service-areas] check:', odd.map((c) => `${c.name}, ${c.st}`).join('; '));
