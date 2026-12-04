@@ -24,10 +24,11 @@
 - [Custom Apps](https://disruptorsmedia.com/solutions-custom-apps): Bespoke software and tools
 - [CRM Management](https://disruptorsmedia.com/solutions-crm-management): CRM setup, automation, and follow-up
 - [Fractional CMO](https://disruptorsmedia.com/solutions-fractional-cmo): Part-time executive marketing leadership: what a fractional CMO is, does, and costs
-- [AI Marketing Glossary](https://disruptorsmedia.com/glossary): Plain-English definitions of AI search, AI agents, fractional leadership, CRM and content terms
+- [AI Marketing Glossary](https://disruptorsmedia.com/glossary): Plain-English definitions of 158 AI search, local SEO, AI agent, fractional leadership, CRM, paid ads and content terms; each term has its own page at /glossary/<term>
 
 ## Locations
 - [Utah](https://disruptorsmedia.com/utah): Fractional Chief AI Officer (CAIO) and CMO based in North Salt Lake, serving Salt Lake City and Utah businesses
+- [Service areas](https://disruptorsmedia.com/service-areas): Map and directory of the U.S. cities with a service-area page (/service-areas/<city>-<state>), each with that city's Census population figures
 
 ## Case Studies
 - [TradeWorx USA](https://disruptorsmedia.com/work-tradeworx-usa): Full digital transformation — modern web platform, automated workflows, and CRM with AI lead scoring

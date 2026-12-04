@@ -12,10 +12,18 @@
  *
  * The list of real routes is generated from the React router at build time
  * (scripts/generate-route-manifest.mjs -> worker/routes.json).
+ *
+ * It also runs on a schedule (wrangler.jsonc triggers.crons, every 3 days): it reads the
+ * deployed sitemap and sends pages whose lastmod is recent to IndexNow (Bing and partner
+ * engines), so new and changed pages are picked up quickly. Google doesn't use IndexNow.
+ * scripts/indexnow.mjs does the same by hand (e.g. --all after a big launch).
  */
 import ROUTES from './routes.json';
 
 const EXACT = new Set(ROUTES.exact);
+const SITE = 'https://disruptorsmedia.com';
+const INDEXNOW_KEY = '1a30b59c355ca7eb98adc0a7ce2859d5'; // public by design: served at /<key>.txt
+const INDEXNOW_DAYS = 4; // runs every 3 days; a day of overlap
 const PREFIXES = ROUTES.prefixes;
 
 function isAppRoute(pathname) {
@@ -29,7 +37,36 @@ function isAppRoute(pathname) {
   return EXACT.has(path) || PREFIXES.some((p) => `${path}/`.startsWith(p));
 }
 
+async function submitRecentToIndexNow(env) {
+  const res = await env.ASSETS.fetch(new Request(`${SITE}/sitemap.xml`));
+  const xml = await res.text();
+  const since = Date.now() - INDEXNOW_DAYS * 86_400_000;
+  const urlList = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)]
+    .map(([, block]) => ({
+      loc: block.match(/<loc>([^<]+)<\/loc>/)?.[1]?.trim().replace(/&amp;/g, '&'),
+      lastmod: block.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1]?.trim(),
+    }))
+    .filter((e) => e.loc?.startsWith(`${SITE}/`) && e.lastmod && Date.parse(e.lastmod) >= since)
+    .map((e) => e.loc)
+    .slice(0, 10_000);
+  if (!urlList.length) {
+    console.log('[indexnow] nothing changed recently');
+    return;
+  }
+  const r = await fetch('https://api.indexnow.org/indexnow', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json; charset=utf-8' },
+    body: JSON.stringify({ host: 'disruptorsmedia.com', key: INDEXNOW_KEY, keyLocation: `${SITE}/${INDEXNOW_KEY}.txt`, urlList }),
+  });
+  console.log(`[indexnow] submitted ${urlList.length} URL(s): HTTP ${r.status}`);
+}
+
 export default {
+  async scheduled(controller, env, ctx) {
+    ctx.waitUntil(submitRecentToIndexNow(env));
+  },
+
+
   async fetch(request, env) {
     const url = new URL(request.url);
 

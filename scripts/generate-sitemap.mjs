@@ -8,6 +8,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fetchPublishedPosts } from './lib/published-posts.mjs';
+import { dataPages } from './lib/data-pages.mjs';
 
 const SITE_URL = 'https://disruptorsmedia.com';
 const SITEMAP = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist', 'sitemap.xml');
@@ -61,5 +62,26 @@ if (entries.length) {
   xml = xml.replace('</urlset>', `\n  <!-- Blog posts (generated at build time) -->\n${entries.join('\n')}\n</urlset>`);
   writeFileSync(SITEMAP, xml, 'utf8');
 }
+
+// Service-area and glossary-term pages (from data files; see scripts/lib/data-pages.mjs).
+const dataEntries = (await dataPages())
+  .map((p) => ({ ...p, loc: escapeXml(`${SITE_URL}${p.path}`) }))
+  .filter((p) => !xml.includes(`<loc>${p.loc}</loc>`))
+  .map((p) =>
+    [
+      '  <url>',
+      `    <loc>${p.loc}</loc>`,
+      ...(p.lastmod ? [`    <lastmod>${p.lastmod}</lastmod>`] : []),
+      '    <changefreq>monthly</changefreq>',
+      `    <priority>${p.priority}</priority>`,
+      '  </url>',
+    ].join('\n'),
+  );
+if (dataEntries.length) {
+  xml = xml.replace('</urlset>', `\n  <!-- Service areas and glossary terms (generated at build time) -->\n${dataEntries.join('\n')}\n</urlset>`);
+  writeFileSync(SITEMAP, xml, 'utf8');
+}
+
 console.log(`[sitemap] added ${entries.length} blog URL(s) to dist/sitemap.xml.`);
+console.log(`[sitemap] added ${dataEntries.length} service-area / glossary URL(s).`);
 if (skipped.length) console.log(`[sitemap] left out ${skipped.length} redirected post(s): ${skipped.join(', ')}`);

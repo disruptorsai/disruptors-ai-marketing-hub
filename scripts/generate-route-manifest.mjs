@@ -9,6 +9,8 @@
  * - Static paths become exact matches (compared case-insensitively, like React Router).
  * - Paths with a :param or * become prefixes up to that segment (/blog/:slug -> /blog/).
  * - /admin/ is added as a prefix for the admin app (src/admin/routes.jsx).
+ * - Data-driven routes (/service-areas/:slug, /glossary/:slug) list every real path instead,
+ *   so a slug that doesn't exist still gets a real 404 (scripts/lib/data-pages.mjs).
  *
  * The generated file is committed, so a deploy always has one; the build regenerates it so it
  * never drifts from the router.
@@ -16,6 +18,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { DATA_ROUTE_PATTERNS, dataPages } from './lib/data-pages.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const ROUTER = join(ROOT, 'src', 'pages', 'index.jsx');
@@ -30,11 +33,13 @@ const exact = new Set();
 const prefixes = new Set(['/admin/']);
 
 for (const [, path] of src.matchAll(/<Route\s+path="([^"]+)"/g)) {
-  if (path === '*') continue;
+  if (path === '*' || DATA_ROUTE_PATTERNS.includes(path)) continue;
   const dyn = path.search(/\/(:|\*)/);
   if (dyn === -1) exact.add(path.toLowerCase().replace(/\/+$/, '') || '/');
   else prefixes.add(`${path.slice(0, dyn).toLowerCase()}/`);
 }
+
+for (const p of await dataPages()) exact.add(p.path.toLowerCase());
 
 if (exact.size < 20) {
   console.error(`[routes] only ${exact.size} routes found in src/pages/index.jsx — refusing to write a broken manifest.`);

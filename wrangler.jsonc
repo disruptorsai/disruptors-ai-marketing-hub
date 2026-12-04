@@ -13,5 +13,9 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS"
+  },
+  // Every 3 days at 09:17 UTC: send recently changed sitemap URLs to IndexNow (worker/index.js).
+  "triggers": {
+    "crons": ["17 9 */3 * *"]
   }
 }
