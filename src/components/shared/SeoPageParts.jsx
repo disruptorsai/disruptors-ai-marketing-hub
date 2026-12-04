@@ -11,7 +11,11 @@ export const ORG_ID = `${SITE_URL}/#organization`;
 export const GOLD = '#BF953F';
 export const GOLD_DEEP = '#8a6a1f';
 export const DARK_BG = '#080a0d';
-export const PAPER_BG = {
+// Light sections: a plain warm off-white. The textured plaster image used elsewhere on the site
+// made the city lists and small text hard to read on these pages (Tyler, 3 Dec 2026).
+export const PAPER_BG = { backgroundColor: '#f1eee7' };
+// The textured version, kept for reference / other uses.
+export const PAPER_TEXTURE_BG = {
     backgroundColor: '#efece5',
     backgroundImage: `url(${optimizeSupabaseImage('https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-assets/images/disruptors-media/ui/backgrounds/main-bg.jpg', { width: 1600, height: 1600, quality: 70 })})`,
     backgroundSize: 'cover',
@@ -105,11 +109,11 @@ export function LinkCards({ links, columns = 3 }) {
                 <Link
                     key={l.to}
                     to={l.to}
-                    className="group flex flex-col rounded-[16px] border border-black/10 bg-white/55 p-6 backdrop-blur-sm transition-colors hover:border-[#8a6a1f]/60"
+                    className="group flex flex-col rounded-[16px] border border-black/10 bg-white p-6 transition-colors hover:border-[#8a6a1f]/60"
                 >
                     {l.kind && <span className="font-mono text-[11px] uppercase tracking-[0.16em]" style={{ color: GOLD_DEEP }}>{l.kind}</span>}
                     <span className="mt-1 text-lg font-bold tracking-tight text-[#0b0b0c] transition-colors group-hover:text-[#8a6a1f]">{l.label}</span>
-                    {l.desc && <span className="mt-2 text-sm leading-relaxed text-black/65">{l.desc}</span>}
+                    {l.desc && <span className="mt-2 text-sm leading-relaxed text-black/75">{l.desc}</span>}
                 </Link>
             ))}
         </div>

@@ -122,7 +122,7 @@ export default function GlossaryTerm() {
                     {(t.sections || []).map(([heading, text]) => (
                         <div key={heading}>
                             <h2 className="text-[clamp(22px,3vw,32px)] font-bold tracking-tight">{heading}</h2>
-                            <div className="mt-4 space-y-4 text-[16.5px] leading-relaxed text-black/75">
+                            <div className="mt-4 space-y-4 text-[16.5px] leading-relaxed text-black/85">
                                 <Body text={text} />
                             </div>
                         </div>
@@ -156,7 +156,7 @@ export default function GlossaryTerm() {
                             <ul className="mt-3 flex flex-wrap gap-2">
                                 {siblings.map((s) => (
                                     <li key={s.slug}>
-                                        <Link to={termPath(s)} className="inline-flex rounded-full border border-black/15 bg-white/55 px-3.5 py-1.5 text-[14px] transition-colors hover:border-[#8a6a1f] hover:text-[#8a6a1f]">{s.term}</Link>
+                                        <Link to={termPath(s)} className="inline-flex rounded-full border border-black/15 bg-white px-3.5 py-1.5 text-[14px] transition-colors hover:border-[#8a6a1f] hover:text-[#8a6a1f]">{s.term}</Link>
                                     </li>
                                 ))}
                             </ul>

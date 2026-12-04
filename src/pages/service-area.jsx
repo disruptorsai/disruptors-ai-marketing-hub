@@ -119,18 +119,18 @@ export default function ServiceArea() {
                     <h2 className="mt-3.5 text-[clamp(28px,4.4vw,48px)] font-bold tracking-tight">{c.name} at a glance.</h2>
                     <dl className="mt-9 grid grid-cols-2 gap-3 md:grid-cols-3">
                         {stats.map((s) => (
-                            <div key={s.label} className="rounded-[16px] border border-black/10 bg-white/55 p-5 backdrop-blur-sm">
-                                <dt className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-black/55">{s.label}</dt>
+                            <div key={s.label} className="rounded-[16px] border border-black/10 bg-white p-5">
+                                <dt className="font-mono text-[11px] uppercase tracking-[0.1em] text-black/65">{s.label}</dt>
                                 <dd className="mt-2 text-[clamp(20px,3vw,30px)] font-bold leading-tight tracking-tight">{s.value}</dd>
-                                {s.note && <dd className="mt-1 text-[13px] text-black/55">{s.note}</dd>}
+                                {s.note && <dd className="mt-1 text-[13.5px] text-black/65">{s.note}</dd>}
                             </div>
                         ))}
                     </dl>
-                    <p className="mt-4 text-[12.5px] text-black/50">Source: {SOURCE}. Figures are {POP_YEAR} estimates; ranks are among incorporated cities and towns.</p>
+                    <p className="mt-4 text-[13px] text-black/60">Source: {SOURCE}. Figures are {POP_YEAR} estimates; ranks are among incorporated cities and towns.</p>
 
                     <div className="mt-14 grid grid-cols-1 gap-10 lg:grid-cols-12">
                         <h2 className="text-[clamp(24px,3.2vw,36px)] font-bold leading-tight tracking-tight lg:col-span-4">What it means for your marketing.</h2>
-                        <div className="space-y-5 text-[16px] leading-relaxed text-black/75 lg:col-span-8">
+                        <div className="space-y-5 text-[16.5px] leading-relaxed text-black/85 lg:col-span-8">
                             {insights.map((p) => <p key={p.slice(0, 40)}>{p}</p>)}
                         </div>
                     </div>
@@ -160,14 +160,14 @@ export default function ServiceArea() {
                         <ul className="mt-7 flex flex-wrap gap-2.5">
                             {nearby.map(({ city: n, mi }) => (
                                 <li key={n.slug}>
-                                    <Link to={cityPath(n)} className="inline-flex items-baseline gap-2 rounded-full border border-black/15 bg-white/55 px-4 py-2 text-[15px] font-semibold transition-colors hover:border-[#8a6a1f]">
+                                    <Link to={cityPath(n)} className="inline-flex items-baseline gap-2 rounded-full border border-black/15 bg-white px-4 py-2 text-[15px] font-semibold transition-colors hover:border-[#8a6a1f]">
                                         {n.name}, {n.st} <span className="font-mono text-[11px] font-normal text-black/50">{mi} mi</span>
                                     </Link>
                                 </li>
                             ))}
                             {sameState.map((n) => (
                                 <li key={n.slug}>
-                                    <Link to={cityPath(n)} className="inline-flex rounded-full border border-black/15 bg-white/55 px-4 py-2 text-[15px] font-semibold transition-colors hover:border-[#8a6a1f]">
+                                    <Link to={cityPath(n)} className="inline-flex rounded-full border border-black/15 bg-white px-4 py-2 text-[15px] font-semibold transition-colors hover:border-[#8a6a1f]">
                                         {n.name}, {n.st}
                                     </Link>
                                 </li>

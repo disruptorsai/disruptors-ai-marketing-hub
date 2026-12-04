@@ -23,7 +23,7 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { geoAlbersUsa, geoPath } from 'd3-geo';
-import { feature, mesh } from 'topojson-client';
+import { feature } from 'topojson-client';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const DIR = process.argv[2];
@@ -208,11 +208,18 @@ for (const p of list) {
 }
 const us = JSON.parse(readFileSync(join(ROOT, 'node_modules', 'us-atlas', 'states-albers-10m.json'), 'utf8'));
 const path = geoPath(null).digits(1);
+// State FIPS -> USPS code, from the Gazetteer GEOIDs (first two digits).
+const fipsToSt = new Map([...gaz.values()].map((g) => [g.GEOID.slice(0, 2), g.USPS]));
 const map = {
   width: 975,
   height: 610,
-  nation: path(feature(us, us.objects.nation)),
-  states: path(mesh(us, us.objects.states, (a, b) => a !== b)),
+  // One shape per state for the interactive map (hover, click to zoom). bbox = [x0, y0, x1, y1].
+  stateShapes: feature(us, us.objects.states).features.map((f) => ({
+    st: fipsToSt.get(String(f.id).padStart(2, '0')),
+    name: f.properties.name,
+    d: path(f),
+    bbox: path.bounds(f).flat().map((n) => Math.round(n * 10) / 10),
+  })),
 };
 
 // ---------- write ----------
@@ -250,6 +257,6 @@ writeFileSync(MAP_OUT, `${JSON.stringify(map)}\n`);
 
 const waves = cities.reduce((m, c) => ({ ...m, [c.wave]: (m[c.wave] || 0) + 1 }), {});
 console.log(`[service-areas] ${cities.length} cities (${utah.length} in Utah), waves ${JSON.stringify(waves)}, liveWave ${liveWave}`);
-console.log(`[service-areas] map: nation ${map.nation.length} chars, states ${map.states.length} chars`);
+console.log(`[service-areas] map: ${map.stateShapes.length} state shapes, ${JSON.stringify(map).length} chars`);
 const odd = cities.filter((c) => /county|government|\(|\)/i.test(c.name) || c.x == null);
 if (odd.length) console.log('[service-areas] check:', odd.map((c) => `${c.name}, ${c.st}`).join('; '));

@@ -75,9 +75,18 @@ export default function Layout({ children, currentPageName }) {
 
   React.useEffect(() => {
     setMobileMenuOpen(false);
+    // In-page anchors (#book, #faq, /glossary#term): go to the target, not the top. Depending on
+    // the whole location object used to send every "#book" click straight back to the top of
+    // the page (3 Dec 2026: "Book a call with Kyle" looked like it did nothing).
+    if (location.hash) {
+      const id = decodeURIComponent(location.hash.slice(1));
+      const t = setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+      return () => clearTimeout(t);
+    }
     // Scroll to top when page changes
     window.scrollTo(0, 0);
-  }, [location]);
+    return undefined;
+  }, [location.pathname, location.hash]);
 
   React.useEffect(() => {
     const handleScroll = () => {

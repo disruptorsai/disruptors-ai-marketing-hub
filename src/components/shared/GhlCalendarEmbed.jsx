@@ -16,7 +16,9 @@ const CALENDAR_ID = 'zPiztAHoDfZ3lh2EuGqe';
 const CALENDAR_URL = `https://api.leadconnectorhq.com/widget/booking/${CALENDAR_ID}`;
 const EMBED_SCRIPT = 'https://link.msgsndr.com/js/form_embed.js';
 
-export default function GhlCalendarEmbed({ source, className = '', minHeight = 700 }) {
+// `frameClass`: the box behind the iframe. BookWithKyle passes a transparent one so its own
+// "Loading Kyle's calendar…" state shows through until the calendar paints.
+export default function GhlCalendarEmbed({ source, className = '', minHeight = 700, frameClass = 'bg-white' }) {
   // form_embed.js resizes the iframe to the calendar's height. Loaded once per mount.
   useEffect(() => {
     const existing = document.querySelector(`script[src="${EMBED_SCRIPT}"]`);
@@ -37,7 +39,7 @@ export default function GhlCalendarEmbed({ source, className = '', minHeight = 7
 
   return (
     <div className={className}>
-      <div className="bg-white rounded-2xl overflow-hidden" style={{ minHeight: `${minHeight}px` }}>
+      <div className={`${frameClass} rounded-2xl overflow-hidden`} style={{ minHeight: `${minHeight}px` }}>
         <iframe
           src={CALENDAR_URL}
           style={{ width: '100%', border: 'none', overflow: 'hidden', minHeight: `${minHeight}px` }}

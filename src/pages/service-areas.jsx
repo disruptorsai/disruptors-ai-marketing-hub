@@ -1,77 +1,32 @@
 import React, { useMemo, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import BookWithKyle from '@/components/shared/BookWithKyle';
-import { SITE_URL, ORG_ID, DARK_BG, PAPER_BG, GOLD, GOLD_DEEP, breadcrumbTrail, Crumbs, Eyebrow } from '@/components/shared/SeoPageParts';
-import MAP from '@/data/service-areas-map.json';
-import { LIVE_CITIES, HQ, cityPath, liveByState, fmt } from '@/lib/service-areas';
+import InteractiveMap from '@/components/service-areas/InteractiveMap';
+import { SITE_URL, ORG_ID, DARK_BG, PAPER_BG, GOLD_DEEP, breadcrumbTrail, Crumbs, Eyebrow } from '@/components/shared/SeoPageParts';
+import { LIVE_CITIES, cityPath, liveByState } from '@/lib/service-areas';
 
-// Service-areas hub: /service-areas. A map of every live city page plus a state-by-state
-// directory (Tyler, 3 Dec 2026: "build out a service areas map"). The map outline is
-// pre-projected (Albers USA) by scripts/data/build-service-areas.mjs; nothing loads at runtime.
-
-const radius = (pop) => Math.max(2.6, Math.min(9, Math.sqrt(pop) / 140));
-
-function ServiceMap() {
-    const navigate = useNavigate();
-    const [hover, setHover] = useState(null);
-    // Smallest on top so big circles don't hide them.
-    const dots = useMemo(() => LIVE_CITIES.filter((c) => c.x != null).slice().sort((a, b) => b.pop - a.pop), []);
-
-    return (
-        <figure className="relative">
-            <svg viewBox={`0 0 ${MAP.width} ${MAP.height}`} className="h-auto w-full" role="img" aria-labelledby="map-title">
-                <title id="map-title">Map of the {LIVE_CITIES.length} U.S. cities with a Disruptors Media service-area page</title>
-                <path d={MAP.nation} fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.28)" strokeWidth="1" />
-                <path d={MAP.states} fill="none" stroke="rgba(255,255,255,0.14)" strokeWidth="0.7" strokeLinejoin="round" />
-                {dots.map((c) => (
-                    <a
-                        key={c.slug}
-                        href={cityPath(c)}
-                        onClick={(e) => { e.preventDefault(); navigate(cityPath(c)); }}
-                        onMouseEnter={() => setHover(c)}
-                        onMouseLeave={() => setHover((h) => (h === c ? null : h))}
-                        onFocus={() => setHover(c)}
-                        onBlur={() => setHover(null)}
-                        aria-label={`${c.name}, ${c.st}`}
-                    >
-                        <circle
-                            cx={c.x}
-                            cy={c.y}
-                            r={radius(c.pop)}
-                            fill={hover === c ? '#ffffff' : GOLD}
-                            fillOpacity={hover === c ? 1 : 0.72}
-                            stroke="#080a0d"
-                            strokeWidth="0.8"
-                            className="cursor-pointer transition-[fill] duration-150"
-                        />
-                    </a>
-                ))}
-                {HQ && (
-                    <g aria-hidden="true">
-                        <circle cx={HQ.x} cy={HQ.y} r="13" fill="none" stroke="#ffffff" strokeOpacity="0.85" strokeWidth="1.4" />
-                        <text x={HQ.x + 17} y={HQ.y - 12} fill="#ffffff" fontSize="12" fontFamily="ui-monospace, monospace" letterSpacing="1">HQ · NORTH SALT LAKE</text>
-                    </g>
-                )}
-                {hover && (
-                    <g pointerEvents="none">
-                        <rect x={Math.min(hover.x + 10, MAP.width - 190)} y={hover.y - 34} width="180" height="26" rx="6" fill="#ffffff" />
-                        <text x={Math.min(hover.x + 20, MAP.width - 180)} y={hover.y - 16} fill="#0b0b0c" fontSize="13" fontWeight="700">
-                            {hover.name}, {hover.st} · {fmt(hover.pop)}
-                        </text>
-                    </g>
-                )}
-            </svg>
-            <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-[0.12em] text-white/45">
-                Circle size = city population (U.S. Census Bureau, 2025 estimates). Click a city to open its page.
-            </figcaption>
-        </figure>
-    );
-}
+// Service-areas hub: /service-areas. Interactive map of every live city page (click a state to
+// zoom in; see InteractiveMap) plus a searchable state-by-state directory (Tyler, 3 Dec 2026).
+// Every city link is in the prerendered HTML; the search box only hides entries in the browser.
 
 export default function ServiceAreas() {
     const groups = useMemo(() => liveByState(), []);
-    const utahCount = LIVE_CITIES.filter((c) => c.st === 'UT').length;
+    const [q, setQ] = useState('');
+    const query = q.trim().toLowerCase();
+    const shown = useMemo(
+        () =>
+            groups.map((g) => ({
+                ...g,
+                match: query
+                    ? g.state.toLowerCase().includes(query)
+                        ? g.cities
+                        : g.cities.filter((c) => c.name.toLowerCase().includes(query))
+                    : g.cities,
+            })),
+        [groups, query],
+    );
+    const count = shown.reduce((n, g) => n + g.match.length, 0);
 
     usePageMeta({
         title: 'AI Marketing Service Areas Across the U.S. | Disruptors',
@@ -99,44 +54,70 @@ export default function ServiceAreas() {
         <div className="overflow-hidden font-sans text-[#fafafa]" style={{ backgroundColor: DARK_BG }}>
             {/* ===== HERO + MAP ===== */}
             <section className="relative pt-[clamp(112px,14vw,152px)] pb-[clamp(48px,7vw,80px)]">
-                <div className="relative mx-auto max-w-6xl px-[clamp(18px,5vw,24px)]">
+                <div className="relative mx-auto max-w-7xl px-[clamp(18px,5vw,24px)]">
                     <div aria-hidden="true" className="pointer-events-none absolute -left-12 -top-12 h-60 w-60 rounded-full bg-[#BF953F]/[0.12] blur-[60px]" />
                     <Crumbs trail={[{ name: 'Service areas', path: '/service-areas' }]} />
                     <h1 className="mt-6 max-w-[18ch] text-[clamp(34px,6.6vw,72px)] font-bold leading-[1.05] tracking-tight">
                         Where we <em className="text-gold-shine italic font-normal inline-block pr-[0.08em] -mr-[0.08em]">work</em>.
                     </h1>
-                    <p className="mt-[18px] max-w-[38rem] text-[clamp(16px,2.2vw,19px)] leading-relaxed text-white/70">
-                        We&rsquo;re based in North Salt Lake, Utah, and build AI marketing systems for service businesses across the country: local and AI search, lead follow-up, CRM and automation, set up in your own accounts. Each city below has a page with its local market figures.
+                    <p className="mt-[18px] max-w-[40rem] text-[clamp(16px,2.2vw,19px)] leading-relaxed text-white/80">
+                        We&rsquo;re based in North Salt Lake, Utah, and build AI marketing systems for service businesses across the country: local and AI search, lead follow-up, CRM and automation, set up in your own accounts. Select a state to zoom in, then open a city for its local market figures.
                     </p>
-                    <div className="mt-10 rounded-3xl border border-white/10 bg-white/[0.02] p-[clamp(10px,2.5vw,28px)]">
-                        <ServiceMap />
-                    </div>
-                    <div className="mt-6 flex flex-wrap gap-x-8 gap-y-2 font-mono text-xs uppercase tracking-[0.12em] text-white/60">
-                        <span><strong className="text-[#BF953F]">{LIVE_CITIES.length}</strong> cities</span>
-                        <span><strong className="text-[#BF953F]">{groups.length}</strong> states</span>
-                        <span><strong className="text-[#BF953F]">{utahCount}</strong> in Utah</span>
+                    <div className="mt-10">
+                        <InteractiveMap />
                     </div>
                 </div>
             </section>
 
-            {/* ===== DIRECTORY (paper) ===== */}
+            {/* ===== DIRECTORY ===== */}
             <section className="py-[clamp(56px,9vw,110px)] text-[#0b0b0c]" style={PAPER_BG}>
-                <div className="mx-auto max-w-6xl px-[clamp(18px,5vw,24px)]">
-                    <Eyebrow light>Find your city</Eyebrow>
-                    <h2 className="mt-3.5 text-[clamp(28px,4.4vw,48px)] font-bold tracking-tight">Service areas by state.</h2>
-                    <p className="mt-4 max-w-[40rem] text-[16px] leading-relaxed text-black/70">
-                        Don&rsquo;t see your city? We work with businesses anywhere in the U.S.; these are the cities we&rsquo;ve published pages for so far. <Link to="/utah" className="font-semibold underline decoration-[#8a6a1f]/50 underline-offset-4 hover:text-[#8a6a1f]">More about Disruptors in Utah</Link>.
-                    </p>
-                    <div className="mt-10 columns-1 gap-8 sm:columns-2 lg:columns-3">
-                        {groups.map((g) => (
-                            <div key={g.state} id={`state-${g.st.toLowerCase()}`} className="mb-8 break-inside-avoid">
-                                <h3 className="border-b border-black/15 pb-2 text-[17px] font-bold tracking-tight">
-                                    {g.state} <span className="font-mono text-[11px] font-normal text-black/45">{g.cities.length}</span>
+                <div className="mx-auto max-w-7xl px-[clamp(18px,5vw,24px)]">
+                    <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+                        <div className="max-w-[40rem]">
+                            <Eyebrow light>Find your city</Eyebrow>
+                            <h2 className="mt-3.5 text-[clamp(28px,4.4vw,48px)] font-bold tracking-tight">Service areas by state.</h2>
+                            <p className="mt-4 text-[16px] leading-relaxed text-black/80">
+                                Don&rsquo;t see your city? We work with businesses anywhere in the U.S.; these are the cities we&rsquo;ve published pages for so far.{' '}
+                                <Link to="/utah" className="font-semibold underline decoration-[#8a6a1f]/60 underline-offset-4 hover:text-[#8a6a1f]">More about Disruptors in Utah</Link>.
+                            </p>
+                        </div>
+                        <label className="block w-full md:max-w-xs">
+                            <span className="sr-only">Search cities or states</span>
+                            <input
+                                type="search"
+                                value={q}
+                                onChange={(e) => setQ(e.target.value)}
+                                placeholder="Search a city or state…"
+                                className="w-full rounded-xl border border-black/20 bg-white px-4 py-3 text-[15px] text-[#0b0b0c] placeholder:text-black/45 focus:border-[#8a6a1f] focus:outline-none"
+                            />
+                        </label>
+                    </div>
+                    {query && (
+                        <p className="mt-6 font-mono text-xs uppercase tracking-[0.14em] text-black/65" aria-live="polite">
+                            {count === 0 ? 'No matching cities yet. We still work with businesses there.' : `${count} matching ${count === 1 ? 'city' : 'cities'}`}
+                        </p>
+                    )}
+                    <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                        {shown.map((g) => (
+                            <div
+                                key={g.state}
+                                id={`state-${g.st.toLowerCase()}`}
+                                hidden={g.match.length === 0}
+                                className="scroll-mt-28 rounded-[18px] border border-black/10 bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
+                            >
+                                <h3 className="flex items-baseline justify-between gap-3 border-b border-black/10 pb-3 text-[18px] font-bold tracking-tight">
+                                    {g.state}
+                                    <span className="font-mono text-[12px] font-normal text-black/60">
+                                        {g.cities.length} {g.cities.length === 1 ? 'city' : 'cities'}
+                                    </span>
                                 </h3>
-                                <ul className="mt-3 space-y-1.5">
+                                <ul className="mt-4 flex flex-wrap gap-2">
                                     {g.cities.map((c) => (
-                                        <li key={c.slug}>
-                                            <Link to={cityPath(c)} className="text-[15px] text-black/75 hover:text-[#8a6a1f] hover:underline">
+                                        <li key={c.slug} hidden={!g.match.includes(c)}>
+                                            <Link
+                                                to={cityPath(c)}
+                                                className="inline-flex rounded-full border border-black/15 bg-[#f6f4ef] px-3 py-1.5 text-[14.5px] font-medium text-[#1a1a1c] transition-colors hover:border-[#8a6a1f] hover:bg-white hover:text-[#8a6a1f]"
+                                            >
                                                 {c.name}
                                             </Link>
                                         </li>
@@ -145,8 +126,8 @@ export default function ServiceAreas() {
                             </div>
                         ))}
                     </div>
-                    <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.12em]" style={{ color: GOLD_DEEP }}>
-                        City figures: U.S. Census Bureau
+                    <p className="mt-8 font-mono text-[11px] uppercase tracking-[0.12em]" style={{ color: GOLD_DEEP }}>
+                        City figures: U.S. Census Bureau, 2025 estimates
                     </p>
                 </div>
             </section>
