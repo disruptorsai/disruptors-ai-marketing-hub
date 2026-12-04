@@ -3,7 +3,7 @@
 import React from "react";
 import { Link, useLocation } from "react-router-dom";
 import { createPageUrl } from "@/utils";
-import { Menu, X, ArrowRight } from "lucide-react";
+import { Menu, X, ArrowRight, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
 import { optimizeSupabaseImage } from "@/utils/supabase-media-optimizer";
@@ -45,8 +45,53 @@ export default function Layout({ children, currentPageName }) {
     { name: "Services", path: "solutions" },
     { name: "About", path: "about" },
     { name: "Podcasting", path: "podcast" },
-    { name: "Blog", path: "blog" }
+    // "Change Blog to Resources and have service areas, glossary and blog be the dropdown"
+    // (Tyler, 3 Dec 2026).
+    {
+      name: "Resources",
+      children: [
+        { name: "Service Areas", path: "service-areas", desc: "Cities we serve across the U.S." },
+        { name: "Glossary", path: "glossary", desc: "AI marketing terms, explained" },
+        { name: "Blog", path: "blog", desc: "Guides and insights" }
+      ]
+    }
   ];
+  const [openMenu, setOpenMenu] = React.useState(null);
+  const menuCloseTimer = React.useRef(null);
+  // After picking an item the menu closes and stays closed until the pointer leaves it, so it
+  // doesn't pop straight back open under a cursor that hasn't moved.
+  const hoverSuppressed = React.useRef(false);
+  const hoverOpenedAt = React.useRef(0);
+  const openDropdown = (name) => {
+    clearTimeout(menuCloseTimer.current);
+    if (hoverSuppressed.current) return;
+    if (openMenu !== name) hoverOpenedAt.current = Date.now();
+    setOpenMenu(name);
+  };
+  const pickDropdownItem = () => {
+    hoverSuppressed.current = true;
+    clearTimeout(menuCloseTimer.current);
+    setOpenMenu(null);
+  };
+  const closeDropdownSoon = () => {
+    clearTimeout(menuCloseTimer.current);
+    menuCloseTimer.current = setTimeout(() => setOpenMenu(null), 150);
+  };
+  const isActive = (path) => location.pathname === `/${path}` || location.pathname.startsWith(`/${path}/`);
+
+  // Close the dropdown on route change, Escape, or a click outside it.
+  React.useEffect(() => setOpenMenu(null), [location.pathname]);
+  React.useEffect(() => {
+    if (!openMenu) return undefined;
+    const onKey = (e) => e.key === "Escape" && setOpenMenu(null);
+    const onDown = (e) => !e.target.closest?.("[data-nav-dropdown]") && setOpenMenu(null);
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onDown);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onDown);
+    };
+  }, [openMenu]);
 
   // Initialize performance optimizations
   useSmartPreloading();
@@ -153,7 +198,60 @@ export default function Layout({ children, currentPageName }) {
                 </Link>
 
                 <nav className="hidden lg:flex items-center space-x-6 xl:space-x-8">
-                  {navItems.map((item, index) => (
+                  {navItems.map((item) => item.children ? (
+                    <div
+                      key={item.name}
+                      data-nav-dropdown
+                      className="relative"
+                      onMouseEnter={() => openDropdown(item.name)}
+                      onMouseLeave={() => {
+                        hoverSuppressed.current = false;
+                        closeDropdownSoon();
+                      }}
+                    >
+                      <button
+                        type="button"
+                        aria-haspopup="true"
+                        aria-expanded={openMenu === item.name}
+                        onClick={() => {
+                          hoverSuppressed.current = false;
+                          // A click right after hover opened it shouldn't snap it shut again.
+                          if (openMenu === item.name && Date.now() - hoverOpenedAt.current < 600) return;
+                          setOpenMenu(openMenu === item.name ? null : item.name);
+                        }}
+                        className={`font-supply inline-flex items-center gap-1.5 text-base font-normal uppercase tracking-widest transition-colors hover:text-gray-300 py-2 ${item.children.some((c) => isActive(c.path)) ? 'text-[#BF953F]' : ''}`}
+                      >
+                        <GsapScrambleText text={item.name} />
+                        <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${openMenu === item.name ? 'rotate-180' : ''}`} />
+                      </button>
+                      <AnimatePresence>
+                        {openMenu === item.name && (
+                          <motion.div
+                            initial={{ opacity: 0, y: -6 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -6 }}
+                            transition={{ duration: 0.15 }}
+                            className="absolute left-1/2 top-full -translate-x-1/2 pt-3"
+                          >
+                            <ul className="w-72 rounded-2xl border border-white/10 bg-[#0b0b0c]/95 p-2 shadow-2xl backdrop-blur-md">
+                              {item.children.map((child) => (
+                                <li key={child.path}>
+                                  <Link
+                                    to={createPageUrl(child.path)}
+                                    onClick={pickDropdownItem}
+                                    className={`block rounded-xl px-4 py-3 transition-colors hover:bg-white/[0.06] ${isActive(child.path) ? 'bg-white/[0.04]' : ''}`}
+                                  >
+                                    <span className={`font-supply block text-sm uppercase tracking-widest ${isActive(child.path) ? 'text-[#BF953F]' : 'text-white'}`}>{child.name}</span>
+                                    <span className="mt-1 block text-[13px] normal-case tracking-normal text-white/60">{child.desc}</span>
+                                  </Link>
+                                </li>
+                              ))}
+                            </ul>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  ) : (
                     <Link
                       key={item.name}
                       to={createPageUrl(item.path)}
@@ -217,7 +315,20 @@ export default function Layout({ children, currentPageName }) {
                   className="lg:hidden border-t border-gray-700"
                 >
                   <div className="px-4 py-6 space-y-1 max-h-[calc(100vh-5rem)] overflow-y-auto">
-                    {navItems.map((item) => (
+                    {navItems.map((item) => item.children ? (
+                      <div key={item.name} className="pt-2">
+                        <div className="font-supply px-2 -mx-2 pt-2 pb-1 text-xs uppercase tracking-[0.2em] text-[#BF953F]">{item.name}</div>
+                        {item.children.map((child) => (
+                          <Link
+                            key={child.path}
+                            to={createPageUrl(child.path)}
+                            className="font-supply block text-base font-normal text-white hover:text-gray-300 transition-colors py-3 pl-5 pr-2 -mx-2 rounded touch-manipulation min-h-[48px] flex items-center border-l border-white/15 ml-0"
+                          >
+                            {child.name}
+                          </Link>
+                        ))}
+                      </div>
+                    ) : (
                       <Link
                         key={item.name}
                         to={createPageUrl(item.path)}

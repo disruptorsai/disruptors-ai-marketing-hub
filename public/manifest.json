@@ -9,36 +9,16 @@
   "orientation": "any",
   "icons": [
     {
-      "src": "/favicon-256x256.png",
-      "sizes": "256x256",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "/favicon-128x128.png",
-      "sizes": "128x128",
+      "src": "/dm-icon-192.png",
+      "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/favicon-64x64.png",
-      "sizes": "64x64",
+      "src": "/dm-icon-512.png",
+      "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
-    },
-    {
-      "src": "/favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    }
-  ],
-  "screenshots": [
-    {
-      "src": "/favicon-256x256.png",
-      "sizes": "256x256",
-      "type": "image/png",
-      "form_factor": "wide"
     }
   ],
   "categories": ["business", "productivity", "marketing"],
