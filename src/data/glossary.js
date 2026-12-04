@@ -9,10 +9,28 @@
  * Writing rules: answer-first (the first sentence is the definition), plain and factual, no
  * claims about Disruptors' own results. Each entry links to the page that goes deeper.
  * `slug` doubles as the on-page anchor: /glossary#<slug>.
+ *
+ * 3 Dec 2026 (Tyler: glossary of 100-250 terms, each its own page): every term now also has a
+ * page at /glossary/<slug>. The terms added then, the two new groups (local, paid), and every
+ * term's page content (sections, related terms) live in src/data/glossary/<group>.js and are
+ * merged in below. This file is imported by Node build scripts too, so keep imports relative
+ * with explicit extensions and free of Vite aliases.
  */
+import * as aiSearch from './glossary/ai-search.js';
+import * as local from './glossary/local.js';
+import * as aiAutomation from './glossary/ai-automation.js';
+import * as fractional from './glossary/fractional.js';
+import * as crm from './glossary/crm.js';
+import * as paid from './glossary/paid.js';
+import * as content from './glossary/content.js';
+import { PRACTICE as PRACTICE_A } from './glossary/practice-a.js';
+import { PRACTICE as PRACTICE_B } from './glossary/practice-b.js';
+
+export const GLOSSARY_UPDATED = '2026-12-03';
+
 const B = (slug) => `/blog/${slug}`;
 
-export const GLOSSARY = [
+const BASE = [
   {
     id: 'ai-search',
     title: 'AI search & SEO',
@@ -403,4 +421,64 @@ export const GLOSSARY = [
   },
 ];
 
+// Group order on the hub. Each module exports TERMS (terms added on 3 Dec) and PAGES (page
+// content for every term in the group, keyed by slug); new groups also export GROUP.
+const MODULES = [
+  ['ai-search', aiSearch],
+  ['local', local],
+  ['ai-automation', aiAutomation],
+  ['fractional', fractional],
+  ['crm', crm],
+  ['paid', paid],
+  ['content', content],
+];
+
+const PRACTICE = { ...PRACTICE_A, ...PRACTICE_B };
+
+export const GLOSSARY = MODULES.map(([id, mod]) => {
+  const base = BASE.find((g) => g.id === id) || { id, ...mod.GROUP, terms: [] };
+  return {
+    ...base,
+    terms: [...base.terms, ...(mod.TERMS || [])].map((t) => {
+      const page = mod.PAGES?.[t.slug] || {};
+      const practice = PRACTICE[t.slug];
+      return { ...t, ...page, sections: [...(page.sections || []), ...(practice ? [['In practice', practice]] : [])] };
+    }),
+  };
+});
+
 export const GLOSSARY_TERM_COUNT = GLOSSARY.reduce((n, g) => n + g.terms.length, 0);
+
+const INDEX = new Map(GLOSSARY.flatMap((group) => group.terms.map((term) => [term.slug, { term, group }])));
+
+export const termBySlug = (slug) => INDEX.get(String(slug || '').toLowerCase());
+export const termPath = (t) => `/glossary/${t.slug}`;
+
+// Terms whose first word stays capitalized mid-sentence ("What is Google AI Mode?").
+const KEEP_CASE = /^(Google|ChatGPT|GoHighLevel|Meta|LinkedIn|IndexNow|HubSpot|Perplexity|Chief|Core)\b/;
+const lowerFirst = (s) => (KEEP_CASE.test(s) || /^.[A-Z]/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1));
+
+// Grammar for the default "What is …?" heading: an article, or "are" for plural terms.
+const ARTICLE = {
+  a: ['fractional-cmo', 'large-language-model', 'multi-agent-system', 'webhook', 'vector-database', 'context-window', 'sales-pipeline', 'drip-campaign', 'lead-magnet', 'sales-funnel', 'landing-page', 'featured-snippet', 'knowledge-panel', 'canonical-tag', 'fractional-executive', 'content-calendar', 'content-strategy', 'personal-brand', 'ugc-creator', 'hook', 'case-study', 'marketing-audit', 'marketing-budget', 'marketing-strategy', 'go-to-market-strategy', 'google-business-profile', 'service-area-business', 'conversion-rate', 'chief-ai-officer', 'fractional-caio'],
+  an: ['ai-agent', 'ai-receptionist', 'ai-chatbot', 'ai-voice-agent', 'ai-employee', 'api', 'ai-appointment-setter', 'ai-readiness-assessment', 'ai-roadmap', 'ai-hallucination', 'outsourced-cmo', 'ideal-customer-profile', 'xml-sitemap', 'ai-strategy'],
+  the: ['local-pack'],
+  are: ['ai-citations', 'ai-crawlers', 'google-ai-overviews', 'meta-ads', 'utm-parameters', 'location-pages', 'local-citations', 'local-ranking-factors', 'backlinks', 'core-web-vitals', 'appointment-reminders', 'content-pillars'],
+};
+const ARTICLE_BY_SLUG = new Map(Object.entries(ARTICLE).flatMap(([a, slugs]) => slugs.map((s) => [s, a])));
+
+/** Page H1: a term-specific question if set, else "What is <term>?". */
+export function termHeading(t) {
+  if (t.h1) return t.h1;
+  const a = ARTICLE_BY_SLUG.get(t.slug);
+  const term = lowerFirst(t.term);
+  if (a === 'are') return `What are ${term}?`;
+  return `What is ${a ? `${a} ` : ''}${term}?`;
+}
+
+export function termTitle(t) {
+  const q = termHeading(t);
+  if (q.length + 19 <= 60) return `${q} | Disruptors Media`;
+  if (q.length + 13 <= 60) return `${q} | Disruptors`;
+  return q;
+}

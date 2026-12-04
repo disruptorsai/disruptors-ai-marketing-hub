@@ -2,13 +2,14 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { usePageMeta, breadcrumb } from '@/hooks/usePageMeta';
 import { optimizeSupabaseImage } from '@/utils/supabase-media-optimizer';
-import { GLOSSARY, GLOSSARY_TERM_COUNT } from '@/data/glossary';
+import { GLOSSARY, GLOSSARY_TERM_COUNT, termPath } from '@/data/glossary';
 
 // AI marketing glossary — /glossary.
 // Built from Rico's glossary research (Tyler asked for a glossary; 50 of the 67 researched
 // queries show a Google AI Overview at position 1, so short, quotable definitions are the
 // format AI answers pull from). Each term has its own anchor (/glossary#<slug>) and is
-// published as a DefinedTerm in a DefinedTermSet. Every definition is in the prerendered HTML;
+// published as a DefinedTerm in a DefinedTermSet. Since 3 Dec 2026 every term also has its own
+// page (/glossary/<slug>, src/pages/glossary-term.jsx); the cards link there. Every definition is in the prerendered HTML;
 // the search box only hides non-matching entries in the browser.
 
 const SITE_URL = 'https://disruptorsmedia.com';
@@ -46,7 +47,7 @@ export default function Glossary() {
                     '@type': 'DefinedTerm',
                     name: t.term,
                     description: t.definition,
-                    url: `${SITE_URL}/glossary#${t.slug}`,
+                    url: `${SITE_URL}${termPath(t)}`,
                     inDefinedTermSet: `${SITE_URL}/glossary`,
                 }))),
             },
@@ -126,7 +127,7 @@ export default function Glossary() {
                                             className="scroll-mt-32 rounded-[18px] border border-black/10 bg-white/55 p-[clamp(20px,3.5vw,28px)] backdrop-blur-sm target:border-[#8a6a1f]/60"
                                         >
                                             <h3 className="text-[19px] font-bold tracking-tight">
-                                                <a href={`#${t.slug}`} className="hover:text-[#8a6a1f]">{t.term}</a>
+                                                <Link to={termPath(t)} className="underline decoration-black/20 underline-offset-4 hover:text-[#8a6a1f] hover:decoration-[#8a6a1f]">{t.term}</Link>
                                             </h3>
                                             <p className="mt-2.5 text-[15px] leading-relaxed text-black/70">{t.definition}</p>
                                             {t.links.length > 0 && (
