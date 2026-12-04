@@ -237,6 +237,7 @@
     "autoprefixer": "^10.4.20",
     "chokidar": "^4.0.3",
     "concurrently": "^9.2.1",
+    "d3-geo": "3.1.1",
     "eslint": "^9.19.0",
     "eslint-plugin-react": "^7.37.4",
     "eslint-plugin-react-hooks": "^5.0.0",
@@ -247,6 +248,8 @@
     "postcss": "^8.5.3",
     "sharp": "^0.34.4",
     "tailwindcss": "^3.4.17",
+    "topojson-client": "3.1.0",
+    "us-atlas": "3.0.1",
     "vite": "^6.1.0"
   }
 }

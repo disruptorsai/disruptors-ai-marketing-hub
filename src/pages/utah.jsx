@@ -5,6 +5,7 @@ import { usePageMeta, breadcrumb } from '@/hooks/usePageMeta';
 import FastVideo from '@/components/shared/FastVideo';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, MapPin } from 'lucide-react';
+import { LIVE_CITIES, cityPath } from '@/lib/service-areas';
 
 /**
  * Utah / Salt Lake City location page.
@@ -15,6 +16,10 @@ import { ArrowUpRight, MapPin } from 'lucide-react';
  * the same business/team serving the same metro, so splitting them would just be thin,
  * cannibalizing content). Real NAP throughout — same address/phone as the footer and the
  * site-wide ProfessionalService schema in index.html.
+ *
+ * 3 Dec 2026: Tyler asked for per-city service-area pages (/service-areas/<city>-<st>), each
+ * built on that city's own Census figures. This page stays the Utah hub and links to the live
+ * Utah city pages below.
  */
 
 function Eyebrow({ children }) {
@@ -182,6 +187,26 @@ export default function Utah() {
               </a>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* ===== UTAH CITY PAGES ===== */}
+      <section className="bg-[#080a0d] pb-[clamp(40px,7vw,80px)]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-8 max-w-2xl">
+            <Eyebrow>Utah Service Areas</Eyebrow>
+            <h2 className="mt-4 text-[clamp(24px,3.2vw,34px)] font-bold tracking-tight text-white">Cities we serve across Utah</h2>
+          </div>
+          <ul className="flex flex-wrap gap-2.5">
+            {LIVE_CITIES.filter((c) => c.st === 'UT').map((c) => (
+              <li key={c.slug}>
+                <Link to={cityPath(c)} className="inline-flex rounded-full border border-white/15 px-4 py-2 text-sm text-white/80 transition-colors hover:border-[#BF953F] hover:text-[#BF953F]">
+                  {c.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link to="/service-areas" className="mt-6 inline-block font-mono text-xs uppercase tracking-[0.14em] text-gold-shine hover:underline">All service areas →</Link>
         </div>
       </section>
 

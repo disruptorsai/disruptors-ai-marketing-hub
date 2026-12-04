@@ -1,0 +1,140 @@
+/**
+ * Service-area pages (/service-areas, /service-areas/<city>-<st>).
+ *
+ * Data: src/data/service-areas.json, built by scripts/data/build-service-areas.mjs from U.S.
+ * Census Bureau files (Vintage 2025 population estimates + 2025 Gazetteer). Every figure shown
+ * on a city page comes from there; nothing on these pages claims local clients or results.
+ *
+ * Pages go live in waves (Camilo, 3 Dec 2026) to limit doorway-page risk: a city is live when
+ * its `wave` <= `liveWave`. To release the next wave, raise `liveWave` (and `updated`) in the
+ * JSON; the router, sitemap, prerender and Worker route list all follow it.
+ */
+import DATA from '@/data/service-areas.json';
+
+export const LIVE_WAVE = DATA.liveWave;
+export const UPDATED = DATA.updated;
+export const POP_YEAR = DATA.popYear;
+export const SOURCE = DATA.source;
+export const HQ = DATA.hq;
+export const CITIES = DATA.cities;
+export const LIVE_CITIES = CITIES.filter((c) => c.wave <= LIVE_WAVE);
+const BY_SLUG = new Map(LIVE_CITIES.map((c) => [c.slug, c]));
+
+export const cityBySlug = (slug) => BY_SLUG.get(String(slug || '').toLowerCase());
+export const cityPath = (c) => `/service-areas/${c.slug}`;
+export const fmt = (n) => Math.round(n).toLocaleString('en-US');
+
+/** Nearest live cities, closest first. */
+export function nearbyLive(city, n = 6) {
+    return city.nearby
+        .map(([i, mi]) => ({ city: CITIES[i], mi }))
+        .filter((x) => x.city.wave <= LIVE_WAVE)
+        .slice(0, n);
+}
+
+/** Other live cities in the same state, largest first. */
+export function sameStateLive(city, n = 8) {
+    return LIVE_CITIES.filter((c) => c.st === city.st && c.slug !== city.slug).slice(0, n);
+}
+
+export function density(c) {
+    return c.landSqMi ? c.pop / c.landSqMi : null;
+}
+
+const ordinal = (n) => {
+    const s = ['th', 'st', 'nd', 'rd'];
+    const v = n % 100;
+    return `${n}${s[(v - 20) % 10] || s[v] || s[0]}`;
+};
+
+/** Key figures for the stat grid. */
+export function cityStats(c) {
+    const d = density(c);
+    const change = c.pop - c.pop2020;
+    return [
+        { label: `Population (${POP_YEAR} est.)`, value: fmt(c.pop) },
+        {
+            label: 'Change since 2020',
+            value: `${c.growthPct > 0 ? '+' : ''}${c.growthPct}%`,
+            note: `${change >= 0 ? '+' : '−'}${fmt(Math.abs(change))} people`,
+        },
+        { label: `Largest city in ${c.state}`, value: ordinal(c.rankState), note: `of ${fmt(c.placesInState)} cities and towns` },
+        { label: 'Largest city in the U.S.', value: ordinal(c.rankUS) },
+        ...(d ? [{ label: 'People per square mile', value: fmt(d), note: `${fmt(c.landSqMi)} sq mi of land` }] : []),
+        {
+            label: c.countyCount > 1 ? 'Counties' : 'County',
+            value: c.countyCount > 1 ? `${c.countyCount}` : c.county,
+            note: c.countyCount > 1 ? `largest share in ${c.county}` : undefined,
+        },
+    ];
+}
+
+/**
+ * Plain-language read of what the figures mean for a local service business. Each paragraph is
+ * chosen by the city's own numbers, so the analysis differs from city to city; the claims are
+ * about how local search works, never about results Disruptors has had there.
+ */
+export function cityInsights(c) {
+    const out = [];
+    const d = density(c);
+    const change = c.pop - c.pop2020;
+
+    // Size and competition
+    if (c.rankUS <= 25) {
+        out.push(`${c.name} is one of the 25 largest cities in the country, with about ${fmt(c.pop)} residents. In a market this size, national brands, franchises and well-funded local companies all compete for the same searches, so ranking on effort alone rarely works. The businesses that win are usually the ones with the strongest review profile, the clearest website and the fastest response when a lead comes in.`);
+    } else if (c.rankState === 1) {
+        out.push(`${c.name} is the largest city in ${c.state}, with about ${fmt(c.pop)} residents, which makes it the most competitive local market in the state for most services. Buyers here compare several businesses before they call, often on Google Maps and increasingly by asking an AI assistant for a recommendation.`);
+    } else if (c.pop >= 250000) {
+        out.push(`With about ${fmt(c.pop)} residents, ${c.name} is a big-city market: there are enough customers for many businesses in every category, and enough competitors that getting picked comes down to visibility, reviews and speed. It is the ${ordinal(c.rankState)} largest city in ${c.state}.`);
+    } else if (c.pop >= 100000) {
+        out.push(`${c.name} has about ${fmt(c.pop)} residents, the ${ordinal(c.rankState)} largest city in ${c.state}. Markets this size are big enough to support a lot of competitors but small enough that a business with a strong Google Business Profile and steady reviews can become the name people see first.`);
+    } else {
+        out.push(`${c.name} has about ${fmt(c.pop)} residents. In a city this size, Google's map results show the same few businesses for most searches, and much of word of mouth now happens in online reviews, so a complete profile and a steady flow of reviews carry a lot of weight.`);
+    }
+
+    // Growth since 2020
+    if (c.growthPct >= 15) {
+        out.push(`It is also one of the fastest-growing cities on our list: up ${c.growthPct}% since 2020, roughly ${fmt(change)} new residents. New arrivals don't have a go-to plumber, dentist or accountant yet. Many of them search for one, which means a steady stream of first-time buyers for businesses that show up, and new competitors arriving to chase them.`);
+    } else if (c.growthPct >= 5) {
+        out.push(`The population grew ${c.growthPct}% between 2020 and ${POP_YEAR}, about ${fmt(change)} more people. Growth brings new households looking for providers for the first time, and without a neighbor to ask, many of them start with Google or an AI assistant.`);
+    } else if (c.growthPct >= -1) {
+        out.push(`The population has been roughly steady since 2020 (${c.growthPct > 0 ? '+' : ''}${c.growthPct}%). In a stable market, growth comes from winning customers who would otherwise call a competitor: being found first, answering first and following up when others don't.`);
+    } else {
+        out.push(`The population has fallen ${Math.abs(c.growthPct)}% since 2020, about ${fmt(Math.abs(change))} fewer residents. When a market isn't growing, every new customer is won from a competitor, so response time, reviews and staying in touch with past customers matter more than ever.`);
+    }
+
+    // Density and how customers search
+    if (d && d >= 8000) {
+        out.push(`At roughly ${fmt(d)} people per square mile, ${c.name} is dense. Google weighs distance when it ranks local results, so in a city like this the map results can change from one neighborhood to the next, and a business needs a strong profile to show up beyond the blocks around its address.`);
+    } else if (d && d < 1500) {
+        out.push(`${c.name} spreads over about ${fmt(c.landSqMi)} square miles at roughly ${fmt(d)} people per square mile. For service-area businesses that travel to customers, that means setting the service area correctly in Google Business Profile and having pages that make clear which parts of the city you cover.`);
+    } else if (d) {
+        out.push(`At about ${fmt(d)} people per square mile across ${fmt(c.landSqMi)} square miles, customers in ${c.name} usually have several options within a short drive, so the deciding factors are reviews, photos, response time and whether your business is the one an AI assistant names when they ask.`);
+    }
+
+    if (c.countyCount > 1) {
+        out.push(`The city spans ${c.countyCount} counties (the largest share is in ${c.county}), which is worth reflecting in your Google Business Profile service areas and location pages so you show up across all of them.`);
+    }
+    return out;
+}
+
+export function cityTitle(c) {
+    const base = `AI Marketing Agency in ${c.name}, ${c.st}`;
+    if (base.length + 19 <= 60) return `${base} | Disruptors Media`;
+    if (base.length + 13 <= 60) return `${base} | Disruptors`;
+    return base;
+}
+
+export function cityDescription(c) {
+    return `AI marketing for ${c.name}, ${c.st} businesses: local SEO, AI search visibility, lead follow-up and automation, built in your accounts. Book a call with Kyle.`;
+}
+
+/** Live cities grouped by state (states A–Z, cities largest first). */
+export function liveByState() {
+    const groups = new Map();
+    for (const c of LIVE_CITIES) {
+        if (!groups.has(c.state)) groups.set(c.state, []);
+        groups.get(c.state).push(c);
+    }
+    return [...groups.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([state, cities]) => ({ state, st: cities[0].st, cities }));
+}
