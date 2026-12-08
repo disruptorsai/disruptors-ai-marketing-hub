@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { usePageMeta, breadcrumb } from '@/hooks/usePageMeta';
-import { optimizeSupabaseImage } from '@/utils/supabase-media-optimizer';
+import { PAPER_BG } from '@/components/shared/SeoPageParts';
 import { GLOSSARY, GLOSSARY_TERM_COUNT, termPath } from '@/data/glossary';
 
 // AI marketing glossary — /glossary.
@@ -15,12 +15,9 @@ import { GLOSSARY, GLOSSARY_TERM_COUNT, termPath } from '@/data/glossary';
 const SITE_URL = 'https://disruptorsmedia.com';
 const GOLD = '#BF953F';
 const GOLD_DEEP = '#8a6a1f';
-const PAPER_BG = {
-    backgroundColor: '#efece5',
-    backgroundImage: `url(${optimizeSupabaseImage('https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-assets/images/disruptors-media/ui/backgrounds/main-bg.jpg', { width: 1600, height: 1600, quality: 70 })})`,
-    backgroundSize: 'cover',
-    backgroundPosition: 'center',
-};
+// Terms section background: plain warm off-white (shared PAPER_BG). It used the 1600px plaster
+// texture with background-size: cover, which on a ~15,000px-tall list of 158 terms was blown up
+// ~10x and looked fuzzy behind the frosted cards (Camilo, 7 Dec 2026).
 
 function matches(entry, q) {
     if (!q) return true;
@@ -124,12 +121,12 @@ export default function Glossary() {
                                             key={t.slug}
                                             id={t.slug}
                                             hidden={!g.shown.includes(t)}
-                                            className="scroll-mt-32 rounded-[18px] border border-black/10 bg-white/55 p-[clamp(20px,3.5vw,28px)] backdrop-blur-sm target:border-[#8a6a1f]/60"
+                                            className="scroll-mt-32 rounded-[18px] border border-black/10 bg-white p-[clamp(20px,3.5vw,28px)] shadow-[0_1px_2px_rgba(0,0,0,0.04)] target:border-[#8a6a1f]/60"
                                         >
                                             <h3 className="text-[19px] font-bold tracking-tight">
                                                 <Link to={termPath(t)} className="underline decoration-black/20 underline-offset-4 hover:text-[#8a6a1f] hover:decoration-[#8a6a1f]">{t.term}</Link>
                                             </h3>
-                                            <p className="mt-2.5 text-[15px] leading-relaxed text-black/70">{t.definition}</p>
+                                            <p className="mt-2.5 text-[15px] leading-relaxed text-black/80">{t.definition}</p>
                                             {t.links.length > 0 && (
                                                 <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
                                                     {t.links.map((l) => (
