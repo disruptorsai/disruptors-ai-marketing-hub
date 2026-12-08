@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { usePageMeta, breadcrumb } from '@/hooks/usePageMeta';
-import { PAPER_BG } from '@/components/shared/SeoPageParts';
 import { GLOSSARY, GLOSSARY_TERM_COUNT, termPath } from '@/data/glossary';
 
 // AI marketing glossary — /glossary.
@@ -15,9 +14,11 @@ import { GLOSSARY, GLOSSARY_TERM_COUNT, termPath } from '@/data/glossary';
 const SITE_URL = 'https://disruptorsmedia.com';
 const GOLD = '#BF953F';
 const GOLD_DEEP = '#8a6a1f';
-// Terms section background: plain warm off-white (shared PAPER_BG). It used the 1600px plaster
-// texture with background-size: cover, which on a ~15,000px-tall list of 158 terms was blown up
-// ~10x and looked fuzzy behind the frosted cards (Camilo, 7 Dec 2026).
+// Terms section background: none of its own, so the site's fixed plaster background from Layout
+// shows through, sized to the viewport and sharp, exactly like /blog (Camilo, 7 Dec 2026: "go look
+// at our blog page, that's what it should look like"). It used to paint the same 1600px texture
+// with background-size: cover on the ~15,000px-tall terms section, which blew it up ~10x and
+// made it fuzzy and pixelated behind frosted cards.
 
 function matches(entry, q) {
     if (!q) return true;
@@ -67,9 +68,9 @@ export default function Glossary() {
     const shownCount = visible.reduce((n, g) => n + g.shown.length, 0);
 
     return (
-        <div className="overflow-hidden font-sans text-[#fafafa]" style={{ backgroundColor: '#080a0d' }}>
+        <div className="overflow-hidden font-sans text-[#fafafa]">
             {/* ===== HERO ===== */}
-            <section className="relative pt-[clamp(112px,14vw,152px)] pb-[clamp(40px,6vw,64px)]">
+            <section className="relative pt-[clamp(112px,14vw,152px)] pb-[clamp(40px,6vw,64px)]" style={{ backgroundColor: '#080a0d' }}>
                 <div className="relative mx-auto max-w-6xl px-[clamp(18px,5vw,24px)]">
                     <div aria-hidden="true" className="pointer-events-none absolute -left-12 -top-12 h-60 w-60 rounded-full bg-[#BF953F]/[0.12] blur-[60px]" />
                     <span className="font-mono text-xs uppercase tracking-[0.2em]" style={{ color: GOLD }}>Glossary</span>
@@ -104,7 +105,7 @@ export default function Glossary() {
             </section>
 
             {/* ===== TERMS ===== */}
-            <section className="border-t border-black/10 py-[clamp(48px,8vw,96px)] text-[#0b0b0c]" style={PAPER_BG}>
+            <section className="py-[clamp(48px,8vw,96px)] text-[#0b0b0c]">
                 <div className="mx-auto max-w-6xl px-[clamp(18px,5vw,24px)]">
                     {query && (
                         <p className="mb-8 font-mono text-xs uppercase tracking-[0.14em] text-black/55" aria-live="polite">
@@ -121,7 +122,7 @@ export default function Glossary() {
                                             key={t.slug}
                                             id={t.slug}
                                             hidden={!g.shown.includes(t)}
-                                            className="scroll-mt-32 rounded-[18px] border border-black/10 bg-white p-[clamp(20px,3.5vw,28px)] shadow-[0_1px_2px_rgba(0,0,0,0.04)] target:border-[#8a6a1f]/60"
+                                            className="scroll-mt-32 rounded-3xl border border-white/40 bg-white/95 p-[clamp(20px,3.5vw,32px)] shadow-lg target:border-[#8a6a1f]/60"
                                         >
                                             <h3 className="text-[19px] font-bold tracking-tight">
                                                 <Link to={termPath(t)} className="underline decoration-black/20 underline-offset-4 hover:text-[#8a6a1f] hover:decoration-[#8a6a1f]">{t.term}</Link>
@@ -144,7 +145,6 @@ export default function Glossary() {
                     </div>
                 </div>
             </section>
-            <div className="h-6" />
         </div>
     );
 }
