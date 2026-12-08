@@ -201,29 +201,34 @@
   ]
 }
     </script>
-    <!-- Meta Pixel Code (skipped in automated browsers so the build-time prerender and
-         headless tests never send events or bake the pixel script into static HTML) -->
+    <!-- Meta Pixel. Skipped for automated browsers (prerender and headless tests),
+         Global Privacy Control, and the Do Not Sell or Share opt-out stored as
+         localStorage "dm-do-not-share" (same key as src/lib/analytics.js).
+         No noscript image: that fallback cannot read either signal. -->
     <script>
-    if (!navigator.webdriver) {
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '1680018939936011');
-    fbq('track', 'PageView');
-    }
+    (function () {
+      if (navigator.webdriver) return;
+      try {
+        if (navigator.globalPrivacyControl === true) return;
+        if (window.localStorage && localStorage.getItem('dm-do-not-share') === '1') return;
+      } catch (e) {
+        return;
+      }
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '1680018939936011');
+      fbq('track', 'PageView');
+    })();
     </script>
     <!-- End Meta Pixel Code -->
   </head>
   <body>
-    <!-- Meta Pixel (noscript fallback) -->
-    <noscript><img height="1" width="1" style="display:none"
-    src="https://www.facebook.com/tr?id=1680018939936011&ev=PageView&noscript=1"
-    /></noscript>
 
     <div id="root"></div>
 

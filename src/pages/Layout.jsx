@@ -9,7 +9,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { optimizeSupabaseImage } from "@/utils/supabase-media-optimizer";
 import MatrixLogin from "@/components/admin/MatrixLogin";
 import { lazyWithRetry } from "@/utils/lazyWithRetry";
-import { trackPageView } from "@/lib/analytics";
+import { adsMeasurementAllowed, trackPageView } from "@/lib/analytics";
 import GsapScrambleText from "@/components/shared/GsapScrambleText";
 import UserProfileDropdown from "@/components/shared/UserProfileDropdown";
 import Footer from "@/components/shared/Footer";
@@ -113,7 +113,7 @@ export default function Layout({ children, currentPageName }) {
       pixelInitialLoad.current = false;
       return;
     }
-    if (typeof window.fbq === 'function') {
+    if (adsMeasurementAllowed() && typeof window.fbq === 'function') {
       window.fbq('track', 'PageView');
     }
   }, [location.pathname]);

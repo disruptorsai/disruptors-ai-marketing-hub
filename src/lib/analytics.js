@@ -4,8 +4,9 @@
  * - GA4 loads only when VITE_GA4_MEASUREMENT_ID is set at build time. Without it, every
  *   GA call below is a no-op.
  * - Meta Pixel is loaded by index.html; trackLead() sends its Lead event.
- * - All tracking is skipped in automated browsers (navigator.webdriver), so the build-time
- *   prerender and plain headless tests never send events or bake tracking into HTML.
+ * - All tracking is skipped in automated browsers (navigator.webdriver), when the browser
+ *   sends Global Privacy Control, and when the visitor has saved the Do Not Sell or Share
+ *   opt-out (localStorage key dm-do-not-share, also checked in index.html).
  *
  * Usage:
  * import { trackLead } from '@/lib/analytics';
@@ -18,9 +19,31 @@ const GA_MEASUREMENT_ID = import.meta.env.VITE_GA4_MEASUREMENT_ID;
 
 const isAutomated = () => typeof navigator !== 'undefined' && navigator.webdriver === true;
 
+// First-party opt-out flag. index.html checks the same key before loading the Meta Pixel.
+export const DO_NOT_SHARE_KEY = 'dm-do-not-share';
+
+/** True when this browser sent Global Privacy Control or saved the on-site opt-out. */
+export function saleShareOptOutActive() {
+  if (typeof window === 'undefined') return false;
+  try {
+    if (window.navigator.globalPrivacyControl === true) return true;
+    if (window.localStorage.getItem(DO_NOT_SHARE_KEY) === '1') return true;
+  } catch {
+    // Storage blocked: fail closed so we do not measure without a working opt-out.
+    return true;
+  }
+  return false;
+}
+
+/** Advertising and analytics tags stay off for bots, GPC, and the Do Not Sell or Share opt-out. */
+export function adsMeasurementAllowed() {
+  if (typeof window === 'undefined' || isAutomated()) return false;
+  return !saleShareOptOutActive();
+}
+
 // Load gtag.js. Call once at startup (src/main.jsx).
 export const initAnalytics = () => {
-  if (typeof window === 'undefined' || !GA_MEASUREMENT_ID || isAutomated() || window.gtag) return;
+  if (typeof window === 'undefined' || !GA_MEASUREMENT_ID || !adsMeasurementAllowed() || window.gtag) return;
   window.dataLayer = window.dataLayer || [];
   window.gtag = function gtag() {
     window.dataLayer.push(arguments);
@@ -38,7 +61,7 @@ export const initAnalytics = () => {
 // booking itself: this records intent only. Real bookings need the Meta Pixel configured
 // inside the GHL calendar.
 export const trackBookingView = ({ source }) => {
-  if (typeof window === 'undefined' || isAutomated()) return;
+  if (typeof window === 'undefined' || !adsMeasurementAllowed()) return;
   if (typeof window.fbq === 'function') {
     window.fbq('track', 'ViewContent', {
       content_name: 'strategy_session_calendar',
@@ -50,7 +73,7 @@ export const trackBookingView = ({ source }) => {
 
 // Core event tracking function
 export const trackEvent = (eventName, eventParams = {}) => {
-  if (typeof window !== 'undefined' && window.gtag && !isAutomated()) {
+  if (typeof window !== 'undefined' && window.gtag && adsMeasurementAllowed()) {
     window.gtag('event', eventName, eventParams);
   }
 };
@@ -68,7 +91,7 @@ export const trackPageView = (path, title) => {
 // submission has actually succeeded. The shared eventID lets Meta de-duplicate this against
 // a future server-side Conversions API event.
 export const trackLead = ({ source, formName }) => {
-  if (typeof window === 'undefined' || isAutomated()) return;
+  if (typeof window === 'undefined' || !adsMeasurementAllowed()) return;
   const eventID = window.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`;
   if (typeof window.fbq === 'function') {
     window.fbq('track', 'Lead', { content_name: formName, content_category: source }, { eventID });
