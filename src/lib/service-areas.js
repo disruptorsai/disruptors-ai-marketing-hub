@@ -37,6 +37,72 @@ export function sameStateLive(city, n = 8) {
     return LIVE_CITIES.filter((c) => c.st === city.st && c.slug !== city.slug).slice(0, n);
 }
 
+const byPop = (a, b) => b.pop - a.pop || a.slug.localeCompare(b.slug);
+const LIVE_BY_POP = [...LIVE_CITIES].sort(byPop);
+
+// States with this many live cities already cross-link through sameStateLive. Everywhere else,
+// the largest live city has almost no inbound links (Chicago, Portland, Jacksonville, …), so
+// city pages share a short rotating slice of that set. Built only from LIVE_CITIES, so a city
+// in a later wave can never appear.
+const MAJOR_STATE_MIN = 5;
+const MAJOR_POOL = (() => {
+    const bySt = new Map();
+    for (const c of LIVE_BY_POP) {
+        if (!bySt.has(c.st)) bySt.set(c.st, []);
+        bySt.get(c.st).push(c);
+    }
+    return [...bySt.values()]
+        .filter((cities) => cities.length < MAJOR_STATE_MIN)
+        .map((cities) => cities[0])
+        .sort(byPop);
+})();
+
+function ring(list, start, n) {
+    if (!list.length || n <= 0) return [];
+    const take = Math.min(n, list.length);
+    const s = ((start % list.length) + list.length) % list.length;
+    const out = [];
+    for (let i = 0; i < take; i++) out.push(list[(s + i) % list.length]);
+    return out;
+}
+
+function excludeSet(city, excludeSlugs) {
+    const exclude = new Set(excludeSlugs || []);
+    exclude.add(city.slug);
+    return exclude;
+}
+
+/** Extra same-state chips, past the largest 8. Plus MAJOR_CITY_LINKS, at most 12 added links. */
+export const MORE_SAME_STATE_LINKS = 4;
+/** Rotating major-city chips. See majorCitiesLive. */
+export const MAJOR_CITY_LINKS = 8;
+
+/**
+ * Smaller live cities in the same state, past the largest `skip` that sameStateLive already
+ * returns. Rotated by rank in the state, so a town like Logan is linked from other in-state
+ * pages instead of only the eight largest. Live cities only.
+ */
+export function moreSameStateLive(city, n = MORE_SAME_STATE_LINKS, skip = 8, excludeSlugs) {
+    const exclude = excludeSet(city, excludeSlugs);
+    const inState = LIVE_BY_POP.filter((c) => c.st === city.st);
+    const tail = inState.filter((c) => c.slug !== city.slug).slice(skip).filter((c) => !exclude.has(c.slug));
+    const idx = Math.max(0, inState.findIndex((c) => c.slug === city.slug));
+    return ring(tail, idx, n);
+}
+
+/**
+ * A handful of the largest live cities in states that have few live pages of their own.
+ * Each page shows a different slice (rotated by population rank) so the block stays short and
+ * the links spread across that set, including cities like Portland that a fixed top-eight would
+ * miss. Never returns a city above the current live wave.
+ */
+export function majorCitiesLive(city, n = MAJOR_CITY_LINKS, excludeSlugs) {
+    const exclude = excludeSet(city, excludeSlugs);
+    const pool = MAJOR_POOL.filter((c) => !exclude.has(c.slug));
+    const idx = LIVE_BY_POP.findIndex((c) => c.slug === city.slug);
+    return ring(pool, idx < 0 ? 0 : idx, n);
+}
+
 export function density(c) {
     return c.landSqMi ? c.pop / c.landSqMi : null;
 }

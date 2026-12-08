@@ -5,7 +5,8 @@ import NotFound from './404.jsx';
 import BookWithKyle from '@/components/shared/BookWithKyle';
 import { SITE_URL, ORG_ID, DARK_BG, PAPER_BG, GOLD_DEEP, breadcrumbTrail, faqSchema, Crumbs, Eyebrow, FaqList, LinkCards } from '@/components/shared/SeoPageParts';
 import {
-    cityBySlug, cityPath, cityStats, cityInsights, cityTitle, cityDescription, nearbyLive, sameStateLive, SOURCE, POP_YEAR,
+    cityBySlug, cityPath, cityStats, cityInsights, cityTitle, cityDescription, nearbyLive, sameStateLive,
+    moreSameStateLive, majorCitiesLive, MORE_SAME_STATE_LINKS, MAJOR_CITY_LINKS, SOURCE, POP_YEAR,
 } from '@/lib/service-areas';
 
 // One page per city: /service-areas/<city>-<st>. See src/lib/service-areas.js for the data,
@@ -91,6 +92,14 @@ export default function ServiceArea() {
     const nearby = nearbyLive(c, 6);
     const nearbySlugs = new Set(nearby.map((n) => n.city.slug));
     const sameState = sameStateLive(c, 8).filter((x) => !nearbySlugs.has(x.slug));
+    // Both lists are live cities only. The caps add up to 12 links beyond nearby + same-state.
+    const shown = new Set([c.slug, ...nearbySlugs, ...sameState.map((x) => x.slug)]);
+    const moreInState = moreSameStateLive(c, MORE_SAME_STATE_LINKS, 8, shown);
+    for (const x of moreInState) shown.add(x.slug);
+    const majors = majorCitiesLive(c, MAJOR_CITY_LINKS, shown);
+    const hasNear = nearby.length > 0 || sameState.length > 0;
+    const hasMore = moreInState.length > 0;
+    const hasMajors = majors.length > 0;
 
     return (
         <div className="overflow-hidden font-sans text-[#fafafa]" style={{ backgroundColor: DARK_BG }}>
@@ -151,28 +160,67 @@ export default function ServiceArea() {
             {/* ===== FAQ (dark) ===== */}
             <FaqList faqs={faqList} title={`Working with ${c.name} businesses.`} />
 
-            {/* ===== NEARBY (paper) ===== */}
-            {(nearby.length > 0 || sameState.length > 0) && (
+            {/* ===== NEARBY + OTHER LIVE CITIES (paper) ===== */}
+            {(hasNear || hasMore || hasMajors) && (
                 <section className="py-[clamp(48px,7vw,80px)] text-[#0b0b0c]" style={PAPER_BG}>
                     <div className="mx-auto max-w-6xl px-[clamp(18px,5vw,24px)]">
-                        <Eyebrow light>Nearby</Eyebrow>
-                        <h2 className="mt-3.5 text-[clamp(24px,3.2vw,36px)] font-bold tracking-tight">Other cities we serve near {c.name}.</h2>
-                        <ul className="mt-7 flex flex-wrap gap-2.5">
-                            {nearby.map(({ city: n, mi }) => (
-                                <li key={n.slug}>
-                                    <Link to={cityPath(n)} className="inline-flex items-baseline gap-2 rounded-full border border-black/15 bg-white px-4 py-2 text-[15px] font-semibold transition-colors hover:border-[#8a6a1f]">
-                                        {n.name}, {n.st} <span className="font-mono text-[11px] font-normal text-black/50">{mi} mi</span>
-                                    </Link>
-                                </li>
-                            ))}
-                            {sameState.map((n) => (
-                                <li key={n.slug}>
-                                    <Link to={cityPath(n)} className="inline-flex rounded-full border border-black/15 bg-white px-4 py-2 text-[15px] font-semibold transition-colors hover:border-[#8a6a1f]">
-                                        {n.name}, {n.st}
-                                    </Link>
-                                </li>
-                            ))}
-                        </ul>
+                        {hasNear && (
+                            <>
+                                <Eyebrow light>Nearby</Eyebrow>
+                                <h2 className="mt-3.5 text-[clamp(24px,3.2vw,36px)] font-bold tracking-tight">Other cities we serve near {c.name}.</h2>
+                                <ul className="mt-7 flex flex-wrap gap-2.5">
+                                    {nearby.map(({ city: n, mi }) => (
+                                        <li key={n.slug}>
+                                            <Link to={cityPath(n)} className="inline-flex items-baseline gap-2 rounded-full border border-black/15 bg-white px-4 py-2 text-[15px] font-semibold transition-colors hover:border-[#8a6a1f]">
+                                                {n.name}, {n.st} <span className="font-mono text-[11px] font-normal text-black/50">{mi} mi</span>
+                                            </Link>
+                                        </li>
+                                    ))}
+                                    {sameState.map((n) => (
+                                        <li key={n.slug}>
+                                            <Link to={cityPath(n)} className="inline-flex rounded-full border border-black/15 bg-white px-4 py-2 text-[15px] font-semibold transition-colors hover:border-[#8a6a1f]">
+                                                {n.name}, {n.st}
+                                            </Link>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </>
+                        )}
+                        {hasMore && (
+                            <div className={hasNear ? 'mt-10' : ''}>
+                                <h3 className="text-[clamp(20px,2.6vw,28px)] font-bold tracking-tight">More cities in {c.state}.</h3>
+                                <ul className="mt-5 flex flex-wrap gap-2.5">
+                                    {moreInState.map((n) => (
+                                        <li key={n.slug}>
+                                            <Link to={cityPath(n)} className="inline-flex rounded-full border border-black/15 bg-white px-4 py-2 text-[15px] font-semibold transition-colors hover:border-[#8a6a1f]">
+                                                {n.name}, {n.st}
+                                            </Link>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        )}
+                        {hasMajors && (
+                            <div className={hasNear || hasMore ? 'mt-10' : ''}>
+                                {hasNear || hasMore ? (
+                                    <h3 className="text-[clamp(20px,2.6vw,28px)] font-bold tracking-tight">Major cities we serve.</h3>
+                                ) : (
+                                    <>
+                                        <Eyebrow light>Also serving</Eyebrow>
+                                        <h2 className="mt-3.5 text-[clamp(24px,3.2vw,36px)] font-bold tracking-tight">Major cities we serve.</h2>
+                                    </>
+                                )}
+                                <ul className={`${hasNear || hasMore ? 'mt-5' : 'mt-7'} flex flex-wrap gap-2.5`}>
+                                    {majors.map((n) => (
+                                        <li key={n.slug}>
+                                            <Link to={cityPath(n)} className="inline-flex rounded-full border border-black/15 bg-white px-4 py-2 text-[15px] font-semibold transition-colors hover:border-[#8a6a1f]">
+                                                {n.name}, {n.st}
+                                            </Link>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        )}
                         <p className="mt-6 text-[15px]">
                             <Link to="/service-areas" className="font-mono text-[12px] uppercase tracking-[0.12em] hover:underline" style={{ color: GOLD_DEEP }}>All service areas →</Link>
                             {c.st === 'UT' && (
