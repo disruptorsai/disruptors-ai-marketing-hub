@@ -132,7 +132,7 @@ export default function Privacy() {
             </p>
             <p>
               Disruptors Media LLC<br />
-              640 N Main St<br />
+              650 N Main St<br />
               North Salt Lake, UT 84054<br />
               United States
             </p>
@@ -425,7 +425,7 @@ export default function Privacy() {
             <p>Questions, privacy requests, and opt-out emails go to:</p>
             <p>
               Disruptors Media LLC<br />
-              640 N Main St<br />
+              650 N Main St<br />
               North Salt Lake, UT 84054<br />
               Email: <a href={PRIVACY_MAIL}>{EMAIL}</a><br />
               Phone: <a href={PHONE_HREF}>{PHONE_DISPLAY}</a>
