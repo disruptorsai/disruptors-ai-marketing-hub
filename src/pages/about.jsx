@@ -10,10 +10,22 @@ import { optimizeSupabaseImage } from '@/utils/supabase-media-optimizer';
 import { usePageMeta, breadcrumb } from '@/hooks/usePageMeta';
 import { createPageUrl } from '@/utils';
 
+// Names that must not render on the public About page. Matching is case-insensitive
+// and applied to both the Supabase roster and the fallback below, so a row that is
+// still in team_members is left in the database but never prerendered or shown.
+const HIDDEN_PUBLIC_TEAM = ['william welsh', 'kimball'];
+
+function visibleTeamMembers(members) {
+  return (members || []).filter((member) => {
+    if (!member?.is_active) return false;
+    const name = String(member.name || '').toLowerCase();
+    return !HIDDEN_PUBLIC_TEAM.some((hidden) => name.includes(hidden));
+  });
+}
+
 // Local fallback roster — used only when the Supabase team_members fetch fails or is
-// empty (e.g. no DB configured for local dev). Mirrors the production seed data
-// (scripts/supabase-migration/CREATE_TEAM_MEMBERS.sql) plus the two new hires; update
-// the real team_members table for production changes, this is just a dev/testing net.
+// empty (e.g. no DB configured for local dev). Mirrors the public roster; update the
+// real team_members table for production changes, this is just a dev/testing net.
 const FALLBACK_TEAM = [
   {
     id: 'fallback-josh',
@@ -51,16 +63,6 @@ const FALLBACK_TEAM = [
     headshot: '/images/team/camilo-montejo.jpg',
     is_active: true,
     display_order: 4,
-  },
-  {
-    id: 'fallback-kimball',
-    name: 'Kimball Mueller',
-    title: 'Partner',
-    // TODO: replace with real bio copy before this goes live.
-    bio: 'Kimball helps guide the overall direction of Disruptors Media, bringing a partner-level perspective to how the team serves and grows with its clients.',
-    headshot: '/images/team/kimball-mueller.jpg',
-    is_active: true,
-    display_order: 5,
   },
 ];
 
@@ -182,12 +184,11 @@ export default function About() {
         setLoading(true);
         // Fetch team members sorted by display_order
         const members = await TeamMember.list('display_order');
-        // Filter only active members
-        const activeMembers = members.filter(member => member.is_active && member.name !== 'William Welsh');
-        setTeam(activeMembers.length > 0 ? activeMembers : FALLBACK_TEAM);
+        const activeMembers = visibleTeamMembers(members);
+        setTeam(activeMembers.length > 0 ? activeMembers : visibleTeamMembers(FALLBACK_TEAM));
       } catch (error) {
         console.error('Error fetching team members, using local fallback roster:', error);
-        setTeam(FALLBACK_TEAM);
+        setTeam(visibleTeamMembers(FALLBACK_TEAM));
       } finally {
         setLoading(false);
       }
@@ -292,7 +293,7 @@ export default function About() {
               <p className="text-gray-600">Loading team members...</p>
             </div>
           ) : team.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
               {[...team]
                 .sort((a, b) => {
                   // Sort by display_order if available, otherwise by name hierarchy
