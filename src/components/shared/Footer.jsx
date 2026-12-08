@@ -385,7 +385,7 @@ export default function Footer() {
             </div>
 
             {/* Legal Links */}
-            <div className="flex items-center gap-6 order-1 md:order-2">
+            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 order-1 md:order-2">
               <Link
                 to={createPageUrl('privacy')}
                 className="font-montreal text-xs sm:text-sm text-[#C7C7C7] hover:text-[#FFD700] transition-colors"
@@ -397,6 +397,12 @@ export default function Footer() {
                 className="font-montreal text-xs sm:text-sm text-[#C7C7C7] hover:text-[#FFD700] transition-colors"
               >
                 Terms & Conditions
+              </Link>
+              <Link
+                to={createPageUrl('/privacy#your-privacy-choices')}
+                className="font-montreal text-xs sm:text-sm text-[#C7C7C7] hover:text-[#FFD700] transition-colors"
+              >
+                Do Not Sell or Share
               </Link>
             </div>
 

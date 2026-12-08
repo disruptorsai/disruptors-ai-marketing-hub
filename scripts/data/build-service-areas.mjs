@@ -194,7 +194,7 @@ for (const p of list) {
     .slice(0, NEARBY * 2);
 }
 
-// Distance to the office (640 N Main St, North Salt Lake, UT), using the city's Gazetteer point.
+// Distance to the office (650 N Main St, North Salt Lake, UT), using the city's Gazetteer point.
 const hq = places.find((p) => p.st === 'UT' && p.name === 'North Salt Lake');
 if (!hq) throw new Error('North Salt Lake not found');
 for (const p of list) p.hqMi = Math.round(miles(p, hq));

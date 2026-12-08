@@ -24,7 +24,7 @@ function services(c) {
 }
 
 function where(c) {
-    if (c.hqMi <= 5) return `Our office is right here in the area, at 640 N Main St in North Salt Lake, so meeting in person is easy.`;
+    if (c.hqMi <= 5) return `Our office is right here in the area, at 650 N Main St in North Salt Lake, so meeting in person is easy.`;
     if (c.hqMi <= 75) return `Our office is in North Salt Lake, about ${c.hqMi} miles from ${c.name}, so we can meet in person as well as on video.`;
     return `We're based in North Salt Lake, Utah, and work with ${c.name} businesses remotely, on video calls and in shared dashboards.`;
 }
