@@ -134,12 +134,12 @@ export default function Footer() {
     {
       name: 'Instagram',
       icon: 'instagram',
-      url: 'https://instagram.com/disruptorsmedia'
+      url: 'https://www.instagram.com/disruptorsmedia_/'
     },
     {
       name: 'LinkedIn',
       icon: 'linkedin',
-      url: 'https://linkedin.com/company/disruptorsmedia'
+      url: 'https://www.linkedin.com/company/disruptors-media'
     },
   ];
 
