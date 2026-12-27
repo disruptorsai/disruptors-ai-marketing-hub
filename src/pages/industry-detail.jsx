@@ -34,35 +34,35 @@ export default function IndustryDetail({ slug: slugProp }) {
         ...others.map((item) => ({ kind: 'Industry', label: item.name, to: `/industries/${item.slug}`, desc: item.menuDesc })),
       ]}
     >
-      <Section title={`Why ${industry.name.toLowerCase()} companies choose this work`}>
+      <Section eyebrow="01 · Fit" title={`Where ${industry.name.toLowerCase()} marketing usually stalls`}>
         <div className="grid gap-4 sm:grid-cols-2">
           {industry.pairs.map((card) => (
-            <div key={card.problem} className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-              <h3 className="text-lg font-bold text-white">{card.problem}</h3>
+            <div key={card.problem} className="rounded-[16px] border border-white/10 bg-[#0f0f14] p-6">
+              <h3 className="text-lg font-bold tracking-tight text-white">{card.problem}</h3>
               <p className="mt-2 text-sm leading-relaxed text-white/60">{card.solution}</p>
             </div>
           ))}
         </div>
       </Section>
 
-      <Section title={`What we build for ${industry.name.toLowerCase()} companies`}>
-        <ul className="space-y-3">
-          {industry.deliverables.map((item) => (
-            <li key={item} className="flex gap-3 rounded-xl border border-white/10 px-4 py-3 text-sm text-white/75">
-              <span className="text-[#BF953F]">✓</span>
-              <span>{item}</span>
-            </li>
+      <Section eyebrow="02 · Deliverables" title={`What we build for ${industry.name.toLowerCase()} companies`}>
+        <div className="mt-2 border-t border-white/10">
+          {industry.deliverables.map((item, i) => (
+            <div key={item} className="grid grid-cols-12 items-baseline gap-x-4 gap-y-2 border-b border-white/10 py-5">
+              <div className="col-span-12 font-mono text-sm text-[#BF953F] sm:col-span-2">0{i + 1}</div>
+              <p className="col-span-12 text-[15px] text-white/70 sm:col-span-10">{item}</p>
+            </div>
           ))}
-        </ul>
+        </div>
       </Section>
 
-      <Section title="What is different in this market">
+      <Section paper eyebrow="03 · Market" title="How this industry buys and searches">
         {industry.landscape.map((para) => (
           <p key={para}>{para}</p>
         ))}
       </Section>
 
-      <Section title="Verified Disruptors proof">
+      <Section eyebrow="04 · Proof" title="Verified Disruptors work">
         <p>{industry.proof.body}</p>
         <p>
           <Link to={industry.proof.to} className="text-[#BF953F] underline underline-offset-4">{industry.proof.label}</Link>

@@ -24,36 +24,39 @@ export default function IndustriesHub() {
         { kind: 'Company', label: 'Service areas', to: '/service-areas', desc: 'Cities with a Disruptors Media service-area page.' },
       ]}
     >
-      <Section title="Core specialty">
+      <Section eyebrow="Core specialty" title="Home services and construction">
         <p>
           Home service and construction buyers search locally, compare a short list, and call whoever looks credible and answers. The pages below cover that buying pattern for the trades we know best.
         </p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           {CORE_INDUSTRIES.map((item) => (
-            <Link key={item.slug} to={`/industries/${item.slug}`} className="rounded-2xl border border-[#BF953F]/40 bg-white/[0.03] p-6 hover:border-[#BF953F]">
-              <h3 className="text-xl font-bold">{item.name}</h3>
-              <p className="mt-2 text-sm text-white/60">{item.subhead}</p>
+            <Link key={item.slug} to={`/industries/${item.slug}`} className="group rounded-[16px] border border-[#BF953F]/40 bg-[#0f0f14] p-6 transition-colors hover:border-[#BF953F]">
+              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#BF953F]">{item.eyebrow}</span>
+              <h3 className="mt-2 text-xl font-bold tracking-tight group-hover:text-[#BF953F]">{item.name}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-white/60">{item.menuDesc}</p>
             </Link>
           ))}
         </div>
       </Section>
 
-      <Section title="Trade pages">
+      <Section eyebrow="Trades" title="Home services and construction pages">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {TRADE_INDUSTRIES.map((item) => (
-            <Link key={item.slug} to={`/industries/${item.slug}`} className="rounded-2xl border border-white/10 p-5 hover:border-[#BF953F]/60">
-              <h3 className="text-lg font-bold">{item.name}</h3>
-              <p className="mt-2 text-sm text-white/55">{item.seoDescription}</p>
+            <Link key={item.slug} to={`/industries/${item.slug}`} className="group rounded-[16px] border border-white/10 p-6 transition-colors hover:border-[#BF953F]/60 hover:bg-white/[0.02]">
+              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#BF953F]">{item.eyebrow}</span>
+              <h3 className="mt-2 text-lg font-bold tracking-tight group-hover:text-[#BF953F]">{item.name}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-white/55">{item.menuDesc}</p>
             </Link>
           ))}
         </div>
       </Section>
 
-      <Section title="Other local and service businesses">
+      <Section paper eyebrow="Also served" title="Other local and service businesses">
         <p>
           If you run a clinic, professional practice, local retail or service company, or another business that depends on being found and followed up with, the same systems apply. Start with the services hub or book a strategy session and we will map the work to your market.
         </p>
         <CardGrid
+          paper
           items={[
             { title: 'Search and AI visibility', body: 'Local SEO, Google Business Profile, and pages structured so Google and AI tools can understand the business.' },
             { title: 'Websites and conversion', body: 'Service pages, proof, and CTAs that turn visits into calls and forms.' },
@@ -62,7 +65,7 @@ export default function IndustriesHub() {
           ]}
         />
         <p>
-          <Link to="/solutions" className="text-[#BF953F] underline underline-offset-4">See all services</Link>
+          <Link to="/solutions" className="font-medium underline decoration-[#8a6a1f]/50 underline-offset-[3px] hover:text-[#8a6a1f]">See all services</Link>
         </p>
       </Section>
     </MarketingPage>

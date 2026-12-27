@@ -71,7 +71,6 @@ export default function Layout({ children, currentPageName }) {
       children: [
         { name: "Service Areas", path: "service-areas", desc: "Cities we serve across the U.S." },
         { name: "Free Tools", path: "tools", desc: "SEO and AI search tools, no signup" },
-        { name: "ROAS Calculator", path: "tools/roas-calculator", desc: "Model ad spend against job value" },
         { name: "Reviews", path: "reviews", desc: "Client videos and Google reviews" },
         { name: "Process", path: "process", desc: "How we work and report" },
         { name: "Glossary", path: "glossary", desc: "AI marketing terms, explained" },
@@ -262,7 +261,7 @@ export default function Layout({ children, currentPageName }) {
                             transition={{ duration: 0.15 }}
                             className="absolute left-1/2 top-full -translate-x-1/2 pt-3"
                           >
-                            <div className={`max-h-[70vh] overflow-y-auto rounded-2xl border border-white/10 bg-[#0b0b0c]/95 p-2 shadow-2xl backdrop-blur-md ${item.groups ? 'w-[min(92vw,640px)]' : 'w-80'}`}>
+                            <div className={`max-h-[70vh] overflow-y-auto rounded-2xl border border-white/10 bg-[#0b0b0c]/95 p-2 shadow-2xl backdrop-blur-md ${item.groups ? 'w-[min(92vw,680px)]' : 'w-72'}`}>
                               {(item.groups || [{ name: null, children: item.children }]).map((group) => (
                                 <div key={group.name || 'items'} className={item.groups ? 'mb-2' : ''}>
                                   {group.name && <div className="px-4 pb-1 pt-2 font-supply text-[11px] uppercase tracking-[0.18em] text-[#BF953F]">{group.name}</div>}

@@ -7,7 +7,6 @@ const FREE_TOOLS = [
   { to: '/tools/schema-markup-generator', title: 'Schema markup generator', desc: 'Generate JSON-LD for LocalBusiness, HomeAndConstructionBusiness, Service, and FAQPage, then copy and validate it.' },
   { to: '/tools/serp-snippet-preview', title: 'SERP snippet preview', desc: 'Preview Google title and meta description on desktop and mobile, with character and pixel-width guidance.' },
   { to: '/tools/on-page-seo-checker', title: 'On-page SEO checker', desc: 'Paste HTML or enter title, meta, headings, and body text to get a weighted score and a checklist.' },
-  { to: '/tools/roas-calculator', title: 'ROAS calculator', desc: 'Model projected revenue and ROAS from ad spend, click cost, lead conversion, close rate, and job value.' },
   { to: '/calculator', title: 'ROI calculator', desc: 'Estimate the revenue impact of marketing automation on leads, conversion, and sales velocity.' },
   { to: '/assessment', title: 'AI marketing assessment', desc: 'Answer a short set of questions and get a 90-day pilot plan outline.' },
 ];
@@ -16,7 +15,7 @@ export default function Tools() {
   return (
     <MarketingPage
       title="Free SEO & AI Search Tools | Disruptors Media"
-      description="Free SEO and AI search tools with no signup: llms.txt generator, schema markup, SERP preview, on-page checker, ROAS calculator, and assessment."
+      description="Free SEO and AI search tools with no signup: llms.txt generator, schema markup, SERP preview, on-page checker, ROI calculator, and assessment."
       path="/tools"
       eyebrow="Free tools"
       headline="Free SEO and AI search tools. No signup."

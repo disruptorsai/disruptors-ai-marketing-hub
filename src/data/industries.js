@@ -8,7 +8,6 @@ const SERVICE_LINKS = [
   { kind: 'Service', label: 'Generative engine optimization', to: '/solutions-geo', desc: 'Get cited in ChatGPT, Perplexity, Gemini, and AI Overviews.' },
   { kind: 'Service', label: 'Lead generation', to: '/solutions-lead-generation', desc: 'Fill the pipeline with people ready to book.' },
   { kind: 'Service', label: 'CRM management', to: '/solutions-crm-management', desc: 'Follow-up and pipeline tracking in systems you own.' },
-  { kind: 'Tool', label: 'ROAS calculator', to: '/tools/roas-calculator', desc: 'Model ad spend against job value and close rate.' },
   { kind: 'Offer', label: 'Free proposal', to: '/free-proposal', desc: 'Tell us about the business and we will map the work.' },
 ];
 
