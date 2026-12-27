@@ -28,6 +28,17 @@ import {
 import * as leadMagnetAPI from '@/lib/lead-magnet-api'
 import { toast } from 'sonner'
 import { usePageMeta, breadcrumb } from '@/hooks/usePageMeta'
+import { FREE_CHECKLISTS, checklistText } from '@/data/freeChecklists'
+
+function downloadChecklist(checklist) {
+  const blob = new Blob([checklistText(checklist)], { type: 'text/plain;charset=utf-8' })
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = `${checklist.slug}.txt`
+  a.click()
+  URL.revokeObjectURL(url)
+}
 
 // Icon mapping for dynamic icons
 const ICON_MAP = {
@@ -71,16 +82,34 @@ export default function FreeResources() {
       setLoading(true)
       const { data, error } = await leadMagnetAPI.getActiveResources()
 
-      if (error) throw error
+      const remote = error ? [] : (data || [])
+      const local = FREE_CHECKLISTS.map((item) => ({
+        ...item,
+        subtitle: item.description,
+        download_count: 0,
+        created_at: '2026-12-27',
+        localChecklist: true,
+        icon_name: 'FileText',
+        file_type: 'txt',
+      }))
+      const merged = [...local, ...remote]
+      setResources(merged)
 
-      setResources(data || [])
-
-      // Extract unique categories
-      const uniqueCategories = [...new Set(data?.map(r => r.category).filter(Boolean))]
+      const uniqueCategories = [...new Set(merged.map(r => r.category).filter(Boolean))]
       setCategories(uniqueCategories)
     } catch (error) {
       console.error('Failed to load resources:', error)
-      toast.error('Failed to load resources')
+      const local = FREE_CHECKLISTS.map((item) => ({
+        ...item,
+        subtitle: item.description,
+        download_count: 0,
+        created_at: '2026-12-27',
+        localChecklist: true,
+        icon_name: 'FileText',
+        file_type: 'txt',
+      }))
+      setResources(local)
+      setCategories([...new Set(local.map((r) => r.category))])
     } finally {
       setLoading(false)
     }
@@ -125,10 +154,11 @@ export default function FreeResources() {
   }
 
   const handleResourceClick = async (resource) => {
-    // Track view
+    if (resource.localChecklist) {
+      downloadChecklist(resource)
+      return
+    }
     await leadMagnetAPI.trackResourceView(resource.slug)
-
-    // Navigate to lead magnet landing page
     navigate(`/l/${resource.slug}`)
   }
 
@@ -254,7 +284,7 @@ export default function FreeResources() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {filteredResources.map((resource, index) => (
                 <ResourceCard
-                  key={resource.id}
+                  key={resource.id || resource.slug}
                   resource={resource}
                   index={index}
                   onClick={() => handleResourceClick(resource)}

@@ -112,13 +112,17 @@ export default function Footer() {
 
   const company = [
     { name: 'About Us', path: 'about' },
-    // { name: 'Our Work', path: 'work' }, // Temporarily disabled - loading issues
+    { name: 'Industries', path: 'industries' },
+    { name: 'Reviews', path: 'reviews' },
+    { name: 'Process', path: 'process' },
+    { name: 'Careers', path: 'careers' },
     { name: 'Blog', path: 'blog' },
     { name: 'Podcast', path: 'podcast' },
-    // { name: 'AI Tools', path: 'ai-tools' }, // Temporarily disabled
     { name: 'FAQ', path: 'faq' },
     { name: 'Glossary', path: 'glossary' },
     { name: 'Service Areas', path: 'service-areas' },
+    { name: 'Free Tools', path: 'tools' },
+    { name: 'Free Proposal', path: 'free-proposal' },
     { name: 'Billboard', path: 'billboard' },
     { name: 'Utah', path: 'utah' },
   ];
@@ -397,12 +401,6 @@ export default function Footer() {
                 className="font-montreal text-xs sm:text-sm text-[#C7C7C7] hover:text-[#FFD700] transition-colors"
               >
                 Terms & Conditions
-              </Link>
-              <Link
-                to={createPageUrl('/privacy#your-privacy-choices')}
-                className="font-montreal text-xs sm:text-sm text-[#C7C7C7] hover:text-[#FFD700] transition-colors"
-              >
-                Do Not Sell or Share
               </Link>
             </div>
 

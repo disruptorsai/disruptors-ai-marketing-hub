@@ -299,9 +299,9 @@ export default function Privacy() {
               We do not sell personal information for money. We do not share mobile opt-in data or consent records with third parties or affiliates for their own marketing. A vendor that sends a text or email on our behalf may receive the phone number or email address only to deliver that message. We also do not share visitor information with affiliates for their own marketing.
             </p>
 
-            <h2 id="your-privacy-choices">Do Not Sell or Share My Personal Information</h2>
+            <h2 id="your-privacy-choices" className="scroll-mt-36">Do Not Sell or Share My Personal Information</h2>
             <p>
-              You can opt out of the sale or sharing of personal information for cross-context behavioral advertising, and out of targeted advertising, as follows.
+              This section is the site&apos;s Do Not Sell or Share notice. Older links that pointed at a separate opt-out URL now land here. You can opt out of the sale or sharing of personal information for cross-context behavioral advertising, and out of targeted advertising, as follows.
             </p>
             <ul>
               <li>

@@ -1,0 +1,77 @@
+import React from 'react';
+import { Link, useParams } from 'react-router-dom';
+import MarketingPage, { Section } from '@/components/marketing/MarketingPage';
+import { INDUSTRY_BY_SLUG, INDUSTRY_RELATED, INDUSTRIES } from '@/data/industries';
+import NotFound from './404.jsx';
+
+export default function IndustryDetail({ slug: slugProp }) {
+  const params = useParams();
+  const slug = slugProp || params.slug;
+  const industry = INDUSTRY_BY_SLUG[slug];
+  if (!industry) return <NotFound />;
+
+  const path = `/industries/${industry.slug}`;
+  const others = INDUSTRIES.filter((item) => item.slug !== industry.slug).slice(0, 4);
+
+  return (
+    <MarketingPage
+      title={industry.seoTitle}
+      description={industry.seoDescription}
+      path={path}
+      eyebrow={industry.eyebrow}
+      headline={industry.headline}
+      subhead={industry.subhead}
+      crumbs={[
+        { name: 'Home', path: '/' },
+        { name: 'Industries', path: '/industries' },
+        { name: industry.name, path },
+      ]}
+      serviceName={`${industry.name} marketing`}
+      faqs={industry.faqs}
+      related={[
+        ...INDUSTRY_RELATED,
+        { kind: 'Work', label: industry.proof.label, to: industry.proof.to, desc: industry.proof.body },
+        ...others.map((item) => ({ kind: 'Industry', label: item.name, to: `/industries/${item.slug}`, desc: item.menuDesc })),
+      ]}
+    >
+      <Section eyebrow="01 · Fit" title={`Where ${industry.name.toLowerCase()} marketing usually stalls`}>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {industry.pairs.map((card) => (
+            <div key={card.problem} className="rounded-[16px] border border-white/10 bg-[#0f0f14] p-6">
+              <h3 className="text-lg font-bold tracking-tight text-white">{card.problem}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-white/60">{card.solution}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section eyebrow="02 · Deliverables" title={`What we build for ${industry.name.toLowerCase()} companies`}>
+        <div className="mt-2 border-t border-white/10">
+          {industry.deliverables.map((item, i) => (
+            <div key={item} className="grid grid-cols-12 items-baseline gap-x-4 gap-y-2 border-b border-white/10 py-5">
+              <div className="col-span-12 font-mono text-sm text-[#BF953F] sm:col-span-2">0{i + 1}</div>
+              <p className="col-span-12 text-[15px] text-white/70 sm:col-span-10">{item}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section paper eyebrow="03 · Market" title="How this industry buys and searches">
+        {industry.landscape.map((para) => (
+          <p key={para}>{para}</p>
+        ))}
+      </Section>
+
+      <Section eyebrow="04 · Proof" title="Verified Disruptors work">
+        <p>{industry.proof.body}</p>
+        <p>
+          <Link to={industry.proof.to} className="text-[#BF953F] underline underline-offset-4">{industry.proof.label}</Link>
+          {' · '}
+          <Link to="/work" className="text-[#BF953F] underline underline-offset-4">Our Work</Link>
+          {' · '}
+          <Link to="/service-areas" className="text-[#BF953F] underline underline-offset-4">Service areas</Link>
+        </p>
+      </Section>
+    </MarketingPage>
+  );
+}
