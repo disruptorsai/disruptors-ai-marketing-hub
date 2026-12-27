@@ -96,6 +96,7 @@ export default function SchemaMarkupGenerator() {
             </button>
           ))}
         </div>
+        {type !== 'FAQPage' && (
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           <label className="block text-sm">Name<input value={name} onChange={(e) => setName(e.target.value)} className="mt-1 w-full rounded-xl border border-white/15 bg-black/40 px-4 py-3" /></label>
           <label className="block text-sm">URL<input value={url} onChange={(e) => setUrl(e.target.value)} className="mt-1 w-full rounded-xl border border-white/15 bg-black/40 px-4 py-3" /></label>
@@ -105,6 +106,7 @@ export default function SchemaMarkupGenerator() {
           <label className="block text-sm">State<input value={region} onChange={(e) => setRegion(e.target.value)} className="mt-1 w-full rounded-xl border border-white/15 bg-black/40 px-4 py-3" /></label>
           <label className="block text-sm">ZIP<input value={postal} onChange={(e) => setPostal(e.target.value)} className="mt-1 w-full rounded-xl border border-white/15 bg-black/40 px-4 py-3" /></label>
         </div>
+        )}
         {type === 'Service' && (
           <div className="mt-4 grid gap-4">
             <label className="block text-sm">Service name<input value={serviceName} onChange={(e) => setServiceName(e.target.value)} className="mt-1 w-full rounded-xl border border-white/15 bg-black/40 px-4 py-3" /></label>

@@ -33,7 +33,7 @@ export default function SerpSnippetPreview() {
       <Section title="Snippet fields">
         <div className="mb-4 flex gap-2">
           {['desktop', 'mobile'].map((item) => (
-            <button key={item} type="button" onClick={() => setMode(item)} className={`rounded-full px-4 py-2 text-sm capitalize ${mode === item ? 'bg-[#BF953F] text-black' : 'border border-white/20'}`}>{item}</button>
+            <button key={item} type="button" aria-pressed={mode === item} onClick={() => setMode(item)} className={`rounded-full px-4 py-2 text-sm capitalize ${mode === item ? 'bg-[#BF953F] text-black' : 'border border-white/20'}`}>{item}</button>
           ))}
         </div>
         <div className="grid gap-4">

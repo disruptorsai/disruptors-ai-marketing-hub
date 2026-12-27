@@ -25,13 +25,13 @@ function analyze({ title, description, h1, h2s, body, html, url, canonical, hasS
     imgCount = imgs.length;
     imgMissingAlt = imgs.filter((img) => !img.getAttribute('alt')?.trim()).length;
   }
-  add('alt', 'Image alt coverage', 8, imgCount === 0 || imgMissingAlt === 0, imgCount ? `${imgCount - imgMissingAlt}/${imgCount} images have alt text.` : 'No images detected in pasted HTML.');
+  add('alt', 'Image alt coverage', 8, Boolean(html.trim()) && (imgCount === 0 || imgMissingAlt === 0), html.trim() ? (imgCount ? `${imgCount - imgMissingAlt}/${imgCount} images have alt text.` : 'No images detected in pasted HTML.') : 'Paste HTML to check image alt text.');
 
   add('canonical', 'Canonical URL', 8, Boolean(canonical.trim() || url.trim()), canonical.trim() || url.trim() ? 'Canonical or page URL is present.' : 'Add a canonical URL.');
   add('schema', 'Schema markup', 8, hasSchema || /application\/ld\+json/i.test(html), hasSchema || /application\/ld\+json/i.test(html) ? 'JSON-LD detected or marked present.' : 'Add JSON-LD for the business, service, or FAQ.');
   add('cta', 'CTA clarity', 9, Boolean(cta.trim()), cta.trim() ? `CTA: ${cta.trim()}` : 'Name the primary CTA, such as Call now or Request an estimate.');
-  add('url', 'Readable URL', 5, !url || /^https?:\/\/[^?\s]+$/i.test(url), url ? 'URL looks crawlable.' : 'Optional: add the page URL.');
-  add('keyword', 'Title and H1 alignment', 5, !title || !h1 || title.toLowerCase().includes(h1.split(' ')[0].toLowerCase()), 'Title and H1 should describe the same topic.');
+  add('url', 'Readable URL', 5, Boolean(url.trim()) && /^https?:\/\/[^?\s]+$/i.test(url), url.trim() ? 'URL looks crawlable.' : 'Add the page URL.');
+  add('keyword', 'Title and H1 alignment', 5, Boolean(title.trim() && h1.trim()) && title.toLowerCase().includes(h1.split(' ')[0].toLowerCase()), title.trim() && h1.trim() ? 'Title and H1 should describe the same topic.' : 'Add both a title and an H1.');
 
   const total = checks.reduce((sum, c) => sum + c.weight, 0);
   const earned = checks.reduce((sum, c) => sum + (c.pass ? c.weight : 0), 0);

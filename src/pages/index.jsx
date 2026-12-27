@@ -1,5 +1,9 @@
 import { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Route, Routes, useLocation, Navigate } from 'react-router-dom';
+
+function PrivacyChoicesRedirect() {
+    return <Navigate to="/privacy#your-privacy-choices" replace />;
+}
 import Layout from "./Layout.jsx";
 import { lazyWithRetry } from '@/utils/lazyWithRetry';
 
@@ -386,9 +390,9 @@ function PagesContent() {
 
                             <Route path="/privacy" element={<Privacy />} />
                             <Route path="/privacy-policy" element={<Navigate to="/privacy" replace />} />
-                            <Route path="/do-not-sell" element={<Navigate to="/privacy#your-privacy-choices" replace />} />
-                            <Route path="/do-not-sell-or-share" element={<Navigate to="/privacy#your-privacy-choices" replace />} />
-                            <Route path="/ccpa" element={<Navigate to="/privacy#your-privacy-choices" replace />} />
+                            <Route path="/do-not-sell" element={<PrivacyChoicesRedirect />} />
+                            <Route path="/do-not-sell-or-share" element={<PrivacyChoicesRedirect />} />
+                            <Route path="/ccpa" element={<PrivacyChoicesRedirect />} />
 
                             <Route path="/terms" element={<Terms />} />
 

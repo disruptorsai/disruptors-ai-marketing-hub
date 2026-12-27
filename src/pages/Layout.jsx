@@ -153,8 +153,36 @@ export default function Layout({ children, currentPageName }) {
     // the page (3 Dec 2026: "Book a call with Kyle" looked like it did nothing).
     if (location.hash) {
       const id = decodeURIComponent(location.hash.slice(1));
-      const t = setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
-      return () => clearTimeout(t);
+      const headerOffset = 140;
+      let cancelled = false;
+      let tries = 0;
+      const timers = [];
+      const align = () => {
+        if (cancelled) return false;
+        const el = document.getElementById(id);
+        if (!el) return false;
+        const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - headerOffset);
+        // Instant scroll: GSAP ScrollTrigger.refresh() cancels smooth scrolling and
+        // restores the previous position after lazy pages and the footer mount.
+        if (Math.abs(window.scrollY - top) > 8) window.scrollTo(0, top);
+        return true;
+      };
+      const waitForTarget = () => {
+        if (cancelled) return;
+        if (align()) {
+          [350, 650, 1000, 1600].forEach((delay) => {
+            timers.push(setTimeout(align, delay));
+          });
+          return;
+        }
+        tries += 1;
+        if (tries < 25) timers.push(setTimeout(waitForTarget, 100));
+      };
+      timers.push(setTimeout(waitForTarget, 40));
+      return () => {
+        cancelled = true;
+        timers.forEach((timer) => clearTimeout(timer));
+      };
     }
     // Scroll to top when page changes
     window.scrollTo(0, 0);

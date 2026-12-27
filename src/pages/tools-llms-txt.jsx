@@ -27,15 +27,14 @@ export default function LlmsTxtGenerator() {
       '',
       `> ${summary || 'Short description of the business, who it serves, and where it works.'}`,
       '',
-      site ? `Website: ${site}` : null,
-      '',
+      ...(site ? [`Website: ${site}`, ''] : []),
       '## Services',
       ...(serviceLines.length ? serviceLines.map((s) => `- ${s}`) : ['- Add one service per line']),
       '',
       '## Key pages',
       ...(urlLines.length ? urlLines.map((s) => `- ${s}`) : ['- https://example.com/']),
       '',
-    ].filter((line) => line !== null);
+    ];
     return lines.join('\n');
   }, [name, summary, site, services, urls]);
 
