@@ -10,6 +10,14 @@
 - [Work](https://disruptorsmedia.com/work): Client case studies and results
 - [FAQ](https://disruptorsmedia.com/faq): Common questions about the service and how we work
 - [Book a Strategy Session](https://disruptorsmedia.com/book-strategy-session): Free consultation and onboarding
+- [Industries](https://disruptorsmedia.com/industries): Home services and construction specialty, plus other local and service businesses
+- [Reviews](https://disruptorsmedia.com/reviews): Client video testimonials and Google reviews
+- [Process](https://disruptorsmedia.com/process): How Disruptors Media works and reports
+- [Free proposal](https://disruptorsmedia.com/free-proposal): Request a proposal
+- [Careers](https://disruptorsmedia.com/careers): Careers contact page
+- [Free SEO tools](https://disruptorsmedia.com/tools): Public SEO and AI search tools, no signup
+- [ROAS calculator](https://disruptorsmedia.com/tools/roas-calculator): Model ad spend against job value and close rate
+- [Free resources](https://disruptorsmedia.com/free-resources): Downloadable local SEO, AI search, conversion, and reporting checklists
 
 ## Services
 - [Fractional Chief AI Officer](https://disruptorsmedia.com/solutions-fractional-caio): Part-time senior AI leadership that installs AI systems across marketing, sales, and operations
@@ -24,6 +32,8 @@
 - [Custom Apps](https://disruptorsmedia.com/solutions-custom-apps): Bespoke software and tools
 - [CRM Management](https://disruptorsmedia.com/solutions-crm-management): CRM setup, automation, and follow-up
 - [Fractional CMO](https://disruptorsmedia.com/solutions-fractional-cmo): Part-time executive marketing leadership: what a fractional CMO is, does, and costs
+- [Conversion rate optimization](https://disruptorsmedia.com/services/conversion-rate-optimization): Turn more website visits into calls, forms, and booked jobs
+- [AI mention monitoring](https://disruptorsmedia.com/services/ai-mention-monitoring): Track whether ChatGPT, Gemini, Perplexity, Grok, and Google AI Overviews name the business
 - [AI Marketing Glossary](https://disruptorsmedia.com/glossary): Plain-English definitions of 158 AI search, local SEO, AI agent, fractional leadership, CRM, paid ads and content terms; each term has its own page at /glossary/<term>
 
 ## Locations

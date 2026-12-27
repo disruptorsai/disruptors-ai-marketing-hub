@@ -301,7 +301,7 @@ export default function Privacy() {
 
             <h2 id="your-privacy-choices">Do Not Sell or Share My Personal Information</h2>
             <p>
-              You can opt out of the sale or sharing of personal information for cross-context behavioral advertising, and out of targeted advertising, as follows.
+              This section is the site&apos;s Do Not Sell or Share notice. Older links that pointed at a separate opt-out URL now land here. You can opt out of the sale or sharing of personal information for cross-context behavioral advertising, and out of targeted advertising, as follows.
             </p>
             <ul>
               <li>

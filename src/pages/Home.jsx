@@ -391,6 +391,21 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Subtle specialty mention; homepage stays broad for local and service businesses. */}
+      <section className="bg-[#0E0E0E] py-12 text-white">
+        <div className="mx-auto flex max-w-5xl flex-col gap-4 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+          <p className="max-w-3xl text-base leading-relaxed text-white/70 sm:text-lg">
+            We work with local and service businesses broadly, with a core specialty in home services and construction — roofing, HVAC, plumbing, electrical, contractors, and landscaping.
+          </p>
+          <Link
+            to="/industries"
+            className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-full border border-[#BF953F] px-5 py-2 text-sm font-semibold text-gold-shine hover:bg-[#BF953F]/10"
+          >
+            See industries
+          </Link>
+        </div>
+      </section>
+
       {/* Google Reviews Section */}
       <GoogleReviewsSection />
 

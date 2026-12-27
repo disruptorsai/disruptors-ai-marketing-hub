@@ -219,6 +219,61 @@ export default function Pricing() {
         </div>
       </section>
 
+      {/* Plan comparison — same four published plans and prices */}
+      <section className="bg-black py-16 px-4 sm:px-6 lg:px-8 border-t border-white/10">
+        <div className="max-w-7xl mx-auto">
+          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4 text-center">Compare the four plans</h2>
+          <p className="text-white/70 text-center max-w-3xl mx-auto mb-8">
+            Prices are the same published monthly plans shown above. Ad spend, if you run ads, is paid to the ad platforms and is not included in these retainers.
+          </p>
+          <div className="overflow-x-auto rounded-2xl border border-white/10">
+            <table className="w-full min-w-[720px] text-left text-sm text-white/80">
+              <thead className="bg-white/5 text-white">
+                <tr>
+                  <th className="px-4 py-3 font-semibold">Plan</th>
+                  <th className="px-4 py-3 font-semibold">Monthly price</th>
+                  <th className="px-4 py-3 font-semibold">Best for</th>
+                  <th className="px-4 py-3 font-semibold">What is included</th>
+                </tr>
+              </thead>
+              <tbody>
+                {pricingTiers.map((tier) => (
+                  <tr key={tier.name} className="border-t border-white/10">
+                    <td className="px-4 py-4 font-semibold text-white">{tier.name}</td>
+                    <td className="px-4 py-4">{tier.price}{tier.priceNote}</td>
+                    <td className="px-4 py-4">{tier.tagline}</td>
+                    <td className="px-4 py-4">{tier.features.slice(0, 3).join('; ')}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-black py-16 px-4 sm:px-6 lg:px-8 border-t border-white/10">
+        <div className="max-w-5xl mx-auto grid gap-6 md:grid-cols-2">
+          <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
+            <h2 className="text-2xl font-bold text-white mb-3">Good fit</h2>
+            <ul className="space-y-2 text-white/75 text-sm leading-relaxed">
+              <li>You want marketing systems installed in accounts you own.</li>
+              <li>You can share access, real photos, and timely feedback.</li>
+              <li>You care about leads and booked work, not vanity metrics alone.</li>
+              <li>You want a published plan, from Agency through Enterprise, matched to the work.</li>
+            </ul>
+          </div>
+          <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
+            <h2 className="text-2xl font-bold text-white mb-3">Not a fit</h2>
+            <ul className="space-y-2 text-white/75 text-sm leading-relaxed">
+              <li>You want guaranteed rankings, invented reviews, or fabricated results.</li>
+              <li>You want the agency to keep the only logins to your site and ad accounts.</li>
+              <li>You are looking for a one-day website giveaway or an unpublished promotional credit.</li>
+              <li>You cannot provide basic business facts, service area, or a way to answer leads.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
       {/* Value Proposition Section */}
       <section className="py-16 bg-black border-t border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

@@ -137,6 +137,20 @@ const Podcast = lazyWithRetry(() => import('./podcast.jsx'));
 const Faq = lazyWithRetry(() => import('./faq.jsx'));
 const ResourcesAiSuitcaseTermsDecoded = lazyWithRetry(() => import('./resources-ai-suitcase-terms-decoded.jsx'));
 const FreeResources = lazyWithRetry(() => import('./free-resources.jsx'));
+const IndustriesHub = lazyWithRetry(() => import('./industries.jsx'));
+const IndustryDetail = lazyWithRetry(() => import('./industry-detail.jsx'));
+const ReviewsPage = lazyWithRetry(() => import('./reviews.jsx'));
+const LlmsTxtGenerator = lazyWithRetry(() => import('./tools-llms-txt.jsx'));
+const SchemaMarkupGenerator = lazyWithRetry(() => import('./tools-schema.jsx'));
+const SerpSnippetPreview = lazyWithRetry(() => import('./tools-serp.jsx'));
+const OnPageSeoChecker = lazyWithRetry(() => import('./tools-onpage.jsx'));
+const RoasCalculator = lazyWithRetry(() => import('./tools-roas.jsx'));
+const ProblemPage = lazyWithRetry(() => import('./problem-page.jsx'));
+const FreeProposal = lazyWithRetry(() => import('./free-proposal.jsx'));
+const ProcessPage = lazyWithRetry(() => import('./process.jsx'));
+const CareersPage = lazyWithRetry(() => import('./careers.jsx'));
+const ConversionRateOptimization = lazyWithRetry(() => import('./services-cro.jsx'));
+const AiMentionMonitoring = lazyWithRetry(() => import('./services-ai-mention.jsx'));
 
 // Demo pages - lazy loaded with retry
 const ScrollAnimationDemo = lazyWithRetry(() => import('../components/examples/ScrollAnimationExamples.jsx'));
@@ -372,8 +386,46 @@ function PagesContent() {
                             {/* <Route path="/contact" element={<Contact />} /> ARCHIVED */}
 
                             <Route path="/privacy" element={<Privacy />} />
+                            <Route path="/privacy-policy" element={<Navigate to="/privacy" replace />} />
+                            <Route path="/do-not-sell" element={<Navigate to="/privacy#your-privacy-choices" replace />} />
+                            <Route path="/do-not-sell-or-share" element={<Navigate to="/privacy#your-privacy-choices" replace />} />
+                            <Route path="/ccpa" element={<Navigate to="/privacy#your-privacy-choices" replace />} />
 
                             <Route path="/terms" element={<Terms />} />
+
+                            <Route path="/industries" element={<IndustriesHub />} />
+                            <Route path="/industries/home-services" element={<IndustryDetail slug="home-services" />} />
+                            <Route path="/industries/construction" element={<IndustryDetail slug="construction" />} />
+                            <Route path="/industries/roofing" element={<IndustryDetail slug="roofing" />} />
+                            <Route path="/industries/hvac" element={<IndustryDetail slug="hvac" />} />
+                            <Route path="/industries/plumbing" element={<IndustryDetail slug="plumbing" />} />
+                            <Route path="/industries/electrical" element={<IndustryDetail slug="electrical" />} />
+                            <Route path="/industries/general-contractors" element={<IndustryDetail slug="general-contractors" />} />
+                            <Route path="/industries/landscaping" element={<IndustryDetail slug="landscaping" />} />
+                            <Route path="/industries/windows-and-doors" element={<IndustryDetail slug="windows-and-doors" />} />
+                            <Route path="/industries/solar" element={<IndustryDetail slug="solar" />} />
+                            <Route path="/industries/deck-builders" element={<IndustryDetail slug="deck-builders" />} />
+                            <Route path="/industries/handyman" element={<IndustryDetail slug="handyman" />} />
+                            <Route path="/industries/flooring" element={<IndustryDetail slug="flooring" />} />
+                            <Route path="/industries/pool-builders" element={<IndustryDetail slug="pool-builders" />} />
+
+                            <Route path="/reviews" element={<ReviewsPage />} />
+                            <Route path="/tools/llms-txt-generator" element={<LlmsTxtGenerator />} />
+                            <Route path="/tools/schema-markup-generator" element={<SchemaMarkupGenerator />} />
+                            <Route path="/tools/serp-snippet-preview" element={<SerpSnippetPreview />} />
+                            <Route path="/tools/on-page-seo-checker" element={<OnPageSeoChecker />} />
+                            <Route path="/tools/roas-calculator" element={<RoasCalculator />} />
+
+                            <Route path="/website-not-appearing-in-ai-search" element={<ProblemPage />} />
+                            <Route path="/website-traffic-dropping" element={<ProblemPage />} />
+                            <Route path="/website-traffic-not-converting" element={<ProblemPage />} />
+                            <Route path="/marketing-agency-not-delivering" element={<ProblemPage />} />
+
+                            <Route path="/free-proposal" element={<FreeProposal />} />
+                            <Route path="/process" element={<ProcessPage />} />
+                            <Route path="/careers" element={<CareersPage />} />
+                            <Route path="/services/conversion-rate-optimization" element={<ConversionRateOptimization />} />
+                            <Route path="/services/ai-mention-monitoring" element={<AiMentionMonitoring />} />
 
                             <Route path="/blog" element={<Blog />} />
 

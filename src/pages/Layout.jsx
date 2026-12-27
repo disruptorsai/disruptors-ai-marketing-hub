@@ -14,6 +14,7 @@ import GsapScrambleText from "@/components/shared/GsapScrambleText";
 import UserProfileDropdown from "@/components/shared/UserProfileDropdown";
 import Footer from "@/components/shared/Footer";
 import { useSecretAccess } from "@/hooks/useSecretAccess";
+import { INDUSTRY_MENU } from "@/data/industries";
 import { useSmartPreloading } from "@/hooks/useSmartPreloading";
 import { initResourcePriority } from "@/lib/resource-priority-manager";
 import gsap from "gsap";
@@ -43,6 +44,24 @@ export default function Layout({ children, currentPageName }) {
   const navItems = [
     { name: "Work", path: "work" },
     { name: "Services", path: "solutions" },
+    {
+      name: "Industries",
+      path: "industries",
+      groups: [
+        {
+          name: "Overview",
+          children: [
+            { name: "All industries", path: "industries", desc: "Hub for trades and other local businesses" },
+            { name: "Home Services", path: "industries/home-services", desc: "Repair, replacement, and booked jobs" },
+            { name: "Construction", path: "industries/construction", desc: "Bids, remodels, and commercial work" },
+          ],
+        },
+        {
+          name: "Home Services & Construction",
+          children: INDUSTRY_MENU.filter((item) => !["Home Services", "Construction"].includes(item.name)),
+        },
+      ],
+    },
     { name: "About", path: "about" },
     { name: "Podcasting", path: "podcast" },
     // "Change Blog to Resources and have service areas, glossary and blog be the dropdown"
@@ -51,6 +70,10 @@ export default function Layout({ children, currentPageName }) {
       name: "Resources",
       children: [
         { name: "Service Areas", path: "service-areas", desc: "Cities we serve across the U.S." },
+        { name: "Free Tools", path: "tools", desc: "SEO and AI search tools, no signup" },
+        { name: "ROAS Calculator", path: "tools/roas-calculator", desc: "Model ad spend against job value" },
+        { name: "Reviews", path: "reviews", desc: "Client videos and Google reviews" },
+        { name: "Process", path: "process", desc: "How we work and report" },
         { name: "Glossary", path: "glossary", desc: "AI marketing terms, explained" },
         { name: "Blog", path: "blog", desc: "Guides and insights" }
       ]
@@ -78,6 +101,12 @@ export default function Layout({ children, currentPageName }) {
     menuCloseTimer.current = setTimeout(() => setOpenMenu(null), 150);
   };
   const isActive = (path) => location.pathname === `/${path}` || location.pathname.startsWith(`/${path}/`);
+  const menuIsActive = (item) => {
+    if (item.path && isActive(item.path)) return true;
+    if (item.children?.some((c) => isActive(c.path))) return true;
+    if (item.groups?.some((g) => g.children.some((c) => isActive(c.path)))) return true;
+    return false;
+  };
 
   // Close the dropdown on route change, Escape, or a click outside it.
   React.useEffect(() => setOpenMenu(null), [location.pathname]);
@@ -198,7 +227,7 @@ export default function Layout({ children, currentPageName }) {
                 </Link>
 
                 <nav className="hidden lg:flex items-center space-x-6 xl:space-x-8">
-                  {navItems.map((item) => item.children ? (
+                  {navItems.map((item) => (item.children || item.groups) ? (
                     <div
                       key={item.name}
                       data-nav-dropdown
@@ -219,7 +248,7 @@ export default function Layout({ children, currentPageName }) {
                           if (openMenu === item.name && Date.now() - hoverOpenedAt.current < 600) return;
                           setOpenMenu(openMenu === item.name ? null : item.name);
                         }}
-                        className={`font-supply inline-flex items-center gap-1.5 text-base font-normal uppercase tracking-widest transition-colors hover:text-gray-300 py-2 ${item.children.some((c) => isActive(c.path)) ? 'text-[#BF953F]' : ''}`}
+                        className={`font-supply inline-flex items-center gap-1.5 text-base font-normal uppercase tracking-widest transition-colors hover:text-gray-300 py-2 ${menuIsActive(item) ? 'text-[#BF953F]' : ''}`}
                       >
                         <GsapScrambleText text={item.name} />
                         <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${openMenu === item.name ? 'rotate-180' : ''}`} />
@@ -233,20 +262,27 @@ export default function Layout({ children, currentPageName }) {
                             transition={{ duration: 0.15 }}
                             className="absolute left-1/2 top-full -translate-x-1/2 pt-3"
                           >
-                            <ul className="w-72 rounded-2xl border border-white/10 bg-[#0b0b0c]/95 p-2 shadow-2xl backdrop-blur-md">
-                              {item.children.map((child) => (
-                                <li key={child.path}>
-                                  <Link
-                                    to={createPageUrl(child.path)}
-                                    onClick={pickDropdownItem}
-                                    className={`block rounded-xl px-4 py-3 transition-colors hover:bg-white/[0.06] ${isActive(child.path) ? 'bg-white/[0.04]' : ''}`}
-                                  >
-                                    <span className={`font-supply block text-sm uppercase tracking-widest ${isActive(child.path) ? 'text-[#BF953F]' : 'text-white'}`}>{child.name}</span>
-                                    <span className="mt-1 block text-[13px] normal-case tracking-normal text-white/60">{child.desc}</span>
-                                  </Link>
-                                </li>
+                            <div className={`max-h-[70vh] overflow-y-auto rounded-2xl border border-white/10 bg-[#0b0b0c]/95 p-2 shadow-2xl backdrop-blur-md ${item.groups ? 'w-[min(92vw,640px)]' : 'w-80'}`}>
+                              {(item.groups || [{ name: null, children: item.children }]).map((group) => (
+                                <div key={group.name || 'items'} className={item.groups ? 'mb-2' : ''}>
+                                  {group.name && <div className="px-4 pb-1 pt-2 font-supply text-[11px] uppercase tracking-[0.18em] text-[#BF953F]">{group.name}</div>}
+                                  <ul className={item.groups ? 'grid grid-cols-1 sm:grid-cols-2' : ''}>
+                                    {group.children.map((child) => (
+                                      <li key={child.path}>
+                                        <Link
+                                          to={createPageUrl(child.path)}
+                                          onClick={pickDropdownItem}
+                                          className={`block rounded-xl px-4 py-3 transition-colors hover:bg-white/[0.06] ${isActive(child.path) ? 'bg-white/[0.04]' : ''}`}
+                                        >
+                                          <span className={`font-supply block text-sm uppercase tracking-widest ${isActive(child.path) ? 'text-[#BF953F]' : 'text-white'}`}>{child.name}</span>
+                                          <span className="mt-1 block text-[13px] normal-case tracking-normal text-white/60">{child.desc}</span>
+                                        </Link>
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </div>
                               ))}
-                            </ul>
+                            </div>
                           </motion.div>
                         )}
                       </AnimatePresence>
@@ -315,10 +351,10 @@ export default function Layout({ children, currentPageName }) {
                   className="lg:hidden border-t border-gray-700"
                 >
                   <div className="px-4 py-6 space-y-1 max-h-[calc(100vh-5rem)] overflow-y-auto">
-                    {navItems.map((item) => item.children ? (
+                    {navItems.map((item) => (item.children || item.groups) ? (
                       <div key={item.name} className="pt-2">
                         <div className="font-supply px-2 -mx-2 pt-2 pb-1 text-xs uppercase tracking-[0.2em] text-[#BF953F]">{item.name}</div>
-                        {item.children.map((child) => (
+                        {(item.groups ? item.groups.flatMap((g) => g.children) : item.children).map((child) => (
                           <Link
                             key={child.path}
                             to={createPageUrl(child.path)}

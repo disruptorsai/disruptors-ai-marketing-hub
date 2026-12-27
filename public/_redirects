@@ -10,6 +10,10 @@
 
 /free-business-audit   /marketing-audit   301
 /gallery               /work              301
+/privacy-policy        /privacy           301
+/do-not-sell           /privacy#your-privacy-choices   301
+/do-not-sell-or-share  /privacy#your-privacy-choices   301
+/ccpa                  /privacy#your-privacy-choices   301
 
 # Blog merges from the SEO keyword map (Rico, SOP-SEO-01, decided by Camilo 2026-11-21 to 11-25).
 # The source posts compete for the same searches as their targets. scripts/generate-sitemap.mjs
