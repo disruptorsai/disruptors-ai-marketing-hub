@@ -79,8 +79,8 @@ export default function Utah() {
         '@type': 'LocalBusiness',
         name: 'Disruptors Media',
         image: 'https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-images/disruptors-media/brand/logos/gold-logo-banner.png',
-        telephone: '+1-801-918-0223',
-        email: 'tyler@disruptorsmedia.com',
+        telephone: '+1-435-264-8667',
+        email: 'support@disruptorsmedia.com',
         address: {
           '@type': 'PostalAddress',
           streetAddress: '650 N Main St',
@@ -172,9 +172,9 @@ export default function Utah() {
                 </div>
                 <p className="mt-3 text-lg text-white">650 N Main St, North Salt Lake, UT 84054</p>
                 <p className="mt-1 text-white/75">
-                  <a href="tel:+18019180223" className="hover:text-gold-shine transition-colors">(801) 918-0223</a>
+                  <a href="tel:+14352648667" className="hover:text-gold-shine transition-colors">(435) 264-8667</a>
                   {' · '}
-                  <a href="mailto:tyler@disruptorsmedia.com" className="hover:text-gold-shine transition-colors">tyler@disruptorsmedia.com</a>
+                  <a href="mailto:support@disruptorsmedia.com" className="hover:text-gold-shine transition-colors">support@disruptorsmedia.com</a>
                 </p>
               </div>
               <a

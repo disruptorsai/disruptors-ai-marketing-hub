@@ -333,20 +333,20 @@ export default function Footer() {
             <ul className="space-y-4 mb-8">
               <li>
                 <a
-                  href="tel:+18019180223"
+                  href="tel:+14352648667"
                   className="flex items-start gap-3 text-sm text-[#C7C7C7] hover:text-[#FFD700] transition-colors group"
                 >
                   <Phone className="w-4 h-4 mt-0.5 flex-shrink-0 group-hover:scale-110 transition-transform icon-gold-shine" />
-                  <span>(801) 918-0223</span>
+                  <span>(435) 264-8667</span>
                 </a>
               </li>
               <li>
                 <a
-                  href="mailto:tyler@disruptorsmedia.com"
+                  href="mailto:support@disruptorsmedia.com"
                   className="flex items-start gap-3 text-sm text-[#C7C7C7] hover:text-[#FFD700] transition-colors group"
                 >
                   <Mail className="w-4 h-4 mt-0.5 flex-shrink-0 group-hover:scale-110 transition-transform icon-gold-shine" />
-                  <span>tyler@disruptorsmedia.com</span>
+                  <span>support@disruptorsmedia.com</span>
                 </a>
               </li>
               <li>
