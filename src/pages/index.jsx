@@ -99,13 +99,11 @@ const ConnectResults = lazyWithRetry(() => import('./connect/Results.jsx'));
 // Work case studies - lazy loaded with retry
 const WorkSaasContentEngine = lazyWithRetry(() => import('./work-saas-content-engine.jsx'));
 const WorkTradeworxUsa = lazyWithRetry(() => import('./work-tradeworx-usa.jsx'));
-const WorkTimberViewFinancial = lazyWithRetry(() => import('./work-timber-view-financial.jsx'));
 const WorkTheWellnessWay = lazyWithRetry(() => import('./work-the-wellness-way.jsx'));
 const WorkSoundCorrections = lazyWithRetry(() => import('./work-sound-corrections.jsx'));
 const WorkSegpro = lazyWithRetry(() => import('./work-segpro.jsx'));
 const WorkNeuroMastery = lazyWithRetry(() => import('./work-neuro-mastery.jsx'));
 const WorkMuscleWorks = lazyWithRetry(() => import('./work-muscle-works.jsx'));
-const WorkGranitePaving = lazyWithRetry(() => import('./work-granite-paving.jsx'));
 const WorkAutoTrimUtah = lazyWithRetry(() => import('./work-auto-trim-utah.jsx'));
 
 // Solutions pages - lazy loaded with retry
@@ -225,8 +223,6 @@ const PAGES = {
 
     "work-tradeworx-usa": WorkTradeworxUsa,
     
-    "work-timber-view-financial": WorkTimberViewFinancial,
-    
     "work-the-wellness-way": WorkTheWellnessWay,
     
     "work-sound-corrections": WorkSoundCorrections,
@@ -236,8 +232,6 @@ const PAGES = {
     "work-neuro-mastery": WorkNeuroMastery,
     
     "work-muscle-works": WorkMuscleWorks,
-    
-    "work-granite-paving": WorkGranitePaving,
     
     "work-auto-trim-utah": WorkAutoTrimUtah,
     
@@ -466,8 +460,6 @@ function PagesContent() {
 
                             <Route path="/work-tradeworx-usa" element={<WorkTradeworxUsa />} />
 
-                            <Route path="/work-timber-view-financial" element={<WorkTimberViewFinancial />} />
-
                             <Route path="/work-the-wellness-way" element={<WorkTheWellnessWay />} />
 
                             <Route path="/work-sound-corrections" element={<WorkSoundCorrections />} />
@@ -477,8 +469,6 @@ function PagesContent() {
                             <Route path="/work-neuro-mastery" element={<WorkNeuroMastery />} />
 
                             <Route path="/work-muscle-works" element={<WorkMuscleWorks />} />
-
-                            <Route path="/work-granite-paving" element={<WorkGranitePaving />} />
 
                             <Route path="/work-auto-trim-utah" element={<WorkAutoTrimUtah />} />
 

@@ -34,7 +34,7 @@ const prefixes = new Set(['/admin/']);
 
 // Redirect-only paths must not be treated as app routes: the Worker 301s them
 // before the SPA shell is served. /pricing now goes to /free-proposal.
-const REDIRECT_ONLY = new Set(['/pricing']);
+const REDIRECT_ONLY = new Set(['/pricing', '/work-granite-paving', '/work-timber-view-financial']);
 
 for (const [, path] of src.matchAll(/<Route\s+path="([^"]+)"/g)) {
   if (path === '*' || DATA_ROUTE_PATTERNS.includes(path)) continue;

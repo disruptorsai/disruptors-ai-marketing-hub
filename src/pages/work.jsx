@@ -21,20 +21,35 @@ const GOLD = '#BF953F';
 const CATEGORY_MAP = {
   'Healthcare & Wellness': 'Healthcare',
   'Health & Cognitive Training': 'Healthcare',
-  'Chiropractic Care': 'Healthcare',
-  'Real Estate Investment': 'Finance',
-  'Real Estate Finance': 'Finance',
+  'Healthcare Consulting': 'Healthcare',
+  'Healthcare Revenue Cycle Management': 'Healthcare',
   'Financial Planning': 'Finance',
   'Cost Segregation': 'Finance',
-  'M&A Advisory & Consulting': 'Finance',
   'Employee Benefits & Insurance': 'Finance',
-  'Skilled Trades Staffing': 'Construction',
-  'Asphalt Paving': 'Construction',
+  'Accounting & Bookkeeping': 'Finance',
+  'Tax Credits & Incentives': 'Finance',
+  'Executive Advisory': 'Professional',
+  'Real Estate': 'Real Estate',
+  'Commercial Real Estate': 'Real Estate',
+  'Real Estate Investment': 'Real Estate',
   'Custom Home Construction': 'Construction',
+  'Electrical Services': 'Construction',
+  'Locksmith Services': 'Construction',
+  'Abatement Services': 'Construction',
+  'Security Services': 'Construction',
+  'Architecture & Engineering': 'Construction',
+  'Construction': 'Construction',
+  'Exterior Remodeling': 'Construction',
+  'Demolition & Abatement': 'Construction',
+  'Outdoor Lighting': 'Construction',
+  'Building Materials': 'Construction',
   'Business Software Solutions': 'Tech',
-  'Web Development & Design': 'Tech',
-  'Education Technology': 'Tech',
-  'Automotive Services': 'Other',
+  'Biotechnology': 'Tech',
+  'Medical Technology': 'Tech',
+  'Education': 'Education',
+  'Culinary Education': 'Education',
+  'Music & Entertainment': 'Entertainment',
+  'Consumer Products': 'Consumer',
 };
 const categoryOf = (industry) => CATEGORY_MAP[industry] || 'Other';
 
@@ -46,8 +61,8 @@ function Eyebrow({ children }) {
   );
 }
 
-/** True when this study has a real detail page to navigate to. Only 9 of the 16
- *  case studies have one, so the rest must not advertise a click they can't honour.
+/** True when this study has a real detail page to navigate to. Most active clients
+ *  do not have one yet, so those cards must not advertise a click they can't honour.
  *  Flip `hasDetailPage` in src/data/caseStudies.js as the remaining pages get built. */
 function hasCaseStudyPage(study) {
   return Boolean(study?.hasDetailPage && study?.path);
@@ -193,10 +208,9 @@ function GridCard({ study, index }) {
         }`}
       >
         {/* Company logos in full brand color on a soft warm off-white card — the classic
-            "our clients" treatment: a decisive light panel (not an orphan tint) that pairs
-            with the dark/gold page and keeps every logo crisp in its real colors. The few
-            white-only logos (Timberview, Neuro, Auto Trim, Core Benefits) use dark variants
-            so they read on the light card. object-contain so nothing is cropped. */}
+            "our clients" treatment: a decisive light panel that pairs with the dark/gold
+            page and keeps every logo crisp in its real colors. object-contain so nothing
+            is cropped. */}
         <div className="relative flex aspect-[16/11] items-center justify-center overflow-hidden border-b border-white/10 bg-[#f3f1ec] p-6 sm:p-8">
           <img
             src={study.logo}

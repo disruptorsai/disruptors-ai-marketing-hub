@@ -16,10 +16,10 @@ const SERVICE_LINKS = [
 ];
 
 const PROOF = {
-  granite: {
-    label: 'Granite Paving case study',
-    to: '/work-granite-paving',
-    body: 'Disruptors Media built a showcase website and automated lead generation for Granite Paving, a paving and landscaping contractor. The published case study is on the work page.',
+  work: {
+    label: 'Our Work',
+    to: '/work',
+    body: 'See the active client work Disruptors Media currently publishes, including logos and the SegPro Solutions case study.',
   },
   tradeworx: {
     label: 'TradeWorx USA case study',
@@ -347,9 +347,9 @@ export const INDUSTRIES = [
     landscape: [
       'Landscaping demand follows the season and the neighborhood. Maintenance searches are recurring; design-build searches are visual and higher ticket.',
       'Buyers judge landscaping companies by finished yards. A site without real project photos under-sells the work.',
-      'We already published a Granite Paving case study covering paving and landscaping services.',
+      'Published client work lives on the Our Work page. We only cite projects and reviews that are already public.',
     ],
-    proof: PROOF.granite,
+    proof: PROOF.work,
     faqs: faqsFor('landscaping', [
       { question: 'What SEO should a landscaping company start with?', answer: 'Google Business Profile, reviews, service pages for the work you want more of, and a mobile site with a clear estimate CTA.' },
       { question: 'Should landscapers have pages for every nearby town?', answer: 'Only for real service areas, with unique detail. Duplicate thin city pages are not the strategy.' },
