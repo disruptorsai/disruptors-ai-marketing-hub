@@ -90,6 +90,7 @@ export default {
       '/work-sound-corrections',
       '/work-the-wellness-way',
       '/work-tradeworx-usa',
+      '/work-joxel-group',
     ]);
     if (unpublishedWork.has(path.toLowerCase())) {
       const dest = new URL('/work', url);
