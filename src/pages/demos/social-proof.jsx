@@ -70,7 +70,7 @@ export default function SocialProofDemo() {
     {
       text: "The level of personalization in our campaigns is incredible. Every piece of content speaks directly to our customers' pain points. Our engagement rates tripled and revenue is up 250%. This isn't just marketing - it's a growth engine.",
       author: "Jennifer Martinez",
-      company: "Granite Paving",
+      company: "Greene Design & Build",
       rating: 5
     },
     {

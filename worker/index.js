@@ -79,6 +79,13 @@ export default {
       return Response.redirect(dest, 301);
     }
 
+    // Former client case studies that were unpublished. Keep old URLs from 404ing.
+    if (path.toLowerCase() === '/work-granite-paving' || path.toLowerCase() === '/work-timber-view-financial') {
+      const dest = new URL('/work', url);
+      dest.search = url.search;
+      return Response.redirect(dest, 301);
+    }
+
     if (isAppRoute(url.pathname)) {
       // The SPA shell is the root document; the router renders the right page in the browser.
       const shell = await env.ASSETS.fetch(new Request(new URL('/', url), request));
