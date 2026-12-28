@@ -24,7 +24,7 @@ const PostCard = ({ post, isFeatured = false }) => {
 
   return (
     <motion.article
-      className={`bg-white/80 backdrop-blur-md rounded-3xl overflow-hidden border border-white/20 shadow-lg group ${isFeatured ? 'col-span-1 md:col-span-2 lg:col-span-3 grid lg:grid-cols-2 gap-0' : 'flex flex-col'}`}
+      className={`bg-white rounded-3xl overflow-hidden border border-[#111111]/10 shadow-lg group ${isFeatured ? 'col-span-1 md:col-span-2 lg:col-span-3 grid lg:grid-cols-2 gap-0' : 'flex flex-col'}`}
       whileHover={{ y: -5 }}
       transition={{ type: 'spring', stiffness: 300 }}
       aria-label={`Blog post: ${post.title}`}
@@ -253,7 +253,7 @@ export default function Blog() {
       </header>
 
       {/* Search and Filter Section */}
-      <section className="py-8 bg-white/50 backdrop-blur-sm border-y border-gray-200" aria-label="Blog search and filters">
+      <section className="py-8 bg-white border-y border-[#111111]/10" aria-label="Blog search and filters">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Search Bar */}
           <div className="mb-6">

@@ -171,7 +171,7 @@ export default function FreeResources() {
   if (loading) {
     return (
       <div className="min-h-screen bg-black flex items-center justify-center">
-        <div className="text-white/50 animate-pulse">Loading resources...</div>
+        <div className="text-white/70 animate-pulse">Loading resources...</div>
       </div>
     )
   }
@@ -208,13 +208,13 @@ export default function FreeResources() {
             {/* Search Bar */}
             <div className="max-w-2xl mx-auto">
               <div className="relative">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-white/30" size={20} />
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-white/70" size={20} />
                 <input
                   type="text"
                   placeholder="Search resources..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-12 pr-4 py-4 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/30 focus:border-blue-500/50 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all"
+                  className="w-full pl-12 pr-4 py-4 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/60 focus:border-blue-500/50 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all"
                 />
               </div>
             </div>
@@ -256,7 +256,7 @@ export default function FreeResources() {
 
             {/* Sort Dropdown */}
             <div className="flex items-center gap-2">
-              <Filter size={16} className="text-white/30" />
+              <Filter size={16} className="text-white/70" />
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
@@ -270,14 +270,14 @@ export default function FreeResources() {
           </motion.div>
 
           {/* Results Count */}
-          <div className="text-white/50 text-sm mb-6">
+          <div className="text-white/70 text-sm mb-6">
             Showing {filteredResources.length} of {resources.length} resources
           </div>
 
           {/* Resources Grid */}
           {filteredResources.length === 0 ? (
             <div className="text-center py-20">
-              <div className="text-white/30 mb-4">
+              <div className="text-white/70 mb-4">
                 <Search size={48} className="mx-auto mb-4 opacity-20" />
                 <p className="text-lg">No resources found</p>
                 <p className="text-sm">Try adjusting your search or filters</p>
@@ -345,7 +345,7 @@ function ResourceCard({ resource, index, onClick, getIconComponent }) {
           <IconComponent size={24} />
         </div>
 
-        <div className="flex items-center gap-3 text-white/30 text-sm">
+        <div className="flex items-center gap-3 text-white/70 text-sm">
           {resource.is_featured && (
             <div className="flex items-center gap-1 text-gold-shine">
               <Star size={14} fill="currentColor" />
@@ -379,7 +379,7 @@ function ResourceCard({ resource, index, onClick, getIconComponent }) {
             </span>
           ))}
           {resource.tags.length > 3 && (
-            <span className="px-2 py-1 bg-white/5 text-white/50 text-xs rounded-full">
+            <span className="px-2 py-1 bg-white/5 text-white/70 text-xs rounded-full">
               +{resource.tags.length - 3}
             </span>
           )}
@@ -390,13 +390,13 @@ function ResourceCard({ resource, index, onClick, getIconComponent }) {
       {resource.whats_inside && resource.whats_inside.length > 0 && (
         <div className="mb-4 space-y-1">
           {resource.whats_inside.slice(0, 2).map((item, i) => (
-            <div key={i} className="flex items-start gap-2 text-white/50 text-sm">
+            <div key={i} className="flex items-start gap-2 text-white/70 text-sm">
               <span className="text-blue-400 mt-1">•</span>
               <span className="line-clamp-1">{item}</span>
             </div>
           ))}
           {resource.whats_inside.length > 2 && (
-            <div className="text-white/30 text-xs">
+            <div className="text-white/70 text-xs">
               +{resource.whats_inside.length - 2} more
             </div>
           )}
@@ -405,7 +405,7 @@ function ResourceCard({ resource, index, onClick, getIconComponent }) {
 
       {/* Footer */}
       <div className="flex items-center justify-between pt-4 border-t border-white/10">
-        <div className="flex items-center gap-2 text-white/50 text-sm">
+        <div className="flex items-center gap-2 text-white/70 text-sm">
           <span className="capitalize">{resource.file_type}</span>
           {resource.file_size && (
             <>

@@ -273,7 +273,7 @@ export default function About() {
 
         {/* Header with rounded card */}
         <div className="relative z-10 max-w-3xl mx-auto px-4 mb-12">
-          <div className="bg-white/90 backdrop-blur-sm rounded-2xl py-10 px-8 text-center shadow-lg">
+          <div className="bg-white border border-[#111111]/10 rounded-2xl py-10 px-8 text-center shadow-lg">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}

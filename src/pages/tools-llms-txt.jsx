@@ -82,7 +82,7 @@ export default function LlmsTxtGenerator() {
           <button type="button" onClick={copy} className="rounded-full bg-[#BF953F] px-5 py-2.5 text-sm font-semibold text-black">{copied ? 'Copied' : 'Copy'}</button>
           <button type="button" onClick={() => download('llms.txt', output)} className="rounded-full border border-white/20 px-5 py-2.5 text-sm font-semibold">Download llms.txt</button>
         </div>
-        <p className="text-sm text-white/50">Publish the file at https://yourdomain.com/llms.txt after you review it. This generator does not upload anything.</p>
+        <p className="text-sm text-white/75">Publish the file at https://yourdomain.com/llms.txt after you review it. This generator does not upload anything.</p>
       </Section>
     </MarketingPage>
   );

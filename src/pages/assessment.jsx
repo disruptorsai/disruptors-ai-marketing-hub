@@ -67,11 +67,11 @@ export default function Assessment() {
 
   if (isSubmitted) {
     return (
-      <div className="bg-transparent text-white min-h-screen flex items-center justify-center">
+      <div className="bg-[#0E0E0E] text-white min-h-screen flex items-center justify-center">
         <motion.div initial={{opacity:0, scale:0.9}} animate={{opacity:1, scale:1}} className="text-center p-8 max-w-2xl">
           <CheckCircle className="w-16 h-16 text-gold-shine mx-auto mb-6" />
           <h1 className="text-3xl font-bold mb-4">Here’s your 90-day pilot plan.</h1>
-          <p className="text-[#C7C7C7] text-lg mb-8">We’ve emailed a PDF to <span className="text-white font-semibold">{answers.contact}</span> with details, including your KPI tree, review gates, and recommended prompts.</p>
+          <p className="text-[#E5E5E5] text-lg mb-8">We’ve emailed a PDF to <span className="text-white font-semibold">{answers.contact}</span> with details, including your KPI tree, review gates, and recommended prompts.</p>
           <Button size="lg" className="bg-yellow-500 text-black font-semibold hover:bg-yellow-400 rounded-xl">Book a 30-minute review</Button>
         </motion.div>
       </div>
@@ -79,8 +79,11 @@ export default function Assessment() {
   }
 
   return (
-    <div className="bg-transparent text-white min-h-screen flex flex-col">
-      <div className="w-full bg-[#0E0E0E] border-b border-[#2A2A2A]">
+    <div className="bg-[#0E0E0E] text-white min-h-screen flex flex-col">
+      <div className="w-full bg-[#0E0E0E] border-b border-[#2A2A2A] pt-24">
+        <div className="max-w-2xl mx-auto px-4 pb-4">
+          <h1 className="text-2xl sm:text-3xl font-bold text-white">Free AI Marketing Assessment</h1>
+        </div>
         <div className="h-2 bg-[#FFD700]" style={{ width: `${progress}%`, transition: 'width 0.5s ease' }}></div>
       </div>
       <div className="flex-grow flex items-center justify-center p-4">
@@ -94,7 +97,7 @@ export default function Assessment() {
               transition={{ duration: 0.3 }}
             >
               <p className="font-accent text-sm text-gold-shine mb-2">Step {currentStep + 1} of {steps.length}</p>
-              <h1 className="text-3xl font-bold mb-6">{currentQ.question}</h1>
+              <h2 className="text-3xl font-bold mb-6 text-white">{currentQ.question}</h2>
               
               <form onSubmit={handleSubmit}>
                 {currentQ.type === 'radio' && (
@@ -133,12 +136,12 @@ export default function Assessment() {
                     required
                     value={answers[currentQ.id] || ''}
                     onChange={(e) => handleAnswer(currentQ.id, e.target.value)}
-                    className="w-full text-lg p-4 h-auto bg-[#0E0E0E] border-[#2A2A2A] rounded-xl"
+                    className="w-full text-lg p-4 h-auto bg-[#0E0E0E] border-[#2A2A2A] rounded-xl text-white placeholder:text-white/60"
                   />
                 )}
 
                 <div className="mt-8 flex justify-between items-center">
-                  <Button type="button" variant="ghost" onClick={prevStep} disabled={currentStep === 0}>Back</Button>
+                  <Button type="button" variant="ghost" onClick={prevStep} disabled={currentStep === 0} className="text-white hover:bg-white/10 hover:text-white">Back</Button>
                   {currentStep < steps.length - 1 ? (
                     <Button type="button" onClick={nextStep} disabled={!answers[currentQ.id] || answers[currentQ.id]?.length === 0}>
                       Next <ArrowRight className="w-4 h-4 ml-2" />

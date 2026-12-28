@@ -87,7 +87,7 @@ function ResultStat({ value, label }) {
   return (
     <div className="rounded-lg border border-white/10 bg-white/[0.03] px-4 py-3.5">
       <div className="text-xl font-bold tracking-tight text-white sm:text-2xl">{value}</div>
-      <div className="mt-1 text-xs leading-snug text-white/50">{label}</div>
+      <div className="mt-1 text-xs leading-snug text-white/70">{label}</div>
     </div>
   );
 }
@@ -113,11 +113,11 @@ function StoryCard({ story, index, onSelect }) {
       {headline && (
         <div className="mt-4">
           <div className="text-2xl font-bold tracking-tight text-white">{headline.value}</div>
-          <div className="mt-1 text-xs text-white/50">{headline.label}</div>
+          <div className="mt-1 text-xs text-white/70">{headline.label}</div>
         </div>
       )}
 
-      <p className="mt-auto pt-4 text-xs text-white/40">Click for more info →</p>
+      <p className="mt-auto pt-4 text-xs text-white/70">Click for more info →</p>
     </motion.div>
   );
 }
@@ -178,7 +178,7 @@ function SuccessStoryModal({ story, onClose }) {
             </div>
 
             {story.testimonial && (
-              <p className="mt-6 border-l-2 border-[#BF953F]/50 pl-4 text-sm italic leading-relaxed text-white/55">
+              <p className="mt-6 border-l-2 border-[#BF953F]/50 pl-4 text-sm italic leading-relaxed text-white/75">
                 "{story.testimonial}"
               </p>
             )}
@@ -223,7 +223,7 @@ function GridCard({ study, index }) {
           />
         </div>
         <div className="flex flex-1 flex-col p-5">
-          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/40">{study.industry}</span>
+          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/70">{study.industry}</span>
           <h3 className="mt-1.5 text-lg font-bold tracking-tight text-white transition-colors">
             {study.client}
           </h3>
@@ -484,7 +484,7 @@ function VideoTestimonialModal({ item, onClose }) {
           </div>
           <div className="p-5">
             <h3 className="text-lg font-bold tracking-tight text-white">{item.company}</h3>
-            <p className="text-sm text-white/55">{item.role ? `${item.person} · ${item.role}` : item.person}</p>
+            <p className="text-sm text-white/75">{item.role ? `${item.person} · ${item.role}` : item.person}</p>
           </div>
         </motion.div>
       </motion.div>
@@ -566,9 +566,9 @@ export default function Work() {
             <div className="max-w-2xl">
               <Eyebrow>In Their Words</Eyebrow>
               <h2 className="mt-4 text-[clamp(26px,3.6vw,40px)] font-bold tracking-tight text-white">Client video testimonials</h2>
-              <p className="mt-3 text-white/55">Hear directly from the business owners behind the results.</p>
+              <p className="mt-3 text-white/75">Hear directly from the business owners behind the results.</p>
             </div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/35">Swipe · Click to watch</p>
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/70">Swipe · Click to watch</p>
           </div>
 
           <VideoCarousel items={CASE_STUDY_VIDEOS} onOpen={setSelectedVideo} />
@@ -583,7 +583,7 @@ export default function Work() {
           <div className="mb-10">
             <Eyebrow>Featured</Eyebrow>
             <h2 className="mt-4 text-[clamp(26px,3.6vw,40px)] font-bold tracking-tight text-white">Success stories that speak volumes</h2>
-            <p className="mt-3 max-w-2xl text-white/55">Real campaigns, real data, real growth across our healthcare clients.</p>
+            <p className="mt-3 max-w-2xl text-white/75">Real campaigns, real data, real growth across our healthcare clients.</p>
           </div>
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">

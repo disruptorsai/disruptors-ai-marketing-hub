@@ -57,7 +57,7 @@ function VideoTestimonialModal({ item, onClose }) {
         </div>
         <div className="p-5">
           <h3 className="text-lg font-bold tracking-tight text-white">{item.company}</h3>
-          <p className="text-sm text-white/55">{item.role ? `${item.person} · ${item.role}` : item.person}</p>
+          <p className="text-sm text-white/75">{item.role ? `${item.person} · ${item.role}` : item.person}</p>
         </div>
       </div>
     </div>,
@@ -97,7 +97,7 @@ export default function ReviewsPage() {
               <img src={item.poster} alt={`${item.company} — ${item.person}`} className="aspect-video w-full object-cover" />
               <div className="p-4">
                 <h3 className="font-bold">{item.company}</h3>
-                <p className="text-sm text-white/55">{item.person} · {item.role}</p>
+                <p className="text-sm text-white/75">{item.person} · {item.role}</p>
               </div>
             </button>
           ))}
@@ -114,7 +114,7 @@ export default function ReviewsPage() {
                 ))}
               </div>
               <p className="text-white/75">{review.quote}</p>
-              <footer className="mt-3 text-sm text-white/50">{review.name} · {review.timeAgo}</footer>
+              <footer className="mt-3 text-sm text-white/75">{review.name} · {review.timeAgo}</footer>
             </blockquote>
           ))}
         </div>

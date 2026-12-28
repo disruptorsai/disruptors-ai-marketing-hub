@@ -47,7 +47,7 @@ export function faqSchema(faqs) {
 /** Visible breadcrumb row for the hero. */
 export function Crumbs({ trail }) {
     return (
-        <nav aria-label="Breadcrumb" className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/50">
+        <nav aria-label="Breadcrumb" className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/75">
             <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
                 <li><Link to="/" className="hover:text-[#BF953F]">Home</Link></li>
                 {trail.map((t, i) => (
