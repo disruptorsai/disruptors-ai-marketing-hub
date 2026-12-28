@@ -97,14 +97,7 @@ const ConnectItinerary = lazyWithRetry(() => import('./connect/Itinerary.jsx'));
 const ConnectResults = lazyWithRetry(() => import('./connect/Results.jsx'));
 
 // Work case studies - lazy loaded with retry
-const WorkSaasContentEngine = lazyWithRetry(() => import('./work-saas-content-engine.jsx'));
-const WorkTradeworxUsa = lazyWithRetry(() => import('./work-tradeworx-usa.jsx'));
-const WorkTheWellnessWay = lazyWithRetry(() => import('./work-the-wellness-way.jsx'));
-const WorkSoundCorrections = lazyWithRetry(() => import('./work-sound-corrections.jsx'));
 const WorkSegpro = lazyWithRetry(() => import('./work-segpro.jsx'));
-const WorkNeuroMastery = lazyWithRetry(() => import('./work-neuro-mastery.jsx'));
-const WorkMuscleWorks = lazyWithRetry(() => import('./work-muscle-works.jsx'));
-const WorkAutoTrimUtah = lazyWithRetry(() => import('./work-auto-trim-utah.jsx'));
 
 // Solutions pages - lazy loaded with retry
 const SolutionsAiAutomation = lazyWithRetry(() => import('./solutions-ai-automation.jsx'));
@@ -185,8 +178,6 @@ const PAGES = {
 
     "404": NotFound,
 
-    "work-saas-content-engine": WorkSaasContentEngine,
-
     "resources-ai-suitcase-terms-decoded": ResourcesAiSuitcaseTermsDecoded,
 
     solutions: Solutions,
@@ -221,19 +212,7 @@ const PAGES = {
 
     "event-checkin": EventCheckin,
 
-    "work-tradeworx-usa": WorkTradeworxUsa,
-    
-    "work-the-wellness-way": WorkTheWellnessWay,
-    
-    "work-sound-corrections": WorkSoundCorrections,
-    
     "work-segpro": WorkSegpro,
-    
-    "work-neuro-mastery": WorkNeuroMastery,
-    
-    "work-muscle-works": WorkMuscleWorks,
-    
-    "work-auto-trim-utah": WorkAutoTrimUtah,
     
     "billboard": Billboard,
 
@@ -353,8 +332,6 @@ function PagesContent() {
 
                             <Route path="/404" element={<NotFound />} />
 
-                            <Route path="/work-saas-content-engine" element={<WorkSaasContentEngine />} />
-
                             <Route path="/resources-ai-suitcase-terms-decoded" element={<ResourcesAiSuitcaseTermsDecoded />} />
 
                             <Route path="/solutions" element={<Solutions />} />
@@ -458,19 +435,7 @@ function PagesContent() {
                             <Route path="/carousel-generator" element={<ProtectedRoute><CarouselGenerator /></ProtectedRoute>} />
                             <Route path="/app/carousel-generator" element={<ProtectedRoute><CarouselGenerator /></ProtectedRoute>} />
 
-                            <Route path="/work-tradeworx-usa" element={<WorkTradeworxUsa />} />
-
-                            <Route path="/work-the-wellness-way" element={<WorkTheWellnessWay />} />
-
-                            <Route path="/work-sound-corrections" element={<WorkSoundCorrections />} />
-
                             <Route path="/work-segpro" element={<WorkSegpro />} />
-
-                            <Route path="/work-neuro-mastery" element={<WorkNeuroMastery />} />
-
-                            <Route path="/work-muscle-works" element={<WorkMuscleWorks />} />
-
-                            <Route path="/work-auto-trim-utah" element={<WorkAutoTrimUtah />} />
 
                             <Route path="/billboard" element={<Billboard />} />
 

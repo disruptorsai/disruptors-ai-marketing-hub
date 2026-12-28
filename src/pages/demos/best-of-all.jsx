@@ -240,7 +240,7 @@ export default function BestOfAllDemo() {
             Trusted by Industry Leaders
           </p>
         </div>
-        <ClientLogoMarquee />
+        <ClientLogoMarquee showHeading={false} />
       </section>
 
       {/* Problem/Solution (from Benefits-Driven) */}

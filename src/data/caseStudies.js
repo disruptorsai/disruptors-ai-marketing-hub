@@ -612,4 +612,22 @@ export const caseStudies = [
       { name: "Meta Ads" },
     ],
   },
+  {
+    name: "e-district",
+    client: "E-District",
+    title: "E-District",
+    path: "work-e-district",
+    hasDetailPage: false,
+    logo: "/images/clients/work/e-district-logo.png",
+    heroImage: null,
+    video: null,
+    industry: "Commercial Real Estate",
+    overview: "Disruptors Media works with E-District, a premium office space and business community in North Salt Lake, Utah, providing SEO, digital marketing and billboard advertising.",
+    results: [],
+    services: [
+      { name: "SEO" },
+      { name: "Digital Marketing" },
+      { name: "Billboard Advertising" },
+    ],
+  },
 ];
