@@ -5,7 +5,7 @@ import { Sparkles, X } from 'lucide-react';
 export const TOP_BANNER_STORAGE_KEY = 'disruptors-top-banner-dismissed';
 export const TOP_BANNER_HEIGHT_PX = 40;
 export const TOP_BANNER_ROTATE_MS = 4500;
-export const TOP_BANNER_TRANSITION_MS = 450;
+export const TOP_BANNER_TRANSITION_MS = 500;
 
 /** Live public routes only. Copy matches what each page actually offers. */
 export const TOP_BANNER_SLIDES = [
@@ -155,7 +155,7 @@ export default function TopAnnouncementBanner({ onVisibilityChange }) {
                   className={`col-start-1 row-start-1 flex items-center justify-center truncate text-center text-[11px] leading-none text-white/90 sm:text-sm ${
                     reducedMotion
                       ? ''
-                      : 'transition-[opacity,transform] duration-[450ms] ease-out'
+                      : 'transition-[opacity,transform] duration-500 ease-out'
                   } ${active ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-1.5 opacity-0'}`}
                   aria-hidden={!active}
                 >
