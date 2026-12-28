@@ -158,15 +158,15 @@ export default function FreeResources() {
             transition={{ duration: 0.6 }}
             className="text-center mb-12"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-500/10 border border-blue-500/20 rounded-full text-blue-400 text-sm mb-6">
-              <Star size={16} />
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#BF953F]/10 border border-[#BF953F]/25 rounded-full text-gold-shine text-sm mb-6">
+              <Star size={16} className="text-[#BF953F]" />
               <span>Free Resources</span>
             </div>
 
-            <h1 className="text-5xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-white via-blue-200 to-purple-200 bg-clip-text text-transparent">
+            <h1 className="text-5xl md:text-6xl font-bold mb-6 text-white">
               Marketing Resources
               <br />
-              That Actually Work
+              <span className="text-gold-shine">That Actually Work</span>
             </h1>
 
             <p className="text-xl text-white/70 max-w-2xl mx-auto mb-8">
@@ -182,7 +182,7 @@ export default function FreeResources() {
                   placeholder="Search resources..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-12 pr-4 py-4 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/60 focus:border-blue-500/50 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all"
+                  className="w-full pl-12 pr-4 py-4 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/60 focus:border-[#BF953F]/50 focus:outline-none focus:ring-2 focus:ring-[#BF953F]/20 transition-all"
                 />
               </div>
             </div>
@@ -201,8 +201,8 @@ export default function FreeResources() {
                 onClick={() => setSelectedCategory('all')}
                 className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
                   selectedCategory === 'all'
-                    ? 'bg-blue-500 text-white'
-                    : 'bg-white/5 text-white/70 hover:bg-white/10'
+                    ? 'bg-[#BF953F] text-black'
+                    : 'bg-white/5 text-white/70 hover:bg-white/10 hover:border-[#BF953F]/60'
                 }`}
               >
                 All Resources
@@ -213,8 +213,8 @@ export default function FreeResources() {
                   onClick={() => setSelectedCategory(category)}
                   className={`px-4 py-2 rounded-full text-sm font-medium capitalize transition-all ${
                     selectedCategory === category
-                      ? 'bg-blue-500 text-white'
-                      : 'bg-white/5 text-white/70 hover:bg-white/10'
+                      ? 'bg-[#BF953F] text-black'
+                      : 'bg-white/5 text-white/70 hover:bg-white/10 hover:border-[#BF953F]/60'
                   }`}
                 >
                   {category}
@@ -228,7 +228,7 @@ export default function FreeResources() {
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-white text-sm focus:border-blue-500/50 focus:outline-none appearance-none cursor-pointer"
+                className="px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-white text-sm focus:border-[#BF953F]/50 focus:outline-none appearance-none cursor-pointer"
               >
                 <option value="popular">Most Popular</option>
                 <option value="newest">Newest First</option>
@@ -275,7 +275,7 @@ export default function FreeResources() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
-            className="bg-gradient-to-r from-blue-500/10 to-purple-500/10 border border-blue-500/20 rounded-2xl p-12"
+            className="bg-[#0f0f14] border border-[#BF953F]/35 rounded-2xl p-12"
           >
             <h2 className="text-3xl font-bold mb-4">Want More?</h2>
             <p className="text-white/70 mb-8 max-w-2xl mx-auto">
@@ -283,7 +283,7 @@ export default function FreeResources() {
             </p>
             <button
               onClick={() => navigate('/free-proposal')}
-              className="px-8 py-4 bg-gradient-to-r from-blue-500 to-purple-500 text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-blue-500/50 transition-all inline-flex items-center gap-2"
+              className="px-8 py-4 bg-[#BF953F] text-[#0b0b0c] font-semibold rounded-[3px] hover:bg-[#AA771C] transition-all inline-flex items-center gap-2"
             >
               <span>Get a Free Proposal</span>
               <ArrowRight size={20} />
@@ -305,11 +305,11 @@ function ResourceCard({ resource, index, onClick, getIconComponent }) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: index * 0.05 }}
       onClick={onClick}
-      className="group bg-white/5 border border-white/10 rounded-xl p-6 hover:bg-white/10 hover:border-blue-500/50 transition-all cursor-pointer"
+      className="group bg-white/5 border border-white/10 rounded-xl p-6 hover:bg-white/10 hover:border-[#BF953F]/60 transition-all cursor-pointer"
     >
       {/* Header */}
       <div className="flex items-start justify-between mb-4">
-        <div className={`${resource.icon_color} p-3 bg-white/5 rounded-lg group-hover:scale-110 transition-transform`}>
+        <div className="text-[#BF953F] p-3 bg-white/5 rounded-lg group-hover:scale-110 transition-transform">
           <IconComponent size={24} />
         </div>
 
@@ -327,7 +327,7 @@ function ResourceCard({ resource, index, onClick, getIconComponent }) {
       </div>
 
       {/* Content */}
-      <h3 className="text-xl font-bold text-white mb-2 group-hover:text-blue-400 transition-colors">
+      <h3 className="text-xl font-bold text-white mb-2 group-hover:text-[#BF953F] transition-colors">
         {resource.title}
       </h3>
 
@@ -341,7 +341,7 @@ function ResourceCard({ resource, index, onClick, getIconComponent }) {
           {resource.tags.slice(0, 3).map((tag) => (
             <span
               key={tag}
-              className="px-2 py-1 bg-blue-500/10 text-blue-400 text-xs rounded-full"
+              className="px-2 py-1 bg-[#BF953F]/10 text-[#BF953F] text-xs rounded-full"
             >
               {tag}
             </span>
@@ -359,7 +359,7 @@ function ResourceCard({ resource, index, onClick, getIconComponent }) {
         <div className="mb-4 space-y-1">
           {resource.whats_inside.slice(0, 2).map((item, i) => (
             <div key={i} className="flex items-start gap-2 text-white/70 text-sm">
-              <span className="text-blue-400 mt-1">•</span>
+              <span className="text-[#BF953F] mt-1">•</span>
               <span className="line-clamp-1">{item}</span>
             </div>
           ))}
@@ -383,7 +383,7 @@ function ResourceCard({ resource, index, onClick, getIconComponent }) {
           )}
         </div>
 
-        <div className="flex items-center gap-2 text-blue-400 text-sm font-medium group-hover:gap-3 transition-all">
+        <div className="flex items-center gap-2 text-[#BF953F] text-sm font-medium group-hover:gap-3 transition-all">
           <span>Download</span>
           <ArrowRight size={16} />
         </div>

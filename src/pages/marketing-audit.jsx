@@ -11,6 +11,14 @@ const STEPS = [
   { id: 4, title: 'Digital Presence', icon: MessageSquare },
 ];
 
+const FIELD_CLASS =
+  'w-full px-4 py-3 rounded-lg border border-white/15 bg-black/40 text-white placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-[#BF953F] focus:border-[#BF953F]';
+
+const OPTION_SELECTED = 'bg-[#BF953F] text-black';
+const OPTION_IDLE = 'bg-white/5 text-white/80 border border-white/10 hover:bg-white/10 hover:border-[#BF953F]/60';
+
+const PAGE_SHELL = 'min-h-screen bg-[#0A0A0A] text-white py-12 px-4 sm:px-6 lg:px-8';
+
 export default function MarketingAudit() {
   usePageMeta({
     title: 'Free Marketing Audit | Disruptors Media',
@@ -174,11 +182,11 @@ export default function MarketingAudit() {
 
   if (isAnalyzing) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white flex items-center justify-center px-4">
+      <div className="min-h-screen bg-[#0A0A0A] flex items-center justify-center px-4" style={{ colorScheme: 'dark' }}>
         <div className="text-center">
-          <Loader2 className="w-16 h-16 text-[#2C6BAA] animate-spin mx-auto mb-6" />
-          <h2 className="text-3xl font-bold text-gray-900 mb-4">Analyzing Your Marketing...</h2>
-          <p className="text-gray-600 max-w-md">
+          <Loader2 className="w-16 h-16 text-[#BF953F] animate-spin mx-auto mb-6" />
+          <h2 className="text-3xl font-bold text-white mb-4">Analyzing Your Marketing...</h2>
+          <p className="text-white/70 max-w-md">
             Our AI is analyzing your responses to create a comprehensive marketing assessment with personalized recommendations.
           </p>
         </div>
@@ -187,15 +195,15 @@ export default function MarketingAudit() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white py-12 px-4 sm:px-6 lg:px-8">
+    <div className={PAGE_SHELL} style={{ colorScheme: 'dark' }}>
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="text-center mb-12">
           <h1 className="text-5xl font-bold mb-4">
-            <span className="text-gray-900">Free AI-Powered </span>
-            <span className="text-[#2C6BAA]">Marketing Assessment</span>
+            <span className="text-white">Free AI-Powered </span>
+            <span className="text-gold-shine">Marketing Assessment</span>
           </h1>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+          <p className="text-xl text-white/70 max-w-2xl mx-auto">
             Get a comprehensive analysis of your marketing strategy with actionable recommendations in minutes.
           </p>
         </div>
@@ -208,8 +216,8 @@ export default function MarketingAudit() {
                 <div className="flex flex-col items-center">
                   <div className={`w-12 h-12 rounded-full flex items-center justify-center mb-2 transition-colors ${
                     currentStep >= step.id
-                      ? 'bg-[#2C6BAA] text-white'
-                      : 'bg-gray-200 text-gray-500'
+                      ? 'bg-[#BF953F] text-black'
+                      : 'bg-white/10 text-white/40'
                   }`}>
                     {currentStep > step.id ? (
                       <CheckCircle className="w-6 h-6" />
@@ -218,14 +226,14 @@ export default function MarketingAudit() {
                     )}
                   </div>
                   <span className={`text-sm font-medium hidden sm:block ${
-                    currentStep >= step.id ? 'text-[#2C6BAA]' : 'text-gray-500'
+                    currentStep >= step.id ? 'text-[#BF953F]' : 'text-white/45'
                   }`}>
                     {step.title}
                   </span>
                 </div>
                 {index < STEPS.length - 1 && (
                   <div className={`flex-1 h-1 mx-2 transition-colors ${
-                    currentStep > step.id ? 'bg-[#2C6BAA]' : 'bg-gray-200'
+                    currentStep > step.id ? 'bg-[#BF953F]' : 'bg-white/10'
                   }`} />
                 )}
               </React.Fragment>
@@ -234,7 +242,7 @@ export default function MarketingAudit() {
         </div>
 
         {/* Form Steps */}
-        <div className="bg-white rounded-2xl shadow-lg p-8 mb-8">
+        <div className="bg-[#0f0f14] rounded-2xl border border-white/10 p-8 mb-8">
           <AnimatePresence mode="wait">
             <motion.div
               key={currentStep}
@@ -264,10 +272,10 @@ export default function MarketingAudit() {
           <button
             onClick={handleBack}
             disabled={currentStep === 1}
-            className={`flex items-center gap-2 px-6 py-3 rounded-lg font-semibold transition-all ${
+            className={`flex items-center gap-2 px-6 py-3 rounded-[3px] font-semibold transition-all ${
               currentStep === 1
-                ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
-                : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                ? 'bg-white/5 text-white/30 cursor-not-allowed'
+                : 'border border-white/20 text-white hover:border-[#BF953F] hover:text-[#BF953F]'
             }`}
           >
             <ArrowLeft className="w-5 h-5" />
@@ -277,10 +285,10 @@ export default function MarketingAudit() {
           <button
             onClick={handleNext}
             disabled={!isStepComplete()}
-            className={`flex items-center gap-2 px-8 py-3 rounded-lg font-semibold transition-all ${
+            className={`flex items-center gap-2 px-8 py-3 rounded-[3px] font-semibold transition-all ${
               isStepComplete()
-                ? 'bg-[#2C6BAA] text-white hover:bg-[#234f88]'
-                : 'bg-gray-200 text-gray-400 cursor-not-allowed'
+                ? 'bg-[#BF953F] text-[#0b0b0c] hover:bg-[#AA771C]'
+                : 'bg-white/10 text-white/30 cursor-not-allowed'
             }`}
           >
             {currentStep === STEPS.length ? 'Get My Audit' : 'Next'}
@@ -296,10 +304,10 @@ export default function MarketingAudit() {
 function Step1BusinessBasics({ formData, updateFormData }) {
   return (
     <div className="space-y-6">
-      <h2 className="text-2xl font-bold text-gray-900 mb-6">Tell us about your business</h2>
+      <h2 className="text-2xl font-bold text-white mb-6">Tell us about your business</h2>
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">
+        <label className="block text-sm font-medium text-white/80 mb-2">
           Business Name *
         </label>
         <input
@@ -307,12 +315,12 @@ function Step1BusinessBasics({ formData, updateFormData }) {
           value={formData.businessName}
           onChange={(e) => updateFormData('businessName', e.target.value)}
           placeholder="Your Business Name"
-          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#2C6BAA] focus:border-transparent"
+          className={FIELD_CLASS}
         />
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">
+        <label className="block text-sm font-medium text-white/80 mb-2">
           Website URL *
         </label>
         <input
@@ -320,18 +328,18 @@ function Step1BusinessBasics({ formData, updateFormData }) {
           value={formData.website}
           onChange={(e) => updateFormData('website', e.target.value)}
           placeholder="https://yourwebsite.com"
-          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#2C6BAA] focus:border-transparent"
+          className={FIELD_CLASS}
         />
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">
+        <label className="block text-sm font-medium text-white/80 mb-2">
           Industry *
         </label>
         <select
           value={formData.industry}
           onChange={(e) => updateFormData('industry', e.target.value)}
-          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#2C6BAA] focus:border-transparent"
+          className={FIELD_CLASS}
         >
           <option value="">Select your industry</option>
           <option value="Healthcare">Healthcare & Wellness</option>
@@ -348,13 +356,13 @@ function Step1BusinessBasics({ formData, updateFormData }) {
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">
+        <label className="block text-sm font-medium text-white/80 mb-2">
           Monthly Revenue Range
         </label>
         <select
           value={formData.monthlyRevenue}
           onChange={(e) => updateFormData('monthlyRevenue', e.target.value)}
-          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#2C6BAA] focus:border-transparent"
+          className={FIELD_CLASS}
         >
           <option value="">Select range</option>
           <option value="0-10k">$0 - $10,000</option>
@@ -366,13 +374,13 @@ function Step1BusinessBasics({ formData, updateFormData }) {
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">
+        <label className="block text-sm font-medium text-white/80 mb-2">
           Monthly Marketing Budget
         </label>
         <select
           value={formData.monthlyMarketingBudget}
           onChange={(e) => updateFormData('monthlyMarketingBudget', e.target.value)}
-          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#2C6BAA] focus:border-transparent"
+          className={FIELD_CLASS}
         >
           <option value="">Select budget</option>
           <option value="0-1k">$0 - $1,000</option>
@@ -399,21 +407,21 @@ function Step2CurrentMarketing({ formData, updateFormData }) {
 
   return (
     <div className="space-y-6">
-      <h2 className="text-2xl font-bold text-gray-900 mb-6">What marketing are you doing now?</h2>
+      <h2 className="text-2xl font-bold text-white mb-6">What marketing are you doing now?</h2>
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">
+        <label className="block text-sm font-medium text-white/80 mb-2">
           Do you have a professional website? *
         </label>
-        <div className="flex gap-4">
+        <div className="flex flex-wrap gap-4">
           {['Yes', 'No', 'Under Development'].map(option => (
             <button
               key={option}
               onClick={() => updateFormData('hasWebsite', option)}
               className={`px-6 py-3 rounded-lg font-medium transition-all ${
                 formData.hasWebsite === option
-                  ? 'bg-[#2C6BAA] text-white'
-                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                  ? OPTION_SELECTED
+                  : OPTION_IDLE
               }`}
             >
               {option}
@@ -423,18 +431,18 @@ function Step2CurrentMarketing({ formData, updateFormData }) {
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">
+        <label className="block text-sm font-medium text-white/80 mb-2">
           Are you doing SEO (Search Engine Optimization)? *
         </label>
-        <div className="flex gap-4">
+        <div className="flex flex-wrap gap-4">
           {['Yes - Actively', 'Yes - Basic', 'No', 'Not Sure'].map(option => (
             <button
               key={option}
               onClick={() => updateFormData('hasSEO', option)}
               className={`px-6 py-3 rounded-lg font-medium transition-all ${
                 formData.hasSEO === option
-                  ? 'bg-[#2C6BAA] text-white'
-                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                  ? OPTION_SELECTED
+                  : OPTION_IDLE
               }`}
             >
               {option}
@@ -444,7 +452,7 @@ function Step2CurrentMarketing({ formData, updateFormData }) {
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">
+        <label className="block text-sm font-medium text-white/80 mb-2">
           Are you active on social media?
         </label>
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -454,8 +462,8 @@ function Step2CurrentMarketing({ formData, updateFormData }) {
               onClick={() => toggleArrayItem('socialPlatforms', platform)}
               className={`px-4 py-3 rounded-lg font-medium transition-all ${
                 (formData.socialPlatforms || []).includes(platform)
-                  ? 'bg-[#2C6BAA] text-white'
-                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                  ? OPTION_SELECTED
+                  : OPTION_IDLE
               }`}
             >
               {platform}
@@ -465,7 +473,7 @@ function Step2CurrentMarketing({ formData, updateFormData }) {
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">
+        <label className="block text-sm font-medium text-white/80 mb-2">
           Do you run paid advertising?
         </label>
         <div className="grid grid-cols-2 gap-3">
@@ -475,8 +483,8 @@ function Step2CurrentMarketing({ formData, updateFormData }) {
               onClick={() => toggleArrayItem('paidPlatforms', platform)}
               className={`px-4 py-3 rounded-lg font-medium transition-all ${
                 (formData.paidPlatforms || []).includes(platform)
-                  ? 'bg-[#2C6BAA] text-white'
-                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                  ? OPTION_SELECTED
+                  : OPTION_IDLE
               }`}
             >
               {platform}
@@ -486,7 +494,7 @@ function Step2CurrentMarketing({ formData, updateFormData }) {
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">
+        <label className="block text-sm font-medium text-white/80 mb-2">
           What type of content do you create?
         </label>
         <div className="grid grid-cols-2 gap-3">
@@ -496,8 +504,8 @@ function Step2CurrentMarketing({ formData, updateFormData }) {
               onClick={() => toggleArrayItem('contentTypes', type)}
               className={`px-4 py-3 rounded-lg font-medium transition-all ${
                 (formData.contentTypes || []).includes(type)
-                  ? 'bg-[#2C6BAA] text-white'
-                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                  ? OPTION_SELECTED
+                  : OPTION_IDLE
               }`}
             >
               {type}
@@ -522,16 +530,16 @@ function Step3GoalsChallenges({ formData, updateFormData }) {
 
   return (
     <div className="space-y-6">
-      <h2 className="text-2xl font-bold text-gray-900 mb-6">What are your goals and challenges?</h2>
+      <h2 className="text-2xl font-bold text-white mb-6">What are your goals and challenges?</h2>
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">
+        <label className="block text-sm font-medium text-white/80 mb-2">
           What's your primary marketing goal? *
         </label>
         <select
           value={formData.primaryGoal}
           onChange={(e) => updateFormData('primaryGoal', e.target.value)}
-          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#2C6BAA] focus:border-transparent"
+          className={FIELD_CLASS}
         >
           <option value="">Select your primary goal</option>
           <option value="increase-leads">Increase Leads & Inquiries</option>
@@ -545,7 +553,7 @@ function Step3GoalsChallenges({ formData, updateFormData }) {
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">
+        <label className="block text-sm font-medium text-white/80 mb-2">
           What are your secondary goals? (Select all that apply)
         </label>
         <div className="grid grid-cols-1 gap-3">
@@ -562,8 +570,8 @@ function Step3GoalsChallenges({ formData, updateFormData }) {
               onClick={() => toggleArrayItem('secondaryGoals', goal)}
               className={`px-4 py-3 rounded-lg font-medium text-left transition-all ${
                 (formData.secondaryGoals || []).includes(goal)
-                  ? 'bg-[#2C6BAA] text-white'
-                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                  ? OPTION_SELECTED
+                  : OPTION_IDLE
               }`}
             >
               {goal}
@@ -573,13 +581,13 @@ function Step3GoalsChallenges({ formData, updateFormData }) {
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">
+        <label className="block text-sm font-medium text-white/80 mb-2">
           What's your biggest marketing challenge? *
         </label>
         <select
           value={formData.biggestChallenge}
           onChange={(e) => updateFormData('biggestChallenge', e.target.value)}
-          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#2C6BAA] focus:border-transparent"
+          className={FIELD_CLASS}
         >
           <option value="">Select your biggest challenge</option>
           <option value="not-enough-leads">Not Getting Enough Leads</option>
@@ -595,7 +603,7 @@ function Step3GoalsChallenges({ formData, updateFormData }) {
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">
+        <label className="block text-sm font-medium text-white/80 mb-2">
           Who is your target audience?
         </label>
         <textarea
@@ -603,7 +611,7 @@ function Step3GoalsChallenges({ formData, updateFormData }) {
           onChange={(e) => updateFormData('targetAudience', e.target.value)}
           placeholder="Describe your ideal customer (e.g., homeowners age 35-55 in suburban areas looking for home services)"
           rows={3}
-          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#2C6BAA] focus:border-transparent"
+          className={FIELD_CLASS}
         />
       </div>
     </div>
@@ -614,16 +622,16 @@ function Step3GoalsChallenges({ formData, updateFormData }) {
 function Step4DigitalPresence({ formData, updateFormData }) {
   return (
     <div className="space-y-6">
-      <h2 className="text-2xl font-bold text-gray-900 mb-6">Tell us about your digital presence</h2>
+      <h2 className="text-2xl font-bold text-white mb-6">Tell us about your digital presence</h2>
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">
+        <label className="block text-sm font-medium text-white/80 mb-2">
           How old is your current website?
         </label>
         <select
           value={formData.websiteAge}
           onChange={(e) => updateFormData('websiteAge', e.target.value)}
-          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#2C6BAA] focus:border-transparent"
+          className={FIELD_CLASS}
         >
           <option value="">Select age</option>
           <option value="less-than-1">Less than 1 year</option>
@@ -635,13 +643,13 @@ function Step4DigitalPresence({ formData, updateFormData }) {
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">
+        <label className="block text-sm font-medium text-white/80 mb-2">
           Approximately how much traffic does your website get per month? *
         </label>
         <select
           value={formData.websiteTraffic}
           onChange={(e) => updateFormData('websiteTraffic', e.target.value)}
-          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#2C6BAA] focus:border-transparent"
+          className={FIELD_CLASS}
         >
           <option value="">Select traffic range</option>
           <option value="0-500">0 - 500 visitors</option>
@@ -654,18 +662,18 @@ function Step4DigitalPresence({ formData, updateFormData }) {
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">
+        <label className="block text-sm font-medium text-white/80 mb-2">
           Do you have Google Analytics or other tracking installed? *
         </label>
-        <div className="flex gap-4">
+        <div className="flex flex-wrap gap-4">
           {['Yes', 'No', 'Not Sure'].map(option => (
             <button
               key={option}
               onClick={() => updateFormData('hasAnalytics', option)}
               className={`px-6 py-3 rounded-lg font-medium transition-all ${
                 formData.hasAnalytics === option
-                  ? 'bg-[#2C6BAA] text-white'
-                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                  ? OPTION_SELECTED
+                  : OPTION_IDLE
               }`}
             >
               {option}
@@ -675,18 +683,18 @@ function Step4DigitalPresence({ formData, updateFormData }) {
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">
+        <label className="block text-sm font-medium text-white/80 mb-2">
           Do you track conversions (form fills, calls, sales)?
         </label>
-        <div className="flex gap-4">
+        <div className="flex flex-wrap gap-4">
           {['Yes', 'No', 'Partially'].map(option => (
             <button
               key={option}
               onClick={() => updateFormData('conversionTracking', option)}
               className={`px-6 py-3 rounded-lg font-medium transition-all ${
                 formData.conversionTracking === option
-                  ? 'bg-[#2C6BAA] text-white'
-                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                  ? OPTION_SELECTED
+                  : OPTION_IDLE
               }`}
             >
               {option}
@@ -696,7 +704,7 @@ function Step4DigitalPresence({ formData, updateFormData }) {
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">
+        <label className="block text-sm font-medium text-white/80 mb-2">
           Who are your main competitors?
         </label>
         <textarea
@@ -704,7 +712,7 @@ function Step4DigitalPresence({ formData, updateFormData }) {
           onChange={(e) => updateFormData('mainCompetitors', e.target.value)}
           placeholder="List 2-3 competitor names or websites"
           rows={3}
-          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#2C6BAA] focus:border-transparent"
+          className={FIELD_CLASS}
         />
       </div>
     </div>
@@ -727,7 +735,7 @@ function ResultsPage({ results, formData }) {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white py-12 px-4 sm:px-6 lg:px-8">
+    <div className={PAGE_SHELL} style={{ colorScheme: 'dark' }}>
       <div className="max-w-5xl mx-auto">
         {/* Header */}
         <div className="text-center mb-12">
@@ -743,7 +751,7 @@ function ResultsPage({ results, formData }) {
                   cx="64"
                   cy="64"
                   r="56"
-                  stroke="#e5e7eb"
+                  stroke="rgba(255,255,255,0.12)"
                   strokeWidth="12"
                   fill="none"
                 />
@@ -759,17 +767,17 @@ function ResultsPage({ results, formData }) {
                 />
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center">
-                <span className="text-4xl font-bold text-gray-900">{results.overallScore}</span>
-                <span className="text-sm text-gray-600">Score</span>
+                <span className="text-4xl font-bold text-white">{results.overallScore}</span>
+                <span className="text-sm text-white/60">Score</span>
               </div>
             </div>
           </motion.div>
 
-          <h2 className="text-4xl font-bold text-gray-900 mb-4">
+          <h2 className="text-4xl font-bold text-white mb-4">
             Your Marketing Assessment Results
           </h2>
-          <p className="text-xl text-gray-600">
-            Marketing Maturity Level: <span className="font-semibold text-[#2C6BAA]">{results.maturityLevel}</span>
+          <p className="text-xl text-white/70">
+            Marketing Maturity Level: <span className="font-semibold text-[#BF953F]">{results.maturityLevel}</span>
           </p>
         </div>
 
@@ -778,15 +786,15 @@ function ResultsPage({ results, formData }) {
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
-            className="bg-gradient-to-br from-green-50 to-white rounded-2xl p-6 border border-green-200"
+            className="bg-[#0f0f14] rounded-2xl p-6 border border-[#3C7A6A]/35"
           >
             <div className="flex items-center gap-3 mb-4">
               <CheckCircle className="w-6 h-6 text-[#3C7A6A]" />
-              <h3 className="text-xl font-bold text-gray-900">Strengths</h3>
+              <h3 className="text-xl font-bold text-white">Strengths</h3>
             </div>
             <ul className="space-y-2">
               {results.strengths.map((strength, index) => (
-                <li key={index} className="flex items-start gap-2 text-gray-700">
+                <li key={index} className="flex items-start gap-2 text-white/80">
                   <span className="text-[#3C7A6A] mt-1">✓</span>
                   <span>{strength}</span>
                 </li>
@@ -797,15 +805,15 @@ function ResultsPage({ results, formData }) {
           <motion.div
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
-            className="bg-gradient-to-br from-orange-50 to-white rounded-2xl p-6 border border-orange-200"
+            className="bg-[#0f0f14] rounded-2xl p-6 border border-[#C96F4C]/35"
           >
             <div className="flex items-center gap-3 mb-4">
               <TrendingUp className="w-6 h-6 text-[#C96F4C]" />
-              <h3 className="text-xl font-bold text-gray-900">Opportunities</h3>
+              <h3 className="text-xl font-bold text-white">Opportunities</h3>
             </div>
             <ul className="space-y-2">
               {results.weaknesses.map((weakness, index) => (
-                <li key={index} className="flex items-start gap-2 text-gray-700">
+                <li key={index} className="flex items-start gap-2 text-white/80">
                   <span className="text-[#C96F4C] mt-1">→</span>
                   <span>{weakness}</span>
                 </li>
@@ -816,7 +824,7 @@ function ResultsPage({ results, formData }) {
 
         {/* Recommendations */}
         <div className="mb-8">
-          <h2 className="text-2xl font-bold text-gray-900 mb-6">Personalized Recommendations</h2>
+          <h2 className="text-2xl font-bold text-white mb-6">Personalized Recommendations</h2>
           <div className="space-y-4">
             {results.recommendations.map((rec, index) => (
               <motion.div
@@ -824,24 +832,24 @@ function ResultsPage({ results, formData }) {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1 }}
-                className="bg-white rounded-xl p-6 border border-gray-200 shadow-sm"
+                className="bg-[#0f0f14] rounded-xl p-6 border border-white/10"
               >
                 <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-xl font-bold text-gray-900">{rec.category}</h3>
+                  <h3 className="text-xl font-bold text-white">{rec.category}</h3>
                   <span className={`px-3 py-1 rounded-full text-sm font-medium ${
                     rec.priority === 'High'
-                      ? 'bg-red-100 text-red-700'
+                      ? 'bg-red-500/15 text-red-300'
                       : rec.priority === 'Medium'
-                      ? 'bg-yellow-100 text-yellow-700'
-                      : 'bg-blue-100 text-blue-700'
+                      ? 'bg-[#BF953F]/15 text-[#BF953F]'
+                      : 'bg-white/10 text-white/70'
                   }`}>
                     {rec.priority} Priority
                   </span>
                 </div>
                 <ul className="space-y-2">
                   {rec.items.map((item, itemIndex) => (
-                    <li key={itemIndex} className="flex items-start gap-3 text-gray-700">
-                      <Zap className="w-5 h-5 text-[#2C6BAA] flex-shrink-0 mt-0.5" />
+                    <li key={itemIndex} className="flex items-start gap-3 text-white/80">
+                      <Zap className="w-5 h-5 text-[#BF953F] flex-shrink-0 mt-0.5" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -855,22 +863,22 @@ function ResultsPage({ results, formData }) {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-gradient-to-br from-[#2C6BAA] to-[#234f88] rounded-2xl p-8 text-white text-center"
+          className="bg-[#0f0f14] border border-[#BF953F]/35 rounded-2xl p-8 text-center"
         >
-          <h2 className="text-3xl font-bold mb-4">Ready to Transform Your Marketing?</h2>
-          <p className="text-lg mb-6 opacity-90">
+          <h2 className="text-3xl font-bold mb-4 text-white">Ready to Transform Your Marketing?</h2>
+          <p className="text-lg mb-6 text-white/70">
             Let's turn these insights into results. Schedule a free strategy call to discuss your custom growth plan.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
               href="/contact"
-              className="px-8 py-4 bg-yellow-500 text-black rounded-lg font-semibold hover:bg-yellow-400 transition-colors"
+              className="px-8 py-4 bg-[#BF953F] text-[#0b0b0c] rounded-[3px] font-semibold hover:bg-[#AA771C] transition-colors"
             >
               Schedule Strategy Call
             </a>
             <button
               onClick={() => window.print()}
-              className="px-8 py-4 bg-yellow-500 text-black rounded-lg font-semibold hover:bg-yellow-400 transition-colors"
+              className="px-8 py-4 border border-white/20 text-white rounded-[3px] font-semibold hover:border-[#BF953F] hover:text-[#BF953F] transition-colors"
             >
               Download Report
             </button>
@@ -879,10 +887,10 @@ function ResultsPage({ results, formData }) {
 
         {/* Service Packages Hint */}
         <div className="mt-8 text-center">
-          <p className="text-gray-600 mb-4">
-            Based on your audit, we recommend exploring our <span className="font-semibold">Core Package</span> or <span className="font-semibold">Scale Package</span>
+          <p className="text-white/70 mb-4">
+            Based on your audit, we recommend exploring our <span className="font-semibold text-white">Core Package</span> or <span className="font-semibold text-white">Scale Package</span>
           </p>
-          <a href="/solutions" className="text-[#2C6BAA] font-semibold hover:underline">
+          <a href="/solutions" className="text-[#BF953F] font-semibold hover:underline">
             View Our Service Packages →
           </a>
         </div>
