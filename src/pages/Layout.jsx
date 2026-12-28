@@ -100,13 +100,18 @@ export default function Layout({ children, currentPageName }) {
       path: "industries",
       groups: [
         {
-          name: "Home Services & Trades",
+          name: "Home Services",
           children: INDUSTRY_MENU.filter((item) => [
             "Home Services",
             "HVAC",
             "Plumbing",
             "Electrical",
             "Landscaping",
+          ].includes(item.name)),
+        },
+        {
+          name: "Trades",
+          children: INDUSTRY_MENU.filter((item) => [
             "Handyman",
             "Flooring",
             "Pool Builders",
@@ -124,12 +129,17 @@ export default function Layout({ children, currentPageName }) {
           ].includes(item.name)),
         },
         {
-          name: "Professional, Medical & Commercial",
+          name: "Professional & Medical",
           children: INDUSTRY_MENU.filter((item) => [
             "Healthcare & Wellness",
             "Financial & Insurance",
             "Legal & Professional Services",
             "Real Estate & Property Management",
+          ].includes(item.name)),
+        },
+        {
+          name: "Commercial & Local",
+          children: INDUSTRY_MENU.filter((item) => [
             "Commercial & Facility Services",
             "Automotive & Local Services",
             "Education & Private Schools",
@@ -153,7 +163,6 @@ export default function Layout({ children, currentPageName }) {
           name: "Company",
           children: [
             { name: "About Us", path: "about", desc: "Who we are and how we work with clients." },
-            { name: "Process & Reporting", path: "process", desc: "How we audit, build, and report." },
             { name: "Careers", path: "careers", desc: "Join the Disruptors Media team." },
             { name: "Service Areas", path: "service-areas", desc: "Cities we serve across the U.S." },
             { name: "FAQ", path: "faq", desc: "Answers about services and process." },
@@ -163,10 +172,8 @@ export default function Layout({ children, currentPageName }) {
           name: "Work & Proof",
           children: [
             { name: "Our Work", path: "work", desc: "Client projects and published results." },
-            { name: "TradeWorx USA", path: "work-tradeworx-usa", desc: "Staffing company digital transformation." },
-            { name: "Granite Paving", path: "work-granite-paving", desc: "Contractor website and lead generation." },
-            { name: "Timberview Capital", path: "work-timber-view-financial", desc: "Brand and digital strategy for finance." },
             { name: "Client Reviews", path: "reviews", desc: "Video testimonials and Google reviews." },
+            { name: "Our Process", path: "process", desc: "How we audit, build, and report." },
           ],
         },
       ],
@@ -427,22 +434,22 @@ export default function Layout({ children, currentPageName }) {
                             animate={{ opacity: 1, y: 0, x: '-50%' }}
                             exit={{ opacity: 0, y: -6, x: '-50%' }}
                             transition={{ duration: 0.15 }}
-                            className="fixed left-1/2 z-[60] px-3 pt-3"
+                            className="fixed left-1/2 z-[60] px-4 pt-3"
                             style={{
                               top: dropdownTop,
                               width: item.groups && item.groups.length >= 3
-                                ? 'min(96vw, 1120px)'
+                                ? 'min(96vw, 1220px)'
                                 : item.groups && item.groups.length === 2
-                                  ? 'min(96vw, 820px)'
-                                  : 'min(92vw, 520px)',
+                                  ? 'min(94vw, 1040px)'
+                                  : 'min(92vw, 560px)',
                             }}
                           >
                             <div className="flex flex-col overflow-visible rounded-2xl border border-white/10 bg-[#0b0b0c] shadow-2xl">
-                              <div className="p-2">
-                              <div className={item.groups ? (item.groups.length >= 4 ? 'grid grid-cols-4' : item.groups.length === 3 ? 'grid grid-cols-3' : 'grid grid-cols-2') : ''}>
+                              <div className="p-2.5">
+                              <div className={item.groups ? (item.groups.length >= 5 ? 'grid grid-cols-5 gap-x-2' : item.groups.length >= 4 ? 'grid grid-cols-4 gap-x-3' : item.groups.length === 3 ? 'grid grid-cols-3 gap-x-4' : 'grid grid-cols-2 gap-x-5') : ''}>
                               {(item.groups || [{ name: null, children: item.children }]).map((group) => (
                                 <div key={group.name || 'items'}>
-                                  {group.name && <div className="px-3 pb-1 pt-2 font-supply text-[11px] uppercase tracking-[0.18em] text-[#BF953F]">{group.name}</div>}
+                                  {group.name && <div className="px-3 pb-1 pt-1.5 font-supply text-[13px] font-semibold uppercase tracking-[0.14em] text-[#d4ab55]">{group.name}</div>}
                                   <ul>
                                     {group.children.map((child) => (
                                       <li key={child.path}>
@@ -451,8 +458,8 @@ export default function Layout({ children, currentPageName }) {
                                           onClick={pickDropdownItem}
                                           className={`block rounded-xl px-3 py-1.5 transition-colors hover:bg-white/[0.06] ${isActive(child.path) ? 'bg-white/[0.04]' : ''}`}
                                         >
-                                          <span className={`font-supply block text-[13px] uppercase tracking-widest ${isActive(child.path) ? 'text-[#BF953F]' : 'text-white'}`}>{child.name}</span>
-                                          <span className="mt-0.5 block text-[12px] leading-snug normal-case tracking-normal text-white/60">{child.desc}</span>
+                                          <span className={`font-supply block text-[15px] font-semibold uppercase leading-tight tracking-[0.06em] ${isActive(child.path) ? 'text-[#BF953F]' : 'text-white'}`}>{child.name}</span>
+                                          <span className="mt-0.5 block text-[14px] leading-snug normal-case tracking-normal text-[#c8c8c8]">{child.desc}</span>
                                         </Link>
                                       </li>
                                     ))}
@@ -462,15 +469,15 @@ export default function Layout({ children, currentPageName }) {
                               </div>
                               </div>
                               {item.note && (
-                                <div className="shrink-0 border-t border-white/10 px-4 py-3">
-                                  <p className="text-[13px] leading-relaxed text-white/70">{item.note.text}</p>
-                                  <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+                                <div className="shrink-0 border-t border-white/10 px-5 py-3">
+                                  <p className="text-[14px] leading-relaxed text-[#c8c8c8]">{item.note.text}</p>
+                                  <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
                                     {item.note.links.map((link) => (
                                       <Link
                                         key={link.path}
                                         to={createPageUrl(link.path)}
                                         onClick={pickDropdownItem}
-                                        className="font-supply text-[11px] uppercase tracking-[0.16em] text-[#BF953F] hover:text-[#d4ab55]"
+                                        className="font-supply text-[13px] uppercase tracking-[0.14em] text-[#BF953F] hover:text-[#d4ab55]"
                                       >
                                         {link.name}
                                       </Link>
