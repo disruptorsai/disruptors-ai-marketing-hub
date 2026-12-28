@@ -412,6 +412,31 @@ svg.text-gold-shine {
   animation-play-state: paused;
 }
 
+/* Desktop nav sits slightly right of the flex midpoint so the links line up
+   with the centered hero after the wider phone + CTA cluster was added.
+   `left` is used instead of transform so fixed dropdowns stay viewport-centered. */
+@media (min-width: 1024px) {
+  .desktop-primary-nav {
+    position: relative;
+    left: 8px;
+  }
+}
+@media (min-width: 1280px) {
+  .desktop-primary-nav {
+    left: 20px;
+  }
+}
+@media (min-width: 1440px) {
+  .desktop-primary-nav {
+    left: 56px;
+  }
+}
+@media (min-width: 1536px) {
+  .desktop-primary-nav {
+    left: 44px;
+  }
+}
+
 /* Mobile performance optimizations */
 @media (max-width: 768px) {
   * {
