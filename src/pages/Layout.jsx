@@ -13,6 +13,7 @@ import { adsMeasurementAllowed, trackPageView } from "@/lib/analytics";
 import GsapScrambleText from "@/components/shared/GsapScrambleText";
 import UserProfileDropdown from "@/components/shared/UserProfileDropdown";
 import Footer from "@/components/shared/Footer";
+import TopAnnouncementBanner, { TOP_BANNER_HEIGHT_PX, TOP_BANNER_STORAGE_KEY } from "@/components/shared/TopAnnouncementBanner";
 import { useSecretAccess } from "@/hooks/useSecretAccess";
 import { INDUSTRY_MENU } from "@/data/industries";
 import { useSmartPreloading } from "@/hooks/useSmartPreloading";
@@ -34,6 +35,19 @@ export default function Layout({ children, currentPageName }) {
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
   const [mobileSection, setMobileSection] = React.useState(null);
   const [scrolled, setScrolled] = React.useState(false);
+  const [bannerVisible, setBannerVisible] = React.useState(() => {
+    try {
+      return sessionStorage.getItem(TOP_BANNER_STORAGE_KEY) !== '1';
+    } catch {
+      return true;
+    }
+  });
+  const handleBannerVisibility = React.useCallback((visible) => {
+    setBannerVisible(visible);
+  }, []);
+  const bannerOffset = bannerVisible ? TOP_BANNER_HEIGHT_PX : 0;
+  const bannerOffsetRef = React.useRef(bannerOffset);
+  bannerOffsetRef.current = bannerOffset;
 
   // Secret admin access hook
   const {
@@ -299,7 +313,7 @@ export default function Layout({ children, currentPageName }) {
     // the page (3 Dec 2026: "Book a call with Kyle" looked like it did nothing).
     if (location.hash) {
       const id = decodeURIComponent(location.hash.slice(1));
-      const headerOffset = 140;
+      const headerOffset = 140 + bannerOffsetRef.current;
       let cancelled = false;
       let tries = 0;
       const timers = [];
@@ -367,7 +381,7 @@ export default function Layout({ children, currentPageName }) {
       window.removeEventListener('scroll', updateDropdownTop);
       window.removeEventListener('resize', updateDropdownTop);
     };
-  }, [scrolled, openMenu]);
+  }, [scrolled, openMenu, bannerVisible]);
 
   // Conditionally apply header animation only on homepage
   const isHomePage = currentPageName === 'Home';
@@ -400,6 +414,7 @@ export default function Layout({ children, currentPageName }) {
           {!isAdminAuthenticated && (
             <>
               <header className="fixed top-0 left-0 right-0 z-50">
+            <TopAnnouncementBanner onVisibilityChange={handleBannerVisibility} />
             <div className={`w-full text-white transition-all duration-500 ease-in-out ${
               scrolled ? 'bg-black/70 backdrop-blur-md' : isHomePage ? 'bg-black/30 backdrop-blur-sm' : 'bg-black/70 backdrop-blur-md'
             }`}>
@@ -608,7 +623,10 @@ export default function Layout({ children, currentPageName }) {
                   exit={{ opacity: 0, height: 0 }}
                   className="lg:hidden border-t border-white/10 bg-[#0b0b0c]"
                 >
-                  <div className="max-h-[calc(100vh-5rem)] overflow-y-auto overscroll-contain px-4 py-4">
+                  <div
+                    className="overflow-y-auto overscroll-contain px-4 py-4"
+                    style={{ maxHeight: `calc(100vh - 5rem - ${bannerOffset}px)` }}
+                  >
                     {navItems.map((item) => (item.children || item.groups) ? (
                       <div key={item.name} className="border-b border-white/10">
                         <button
@@ -690,7 +708,7 @@ export default function Layout({ children, currentPageName }) {
             </div>
           </header>
           
-          <div className={`${!isHomePage && 'pt-20 sm:pt-26'}`}>
+          <div className={`${!isHomePage && (bannerVisible ? 'pt-[7.5rem] sm:pt-[9rem] lg:pt-[10.5rem]' : 'pt-20 sm:pt-26')}`}>
             <AnimatePresence mode="wait">
               <motion.main
                 key={location.pathname}
