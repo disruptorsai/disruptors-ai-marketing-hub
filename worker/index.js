@@ -80,7 +80,18 @@ export default {
     }
 
     // Former client case studies that were unpublished. Keep old URLs from 404ing.
-    if (path.toLowerCase() === '/work-granite-paving' || path.toLowerCase() === '/work-timber-view-financial') {
+    const unpublishedWork = new Set([
+      '/work-granite-paving',
+      '/work-timber-view-financial',
+      '/work-auto-trim-utah',
+      '/work-muscle-works',
+      '/work-neuro-mastery',
+      '/work-saas-content-engine',
+      '/work-sound-corrections',
+      '/work-the-wellness-way',
+      '/work-tradeworx-usa',
+    ]);
+    if (unpublishedWork.has(path.toLowerCase())) {
       const dest = new URL('/work', url);
       dest.search = url.search;
       return Response.redirect(dest, 301);

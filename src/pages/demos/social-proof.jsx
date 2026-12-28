@@ -119,7 +119,7 @@ export default function SocialProofDemo() {
             Trusted by Industry Leaders
           </p>
         </div>
-        <ClientLogoMarquee />
+        <ClientLogoMarquee showHeading={false} />
       </section>
 
       {/* Reviews Carousel */}

@@ -39,14 +39,8 @@
 - [Service areas](https://disruptorsmedia.com/service-areas): Map and directory of the U.S. cities with a service-area page (/service-areas/<city>-<state>), each with that city's Census population figures
 
 ## Case Studies
-- [TradeWorx USA](https://disruptorsmedia.com/work-tradeworx-usa): Full digital transformation — modern web platform, automated workflows, and CRM with AI lead scoring
-- [The Wellness Way](https://disruptorsmedia.com/work-the-wellness-way): AI-powered wellness platform connecting practitioners with patients through health assessments and content
-- [Sound Corrections](https://disruptorsmedia.com/work-sound-corrections): AI audio platform built for a professional audio engineering studio
+- [Our Work](https://disruptorsmedia.com/work): Active client logos and published work, including E-District and the other current clients
 - [SegPro Solutions](https://disruptorsmedia.com/work-segpro): AI-powered marketing automation suite for an industrial safety supplier
-- [Neuro Mastery](https://disruptorsmedia.com/work-neuro-mastery): AI-driven neuroplasticity-based learning platform with adaptive learning paths
-- [Muscle Works](https://disruptorsmedia.com/work-muscle-works): AI fitness management system with automated progress tracking and personalized workouts
-- [Auto Trim Utah](https://disruptorsmedia.com/work-auto-trim-utah): Digital showroom and automated booking system for an auto customization shop
-- [SaaS Content Engine](https://disruptorsmedia.com/work-saas-content-engine): AI-powered content engine that scaled content production for a B2B SaaS client
 
 ## Resources
 - [Blog](https://disruptorsmedia.com/blog): Articles on AI marketing, SEO, and growth
