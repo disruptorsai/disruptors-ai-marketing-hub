@@ -289,6 +289,7 @@ export default function AITools() {
 
         {/* Bento Grid - All Apps - Simplified Animations */}
         <div className="max-w-7xl mx-auto px-4 pb-20 md:pb-32">
+          <h2 className="sr-only">Available AI tools</h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-12 md:gap-16">
             {allTools.map((tool) => (
               <ResourceCard

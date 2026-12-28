@@ -58,7 +58,7 @@ export default function Gallery() {
                   className={`flex items-center gap-2 px-6 py-3 rounded-full font-semibold transition-all duration-300 ${
                     isActive
                       ? 'bg-[#FFD700] text-black shadow-lg shadow-[#FFD700]/50 scale-105'
-                      : 'bg-white/10 backdrop-blur-md text-black hover:bg-white/20 border border-white/20'
+                      : 'bg-white text-black hover:bg-[#f3f1ec] border border-[#111111]/20'
                   }`}
                 >
                   <Icon className="w-5 h-5" />

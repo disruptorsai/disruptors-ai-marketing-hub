@@ -765,9 +765,9 @@ function ResultsPage({ results, formData }) {
             </div>
           </motion.div>
 
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">
+          <h2 className="text-4xl font-bold text-gray-900 mb-4">
             Your Marketing Assessment Results
-          </h1>
+          </h2>
           <p className="text-xl text-gray-600">
             Marketing Maturity Level: <span className="font-semibold text-[#2C6BAA]">{results.maturityLevel}</span>
           </p>

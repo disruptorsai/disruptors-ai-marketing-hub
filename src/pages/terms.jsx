@@ -43,7 +43,7 @@ export default function Terms() {
   return (
     <div className="py-20 sm:py-24">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white/90 backdrop-blur-md rounded-3xl p-8 sm:p-12">
+        <div className="bg-white border border-[#111111]/10 rounded-3xl p-8 sm:p-12 shadow-lg">
           <h1 className="text-4xl font-bold mb-8">Terms and Conditions</h1>
           <div className="prose prose-lg max-w-none text-gray-700 prose-headings:text-gray-900 prose-headings:scroll-mt-36 prose-a:text-indigo-600 hover:prose-a:text-indigo-800">
             <p><strong>Effective date: December 8, 2026</strong></p>

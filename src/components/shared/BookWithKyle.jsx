@@ -60,7 +60,7 @@ export default function BookWithKyle({ source, heading = 'Talk it through with K
                         />
                         <div>
                             <div className="font-bold">Kyle Painter</div>
-                            <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-white/55">Co-founder, Disruptors Media</div>
+                            <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-white/75">Co-founder, Disruptors Media</div>
                         </div>
                     </div>
                 </div>

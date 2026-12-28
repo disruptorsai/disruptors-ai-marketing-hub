@@ -219,7 +219,7 @@ const EventCheckin = () => {
                   onChange={handleInputChange}
                   required
                   placeholder="John Doe"
-                  className="bg-white/5 border-white/10 text-white placeholder:text-white/40"
+                  className="bg-white/5 border-white/10 text-white placeholder:text-white/70"
                 />
               </div>
 
@@ -238,7 +238,7 @@ const EventCheckin = () => {
                     onChange={handleInputChange}
                     required
                     placeholder="john@company.com"
-                    className="pl-10 bg-white/5 border-white/10 text-white placeholder:text-white/40"
+                    className="pl-10 bg-white/5 border-white/10 text-white placeholder:text-white/70"
                   />
                 </div>
               </div>
@@ -257,7 +257,7 @@ const EventCheckin = () => {
                       value={formData.company}
                       onChange={handleInputChange}
                       placeholder="Acme Inc."
-                      className="pl-10 bg-white/5 border-white/10 text-white placeholder:text-white/40"
+                      className="pl-10 bg-white/5 border-white/10 text-white placeholder:text-white/70"
                     />
                   </div>
                 </div>
@@ -275,7 +275,7 @@ const EventCheckin = () => {
                       value={formData.job_title}
                       onChange={handleInputChange}
                       placeholder="Marketing Director"
-                      className="pl-10 bg-white/5 border-white/10 text-white placeholder:text-white/40"
+                      className="pl-10 bg-white/5 border-white/10 text-white placeholder:text-white/70"
                     />
                   </div>
                 </div>
@@ -295,7 +295,7 @@ const EventCheckin = () => {
                     value={formData.phone}
                     onChange={handleInputChange}
                     placeholder="(555) 123-4567"
-                    className="pl-10 bg-white/5 border-white/10 text-white placeholder:text-white/40"
+                    className="pl-10 bg-white/5 border-white/10 text-white placeholder:text-white/70"
                   />
                 </div>
               </div>
@@ -311,7 +311,7 @@ const EventCheckin = () => {
                   value={formData.referral_source}
                   onChange={handleInputChange}
                   placeholder="LinkedIn, email, colleague, etc."
-                  className="bg-white/5 border-white/10 text-white placeholder:text-white/40"
+                  className="bg-white/5 border-white/10 text-white placeholder:text-white/70"
                 />
               </div>
             </CardContent>
@@ -339,7 +339,7 @@ const EventCheckin = () => {
                   value={formData.survey_responses.primary_interest}
                   onChange={(e) => handleSurveyChange('primary_interest', e.target.value)}
                   placeholder="Looking to improve our marketing, explore AI solutions, etc."
-                  className="bg-white/5 border-white/10 text-white placeholder:text-white/40"
+                  className="bg-white/5 border-white/10 text-white placeholder:text-white/70"
                   rows={3}
                 />
               </div>
@@ -354,7 +354,7 @@ const EventCheckin = () => {
                   value={formData.survey_responses.current_challenges}
                   onChange={(e) => handleSurveyChange('current_challenges', e.target.value)}
                   placeholder="Lead generation, brand visibility, website performance, etc."
-                  className="bg-white/5 border-white/10 text-white placeholder:text-white/40"
+                  className="bg-white/5 border-white/10 text-white placeholder:text-white/70"
                   rows={3}
                 />
               </div>
@@ -424,7 +424,7 @@ const EventCheckin = () => {
                   value={formData.survey_responses.additional_comments}
                   onChange={(e) => handleSurveyChange('additional_comments', e.target.value)}
                   placeholder="Share any thoughts, questions, or topics you'd like to discuss..."
-                  className="bg-white/5 border-white/10 text-white placeholder:text-white/40"
+                  className="bg-white/5 border-white/10 text-white placeholder:text-white/70"
                   rows={3}
                 />
               </div>

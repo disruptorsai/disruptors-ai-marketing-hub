@@ -63,7 +63,7 @@ export default function IndustriesHub() {
             <Link key={item.slug} to={`/industries/${item.slug}`} className="group rounded-[16px] border border-white/10 p-6 transition-colors hover:border-[#BF953F]/60 hover:bg-white/[0.02]">
               <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#BF953F]">{item.eyebrow}</span>
               <h3 className="mt-2 text-lg font-bold tracking-tight group-hover:text-[#BF953F]">{item.name}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-white/55">{item.menuDesc}</p>
+              <p className="mt-2 text-sm leading-relaxed text-white/75">{item.menuDesc}</p>
             </Link>
           ))}
         </div>
@@ -78,7 +78,7 @@ export default function IndustriesHub() {
             <Link key={item.slug} to={`/industries/${item.slug}`} className="group rounded-[16px] border border-white/10 p-6 transition-colors hover:border-[#BF953F]/60 hover:bg-white/[0.02]">
               <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#BF953F]">{item.eyebrow}</span>
               <h3 className="mt-2 text-lg font-bold tracking-tight group-hover:text-[#BF953F]">{item.name}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-white/55">{item.menuDesc}</p>
+              <p className="mt-2 text-sm leading-relaxed text-white/75">{item.menuDesc}</p>
             </Link>
           ))}
         </div>

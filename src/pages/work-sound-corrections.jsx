@@ -70,7 +70,7 @@ export default function WorkSoundCorrections() {
           <Section title="Services Provided">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 mt-6">
               {caseData.services.map(service => (
-                <div key={service.name} className="flex flex-col items-center text-center p-6 bg-white/50 border border-gray-300 rounded-xl hover:border-[#FFD700]/30 transition-colors">
+                <div key={service.name} className="flex flex-col items-center text-center p-6 bg-white border border-gray-300 rounded-xl hover:border-[#FFD700]/30 transition-colors">
                   <div className="w-12 h-12 bg-[#FFD700]/10 border border-[#FFD700]/30 rounded-lg flex items-center justify-center mb-4">
                     <service.icon className="w-6 h-6 text-gold-shine" />
                   </div>
@@ -82,13 +82,13 @@ export default function WorkSoundCorrections() {
           
           {/* Visual Mockup */}
           <motion.div initial={{opacity:0, y:30}} whileInView={{opacity:1, y:0}} transition={{duration:0.8}} viewport={{once:true}}>
-            <div className="aspect-[16/9] bg-white/50 p-4 rounded-2xl border border-gray-300">
+            <div className="aspect-[16/9] bg-white p-4 rounded-2xl border border-gray-300">
                <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?q=80&w=2070&auto=format&fit=crop" alt="Project Mockup" className="rounded-xl w-full h-full object-cover" />
             </div>
           </motion.div>
 
           {/* Testimonial */}
-          <div className="bg-white/50 border border-gray-300 rounded-2xl p-8 sm:p-12 text-center">
+          <div className="bg-white border border-gray-300 rounded-2xl p-8 sm:p-12 text-center">
             <p className="text-xl sm:text-2xl italic text-black mb-4">"{caseData.testimonial}"</p>
             <p className="text-black">- {caseData.client}</p>
           </div>

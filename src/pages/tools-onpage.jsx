@@ -114,7 +114,7 @@ export default function OnPageSeoChecker() {
                 <span className="font-semibold">{check.label}</span>
                 <span className={check.pass ? 'text-emerald-400' : 'text-amber-300'}>{check.pass ? 'Pass' : 'Fix'} · {check.weight}</span>
               </div>
-              <p className="mt-1 text-sm text-white/55">{check.detail}</p>
+              <p className="mt-1 text-sm text-white/75">{check.detail}</p>
             </li>
           ))}
         </ul>

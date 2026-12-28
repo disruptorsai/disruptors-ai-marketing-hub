@@ -140,7 +140,7 @@ export default function Utah() {
           <div className="mb-10 max-w-2xl">
             <Eyebrow>What We Do Here</Eyebrow>
             <h2 className="mt-4 text-[clamp(26px,3.6vw,40px)] font-bold tracking-tight text-white">Serving Salt Lake City & Utah businesses</h2>
-            <p className="mt-3 text-white/55">The same AI-powered marketing systems we build nationwide, from a team you can meet in person.</p>
+            <p className="mt-3 text-white/75">The same AI-powered marketing systems we build nationwide, from a team you can meet in person.</p>
           </div>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {LOCAL_SERVICES.map((s) => (
@@ -153,7 +153,7 @@ export default function Utah() {
                   <h3 className="text-lg font-bold tracking-tight text-white transition-colors group-hover:text-gold-shine">{s.title}</h3>
                   <ArrowUpRight className="h-4 w-4 flex-shrink-0 text-white/30 transition-colors group-hover:text-[#BF953F]" />
                 </div>
-                <p className="mt-2 text-sm leading-relaxed text-white/55">{s.desc}</p>
+                <p className="mt-2 text-sm leading-relaxed text-white/75">{s.desc}</p>
               </Link>
             ))}
           </div>
@@ -171,7 +171,7 @@ export default function Utah() {
                   <span className="font-mono text-xs uppercase tracking-[0.14em]">Visit or call</span>
                 </div>
                 <p className="mt-3 text-lg text-white">650 N Main St, North Salt Lake, UT 84054</p>
-                <p className="mt-1 text-white/55">
+                <p className="mt-1 text-white/75">
                   <a href="tel:+18019180223" className="hover:text-gold-shine transition-colors">(801) 918-0223</a>
                   {' · '}
                   <a href="mailto:tyler@disruptorsmedia.com" className="hover:text-gold-shine transition-colors">tyler@disruptorsmedia.com</a>

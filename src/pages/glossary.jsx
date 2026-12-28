@@ -89,7 +89,7 @@ export default function Glossary() {
                                 value={query}
                                 onChange={(e) => setQuery(e.target.value)}
                                 placeholder="Search terms…"
-                                className="w-full rounded-[10px] border border-white/15 bg-white/[0.04] px-4 py-3 text-[15px] text-white placeholder:text-white/40 focus:border-[#BF953F]/70 focus:outline-none"
+                                className="w-full rounded-[10px] border border-white/15 bg-white/[0.04] px-4 py-3 text-[15px] text-white placeholder:text-white/70 focus:border-[#BF953F]/70 focus:outline-none"
                             />
                         </label>
                         <nav aria-label="Glossary sections" className="-mx-[clamp(18px,5vw,24px)] flex gap-2 overflow-x-auto px-[clamp(18px,5vw,24px)] md:mx-0 md:flex-wrap md:justify-end md:overflow-visible md:px-0">
@@ -122,7 +122,7 @@ export default function Glossary() {
                                             key={t.slug}
                                             id={t.slug}
                                             hidden={!g.shown.includes(t)}
-                                            className="scroll-mt-32 rounded-3xl border border-white/40 bg-white/95 p-[clamp(20px,3.5vw,32px)] shadow-lg target:border-[#8a6a1f]/60"
+                                            className="scroll-mt-32 rounded-3xl border border-[#111111]/10 bg-white p-[clamp(20px,3.5vw,32px)] shadow-lg target:border-[#8a6a1f]/60"
                                         >
                                             <h3 className="text-[19px] font-bold tracking-tight">
                                                 <Link to={termPath(t)} className="underline decoration-black/20 underline-offset-4 hover:text-[#8a6a1f] hover:decoration-[#8a6a1f]">{t.term}</Link>

@@ -197,7 +197,7 @@ export default function InteractiveMap() {
                             value={query}
                             onChange={(e) => setQuery(e.target.value)}
                             placeholder="Search a city…"
-                            className="w-full rounded-lg border border-white/15 bg-white/[0.06] px-3.5 py-2.5 text-[15px] text-white placeholder:text-white/45 focus:border-[#BF953F] focus:outline-none"
+                            className="w-full rounded-lg border border-white/15 bg-white/[0.06] px-3.5 py-2.5 text-[15px] text-white placeholder:text-white/70 focus:border-[#BF953F] focus:outline-none"
                         />
                     </label>
                     <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -234,14 +234,14 @@ export default function InteractiveMap() {
                         <li key={c.slug} className="flex items-stretch border-b border-white/[0.07]">
                             <Link to={cityPath(c)} className="flex flex-1 items-baseline gap-2 px-4 py-3 text-[15px] text-white/90 transition-colors hover:bg-white/[0.04] hover:text-[#BF953F]">
                                 {c.name}, {c.st}
-                                <span className="font-mono text-[11px] text-white/45">{fmt(c.pop)}</span>
+                                <span className="font-mono text-[11px] text-white/75">{fmt(c.pop)}</span>
                             </Link>
                             <button
                                 type="button"
                                 onClick={() => showCity(c)}
                                 aria-label={`Show ${c.name} on the map`}
                                 title="Show on map"
-                                className="flex w-12 items-center justify-center border-l border-white/[0.07] text-white/55 transition-colors hover:bg-white/[0.04] hover:text-[#BF953F]"
+                                className="flex w-12 items-center justify-center border-l border-white/[0.07] text-white/75 transition-colors hover:bg-white/[0.04] hover:text-[#BF953F]"
                             >
                                 <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
                                     <path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />

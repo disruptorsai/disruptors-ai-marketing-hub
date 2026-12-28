@@ -529,7 +529,7 @@ export default function ServicePagePro({ service }) {
                         <div className="grid grid-cols-1 md:col-span-8 sm:grid-cols-2">
                             {(platform.features || []).map((f, i) => (
                                 <div key={i} className={`group relative overflow-hidden border-b border-white/10 p-[clamp(24px,5vw,32px)] transition-colors hover:bg-white/[0.02] ${i === 0 ? 'sm:border-r' : ''}`}>
-                                    <span className="absolute right-[22px] top-[22px] rounded-full border border-white/10 px-2.5 py-[3px] font-mono text-[11px] text-white/45">{f.num}</span>
+                                    <span className="absolute right-[22px] top-[22px] rounded-full border border-white/10 px-2.5 py-[3px] font-mono text-[11px] text-white/75">{f.num}</span>
                                     {f.viz === 'terminal' ? <Terminal /> : <Routing />}
                                     <h3 className="mb-2 text-base font-medium text-[#fafafa]">{f.title}</h3>
                                     <p className="text-[12.5px] leading-relaxed text-white/70">{f.desc}</p>
@@ -547,7 +547,7 @@ export default function ServicePagePro({ service }) {
                                         <Icon className="h-5 w-5 text-slate-400 transition-colors group-hover:text-[#BF953F]" weight="duotone" />
                                         <div>
                                             <h4 className="text-sm font-medium text-[#fafafa]">{m.title}</h4>
-                                            <p className="mt-[3px] font-mono text-[10.5px] text-white/45">{m.desc}</p>
+                                            <p className="mt-[3px] font-mono text-[10.5px] text-white/75">{m.desc}</p>
                                         </div>
                                     </div>
                                 );
@@ -570,7 +570,7 @@ export default function ServicePagePro({ service }) {
                         <motion.div {...reveal} transition={{ ...reveal.transition, delay: 0.08 }} className="mt-9">
                             <VideoEmbed videoId={video.videoId} title={video.videoTitle || video.title} start={video.start} />
                             {video.caption && (
-                                <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.16em] text-white/45">{video.caption}</p>
+                                <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.16em] text-white/75">{video.caption}</p>
                             )}
                         </motion.div>
                     </div>

@@ -12,7 +12,12 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 // param fallback, plus full per-post metadata. Kept only so old `/blog-new?slug=` links
 // don't 404; noindexed so it never competes with the canonical `/blog/:slug` URL.
 export default function BlogDetailNew() {
-    usePageMeta({ noindex: true });
+    usePageMeta({
+        title: 'Blog | Disruptors Media',
+        description: 'Legacy blog article view. Current articles live at disruptorsmedia.com/blog.',
+        path: '/blog-new',
+        noindex: true,
+    });
 
     const [post, setPost] = useState(null);
     const [loading, setLoading] = useState(true);

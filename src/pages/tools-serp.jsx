@@ -42,11 +42,11 @@ export default function SerpSnippetPreview() {
         <div className="grid gap-4">
           <label className="block text-sm">Title
             <input value={title} onChange={(e) => setTitle(e.target.value)} className="mt-1 w-full rounded-xl border border-white/15 bg-black/40 px-4 py-3" />
-            <span className="mt-1 block text-xs text-white/45">{title.length} characters · ~{titlePx}px · guidance {mode === 'desktop' ? '50–60 characters / ~580px' : '~500px on mobile'} {titlePx > titleLimit ? '· likely truncated' : ''}</span>
+            <span className="mt-1 block text-xs text-white/70">{title.length} characters · ~{titlePx}px · guidance {mode === 'desktop' ? '50–60 characters / ~580px' : '~500px on mobile'} {titlePx > titleLimit ? '· likely truncated' : ''}</span>
           </label>
           <label className="block text-sm">Meta description
             <textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={3} className="mt-1 w-full rounded-xl border border-white/15 bg-black/40 px-4 py-3" />
-            <span className="mt-1 block text-xs text-white/45">{description.length} characters · ~{descPx}px · guidance {mode === 'desktop' ? '140–160 characters / ~920px' : '~680px on mobile'} {descPx > descLimit ? '· likely truncated' : ''}</span>
+            <span className="mt-1 block text-xs text-white/70">{description.length} characters · ~{descPx}px · guidance {mode === 'desktop' ? '140–160 characters / ~920px' : '~680px on mobile'} {descPx > descLimit ? '· likely truncated' : ''}</span>
           </label>
           <label className="block text-sm">URL
             <input value={url} onChange={(e) => setUrl(e.target.value)} className="mt-1 w-full rounded-xl border border-white/15 bg-black/40 px-4 py-3" />

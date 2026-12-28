@@ -21,7 +21,7 @@ export default function CaseStudyPageLayout({
   relatedCases = []
 }) {
   return (
-    <div className="bg-transparent text-white">
+    <div className="bg-[#111111] text-white">
       {/* Hero */}
       <section className="relative py-20 sm:py-32 bg-gray-900 text-white">
         {hero_media && (
@@ -68,10 +68,10 @@ export default function CaseStudyPageLayout({
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
               viewport={{ once: true }}
-              className="bg-red-500/10 backdrop-blur-sm border border-red-400/20 p-8 rounded-2xl"
+              className="bg-[#1a1a1a] border border-red-400/30 p-8 rounded-2xl"
             >
               <h2 className="text-2xl font-bold mb-4 text-red-200">Challenge</h2>
-              <p className="text-red-100 leading-relaxed">{challenge}</p>
+              <p className="text-gray-100 leading-relaxed">{challenge}</p>
             </motion.div>
             
             <motion.div
@@ -79,10 +79,10 @@ export default function CaseStudyPageLayout({
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
               viewport={{ once: true }}
-              className="bg-blue-500/10 backdrop-blur-sm border border-blue-400/20 p-8 rounded-2xl"
+              className="bg-[#1a1a1a] border border-blue-400/30 p-8 rounded-2xl"
             >
               <h2 className="text-2xl font-bold mb-4 text-blue-200">Approach</h2>
-              <p className="text-blue-100 leading-relaxed">{approach}</p>
+              <p className="text-gray-100 leading-relaxed">{approach}</p>
             </motion.div>
             
             <motion.div
@@ -90,17 +90,17 @@ export default function CaseStudyPageLayout({
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.3 }}
               viewport={{ once: true }}
-              className="bg-green-500/10 backdrop-blur-sm border border-green-400/20 p-8 rounded-2xl"
+              className="bg-[#1a1a1a] border border-green-400/30 p-8 rounded-2xl"
             >
               <h2 className="text-2xl font-bold mb-4 text-green-200">Outcome</h2>
-              <p className="text-green-100 leading-relaxed">{outcome}</p>
+              <p className="text-gray-100 leading-relaxed">{outcome}</p>
             </motion.div>
           </div>
         </div>
       </section>
 
       {/* Gallery / Video Section */}
-      <section className="py-16 sm:py-24 bg-white/5 backdrop-blur-sm">
+      <section className="py-16 sm:py-24 bg-[#191919]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.h2
             className="text-3xl font-bold text-center mb-12 text-white"
@@ -128,7 +128,7 @@ export default function CaseStudyPageLayout({
               whileInView={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.6 }}
               viewport={{ once: true }}
-              className="bg-indigo-500/20 backdrop-blur-md border border-indigo-400/30 text-white p-12 rounded-3xl text-center relative"
+              className="bg-[#1a1a1a] border border-indigo-400/30 text-white p-12 rounded-3xl text-center relative"
             >
               <Quote className="w-12 h-12 mx-auto mb-6 opacity-50" />
               <blockquote className="text-xl sm:text-2xl font-medium mb-6 leading-relaxed">
@@ -142,7 +142,7 @@ export default function CaseStudyPageLayout({
 
       {/* Related Cases */}
       {relatedCases.length > 0 && (
-        <section className="py-16 sm:py-24 bg-white/5 backdrop-blur-sm">
+        <section className="py-16 sm:py-24 bg-[#191919]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.h2
               className="text-3xl font-bold text-center mb-12 text-white"
@@ -164,7 +164,7 @@ export default function CaseStudyPageLayout({
                 >
                   <Link
                     to={createPageUrl(`work-${relatedCase.slug}`)}
-                    className="block group bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl overflow-hidden hover:shadow-lg transition-all"
+                    className="block group bg-[#1a1a1a] border border-white/20 rounded-2xl overflow-hidden hover:shadow-lg transition-all"
                   >
                     <div className="aspect-video bg-white/5 border-b-2 border-dashed border-white/20 flex items-center justify-center">
                       <div className="text-center">
