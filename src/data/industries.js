@@ -22,9 +22,9 @@ const PROOF = {
     body: 'See the active client work Disruptors Media currently publishes, including logos and the SegPro Solutions case study.',
   },
   tradeworx: {
-    label: 'TradeWorx USA case study',
-    to: '/work-tradeworx-usa',
-    body: 'TradeWorx USA is a skilled-trades staffing company. The published case study covers the website, workflow, and CRM work Disruptors Media did for that business.',
+    label: 'Our Work',
+    to: '/work',
+    body: 'See the active client work Disruptors Media currently publishes, including logos and the SegPro Solutions case study.',
   },
   paasch: {
     label: 'Paasch Construction video testimonial',

@@ -6,9 +6,9 @@
 
 const PROOF = {
   wellness: {
-    label: 'The Wellness Way case study',
-    to: '/work-the-wellness-way',
-    body: 'The Wellness Way is a healthcare and wellness practice. The published case study covers the digital platform and patient-facing work Disruptors Media did for that business.',
+    label: 'Our Work',
+    to: '/work',
+    body: 'See the active client work Disruptors Media currently publishes, including logos and the SegPro Solutions case study.',
   },
   coreBenefits: {
     label: 'Core Benefits',
@@ -21,14 +21,14 @@ const PROOF = {
     body: 'SegPro Solutions is a cost-segregation firm serving property owners. The published case study covers the digital presence and lead systems built for that business.',
   },
   autotrim: {
-    label: 'Auto Trim Utah case study',
-    to: '/work-auto-trim-utah',
-    body: 'Auto Trim Utah is an automotive services shop. The published case study covers the website, local visibility, and booking path built for that business.',
+    label: 'Our Work',
+    to: '/work',
+    body: 'See the active client work Disruptors Media currently publishes, including logos and the SegPro Solutions case study.',
   },
   neuro: {
-    label: 'Neuro Mastery case study',
-    to: '/work-neuro-mastery',
-    body: 'Neuro Mastery is an education and cognitive-training business. The published case study covers the learning platform and content systems built for that company.',
+    label: 'Our Work',
+    to: '/work',
+    body: 'See the active client work Disruptors Media currently publishes, including logos and the SegPro Solutions case study.',
   },
   reviews: {
     label: 'Client reviews',

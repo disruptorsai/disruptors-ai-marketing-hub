@@ -42,6 +42,7 @@ const clientLogos = [
   { src: '/images/clients/carousel/wyoming-building-supply.png', alt: 'Wyoming Building Supply', href: '/work' },
   { src: '/images/clients/carousel/gh-electric-services.png', alt: 'GH Electric Services', href: '/work' },
   { src: '/images/clients/carousel/jimco-electric.png', alt: 'Jimco Electric', href: '/work' },
+  { src: '/images/clients/carousel/e-district.png', alt: 'E-District', href: '/work' },
 ];
 
 export default function ClientLogoMarquee({
