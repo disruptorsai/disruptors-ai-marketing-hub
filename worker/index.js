@@ -19,6 +19,8 @@
  * scripts/indexnow.mjs does the same by hand (e.g. --all after a big launch).
  */
 import ROUTES from './routes.json';
+import { handleSeoAuditRequest, jsonResponse } from './seo-audit.js';
+import { handleSeoAuditLeadRequest } from './seo-audit-lead.js';
 
 const EXACT = new Set(ROUTES.exact);
 const SITE = 'https://disruptorsmedia.com';
@@ -70,6 +72,18 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const path = url.pathname.replace(/\/+$/, '') || '/';
+
+    // API routes must run in the Worker even when a static file would otherwise match.
+    // wrangler.jsonc sets assets.run_worker_first to ["/api/*"] so these handlers win.
+    if (path === '/api/seo-audit') {
+      return handleSeoAuditRequest(request, env);
+    }
+    if (path === '/api/seo-audit-lead') {
+      return handleSeoAuditLeadRequest(request, env);
+    }
+    if (path.startsWith('/api/')) {
+      return jsonResponse({ error: 'Not found' }, 404);
+    }
 
     // Pricing is no longer advertised. Old bookmarks and inbound links go to the
     // proposal-call booking page instead of a dead end.

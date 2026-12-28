@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react-swc' // Using SWC for faster builds (2025 best practice)
 import path from 'path'
+import { seoAuditApiPlugin } from './scripts/vite-seo-audit-plugin.mjs'
 
 /**
  * Vite plugin to inject build timestamp into index.html
@@ -18,7 +19,7 @@ function injectBuildVersion() {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), injectBuildVersion()],
+  plugins: [react(), injectBuildVersion(), seoAuditApiPlugin()],
   server: {
     allowedHosts: true,
     fs: {

@@ -4,6 +4,7 @@ import MarketingPage, { Section } from '@/components/marketing/MarketingPage';
 import { HERO_VIDEOS } from '@/data/heroVideos';
 
 const FREE_TOOLS = [
+  { to: '/marketing-audit', title: 'Free AI SEO audit', desc: 'Paste a URL. We fetch the live homepage and score technical SEO, on-page signals, AI-search readiness, and conversion paths.' },
   { to: '/tools/llms-txt-generator', title: 'llms.txt generator', desc: 'Build a clean llms.txt file from your business details, services, and key URLs. Copy or download it. No signup.' },
   { to: '/tools/schema-markup-generator', title: 'Schema markup generator', desc: 'Generate JSON-LD for LocalBusiness, HomeAndConstructionBusiness, Service, and FAQPage, then copy and validate it.' },
   { to: '/tools/serp-snippet-preview', title: 'SERP snippet preview', desc: 'Preview Google title and meta description on desktop and mobile, with character and pixel-width guidance.' },
@@ -27,7 +28,7 @@ export default function Tools() {
       heroPoster={HERO_VIDEOS.customApps.poster}
       related={[
         { kind: 'Service', label: 'AI SEO & local SEO', to: '/solutions-seo-geo', desc: 'Have the team implement the fixes these tools surface.' },
-        { kind: 'Offer', label: 'Free marketing audit', to: '/marketing-audit', desc: 'A guided review of your current marketing.' },
+        { kind: 'Offer', label: 'Free marketing audit', to: '/marketing-audit', desc: 'Paste a URL for a live SEO and AI-search audit.' },
       ]}
     >
       <Section title="Self-serve tools">
