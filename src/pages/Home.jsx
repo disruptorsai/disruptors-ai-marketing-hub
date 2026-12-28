@@ -44,7 +44,14 @@ export default function Home() {
   return (
     <div className="text-gray-800">
       {/* Full-Screen Hero with Video Background */}
-      <section className="relative h-screen overflow-hidden flex items-center justify-center bg-[#0E0E0E] text-white">
+      <section
+        className="relative h-[100svh] overflow-hidden flex items-center justify-center bg-[#0E0E0E] text-white
+                   pt-[calc(var(--top-banner-height,40px)+5rem+1.25rem)]
+                   sm:pt-[calc(var(--top-banner-height,40px)+6rem+1.25rem)]
+                   md:pt-[calc(var(--top-banner-height,40px)+7rem+1.25rem)]
+                   lg:pt-[calc(var(--top-banner-height,40px)+8rem+1.5rem)]
+                   pb-6 sm:pb-8"
+      >
         {/* Background Video */}
         {/* PERF TODO: website-demo-reel.mp4 is 7.4 MB (the mobile hero payload now that it plays
             on mobile). Re-encode to ~2-3 MB (H.264 CRF ~26 / two-pass, or add an H.265/AV1 source)
@@ -74,19 +81,22 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease: "easeOut" }}
           >
-            {/* Logo */}
-            <motion.img
-              src="https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-images/disruptors-media/brand/logos/gold-logo-banner.png"
-              alt="Disruptors AI"
-              width="800"
-              height="160"
-              fetchpriority="high"
-              decoding="async"
-              className="h-24 sm:h-32 lg:h-40 w-auto mx-auto mb-8 object-contain"
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1, delay: 0.2 }}
-            />
+            {/* Logo — PNG artwork sits flush on the canvas edges, so keep a padded,
+                overflow-visible frame and leave the section clip to the background video. */}
+            <div className="mx-auto mb-8 flex w-full max-w-[min(100%,22rem)] items-center justify-center overflow-visible px-3 py-2 sm:max-w-[26rem] sm:py-3">
+              <motion.img
+                src="https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-images/disruptors-media/brand/logos/gold-logo-banner.png"
+                alt="Disruptors AI"
+                width="652"
+                height="373"
+                fetchpriority="high"
+                decoding="async"
+                className="h-24 sm:h-32 lg:h-40 w-auto max-w-full object-contain object-center"
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 1, delay: 0.2 }}
+              />
+            </div>
 
             <h1 className="font-sans text-4xl sm:text-6xl lg:text-8xl font-bold mb-6 tracking-tight">
               {/* Canonical page subject for SEO/GEO + screen readers (visual styling preserved below) */}
