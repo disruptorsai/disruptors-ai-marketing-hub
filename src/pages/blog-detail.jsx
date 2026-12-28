@@ -7,6 +7,7 @@ import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
 import usePageMeta, { truncateDescription } from '@/hooks/usePageMeta';
 import { useParams } from 'react-router-dom';
+import { resolveBlogImage, rewriteBlogContentLinks } from '@/lib/blog-public';
 
 const ORG_ID = 'https://disruptorsmedia.com/#organization';
 
@@ -52,7 +53,9 @@ export default function BlogDetail() {
     // loading/error early-returns) so hook order stays stable; emits nothing until `post` loads.
     // Many posts open with a markdown "# Title" line that repeats the page's H1. Drop it so the
     // page has a single H1 and the derived description doesn't start with the title.
-    const content = post ? String(post.content || '').replace(/^\s*#\s+[^\n]*(\n+|$)/, '') : '';
+    const content = post
+        ? rewriteBlogContentLinks(String(post.content || '').replace(/^\s*#\s+[^\n]*(\n+|$)/, ''))
+        : '';
     // The blog pipeline fills seo_description/excerpt with the first ~160 characters of the post,
     // which usually repeat the title (38 of 50 posts on 2026-12-03) or start with a "By Disruptors
     // Media · date · N min read" byline. Use a stored description only when it was written by
@@ -96,7 +99,7 @@ export default function BlogDetail() {
         title: pageTitle,
         description: metaDescription,
         path: postPath,
-        ogImage: post.featured_image,
+        ogImage: post.featured_image ? resolveBlogImage(post.featured_image) : undefined,
         type: 'article',
         article: {
             publishedTime: publishedAt,
@@ -108,7 +111,7 @@ export default function BlogDetail() {
             '@type': 'BlogPosting',
             headline: post.title,
             ...(metaDescription ? { description: metaDescription } : {}),
-            ...(post.featured_image ? { image: post.featured_image } : {}),
+            ...(post.featured_image ? { image: resolveBlogImage(post.featured_image) } : {}),
             datePublished: publishedAt,
             dateModified: modifiedAt,
             author: post.author_name
@@ -197,7 +200,7 @@ export default function BlogDetail() {
                 <div className="max-w-5xl mx-auto -mt-20 px-6">
                     <div className="rounded-2xl overflow-hidden shadow-2xl">
                         <img
-                            src={post.featured_image}
+                            src={resolveBlogImage(post.featured_image)}
                             alt={post.title}
                             className="w-full h-auto"
                         />

@@ -110,7 +110,7 @@ export default function Privacy() {
         <div className="bg-white border border-[#111111]/10 rounded-3xl p-8 sm:p-12 shadow-lg">
           <h1 className="text-4xl font-bold mb-8">Privacy Policy</h1>
           <div className="prose prose-lg max-w-none text-gray-700 prose-headings:text-gray-900 prose-headings:scroll-mt-36 prose-a:text-indigo-600 hover:prose-a:text-indigo-800">
-            <p><strong>Effective date: December 8, 2026</strong></p>
+            <p><strong>Effective date: January 1, 2027</strong></p>
             <p><strong>Last updated: 01/01/2027</strong></p>
 
             <p>

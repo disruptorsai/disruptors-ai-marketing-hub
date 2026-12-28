@@ -7,6 +7,7 @@ import DualCTABlock from "@/components/shared/DualCTABlock";
 import FastVideo from "@/components/shared/FastVideo";
 import GeometricSeparator from "@/components/shared/WavySeparator";
 import { customClient } from '@/lib/custom-sdk';
+import { blogPostHref, resolveBlogImage } from '@/lib/blog-public';
 
 const PostCard = ({ post, isFeatured = false }) => {
   const formatDate = (dateString) => {
@@ -31,7 +32,7 @@ const PostCard = ({ post, isFeatured = false }) => {
     >
       <div className={`relative ${isFeatured ? 'h-full' : 'h-48'}`}>
           <img
-            src={post.image || post.cover_image_url || 'https://images.unsplash.com/photo-1677756119517-756a188d2d94?q=80&w=2070&auto=format&fit=crop'}
+            src={resolveBlogImage(post.image || post.cover_image_url)}
             alt={post.title}
             className="w-full h-full object-cover"
             loading="lazy"
@@ -75,7 +76,7 @@ const PostCard = ({ post, isFeatured = false }) => {
                   </div>
               </div>
               <Link
-                to={`/blog/${post.slug}`}
+                to={blogPostHref(post.slug)}
                 className="font-semibold text-black flex items-center hover:text-gray-700 focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:ring-offset-2 rounded-lg px-2 py-1 -ml-2"
                 aria-label={`Read full article: ${post.title}`}
               >

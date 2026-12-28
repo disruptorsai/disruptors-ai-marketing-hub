@@ -14,9 +14,7 @@ import {
   Search,
   Filter,
   Download,
-  Eye,
   Star,
-  TrendingUp,
   Sparkles,
   Zap,
   FileText,
@@ -25,8 +23,6 @@ import {
   Target,
   ArrowRight,
 } from 'lucide-react'
-import * as leadMagnetAPI from '@/lib/lead-magnet-api'
-import { toast } from 'sonner'
 import { usePageMeta, breadcrumb } from '@/hooks/usePageMeta'
 import { FREE_CHECKLISTS, checklistText } from '@/data/freeChecklists'
 import HeroBackground from '@/components/shared/HeroBackground'
@@ -79,42 +75,19 @@ export default function FreeResources() {
     filterAndSortResources()
   }, [resources, searchQuery, selectedCategory, sortBy])
 
-  const loadResources = async () => {
-    try {
-      setLoading(true)
-      const { data, error } = await leadMagnetAPI.getActiveResources()
-
-      const remote = error ? [] : (data || [])
-      const local = FREE_CHECKLISTS.map((item) => ({
-        ...item,
-        subtitle: item.description,
-        download_count: 0,
-        created_at: '2026-12-27',
-        localChecklist: true,
-        icon_name: 'FileText',
-        file_type: 'txt',
-      }))
-      const merged = [...local, ...remote]
-      setResources(merged)
-
-      const uniqueCategories = [...new Set(merged.map(r => r.category).filter(Boolean))]
-      setCategories(uniqueCategories)
-    } catch (error) {
-      console.error('Failed to load resources:', error)
-      const local = FREE_CHECKLISTS.map((item) => ({
-        ...item,
-        subtitle: item.description,
-        download_count: 0,
-        created_at: '2026-12-27',
-        localChecklist: true,
-        icon_name: 'FileText',
-        file_type: 'txt',
-      }))
-      setResources(local)
-      setCategories([...new Set(local.map((r) => r.category))])
-    } finally {
-      setLoading(false)
-    }
+  const loadResources = () => {
+    const local = FREE_CHECKLISTS.map((item) => ({
+      ...item,
+      subtitle: item.description,
+      download_count: 0,
+      created_at: '2026-12-27',
+      localChecklist: true,
+      icon_name: 'FileText',
+      file_type: 'txt',
+    }))
+    setResources(local)
+    setCategories([...new Set(local.map((r) => r.category).filter(Boolean))])
+    setLoading(false)
   }
 
   const filterAndSortResources = () => {
@@ -155,13 +128,8 @@ export default function FreeResources() {
     setFilteredResources(filtered)
   }
 
-  const handleResourceClick = async (resource) => {
-    if (resource.localChecklist) {
-      downloadChecklist(resource)
-      return
-    }
-    await leadMagnetAPI.trackResourceView(resource.slug)
-    navigate(`/l/${resource.slug}`)
+  const handleResourceClick = (resource) => {
+    downloadChecklist(resource)
   }
 
   const getIconComponent = (iconName) => {
@@ -311,13 +279,13 @@ export default function FreeResources() {
           >
             <h2 className="text-3xl font-bold mb-4">Want More?</h2>
             <p className="text-white/70 mb-8 max-w-2xl mx-auto">
-              These resources are just the beginning. Get access to our full AI-powered marketing platform and automate your entire content workflow.
+              These resources are just the beginning. Schedule a call and we will map a free proposal for your market.
             </p>
             <button
-              onClick={() => navigate('/app')}
+              onClick={() => navigate('/free-proposal')}
               className="px-8 py-4 bg-gradient-to-r from-blue-500 to-purple-500 text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-blue-500/50 transition-all inline-flex items-center gap-2"
             >
-              <span>Start Free Trial</span>
+              <span>Get a Free Proposal</span>
               <ArrowRight size={20} />
             </button>
           </motion.div>

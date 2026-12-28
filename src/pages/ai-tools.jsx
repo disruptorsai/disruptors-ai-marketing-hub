@@ -80,7 +80,7 @@ const TOOL_CATEGORIES = [
         description: 'Get a comprehensive 20,000-word SEO analysis with keyword rankings, competitor research, and AI-powered recommendations.',
         category: 'Marketing',
         icon: Search,
-        image: '/images/resource-icons/seo-audit-tool.webp',        route: '/tools-seo-audit',
+        image: '/images/resource-icons/seo-optimizer.webp',        route: '/tools-seo-audit',
         isLive: true,
         badge: 'NEW'
       },
