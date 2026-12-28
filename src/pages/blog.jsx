@@ -30,11 +30,11 @@ const PostCard = ({ post, isFeatured = false }) => {
       transition={{ type: 'spring', stiffness: 300 }}
       aria-label={`Blog post: ${post.title}`}
     >
-      <div className={`relative ${isFeatured ? 'h-full' : 'h-48'}`}>
+      <div className={`relative ${isFeatured ? 'h-full bg-[#0b0b0d]' : 'h-48'}`}>
           <img
-            src={resolveBlogImage(post.image || post.cover_image_url)}
+            src={resolveBlogImage(post.image || post.cover_image_url, post.slug)}
             alt={post.title}
-            className="w-full h-full object-cover"
+            className={`w-full h-full ${isFeatured ? 'object-contain' : 'object-cover'}`}
             loading="lazy"
             width={isFeatured ? "800" : "400"}
             height={isFeatured ? "600" : "192"}

@@ -99,7 +99,7 @@ export default function BlogDetail() {
         title: pageTitle,
         description: metaDescription,
         path: postPath,
-        ogImage: post.featured_image ? resolveBlogImage(post.featured_image) : undefined,
+        ogImage: resolveBlogImage(post.featured_image, post.slug),
         type: 'article',
         article: {
             publishedTime: publishedAt,
@@ -111,7 +111,7 @@ export default function BlogDetail() {
             '@type': 'BlogPosting',
             headline: post.title,
             ...(metaDescription ? { description: metaDescription } : {}),
-            ...(post.featured_image ? { image: resolveBlogImage(post.featured_image) } : {}),
+            image: resolveBlogImage(post.featured_image, post.slug),
             datePublished: publishedAt,
             dateModified: modifiedAt,
             author: post.author_name
@@ -196,17 +196,15 @@ export default function BlogDetail() {
             </div>
 
             {/* Featured Image */}
-            {post.featured_image && (
-                <div className="max-w-5xl mx-auto -mt-20 px-6">
-                    <div className="rounded-2xl overflow-hidden shadow-2xl">
-                        <img
-                            src={resolveBlogImage(post.featured_image)}
-                            alt={post.title}
-                            className="w-full h-auto"
-                        />
-                    </div>
+            <div className="max-w-5xl mx-auto -mt-20 px-6">
+                <div className="rounded-2xl overflow-hidden shadow-2xl">
+                    <img
+                        src={resolveBlogImage(post.featured_image, post.slug)}
+                        alt={post.title}
+                        className="w-full h-auto"
+                    />
                 </div>
-            )}
+            </div>
 
             {/* Article Content */}
             <article className="max-w-3xl mx-auto px-6 py-20">
