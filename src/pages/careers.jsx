@@ -1,5 +1,6 @@
 import React from 'react';
 import MarketingPage, { Section } from '@/components/marketing/MarketingPage';
+import { HERO_VIDEOS } from '@/data/heroVideos';
 
 const EMAIL = 'tyler@disruptorsmedia.com';
 
@@ -15,6 +16,8 @@ export default function CareersPage() {
       headline="Work with Disruptors Media."
       subhead="We are a marketing and AI team based in North Salt Lake, Utah. This page does not list fake job openings. If you want to be considered for future work, send a note through the same contact path we already publish."
       crumbs={[{ name: 'Home', path: '/' }, { name: 'Careers', path: '/careers' }]}
+      heroVideo={HERO_VIDEOS.romanArmy.src}
+      heroPoster={HERO_VIDEOS.romanArmy.poster}
       faqs={[
         { question: 'Are there open roles listed?', answer: 'Not on this page. We do not post placeholder requisitions. Email us if you want to introduce yourself for future openings.' },
         { question: 'Where is the company located?', answer: 'Disruptors Media LLC, 650 N Main St, North Salt Lake, UT 84054.' },

@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import MarketingPage, { Section } from '@/components/marketing/MarketingPage';
+import { HERO_VIDEOS } from '@/data/heroVideos';
 
 const TYPES = ['LocalBusiness', 'HomeAndConstructionBusiness', 'Service', 'FAQPage'];
 
@@ -82,6 +83,8 @@ export default function SchemaMarkupGenerator() {
       headline="Schema markup generator"
       subhead="Generate JSON-LD for common local and service-business types. Paste the script into your page head after you review it. Nothing is sent to a server."
       crumbs={[{ name: 'Home', path: '/' }, { name: 'Tools', path: '/tools' }, { name: 'Schema markup generator', path: '/tools/schema-markup-generator' }]}
+      heroVideo={HERO_VIDEOS.seoGeo.src}
+      heroPoster={HERO_VIDEOS.seoGeo.poster}
     >
       <Section title="Markup type">
         <div className="flex flex-wrap gap-2">

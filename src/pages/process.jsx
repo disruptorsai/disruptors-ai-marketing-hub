@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import MarketingPage, { Section } from '@/components/marketing/MarketingPage';
+import { HERO_VIDEOS } from '@/data/heroVideos';
 
 export default function ProcessPage() {
   return (
@@ -12,6 +13,8 @@ export default function ProcessPage() {
       headline="How we work, and what we report."
       subhead="Disruptors Media installs AI-powered marketing systems inside the business. The process is the same four-to-five step path already described on the site: audit, research, build, execute, and keep optimizing with live reporting."
       crumbs={[{ name: 'Home', path: '/' }, { name: 'Process', path: '/process' }]}
+      heroVideo={HERO_VIDEOS.gallery.src}
+      heroPoster={HERO_VIDEOS.gallery.poster}
       faqs={[
         { question: 'Do we own the systems you build?', answer: 'Yes. Pages, content, schema, tracking, and accounts set up for the business stay with the business.' },
         { question: 'How do we get started?', answer: 'Book a free strategy session. We audit current marketing, identify the highest-impact opportunities, and map the systems to install.' },

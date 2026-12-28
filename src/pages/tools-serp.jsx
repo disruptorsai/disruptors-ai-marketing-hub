@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import MarketingPage, { Section } from '@/components/marketing/MarketingPage';
+import { HERO_VIDEOS } from '@/data/heroVideos';
 
 function pixelWidth(text, font) {
   if (typeof document === 'undefined') return text.length * 8;
@@ -29,6 +30,8 @@ export default function SerpSnippetPreview() {
       headline="SERP snippet preview"
       subhead="Type a title, meta description, and URL to preview a Google-style result on desktop and mobile. Pixel widths are estimates based on Arial, which is close to how Google measures snippets."
       crumbs={[{ name: 'Home', path: '/' }, { name: 'Tools', path: '/tools' }, { name: 'SERP snippet preview', path: '/tools/serp-snippet-preview' }]}
+      heroVideo={HERO_VIDEOS.seoGeo.src}
+      heroPoster={HERO_VIDEOS.seoGeo.poster}
     >
       <Section title="Snippet fields">
         <div className="mb-4 flex gap-2">

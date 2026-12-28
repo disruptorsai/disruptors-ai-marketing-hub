@@ -10,6 +10,7 @@ const service = {
   headline: 'AI mention monitoring across the tools buyers now ask.',
   headlineAccent: 'buyers',
   heroImage: '/site-assets/images/dmsite/services/geo.jpg',
+  heroVideo: '/site-assets/videos/dmsite/services/geo.mp4',
   ogImage: 'https://disruptorsmedia.com/site-assets/images/dmsite/services/geo.jpg',
   subhead:
     'AI mention monitoring tracks whether ChatGPT, Gemini, Perplexity, Grok, and Google AI Overviews name your business when people ask who to hire. Visibility work without measurement is guesswork.',

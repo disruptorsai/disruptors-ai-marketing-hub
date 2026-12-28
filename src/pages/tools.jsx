@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import MarketingPage, { Section } from '@/components/marketing/MarketingPage';
+import { HERO_VIDEOS } from '@/data/heroVideos';
 
 const FREE_TOOLS = [
   { to: '/tools/llms-txt-generator', title: 'llms.txt generator', desc: 'Build a clean llms.txt file from your business details, services, and key URLs. Copy or download it. No signup.' },
@@ -21,6 +22,8 @@ export default function Tools() {
       headline="Free SEO and AI search tools. No signup."
       subhead="Use these tools in the browser. Nothing here requires an account. When you want the work installed for you, book a strategy session or request a proposal."
       crumbs={[{ name: 'Home', path: '/' }, { name: 'Tools', path: '/tools' }]}
+      heroVideo={HERO_VIDEOS.customApps.src}
+      heroPoster={HERO_VIDEOS.customApps.poster}
       related={[
         { kind: 'Service', label: 'AI SEO & local SEO', to: '/solutions-seo-geo', desc: 'Have the team implement the fixes these tools surface.' },
         { kind: 'Offer', label: 'Free marketing audit', to: '/marketing-audit', desc: 'A guided review of your current marketing.' },

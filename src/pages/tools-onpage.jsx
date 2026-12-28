@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import MarketingPage, { Section } from '@/components/marketing/MarketingPage';
+import { HERO_VIDEOS } from '@/data/heroVideos';
 
 function analyze({ title, description, h1, h2s, body, html, url, canonical, hasSchema, cta }) {
   const checks = [];
@@ -86,6 +87,8 @@ export default function OnPageSeoChecker() {
       headline="On-page SEO checker"
       subhead="Paste page HTML or fill the fields. The checker scores title, meta description, headings, word count, image alt text, canonical, schema, and CTA clarity in the browser."
       crumbs={[{ name: 'Home', path: '/' }, { name: 'Tools', path: '/tools' }, { name: 'On-page SEO checker', path: '/tools/on-page-seo-checker' }]}
+      heroVideo={HERO_VIDEOS.seoGeo.src}
+      heroPoster={HERO_VIDEOS.seoGeo.poster}
     >
       <Section title="Page input">
         <label className="block text-sm">Paste HTML (optional)

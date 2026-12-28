@@ -149,6 +149,7 @@ const ProcessPage = lazyWithRetry(() => import('./process.jsx'));
 const CareersPage = lazyWithRetry(() => import('./careers.jsx'));
 const ConversionRateOptimization = lazyWithRetry(() => import('./services-cro.jsx'));
 const AiMentionMonitoring = lazyWithRetry(() => import('./services-ai-mention.jsx'));
+const ServiceDetail = lazyWithRetry(() => import('./service-detail.jsx'));
 
 // Demo pages - lazy loaded with retry
 const ScrollAnimationDemo = lazyWithRetry(() => import('../components/examples/ScrollAnimationExamples.jsx'));
@@ -404,6 +405,14 @@ function PagesContent() {
                             <Route path="/industries/handyman" element={<IndustryDetail slug="handyman" />} />
                             <Route path="/industries/flooring" element={<IndustryDetail slug="flooring" />} />
                             <Route path="/industries/pool-builders" element={<IndustryDetail slug="pool-builders" />} />
+                            <Route path="/industries/healthcare-and-wellness" element={<IndustryDetail slug="healthcare-and-wellness" />} />
+                            <Route path="/industries/financial-and-insurance" element={<IndustryDetail slug="financial-and-insurance" />} />
+                            <Route path="/industries/legal-and-professional-services" element={<IndustryDetail slug="legal-and-professional-services" />} />
+                            <Route path="/industries/real-estate-and-property-management" element={<IndustryDetail slug="real-estate-and-property-management" />} />
+                            <Route path="/industries/commercial-services" element={<IndustryDetail slug="commercial-services" />} />
+                            <Route path="/industries/automotive-and-local-services" element={<IndustryDetail slug="automotive-and-local-services" />} />
+                            <Route path="/industries/education-and-schools" element={<IndustryDetail slug="education-and-schools" />} />
+                            <Route path="/industries/b2b-and-technology" element={<IndustryDetail slug="b2b-and-technology" />} />
 
                             <Route path="/reviews" element={<ReviewsPage />} />
                             <Route path="/tools/llms-txt-generator" element={<LlmsTxtGenerator />} />
@@ -422,6 +431,12 @@ function PagesContent() {
                             <Route path="/careers" element={<CareersPage />} />
                             <Route path="/services/conversion-rate-optimization" element={<ConversionRateOptimization />} />
                             <Route path="/services/ai-mention-monitoring" element={<AiMentionMonitoring />} />
+                            <Route path="/services/local-seo" element={<ServiceDetail slug="local-seo" />} />
+                            <Route path="/services/website-design" element={<ServiceDetail slug="website-design" />} />
+                            <Route path="/services/brand-strategy" element={<ServiceDetail slug="brand-strategy" />} />
+                            <Route path="/services/video-production" element={<ServiceDetail slug="video-production" />} />
+                            <Route path="/services/email-automation" element={<ServiceDetail slug="email-automation" />} />
+                            <Route path="/services/reputation-management" element={<ServiceDetail slug="reputation-management" />} />
 
                             <Route path="/blog" element={<Blog />} />
 

@@ -1,6 +1,7 @@
 import React from 'react';
 import MarketingPage, { Section } from '@/components/marketing/MarketingPage';
 import GhlCalendarEmbed from '@/components/shared/GhlCalendarEmbed';
+import { HERO_VIDEOS } from '@/data/heroVideos';
 
 export default function FreeProposal() {
   return (
@@ -12,6 +13,8 @@ export default function FreeProposal() {
       headline="Schedule a call for your free proposal."
       subhead="Pick a time on the calendar below. We will talk through the business, the market, and what you want marketing to produce, then map a proposal from that conversation."
       crumbs={[{ name: 'Home', path: '/' }, { name: 'Free proposal', path: '/free-proposal' }]}
+      heroVideo={HERO_VIDEOS.handshake.src}
+      heroPoster={HERO_VIDEOS.handshake.poster}
       faqs={[
         { question: 'Is the proposal free?', answer: 'Yes. Booking a call does not obligate you to hire Disruptors Media.' },
         { question: 'How do I request a proposal?', answer: 'Schedule a call on the calendar on this page. Booking uses the same live calendar as the rest of the site.' },

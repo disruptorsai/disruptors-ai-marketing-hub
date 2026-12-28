@@ -29,6 +29,8 @@ import * as leadMagnetAPI from '@/lib/lead-magnet-api'
 import { toast } from 'sonner'
 import { usePageMeta, breadcrumb } from '@/hooks/usePageMeta'
 import { FREE_CHECKLISTS, checklistText } from '@/data/freeChecklists'
+import HeroBackground from '@/components/shared/HeroBackground'
+import { HERO_VIDEOS } from '@/data/heroVideos'
 
 function downloadChecklist(checklist) {
   const blob = new Blob([checklistText(checklist)], { type: 'text/plain;charset=utf-8' })
@@ -177,8 +179,9 @@ export default function FreeResources() {
   return (
     <div className="min-h-screen bg-black text-white">
       {/* Hero Section */}
-      <section className="relative pt-32 pb-20 px-4">
-        <div className="absolute inset-0 bg-gradient-to-b from-blue-900/20 to-black pointer-events-none" />
+      <section className="relative overflow-hidden pt-32 pb-20 px-4">
+        <HeroBackground src={HERO_VIDEOS.gallery.src} poster={HERO_VIDEOS.gallery.poster} />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/20 to-black/70 pointer-events-none" />
 
         <div className="max-w-7xl mx-auto relative z-10">
           <motion.div
