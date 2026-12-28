@@ -28,6 +28,7 @@ const DisruptorsAdmin = lazyWithRetry(() => import("@/components/admin/Disruptor
 export default function Layout({ children, currentPageName }) {
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
+  const [mobileSection, setMobileSection] = React.useState(null);
   const [scrolled, setScrolled] = React.useState(false);
 
   // Secret admin access hook
@@ -155,6 +156,7 @@ export default function Layout({ children, currentPageName }) {
         ],
       },
     },
+    { name: "Reviews", path: "reviews" },
     {
       name: "About",
       path: "about",
@@ -279,6 +281,7 @@ export default function Layout({ children, currentPageName }) {
 
   React.useEffect(() => {
     setMobileMenuOpen(false);
+    setMobileSection(null);
     // In-page anchors (#book, #faq, /glossary#term): go to the target, not the top. Depending on
     // the whole location object used to send every "#book" click straight back to the top of
     // the page (3 Dec 2026: "Book a call with Kyle" looked like it did nothing).
@@ -327,6 +330,18 @@ export default function Layout({ children, currentPageName }) {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  React.useEffect(() => {
+    if (!mobileMenuOpen) {
+      setMobileSection(null);
+      return undefined;
+    }
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [mobileMenuOpen]);
 
   React.useEffect(() => {
     const updateDropdownTop = () => {
@@ -551,42 +566,53 @@ export default function Layout({ children, currentPageName }) {
                   initial={{ opacity: 0, height: 0 }}
                   animate={{ opacity: 1, height: "auto" }}
                   exit={{ opacity: 0, height: 0 }}
-                  className="lg:hidden border-t border-gray-700"
+                  className="lg:hidden border-t border-white/10 bg-[#0b0b0c]"
                 >
-                  <div className="px-4 py-6 space-y-1 max-h-[calc(100vh-5rem)] overflow-y-auto">
+                  <div className="max-h-[calc(100vh-5rem)] overflow-y-auto overscroll-contain px-4 py-4">
                     {navItems.map((item) => (item.children || item.groups) ? (
-                      <div key={item.name} className="pt-2">
-                        <div className="font-supply px-2 -mx-2 pt-2 pb-1 text-xs uppercase tracking-[0.2em] text-[#BF953F]">{item.name}</div>
-                        {(item.groups || [{ name: null, children: item.children }]).map((group) => (
-                          <div key={group.name || `${item.name}-items`}>
-                            {group.name && (
-                              <div className="font-supply px-2 pt-3 pb-1 text-[11px] uppercase tracking-[0.18em] text-white/45">{group.name}</div>
-                            )}
-                            {group.children.map((child) => (
-                              <Link
-                                key={child.path}
-                                to={createPageUrl(child.path)}
-                                className="font-supply block text-base font-normal text-white hover:text-gray-300 transition-colors py-3 pl-5 pr-2 -mx-2 rounded touch-manipulation min-h-[48px] flex items-center border-l border-white/15 ml-0"
-                              >
-                                {child.name}
-                              </Link>
+                      <div key={item.name} className="border-b border-white/10">
+                        <button
+                          type="button"
+                          aria-expanded={mobileSection === item.name}
+                          onClick={() => setMobileSection((current) => (current === item.name ? null : item.name))}
+                          className="font-supply flex min-h-[48px] w-full items-center justify-between py-3 text-left text-base uppercase tracking-widest text-white touch-manipulation"
+                        >
+                          <span className={menuIsActive(item) ? 'text-[#BF953F]' : ''}>{item.name}</span>
+                          <ChevronDown className={`h-4 w-4 text-[#BF953F] transition-transform duration-200 ${mobileSection === item.name ? 'rotate-180' : ''}`} />
+                        </button>
+                        {mobileSection === item.name && (
+                          <div className="pb-3">
+                            {(item.groups || [{ name: null, children: item.children }]).map((group) => (
+                              <div key={group.name || `${item.name}-items`}>
+                                {group.name && (
+                                  <div className="font-supply px-1 pb-1 pt-2 text-[11px] uppercase tracking-[0.18em] text-[#BF953F]">{group.name}</div>
+                                )}
+                                {group.children.map((child) => (
+                                  <Link
+                                    key={child.path}
+                                    to={createPageUrl(child.path)}
+                                    onClick={() => setMobileMenuOpen(false)}
+                                    className="font-supply flex min-h-[44px] items-center py-2 pl-3 text-[15px] text-white/90 touch-manipulation"
+                                  >
+                                    {child.name}
+                                  </Link>
+                                ))}
+                              </div>
                             ))}
-                          </div>
-                        ))}
-                        {item.note && (
-                          <div className="mt-2 border-l border-white/15 py-3 pl-5 pr-2">
-                            <p className="text-sm leading-relaxed text-white/70">{item.note.text}</p>
-                            <div className="mt-2 flex flex-col gap-2">
-                              {item.note.links.map((link) => (
-                                <Link
-                                  key={link.path}
-                                  to={createPageUrl(link.path)}
-                                  className="font-supply text-sm uppercase tracking-widest text-[#BF953F]"
-                                >
-                                  {link.name}
-                                </Link>
-                              ))}
-                            </div>
+                            {item.note && (
+                              <div className="mt-2 flex flex-col gap-1 border-t border-white/10 pt-2">
+                                {item.note.links.map((link) => (
+                                  <Link
+                                    key={link.path}
+                                    to={createPageUrl(link.path)}
+                                    onClick={() => setMobileMenuOpen(false)}
+                                    className="font-supply flex min-h-[44px] items-center text-sm uppercase tracking-widest text-[#BF953F] touch-manipulation"
+                                  >
+                                    {link.name}
+                                  </Link>
+                                ))}
+                              </div>
+                            )}
                           </div>
                         )}
                       </div>
@@ -594,19 +620,15 @@ export default function Layout({ children, currentPageName }) {
                       <Link
                         key={item.name}
                         to={createPageUrl(item.path)}
-                        className="font-supply block text-base font-normal text-white hover:text-gray-300 transition-colors py-3 px-2 -mx-2 rounded touch-manipulation min-h-[48px] flex items-center"
+                        onClick={() => setMobileMenuOpen(false)}
+                        className={`font-supply flex min-h-[48px] items-center border-b border-white/10 py-3 text-base uppercase tracking-widest touch-manipulation ${isActive(item.path) ? 'text-[#BF953F]' : 'text-white'}`}
                       >
-                        <GsapScrambleText
-                          text={item.name}
-                        />
+                        {item.name}
                       </Link>
                     ))}
-                     <Button asChild className="w-full mt-4 bg-white text-black hover:bg-gray-200 h-12 text-base touch-manipulation">
-                        <Link to={createPageUrl('book-strategy-session')} className="whitespace-nowrap">
-                          <GsapScrambleText
-                            text="Let's Talk"
-                            className="whitespace-nowrap"
-                          />
+                     <Button asChild className="mt-4 h-12 w-full bg-white text-base text-black hover:bg-gray-200 touch-manipulation">
+                        <Link to={createPageUrl('book-strategy-session')} onClick={() => setMobileMenuOpen(false)} className="whitespace-nowrap">
+                          Let's Talk
                         </Link>
                      </Button>
                   </div>
