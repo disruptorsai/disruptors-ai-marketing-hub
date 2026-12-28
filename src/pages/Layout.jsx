@@ -42,7 +42,6 @@ export default function Layout({ children, currentPageName }) {
   } = useSecretAccess();
 
   const navItems = [
-    { name: "Work", path: "work" },
     {
       name: "Services",
       path: "solutions",
@@ -51,6 +50,7 @@ export default function Layout({ children, currentPageName }) {
           name: "AI & Search Visibility",
           children: [
             { name: "AI SEO & Local SEO", path: "solutions-seo-geo", desc: "Rank on Google and in local search." },
+            { name: "Local SEO & GBP", path: "services/local-seo", desc: "Maps, Google Business Profile, nearby search." },
             { name: "GEO (AI Search)", path: "solutions-geo", desc: "Get cited in ChatGPT, Gemini, and AI Overviews." },
             { name: "AI Mention Monitoring", path: "services/ai-mention-monitoring", desc: "See whether AI tools name your business." },
           ],
@@ -65,12 +65,22 @@ export default function Layout({ children, currentPageName }) {
           ],
         },
         {
-          name: "Growth, Brand & Content",
+          name: "Growth & Conversion",
           children: [
             { name: "Conversion Rate Optimization", path: "services/conversion-rate-optimization", desc: "Turn more visits into calls and booked jobs." },
             { name: "Lead Generation", path: "solutions-lead-generation", desc: "Fill the pipeline with people ready to buy." },
             { name: "Paid Advertising", path: "solutions-paid-advertising", desc: "Campaigns across Google, Meta, and more." },
             { name: "CRM Management", path: "solutions-crm-management", desc: "Follow-up and pipeline tracking you control." },
+            { name: "Email & CRM Automation", path: "services/email-automation", desc: "Nurture, reminders, and follow-up sequences." },
+            { name: "Reputation Management", path: "services/reputation-management", desc: "Real reviews, requests, and responses." },
+          ],
+        },
+        {
+          name: "Brand & Content",
+          children: [
+            { name: "Website Design", path: "services/website-design", desc: "Marketing sites built to convert and rank." },
+            { name: "Brand Strategy", path: "services/brand-strategy", desc: "Positioning, messaging, and creative direction." },
+            { name: "Video Production", path: "services/video-production", desc: "Brand, proof, and campaign video." },
             { name: "Social Media", path: "solutions-social-media", desc: "Organic social that supports real demand." },
             { name: "Podcasting", path: "podcast", desc: "Studio recording, production, and the show." },
             { name: "Custom Apps", path: "solutions-custom-apps", desc: "Internal tools and customer-facing software." },
@@ -90,7 +100,7 @@ export default function Layout({ children, currentPageName }) {
       path: "industries",
       groups: [
         {
-          name: "Home Services",
+          name: "Home Services & Trades",
           children: INDUSTRY_MENU.filter((item) => [
             "Home Services",
             "HVAC",
@@ -103,7 +113,7 @@ export default function Layout({ children, currentPageName }) {
           ].includes(item.name)),
         },
         {
-          name: "Construction & Trades",
+          name: "Construction & Remodeling",
           children: INDUSTRY_MENU.filter((item) => [
             "Construction",
             "General Contractors",
@@ -111,6 +121,19 @@ export default function Layout({ children, currentPageName }) {
             "Windows and Doors",
             "Solar",
             "Deck Builders",
+          ].includes(item.name)),
+        },
+        {
+          name: "Professional, Medical & Commercial",
+          children: INDUSTRY_MENU.filter((item) => [
+            "Healthcare & Wellness",
+            "Financial & Insurance",
+            "Legal & Professional Services",
+            "Real Estate & Property Management",
+            "Commercial & Facility Services",
+            "Automotive & Local Services",
+            "Education & Private Schools",
+            "B2B, SaaS & Technology",
           ].includes(item.name)),
         },
       ],
@@ -122,22 +145,64 @@ export default function Layout({ children, currentPageName }) {
         ],
       },
     },
-    { name: "About", path: "about" },
+    {
+      name: "About",
+      path: "about",
+      groups: [
+        {
+          name: "Company",
+          children: [
+            { name: "About Us", path: "about", desc: "Who we are and how we work with clients." },
+            { name: "Process & Reporting", path: "process", desc: "How we audit, build, and report." },
+            { name: "Careers", path: "careers", desc: "Join the Disruptors Media team." },
+            { name: "Service Areas", path: "service-areas", desc: "Cities we serve across the U.S." },
+            { name: "FAQ", path: "faq", desc: "Answers about services and process." },
+          ],
+        },
+        {
+          name: "Work & Proof",
+          children: [
+            { name: "Our Work", path: "work", desc: "Client projects and published results." },
+            { name: "TradeWorx USA", path: "work-tradeworx-usa", desc: "Staffing company digital transformation." },
+            { name: "Granite Paving", path: "work-granite-paving", desc: "Contractor website and lead generation." },
+            { name: "Timberview Capital", path: "work-timber-view-financial", desc: "Brand and digital strategy for finance." },
+            { name: "Client Reviews", path: "reviews", desc: "Video testimonials and Google reviews." },
+          ],
+        },
+      ],
+      note: {
+        text: "Ready to talk growth?",
+        links: [
+          { name: "Get a free proposal", path: "free-proposal" },
+          { name: "Book a strategy call", path: "book-strategy-session" },
+        ],
+      },
+    },
     // "Change Blog to Resources and have service areas, glossary and blog be the dropdown"
-    // (Tyler, 3 Dec 2026).
+    // (Tyler, 3 Dec 2026). Company and proof pages now live under About.
     {
       name: "Resources",
-      children: [
-        { name: "Service Areas", path: "service-areas", desc: "Cities we serve across the U.S." },
-        { name: "Free Tools", path: "tools", desc: "SEO and AI search tools, no signup" },
-        { name: "Reviews", path: "reviews", desc: "Client videos and Google reviews" },
-        { name: "Process", path: "process", desc: "How we work and report" },
-        { name: "Glossary", path: "glossary", desc: "AI marketing terms, explained" },
-        { name: "Blog", path: "blog", desc: "Guides and insights" }
-      ]
+      groups: [
+        {
+          name: "Tools",
+          children: [
+            { name: "Free Tools", path: "tools", desc: "SEO and AI search tools, no signup." },
+            { name: "Free Resources", path: "free-resources", desc: "Downloadable checklists and guides." },
+          ],
+        },
+        {
+          name: "Learn",
+          children: [
+            { name: "Glossary", path: "glossary", desc: "AI marketing terms, explained." },
+            { name: "Blog", path: "blog", desc: "Guides and insights." },
+          ],
+        },
+      ],
     }
   ];
   const [openMenu, setOpenMenu] = React.useState(null);
+  const [dropdownTop, setDropdownTop] = React.useState(96);
+  const headerBarRef = React.useRef(null);
   const menuCloseTimer = React.useRef(null);
   // After picking an item the menu closes and stays closed until the pointer leaves it, so it
   // doesn't pop straight back open under a cursor that hasn't moved.
@@ -256,6 +321,20 @@ export default function Layout({ children, currentPageName }) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  React.useEffect(() => {
+    const updateDropdownTop = () => {
+      const rect = headerBarRef.current?.getBoundingClientRect();
+      if (rect) setDropdownTop(rect.bottom);
+    };
+    updateDropdownTop();
+    window.addEventListener('scroll', updateDropdownTop, { passive: true });
+    window.addEventListener('resize', updateDropdownTop);
+    return () => {
+      window.removeEventListener('scroll', updateDropdownTop);
+      window.removeEventListener('resize', updateDropdownTop);
+    };
+  }, [scrolled, openMenu]);
+
   // Conditionally apply header animation only on homepage
   const isHomePage = currentPageName === 'Home';
 
@@ -291,7 +370,9 @@ export default function Layout({ children, currentPageName }) {
               scrolled ? 'bg-black/70 backdrop-blur-md' : isHomePage ? 'bg-black/30 backdrop-blur-sm' : 'bg-black/70 backdrop-blur-md'
             }`}>
             <div className="px-3 sm:px-4 md:px-6 lg:px-8">
-              <div className={`flex justify-between items-center transition-all duration-500 ease-in-out ${
+              <div
+                ref={headerBarRef}
+                className={`flex justify-between items-center transition-all duration-500 ease-in-out ${
                 scrolled ? 'h-16 sm:h-20' : 'h-20 sm:h-24 md:h-28 lg:h-32'
               }`}>
                 <Link to={createPageUrl('')} className="flex-shrink-0">
@@ -342,28 +423,36 @@ export default function Layout({ children, currentPageName }) {
                       <AnimatePresence>
                         {openMenu === item.name && (
                           <motion.div
-                            initial={{ opacity: 0, y: -6 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -6 }}
+                            initial={{ opacity: 0, y: -6, x: '-50%' }}
+                            animate={{ opacity: 1, y: 0, x: '-50%' }}
+                            exit={{ opacity: 0, y: -6, x: '-50%' }}
                             transition={{ duration: 0.15 }}
-                            className={`absolute top-full pt-3 ${item.groups && item.groups.length >= 3 ? 'left-0' : 'left-1/2 -translate-x-1/2'}`}
+                            className="fixed left-1/2 z-[60] px-3 pt-3"
+                            style={{
+                              top: dropdownTop,
+                              width: item.groups && item.groups.length >= 3
+                                ? 'min(96vw, 1120px)'
+                                : item.groups && item.groups.length === 2
+                                  ? 'min(96vw, 820px)'
+                                  : 'min(92vw, 520px)',
+                            }}
                           >
-                            <div className={`flex max-h-[70vh] flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0b0b0c]/95 shadow-2xl backdrop-blur-md ${item.groups ? (item.groups.length >= 3 ? 'w-[min(92vw,900px)]' : 'w-[min(92vw,680px)]') : 'w-72'}`}>
-                              <div className="overflow-y-auto p-2">
-                              <div className={item.groups ? (item.groups.length >= 3 ? 'grid grid-cols-1 md:grid-cols-3' : 'grid grid-cols-1 sm:grid-cols-2') : ''}>
+                            <div className="flex flex-col overflow-visible rounded-2xl border border-white/10 bg-[#0b0b0c] shadow-2xl">
+                              <div className="p-2">
+                              <div className={item.groups ? (item.groups.length >= 4 ? 'grid grid-cols-4' : item.groups.length === 3 ? 'grid grid-cols-3' : 'grid grid-cols-2') : ''}>
                               {(item.groups || [{ name: null, children: item.children }]).map((group) => (
-                                <div key={group.name || 'items'} className={item.groups ? 'mb-2' : ''}>
-                                  {group.name && <div className="px-4 pb-1 pt-2 font-supply text-[11px] uppercase tracking-[0.18em] text-[#BF953F]">{group.name}</div>}
+                                <div key={group.name || 'items'}>
+                                  {group.name && <div className="px-3 pb-1 pt-2 font-supply text-[11px] uppercase tracking-[0.18em] text-[#BF953F]">{group.name}</div>}
                                   <ul>
                                     {group.children.map((child) => (
                                       <li key={child.path}>
                                         <Link
                                           to={createPageUrl(child.path)}
                                           onClick={pickDropdownItem}
-                                          className={`block rounded-xl px-4 py-3 transition-colors hover:bg-white/[0.06] ${isActive(child.path) ? 'bg-white/[0.04]' : ''}`}
+                                          className={`block rounded-xl px-3 py-1.5 transition-colors hover:bg-white/[0.06] ${isActive(child.path) ? 'bg-white/[0.04]' : ''}`}
                                         >
-                                          <span className={`font-supply block text-sm uppercase tracking-widest ${isActive(child.path) ? 'text-[#BF953F]' : 'text-white'}`}>{child.name}</span>
-                                          <span className="mt-1 block text-[13px] normal-case tracking-normal text-white/60">{child.desc}</span>
+                                          <span className={`font-supply block text-[13px] uppercase tracking-widest ${isActive(child.path) ? 'text-[#BF953F]' : 'text-white'}`}>{child.name}</span>
+                                          <span className="mt-0.5 block text-[12px] leading-snug normal-case tracking-normal text-white/60">{child.desc}</span>
                                         </Link>
                                       </li>
                                     ))}
@@ -461,14 +550,21 @@ export default function Layout({ children, currentPageName }) {
                     {navItems.map((item) => (item.children || item.groups) ? (
                       <div key={item.name} className="pt-2">
                         <div className="font-supply px-2 -mx-2 pt-2 pb-1 text-xs uppercase tracking-[0.2em] text-[#BF953F]">{item.name}</div>
-                        {(item.groups ? item.groups.flatMap((g) => g.children) : item.children).map((child) => (
-                          <Link
-                            key={child.path}
-                            to={createPageUrl(child.path)}
-                            className="font-supply block text-base font-normal text-white hover:text-gray-300 transition-colors py-3 pl-5 pr-2 -mx-2 rounded touch-manipulation min-h-[48px] flex items-center border-l border-white/15 ml-0"
-                          >
-                            {child.name}
-                          </Link>
+                        {(item.groups || [{ name: null, children: item.children }]).map((group) => (
+                          <div key={group.name || `${item.name}-items`}>
+                            {group.name && (
+                              <div className="font-supply px-2 pt-3 pb-1 text-[11px] uppercase tracking-[0.18em] text-white/45">{group.name}</div>
+                            )}
+                            {group.children.map((child) => (
+                              <Link
+                                key={child.path}
+                                to={createPageUrl(child.path)}
+                                className="font-supply block text-base font-normal text-white hover:text-gray-300 transition-colors py-3 pl-5 pr-2 -mx-2 rounded touch-manipulation min-h-[48px] flex items-center border-l border-white/15 ml-0"
+                              >
+                                {child.name}
+                              </Link>
+                            ))}
+                          </div>
                         ))}
                         {item.note && (
                           <div className="mt-2 border-l border-white/15 py-3 pl-5 pr-2">

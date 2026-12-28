@@ -5,6 +5,7 @@ import { Star, X } from 'lucide-react';
 import MarketingPage, { Section } from '@/components/marketing/MarketingPage';
 import { GOOGLE_REVIEWS } from '@/data/googleReviews';
 import { CASE_STUDY_VIDEOS } from '@/data/videoTestimonials';
+import { HERO_VIDEOS } from '@/data/heroVideos';
 
 function VideoTestimonialModal({ item, onClose }) {
   useEffect(() => {
@@ -76,6 +77,8 @@ export default function ReviewsPage() {
       headline="Client reviews and video testimonials."
       subhead="These are the same client videos published on our work page and the Google reviews already shown on the homepage. We do not add invented quotes or unnamed results."
       crumbs={[{ name: 'Home', path: '/' }, { name: 'Reviews', path: '/reviews' }]}
+      heroVideo={HERO_VIDEOS.handshake.src}
+      heroPoster={HERO_VIDEOS.handshake.poster}
       related={[
         { kind: 'Work', label: 'Case studies', to: '/work', desc: 'Project write-ups and the original video section.' },
         { kind: 'Offer', label: 'Book a strategy session', to: '/book-strategy-session', desc: 'Talk through your marketing with the team.' },

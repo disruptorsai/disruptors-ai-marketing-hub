@@ -2,6 +2,7 @@ import React from 'react';
 import { Link, useParams } from 'react-router-dom';
 import MarketingPage, { Section } from '@/components/marketing/MarketingPage';
 import { INDUSTRY_BY_SLUG, INDUSTRY_RELATED, INDUSTRIES } from '@/data/industries';
+import { heroForIndustry } from '@/data/heroVideos';
 import NotFound from './404.jsx';
 
 export default function IndustryDetail({ slug: slugProp }) {
@@ -12,6 +13,7 @@ export default function IndustryDetail({ slug: slugProp }) {
 
   const path = `/industries/${industry.slug}`;
   const others = INDUSTRIES.filter((item) => item.slug !== industry.slug).slice(0, 4);
+  const hero = heroForIndustry(industry.slug);
 
   return (
     <MarketingPage
@@ -27,6 +29,8 @@ export default function IndustryDetail({ slug: slugProp }) {
         { name: industry.name, path },
       ]}
       serviceName={`${industry.name} marketing`}
+      heroVideo={hero.src}
+      heroPoster={hero.poster}
       faqs={industry.faqs}
       related={[
         ...INDUSTRY_RELATED,

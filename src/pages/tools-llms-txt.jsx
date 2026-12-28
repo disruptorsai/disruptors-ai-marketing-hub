@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import MarketingPage, { Section } from '@/components/marketing/MarketingPage';
+import { HERO_VIDEOS } from '@/data/heroVideos';
 
 function download(filename, text) {
   const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
@@ -53,6 +54,8 @@ export default function LlmsTxtGenerator() {
       headline="llms.txt generator"
       subhead="llms.txt is a plain-text file that tells AI crawlers who you are, what you offer, and which pages matter. This tool builds a clean draft in the browser. No account required."
       crumbs={[{ name: 'Home', path: '/' }, { name: 'Tools', path: '/tools' }, { name: 'llms.txt generator', path: '/tools/llms-txt-generator' }]}
+      heroVideo={HERO_VIDEOS.geo.src}
+      heroPoster={HERO_VIDEOS.geo.poster}
     >
       <Section title="Business details">
         <div className="grid gap-4">

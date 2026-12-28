@@ -10,6 +10,7 @@ const service = {
   headline: 'Conversion rate optimization that turns visits into leads.',
   headlineAccent: 'leads',
   heroImage: 'https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-assets/videos/v1/dmsite/services/seo-geo.jpg',
+  heroVideo: '/site-assets/videos/dmsite/services/seo-geo.mp4',
   subhead:
     'Conversion rate optimization finds the leaks between a visit and a call, form, or booked job. We fix the pages, offers, and follow-up that decide whether traffic becomes pipeline.',
   chips: ['Landing pages', 'CTAs', 'Forms', 'Mobile', 'Speed', 'Follow-up'],

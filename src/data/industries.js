@@ -1,3 +1,5 @@
+import { PROFESSIONAL_INDUSTRIES } from './industriesProfessional';
+
 /**
  * Industry landing pages. Disruptors Media helps all service-based businesses.
  * Home services and construction have dedicated playbooks.
@@ -583,12 +585,32 @@ export const INDUSTRIES = [
       { question: 'Can you use our existing project photos?', answer: 'Yes, when you have permission to publish them.' },
     ]),
   },
+  ...PROFESSIONAL_INDUSTRIES,
 ];
 
 export const INDUSTRY_BY_SLUG = Object.fromEntries(INDUSTRIES.map((item) => [item.slug, item]));
 export const INDUSTRY_RELATED = SERVICE_LINKS;
 export const CORE_INDUSTRIES = INDUSTRIES.filter((item) => item.group === 'core');
 export const TRADE_INDUSTRIES = INDUSTRIES.filter((item) => item.group === 'trade');
+export const PROFESSIONAL_INDUSTRY_PAGES = INDUSTRIES.filter((item) => item.group === 'professional');
+export const HOME_SERVICE_TRADE_INDUSTRIES = INDUSTRIES.filter((item) => [
+  'home-services',
+  'hvac',
+  'plumbing',
+  'electrical',
+  'landscaping',
+  'handyman',
+  'flooring',
+  'pool-builders',
+].includes(item.slug));
+export const CONSTRUCTION_REMODEL_INDUSTRIES = INDUSTRIES.filter((item) => [
+  'construction',
+  'general-contractors',
+  'roofing',
+  'windows-and-doors',
+  'solar',
+  'deck-builders',
+].includes(item.slug));
 export const INDUSTRY_MENU = INDUSTRIES.map((item) => ({
   name: item.name,
   path: `industries/${item.slug}`,

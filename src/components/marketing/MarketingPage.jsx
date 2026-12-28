@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { usePageMeta, breadcrumb } from '@/hooks/usePageMeta';
 import { optimizeSupabaseImage } from '@/utils/supabase-media-optimizer';
+import HeroBackground from '@/components/shared/HeroBackground';
 
 const GOLD = '#BF953F';
 const GOLD_DEEP = '#8a6a1f';
@@ -53,6 +54,8 @@ export default function MarketingPage({
   children,
   ctaTitle = 'Ready to talk through your market?',
   ctaBody = 'Book a free strategy session, request a proposal, or start with a marketing audit.',
+  heroVideo,
+  heroPoster,
 }) {
   const [openFaq, setOpenFaq] = useState(null);
   const jsonLd = [
@@ -76,11 +79,12 @@ export default function MarketingPage({
   return (
     <div className="overflow-hidden bg-[#080a0d] font-sans text-[#fafafa]">
       <section className="relative overflow-hidden pt-[clamp(112px,14vw,152px)] pb-[clamp(40px,7vw,72px)]">
+        {(heroVideo || heroPoster) && <HeroBackground src={heroVideo} poster={heroPoster} />}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[0.35]" style={{ backgroundImage: 'radial-gradient(circle, rgba(255,255,255,.07) 1px, transparent 1px)', backgroundSize: '22px 22px' }} />
         <div aria-hidden="true" className="pointer-events-none absolute -left-16 top-10 h-80 w-80 rounded-full blur-3xl" style={{ background: 'radial-gradient(circle, rgba(191,149,63,.14) 0%, transparent 70%)' }} />
         <div className="relative z-10 mx-auto max-w-6xl px-[clamp(18px,5vw,24px)]">
           {crumbs?.length > 0 && (
-            <nav aria-label="Breadcrumb" className="mb-6 font-mono text-[11px] uppercase tracking-[0.16em] text-white/40">
+            <nav aria-label="Breadcrumb" className="mb-6 font-mono text-[11px] uppercase tracking-[0.16em] text-white/70">
               {crumbs.map((c, i) => (
                 <span key={c.path}>
                   {i > 0 && <span className="mx-2 text-white/25">/</span>}
@@ -98,7 +102,7 @@ export default function MarketingPage({
             <h1 className="mt-5 text-[clamp(34px,6vw,64px)] font-bold leading-[1.02] tracking-tight text-[#fafafa]">
               {headline}
             </h1>
-            {subhead && <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/65 sm:text-xl">{subhead}</p>}
+            {subhead && <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/80 sm:text-xl">{subhead}</p>}
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 to="/book-strategy-session"

@@ -1,7 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import MarketingPage, { Section, CardGrid } from '@/components/marketing/MarketingPage';
-import { CORE_INDUSTRIES, TRADE_INDUSTRIES } from '@/data/industries';
+import { HOME_SERVICE_TRADE_INDUSTRIES, CONSTRUCTION_REMODEL_INDUSTRIES, PROFESSIONAL_INDUSTRY_PAGES } from '@/data/industries';
+import { HERO_VIDEOS } from '@/data/heroVideos';
 
 export default function IndustriesHub() {
   return (
@@ -13,9 +14,11 @@ export default function IndustriesHub() {
       headline="Marketing for all service-based businesses."
       subhead="We work with service businesses of every kind: home services, construction, professional services, clinics, and local or B2B service companies. Home services and construction have dedicated playbooks. The same search, website, lead generation, and follow-up systems apply across service industries."
       crumbs={[{ name: 'Home', path: '/' }, { name: 'Industries', path: '/industries' }]}
+      heroVideo={HERO_VIDEOS.handshake.src}
+      heroPoster={HERO_VIDEOS.handshake.poster}
       faqs={[
         { question: 'Does Disruptors Media only work with contractors?', answer: 'No. We help all service-based businesses. Home services and construction have dedicated pages because those buyers search and book in a specific way. Clinics, professional practices, and other local or B2B service companies use the same core systems.' },
-        { question: 'Which trades have dedicated pages?', answer: 'Home services, construction, roofing, HVAC, plumbing, electrical, general contractors, landscaping, windows and doors, solar, deck builders, handyman, flooring, and pool builders.' },
+        { question: 'Which industries have dedicated pages?', answer: 'Home services, construction, roofing, HVAC, plumbing, electrical, general contractors, landscaping, windows and doors, solar, deck builders, handyman, flooring, pool builders, healthcare and wellness, financial and insurance, legal and professional services, real estate and property management, commercial services, automotive and local services, education and schools, and B2B and technology.' },
         { question: 'What if my business is not listed?', answer: 'Book a strategy call. If you sell a service and need to be found, convert inquiries, and follow up, we can map the work to your market even without a dedicated industry page.' },
         { question: 'What services do industry clients usually need?', answer: 'Local SEO, Google Business Profile, AI search visibility, a converting website, lead generation, and follow-up. The mix depends on the business.' },
       ]}
@@ -39,12 +42,12 @@ export default function IndustriesHub() {
         />
       </Section>
 
-      <Section eyebrow="Home services playbooks" title="Home services and construction">
+      <Section eyebrow="Home services and trades" title="Home services and trades">
         <p>
-          Home service and construction buyers search locally, compare a short list, and call whoever looks credible and answers. The pages below cover that buying pattern for the trades we know best.
+          Home service buyers search locally, compare a short list, and call whoever looks credible and answers. The pages below cover that buying pattern.
         </p>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2">
-          {CORE_INDUSTRIES.map((item) => (
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {HOME_SERVICE_TRADE_INDUSTRIES.map((item) => (
             <Link key={item.slug} to={`/industries/${item.slug}`} className="group rounded-[16px] border border-[#BF953F]/40 bg-[#0f0f14] p-6 transition-colors hover:border-[#BF953F]">
               <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#BF953F]">{item.eyebrow}</span>
               <h3 className="mt-2 text-xl font-bold tracking-tight group-hover:text-[#BF953F]">{item.name}</h3>
@@ -54,9 +57,24 @@ export default function IndustriesHub() {
         </div>
       </Section>
 
-      <Section eyebrow="Trades" title="Home services and construction pages">
+      <Section eyebrow="Construction and remodeling" title="Construction and remodeling">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {TRADE_INDUSTRIES.map((item) => (
+          {CONSTRUCTION_REMODEL_INDUSTRIES.map((item) => (
+            <Link key={item.slug} to={`/industries/${item.slug}`} className="group rounded-[16px] border border-white/10 p-6 transition-colors hover:border-[#BF953F]/60 hover:bg-white/[0.02]">
+              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#BF953F]">{item.eyebrow}</span>
+              <h3 className="mt-2 text-lg font-bold tracking-tight group-hover:text-[#BF953F]">{item.name}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-white/55">{item.menuDesc}</p>
+            </Link>
+          ))}
+        </div>
+      </Section>
+
+      <Section eyebrow="Professional, medical, and commercial" title="Professional, medical, and commercial">
+        <p>
+          Disruptors Media also works with clinics, professional firms, commercial service companies, schools, and B2B or technology businesses. These pages cover those buyers.
+        </p>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {PROFESSIONAL_INDUSTRY_PAGES.map((item) => (
             <Link key={item.slug} to={`/industries/${item.slug}`} className="group rounded-[16px] border border-white/10 p-6 transition-colors hover:border-[#BF953F]/60 hover:bg-white/[0.02]">
               <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#BF953F]">{item.eyebrow}</span>
               <h3 className="mt-2 text-lg font-bold tracking-tight group-hover:text-[#BF953F]">{item.name}</h3>
