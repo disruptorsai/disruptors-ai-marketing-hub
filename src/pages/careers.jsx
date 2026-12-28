@@ -2,7 +2,9 @@ import React from 'react';
 import MarketingPage, { Section } from '@/components/marketing/MarketingPage';
 import { HERO_VIDEOS } from '@/data/heroVideos';
 
-const EMAIL = 'tyler@disruptorsmedia.com';
+const EMAIL = 'support@disruptorsmedia.com';
+const PHONE_DISPLAY = '(435) 264-8667';
+const PHONE_HREF = 'tel:+14352648667';
 
 export default function CareersPage() {
   const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent('Careers inquiry')}&body=${encodeURIComponent('Name:\nRole or skills:\nPortfolio or LinkedIn:\n\nA short note about the work you want to do:')}`;
@@ -21,7 +23,7 @@ export default function CareersPage() {
       faqs={[
         { question: 'Are there open roles listed?', answer: 'Not on this page. We do not post placeholder requisitions. Email us if you want to introduce yourself for future openings.' },
         { question: 'Where is the company located?', answer: 'Disruptors Media LLC, 650 N Main St, North Salt Lake, UT 84054.' },
-        { question: 'How do I apply?', answer: 'Email tyler@disruptorsmedia.com with your name, the kind of work you do, and a portfolio or LinkedIn link.' },
+        { question: 'How do I apply?', answer: 'Email support@disruptorsmedia.com with your name, the kind of work you do, and a portfolio or LinkedIn link.' },
       ]}
       related={[
         { kind: 'Company', label: 'About', to: '/about', desc: 'Team and company background.' },
@@ -30,7 +32,7 @@ export default function CareersPage() {
     >
       <Section title="How to reach us">
         <p>
-          Send a short introduction to <a className="text-[#BF953F] underline underline-offset-4" href={mailto}>{EMAIL}</a> or call (801) 918-0223.
+          Send a short introduction to <a className="text-[#BF953F] underline underline-offset-4" href={mailto}>{EMAIL}</a> or call <a className="text-[#BF953F] underline underline-offset-4" href={PHONE_HREF}>{PHONE_DISPLAY}</a>.
           Include the work you do best, links to examples, and whether you are looking for employment, contract, or internship conversations.
         </p>
         <a href={mailto} className="inline-flex rounded-full bg-[#BF953F] px-6 py-3 text-sm font-semibold text-black">Email a careers note</a>
