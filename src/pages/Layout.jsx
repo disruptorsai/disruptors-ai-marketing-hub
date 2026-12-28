@@ -442,7 +442,7 @@ export default function Layout({ children, currentPageName }) {
                   </div>
                 </Link>
 
-                <nav className="hidden lg:flex items-center space-x-3 xl:space-x-4 2xl:space-x-8">
+                <nav className="desktop-primary-nav hidden lg:flex items-center space-x-3 xl:space-x-4 2xl:space-x-8">
                   {navItems.map((item) => (item.children || item.groups) ? (
                     <div
                       key={item.name}
