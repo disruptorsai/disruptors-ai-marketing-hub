@@ -1,10 +1,68 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
-import { Star } from 'lucide-react';
+import { Star, X } from 'lucide-react';
 import MarketingPage, { Section } from '@/components/marketing/MarketingPage';
 import { GOOGLE_REVIEWS } from '@/data/googleReviews';
 import { CASE_STUDY_VIDEOS } from '@/data/videoTestimonials';
-import FastVideo from '@/components/shared/FastVideo';
+
+function VideoTestimonialModal({ item, onClose }) {
+  useEffect(() => {
+    if (!item) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    document.addEventListener('keydown', onKey);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [item, onClose]);
+
+  if (!item) return null;
+
+  return createPortal(
+    <div
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${item.company} testimonial`}
+    >
+      <div
+        className="relative w-full max-w-4xl overflow-hidden rounded-2xl border border-white/10 bg-[#0f0f14]"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close"
+          className="absolute right-3 top-3 z-10 rounded-full bg-black/60 p-2 text-white transition-colors hover:bg-black/80"
+        >
+          <X className="h-5 w-5" />
+        </button>
+        <div className="relative aspect-video bg-black">
+          <video
+            key={item.src}
+            className="absolute inset-0 h-full w-full"
+            src={item.src}
+            poster={item.poster}
+            controls
+            autoPlay
+            playsInline
+          />
+        </div>
+        <div className="p-5">
+          <h3 className="text-lg font-bold tracking-tight text-white">{item.company}</h3>
+          <p className="text-sm text-white/55">{item.role ? `${item.person} · ${item.role}` : item.person}</p>
+        </div>
+      </div>
+    </div>,
+    document.body,
+  );
+}
 
 export default function ReviewsPage() {
   const [active, setActive] = useState(null);
@@ -41,15 +99,6 @@ export default function ReviewsPage() {
             </button>
           ))}
         </div>
-        {active && (
-          <div className="mt-6 overflow-hidden rounded-2xl border border-white/10 bg-black">
-            <FastVideo src={active.src} poster={active.poster} controls autoplay playsInline className="w-full" />
-            <div className="flex items-center justify-between p-4">
-              <p className="text-sm text-white/70">{active.company} — {active.person}</p>
-              <button type="button" className="text-sm text-[#BF953F]" onClick={() => setActive(null)}>Close</button>
-            </div>
-          </div>
-        )}
       </Section>
 
       <Section title="Google reviews">
@@ -70,6 +119,8 @@ export default function ReviewsPage() {
           More project detail lives on <Link to="/work" className="text-[#BF953F] underline underline-offset-4">Our Work</Link>.
         </p>
       </Section>
+
+      <VideoTestimonialModal item={active} onClose={() => setActive(null)} />
     </MarketingPage>
   );
 }

@@ -43,27 +43,86 @@ export default function Layout({ children, currentPageName }) {
 
   const navItems = [
     { name: "Work", path: "work" },
-    { name: "Services", path: "solutions" },
+    {
+      name: "Services",
+      path: "solutions",
+      groups: [
+        {
+          name: "AI & Search Visibility",
+          children: [
+            { name: "AI SEO & Local SEO", path: "solutions-seo-geo", desc: "Rank on Google and in local search." },
+            { name: "GEO (AI Search)", path: "solutions-geo", desc: "Get cited in ChatGPT, Gemini, and AI Overviews." },
+            { name: "AI Mention Monitoring", path: "services/ai-mention-monitoring", desc: "See whether AI tools name your business." },
+          ],
+        },
+        {
+          name: "AI Leadership & Automation",
+          children: [
+            { name: "Fractional Chief AI Officer", path: "solutions-fractional-caio", desc: "Senior AI leadership without a full-time hire." },
+            { name: "Fractional CMO", path: "solutions-fractional-cmo", desc: "C-level marketing strategy on a fractional basis." },
+            { name: "AI Automation", path: "solutions-ai-automation", desc: "Automate repetitive work in systems you own." },
+            { name: "AI Agents", path: "solutions-ai-agents", desc: "Agents that qualify leads and follow up." },
+          ],
+        },
+        {
+          name: "Growth, Brand & Content",
+          children: [
+            { name: "Conversion Rate Optimization", path: "services/conversion-rate-optimization", desc: "Turn more visits into calls and booked jobs." },
+            { name: "Lead Generation", path: "solutions-lead-generation", desc: "Fill the pipeline with people ready to buy." },
+            { name: "Paid Advertising", path: "solutions-paid-advertising", desc: "Campaigns across Google, Meta, and more." },
+            { name: "CRM Management", path: "solutions-crm-management", desc: "Follow-up and pipeline tracking you control." },
+            { name: "Social Media", path: "solutions-social-media", desc: "Organic social that supports real demand." },
+            { name: "Podcasting", path: "podcast", desc: "Studio recording, production, and the show." },
+            { name: "Custom Apps", path: "solutions-custom-apps", desc: "Internal tools and customer-facing software." },
+          ],
+        },
+      ],
+      note: {
+        text: "Every service is installed in accounts you own, built around search, websites, automation, and follow-up.",
+        links: [
+          { name: "View All Services", path: "solutions" },
+          { name: "Book a Strategy Call", path: "book-strategy-session" },
+        ],
+      },
+    },
     {
       name: "Industries",
       path: "industries",
       groups: [
         {
-          name: "Overview",
-          children: [
-            { name: "All industries", path: "industries", desc: "Hub for trades and other local businesses" },
-            { name: "Home Services", path: "industries/home-services", desc: "Repair, replacement, and booked jobs" },
-            { name: "Construction", path: "industries/construction", desc: "Bids, remodels, and commercial work" },
-          ],
+          name: "Home Services",
+          children: INDUSTRY_MENU.filter((item) => [
+            "Home Services",
+            "HVAC",
+            "Plumbing",
+            "Electrical",
+            "Landscaping",
+            "Handyman",
+            "Flooring",
+            "Pool Builders",
+          ].includes(item.name)),
         },
         {
-          name: "Home Services & Construction",
-          children: INDUSTRY_MENU.filter((item) => !["Home Services", "Construction"].includes(item.name)),
+          name: "Construction & Trades",
+          children: INDUSTRY_MENU.filter((item) => [
+            "Construction",
+            "General Contractors",
+            "Roofing",
+            "Windows and Doors",
+            "Solar",
+            "Deck Builders",
+          ].includes(item.name)),
         },
       ],
+      note: {
+        text: "We help all service-based businesses, including clinics, professional services, and local or B2B service companies.",
+        links: [
+          { name: "All industries", path: "industries" },
+          { name: "Book a strategy call", path: "free-proposal" },
+        ],
+      },
     },
     { name: "About", path: "about" },
-    { name: "Podcasting", path: "podcast" },
     // "Change Blog to Resources and have service areas, glossary and blog be the dropdown"
     // (Tyler, 3 Dec 2026).
     {
@@ -287,13 +346,15 @@ export default function Layout({ children, currentPageName }) {
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -6 }}
                             transition={{ duration: 0.15 }}
-                            className="absolute left-1/2 top-full -translate-x-1/2 pt-3"
+                            className={`absolute top-full pt-3 ${item.groups && item.groups.length >= 3 ? 'left-0' : 'left-1/2 -translate-x-1/2'}`}
                           >
-                            <div className={`max-h-[70vh] overflow-y-auto rounded-2xl border border-white/10 bg-[#0b0b0c]/95 p-2 shadow-2xl backdrop-blur-md ${item.groups ? 'w-[min(92vw,680px)]' : 'w-72'}`}>
+                            <div className={`flex max-h-[70vh] flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0b0b0c]/95 shadow-2xl backdrop-blur-md ${item.groups ? (item.groups.length >= 3 ? 'w-[min(92vw,900px)]' : 'w-[min(92vw,680px)]') : 'w-72'}`}>
+                              <div className="overflow-y-auto p-2">
+                              <div className={item.groups ? (item.groups.length >= 3 ? 'grid grid-cols-1 md:grid-cols-3' : 'grid grid-cols-1 sm:grid-cols-2') : ''}>
                               {(item.groups || [{ name: null, children: item.children }]).map((group) => (
                                 <div key={group.name || 'items'} className={item.groups ? 'mb-2' : ''}>
                                   {group.name && <div className="px-4 pb-1 pt-2 font-supply text-[11px] uppercase tracking-[0.18em] text-[#BF953F]">{group.name}</div>}
-                                  <ul className={item.groups ? 'grid grid-cols-1 sm:grid-cols-2' : ''}>
+                                  <ul>
                                     {group.children.map((child) => (
                                       <li key={child.path}>
                                         <Link
@@ -309,6 +370,25 @@ export default function Layout({ children, currentPageName }) {
                                   </ul>
                                 </div>
                               ))}
+                              </div>
+                              </div>
+                              {item.note && (
+                                <div className="shrink-0 border-t border-white/10 px-4 py-3">
+                                  <p className="text-[13px] leading-relaxed text-white/70">{item.note.text}</p>
+                                  <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+                                    {item.note.links.map((link) => (
+                                      <Link
+                                        key={link.path}
+                                        to={createPageUrl(link.path)}
+                                        onClick={pickDropdownItem}
+                                        className="font-supply text-[11px] uppercase tracking-[0.16em] text-[#BF953F] hover:text-[#d4ab55]"
+                                      >
+                                        {link.name}
+                                      </Link>
+                                    ))}
+                                  </div>
+                                </div>
+                              )}
                             </div>
                           </motion.div>
                         )}
@@ -390,6 +470,22 @@ export default function Layout({ children, currentPageName }) {
                             {child.name}
                           </Link>
                         ))}
+                        {item.note && (
+                          <div className="mt-2 border-l border-white/15 py-3 pl-5 pr-2">
+                            <p className="text-sm leading-relaxed text-white/70">{item.note.text}</p>
+                            <div className="mt-2 flex flex-col gap-2">
+                              {item.note.links.map((link) => (
+                                <Link
+                                  key={link.path}
+                                  to={createPageUrl(link.path)}
+                                  className="font-supply text-sm uppercase tracking-widest text-[#BF953F]"
+                                >
+                                  {link.name}
+                                </Link>
+                              ))}
+                            </div>
+                          </div>
+                        )}
                       </div>
                     ) : (
                       <Link

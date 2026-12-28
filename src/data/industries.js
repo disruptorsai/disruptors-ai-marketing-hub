@@ -1,5 +1,6 @@
 /**
- * Industry landing pages. Home services and construction are the core specialty.
+ * Industry landing pages. Disruptors Media helps all service-based businesses.
+ * Home services and construction have dedicated playbooks.
  * Copy is original. Proof links only to real Disruptors work already in the repo.
  */
 
@@ -8,7 +9,8 @@ const SERVICE_LINKS = [
   { kind: 'Service', label: 'Generative engine optimization', to: '/solutions-geo', desc: 'Get cited in ChatGPT, Perplexity, Gemini, and AI Overviews.' },
   { kind: 'Service', label: 'Lead generation', to: '/solutions-lead-generation', desc: 'Fill the pipeline with people ready to book.' },
   { kind: 'Service', label: 'CRM management', to: '/solutions-crm-management', desc: 'Follow-up and pipeline tracking in systems you own.' },
-  { kind: 'Offer', label: 'Free proposal', to: '/free-proposal', desc: 'Tell us about the business and we will map the work.' },
+  { kind: 'Offer', label: 'Free proposal', to: '/free-proposal', desc: 'Schedule a call and we will map the work to your market.' },
+  { kind: 'Industries', label: 'All service-based businesses', to: '/industries', desc: 'We work with service businesses beyond the trades listed here.' },
 ];
 
 const PROOF = {
@@ -81,7 +83,7 @@ export const INDUSTRIES = [
     ],
     proof: PROOF.tradeworx,
     faqs: faqsFor('home services', [
-      { question: 'Do you only work with home service companies?', answer: 'Home services and construction are the core specialty. We also work with other local and service businesses that need search, websites, lead generation, and follow-up.' },
+      { question: 'Do you only work with home service companies?', answer: 'No. We help all service-based businesses. Home services and construction have dedicated playbooks. Clinics, professional practices, and other local or B2B service companies use the same search, website, lead generation, and follow-up systems.' },
       { question: 'What does local SEO include for a home service company?', answer: 'Google Business Profile optimization, service pages, on-page SEO, citations and NAP consistency, review generation, and tracking of calls and form leads. The pages and profiles stay in accounts you own.' },
       { question: 'How does AI search matter for trades?', answer: 'Homeowners increasingly ask an assistant who to hire. We structure services, FAQs, and business facts so those tools can recommend a real company instead of a generic list.' },
       { question: 'Can you work with a company that already has a website?', answer: 'Yes. We audit what is live, keep what already converts, and fix the pages, tracking, and follow-up that are leaking jobs.' },

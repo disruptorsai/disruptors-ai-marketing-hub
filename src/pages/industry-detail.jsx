@@ -72,6 +72,17 @@ export default function IndustryDetail({ slug: slugProp }) {
           <Link to="/service-areas" className="text-[#BF953F] underline underline-offset-4">Service areas</Link>
         </p>
       </Section>
+
+      <Section eyebrow="Other service businesses" title="We help all service-based businesses">
+        <p>
+          This page covers {industry.name.toLowerCase()}. Disruptors Media also works with other service businesses, including professional services, clinics, and local or B2B service companies that need search, websites, lead generation, and follow-up.
+        </p>
+        <p>
+          <Link to="/industries" className="text-[#BF953F] underline underline-offset-4">See all industries</Link>
+          {' · '}
+          <Link to="/free-proposal" className="text-[#BF953F] underline underline-offset-4">Book a strategy call</Link>
+        </p>
+      </Section>
     </MarketingPage>
   );
 }

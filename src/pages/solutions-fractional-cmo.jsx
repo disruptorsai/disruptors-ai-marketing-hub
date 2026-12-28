@@ -130,7 +130,7 @@ const service = {
       {
         heading: 'Fractional CMO cost',
         body: [
-          'You pay for senior hours, not a full-time salary. See [what a fractional CMO really costs](/blog/what-a-fractional-cmo-really-costs-in-2026-and-how-to-tell-if-you-re-overpaying), [fractional CMO vs. full-time vs. agency](/blog/fractional-cmo-vs-full-time-vs-agency-which-one-your-business-actually-needs), and our [pricing](/pricing).',
+          'You pay for senior hours, not a full-time salary. See [what a fractional CMO really costs](/blog/what-a-fractional-cmo-really-costs-in-2026-and-how-to-tell-if-you-re-overpaying) and [fractional CMO vs. full-time vs. agency](/blog/fractional-cmo-vs-full-time-vs-agency-which-one-your-business-actually-needs).',
           'Need AI installed across the business, not just marketing leadership? See our [fractional Chief AI Officer](/solutions-fractional-caio).',
         ],
       },

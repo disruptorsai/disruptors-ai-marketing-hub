@@ -1,12 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import MarketingPage, { Section, CardGrid } from '@/components/marketing/MarketingPage';
+import MarketingPage, { Section } from '@/components/marketing/MarketingPage';
 
 export default function ProcessPage() {
   return (
     <MarketingPage
       title="Process & Reporting | Disruptors Media"
-      description="How Disruptors Media works: audit, competitor research, AI systems you own, and reporting tied to leads and performance. Published plans start at $850 a month."
+      description="How Disruptors Media works: audit, competitor research, AI systems you own, and reporting tied to leads and performance."
       path="/process"
       eyebrow="Process"
       headline="How we work, and what we report."
@@ -15,11 +15,11 @@ export default function ProcessPage() {
       faqs={[
         { question: 'Do we own the systems you build?', answer: 'Yes. Pages, content, schema, tracking, and accounts set up for the business stay with the business.' },
         { question: 'How do we get started?', answer: 'Book a free strategy session. We audit current marketing, identify the highest-impact opportunities, and map the systems to install.' },
-        { question: 'Where is pricing published?', answer: 'The pricing page lists Agency ($850/month), Growth ($1,500/month), Executive ($3,500/month), and Enterprise ($5,000+/month) plans.' },
+        { question: 'How is the work scoped?', answer: 'We scope the work on a strategy session or proposal call, based on the market, the current marketing, and the systems the business needs. Book a call and we will map it with you.' },
       ]}
       related={[
-        { kind: 'Company', label: 'Pricing', to: '/pricing', desc: 'Four published monthly plans.' },
-        { kind: 'Offer', label: 'Free proposal', to: '/free-proposal', desc: 'Request a proposal for the work.' },
+        { kind: 'Offer', label: 'Free proposal', to: '/free-proposal', desc: 'Schedule a call to map the work.' },
+        { kind: 'Offer', label: 'Book a strategy session', to: '/book-strategy-session', desc: 'Pick a time on the live calendar.' },
         { kind: 'Service', label: 'All services', to: '/solutions', desc: 'SEO, GEO, ads, automation, and more.' },
       ]}
     >
@@ -42,16 +42,16 @@ export default function ProcessPage() {
       </Section>
       <Section title="What reporting covers">
         <p>
-          Reporting is meant to show what changed and what it produced. Depending on the plan, that includes campaign performance, SEO and local visibility, lead flow, and the next actions. Executive and Enterprise plans add fuller funnel and KPI tracking, as described on the pricing page.
+          Reporting is meant to show what changed and what it produced. Depending on the engagement, that includes campaign performance, SEO and local visibility, lead flow, and the next actions. Fuller funnel and KPI tracking is scoped on the call.
         </p>
         <ul className="list-disc space-y-2 pl-5">
-          <li>Agency Plan: monthly AI performance snapshots, SEO and SEM execution, landing page optimization.</li>
-          <li>Growth Plan: cross-channel strategy, funnel and KPI mapping, weekly leadership syncs.</li>
-          <li>Executive Plan: full-funnel growth strategy, revenue tracking, and CRO-style KPI tracking.</li>
-          <li>Enterprise Plan: custom reporting, forecast modeling, and embedded CMO oversight.</li>
+          <li>Monthly performance snapshots, SEO and SEM execution, and landing page optimization.</li>
+          <li>Cross-channel strategy, funnel and KPI mapping, and regular leadership syncs.</li>
+          <li>Full-funnel growth strategy, revenue tracking, and conversion KPI tracking.</li>
+          <li>Custom reporting, forecast modeling, and embedded marketing oversight when the engagement calls for it.</li>
         </ul>
         <p>
-          See <Link to="/pricing" className="text-[#BF953F] underline underline-offset-4">pricing</Link> for the full plan lists. We do not publish invented ranking counts or client scoreboards.
+          <Link to="/free-proposal" className="text-[#BF953F] underline underline-offset-4">Schedule a proposal call</Link> to map reporting to the business. We do not publish invented ranking counts or client scoreboards.
         </p>
       </Section>
       <Section title="What you keep">

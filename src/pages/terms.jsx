@@ -47,7 +47,7 @@ export default function Terms() {
           <h1 className="text-4xl font-bold mb-8">Terms and Conditions</h1>
           <div className="prose prose-lg max-w-none text-gray-700 prose-headings:text-gray-900 prose-headings:scroll-mt-36 prose-a:text-indigo-600 hover:prose-a:text-indigo-800">
             <p><strong>Effective date: December 8, 2026</strong></p>
-            <p><strong>Last updated: December 8, 2026</strong></p>
+            <p><strong>Last updated: 01/01/2027</strong></p>
 
             <p>
               These Terms and Conditions are an agreement between you and Disruptors Media LLC for use of disruptorsmedia.com and for the way our marketing services relate to that website. Please read them with our <Link to="/privacy">Privacy Policy</Link>.

@@ -60,11 +60,6 @@ const Terms = lazyWithRetry(() => {
     console.log('🔄 [LAZY LOAD] Loading terms.jsx...');
     return import('./terms.jsx');
 });
-const Pricing = lazyWithRetry(() => {
-    console.log('🔄 [LAZY LOAD] Loading Pricing.jsx...');
-    return import('./Pricing.jsx');
-});
-
 // Blog system - lazy loaded with retry
 const Blog = lazyWithRetry(() => import('./blog.jsx'));
 const BlogDetail = lazyWithRetry(() => import('./blog-detail.jsx'));
@@ -208,8 +203,6 @@ const PAGES = {
     privacy: Privacy,
 
     terms: Terms,
-
-    pricing: Pricing,
 
     blog: Blog,
 
@@ -375,7 +368,7 @@ function PagesContent() {
 
                             <Route path="/about" element={<About />} />
 
-                            <Route path="/pricing" element={<Pricing />} />
+                            <Route path="/pricing" element={<Navigate to="/free-proposal" replace />} />
 
                             <Route path="/ai-tools" element={<AITools />} />
 

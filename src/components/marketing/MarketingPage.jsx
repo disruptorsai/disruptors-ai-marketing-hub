@@ -118,7 +118,7 @@ export default function MarketingPage({
         <div className="relative z-[2] mt-11 h-px w-full bg-gradient-to-r from-[#BF953F]/50 via-white/10 to-transparent" />
       </section>
 
-      <div className="mx-auto max-w-6xl px-[clamp(18px,5vw,24px)] pb-8">{children}</div>
+      {children}
 
       {faqs.length > 0 && (
         <section className="py-[clamp(56px,9vw,110px)]">
@@ -190,16 +190,23 @@ export default function MarketingPage({
 
 export function Section({ title, eyebrow, children, paper = false }) {
   return (
-    <section className={`py-[clamp(40px,7vw,80px)] ${paper ? 'text-[#0b0b0c]' : ''}`} style={paper ? PAPER_BG : undefined}>
-      {eyebrow && (
-        paper ? (
-          <span className="font-mono text-xs uppercase tracking-[0.2em]" style={{ color: GOLD_DEEP }}>{eyebrow}</span>
-        ) : (
-          <Eyebrow>{eyebrow}</Eyebrow>
-        )
-      )}
-      <h2 className={`mt-3.5 text-[clamp(24px,3.2vw,34px)] font-bold tracking-tight ${paper ? 'text-[#0b0b0c]' : 'text-[#fafafa]'}`}>{title}</h2>
-      <div className={`mt-5 space-y-4 text-[15px] leading-relaxed ${paper ? 'text-black/70' : 'text-white/70'}`}>{children}</div>
+    <section
+      className={paper
+        ? 'py-[clamp(56px,9vw,110px)] text-[#0b0b0c]'
+        : 'py-[clamp(40px,7vw,80px)]'}
+      style={paper ? PAPER_BG : undefined}
+    >
+      <div className="mx-auto max-w-6xl px-[clamp(18px,5vw,24px)]">
+        {eyebrow && (
+          paper ? (
+            <span className="font-mono text-xs uppercase tracking-[0.2em]" style={{ color: GOLD_DEEP }}>{eyebrow}</span>
+          ) : (
+            <Eyebrow>{eyebrow}</Eyebrow>
+          )
+        )}
+        <h2 className={`mt-3.5 text-[clamp(24px,3.2vw,34px)] font-bold tracking-tight ${paper ? 'text-[#0b0b0c]' : 'text-[#fafafa]'}`}>{title}</h2>
+        <div className={`mt-5 space-y-4 text-[15px] leading-relaxed ${paper ? 'text-black/70' : 'text-white/70'}`}>{children}</div>
+      </div>
     </section>
   );
 }

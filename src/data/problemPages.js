@@ -171,7 +171,7 @@ export const PROBLEM_PAGES = [
     related: [
       { kind: 'Company', label: 'Process & reporting', to: '/process', desc: 'How Disruptors Media works and what we report.' },
       { kind: 'Offer', label: 'Free proposal', to: '/free-proposal', desc: 'Request a proposal for your business.' },
-      { kind: 'Company', label: 'Pricing', to: '/pricing', desc: 'Published monthly plans.' },
+      { kind: 'Offer', label: 'Book a strategy session', to: '/book-strategy-session', desc: 'Talk through the current site, search presence, and lead path.' },
     ],
   },
 ];

@@ -7,24 +7,39 @@ export default function IndustriesHub() {
   return (
     <MarketingPage
       title="Industries We Serve | Disruptors Media"
-      description="Disruptors Media specializes in home services and construction marketing, and also serves local and service businesses across industries."
+      description="Disruptors Media helps all service-based businesses get found, followed up with, and booked, with dedicated playbooks for home services and construction."
       path="/industries"
       eyebrow="Industries"
-      headline="Home services and construction first. Local businesses welcome."
-      subhead="Our core specialty is marketing for home services and construction: roofing, HVAC, plumbing, electrical, general contractors, landscaping, windows and doors, solar, decks, handyman, flooring, and pool builders. We also work with other local and service businesses that need search, websites, lead generation, and follow-up."
+      headline="Marketing for all service-based businesses."
+      subhead="We work with service businesses of every kind: home services, construction, professional services, clinics, and local or B2B service companies. Home services and construction have dedicated playbooks. The same search, website, lead generation, and follow-up systems apply across service industries."
       crumbs={[{ name: 'Home', path: '/' }, { name: 'Industries', path: '/industries' }]}
       faqs={[
-        { question: 'Does Disruptors Media only work with contractors?', answer: 'No. Home services and construction are the core specialty. The homepage and the rest of the site stay broad because we also serve other local and service businesses.' },
+        { question: 'Does Disruptors Media only work with contractors?', answer: 'No. We help all service-based businesses. Home services and construction have dedicated pages because those buyers search and book in a specific way. Clinics, professional practices, and other local or B2B service companies use the same core systems.' },
         { question: 'Which trades have dedicated pages?', answer: 'Home services, construction, roofing, HVAC, plumbing, electrical, general contractors, landscaping, windows and doors, solar, deck builders, handyman, flooring, and pool builders.' },
+        { question: 'What if my business is not listed?', answer: 'Book a strategy call. If you sell a service and need to be found, convert inquiries, and follow up, we can map the work to your market even without a dedicated industry page.' },
         { question: 'What services do industry clients usually need?', answer: 'Local SEO, Google Business Profile, AI search visibility, a converting website, lead generation, and follow-up. The mix depends on the business.' },
       ]}
       related={[
         { kind: 'Service', label: 'AI SEO & local SEO', to: '/solutions-seo-geo', desc: 'Rank on Google and get named in AI search.' },
-        { kind: 'Offer', label: 'Free proposal', to: '/free-proposal', desc: 'Request a proposal for your market.' },
+        { kind: 'Offer', label: 'Free proposal', to: '/free-proposal', desc: 'Schedule a call for your market.' },
         { kind: 'Company', label: 'Service areas', to: '/service-areas', desc: 'Cities with a Disruptors Media service-area page.' },
       ]}
     >
-      <Section eyebrow="Core specialty" title="Home services and construction">
+      <Section eyebrow="All service businesses" title="If you sell a service, we can help you get found and followed up with">
+        <p>
+          Service buyers compare a short list, look for proof, and contact whoever is easy to reach. That pattern shows up for contractors, clinics, professional practices, and other local or B2B service companies. We install the search presence, website, lead generation, and follow-up those businesses need.
+        </p>
+        <CardGrid
+          items={[
+            { title: 'Home services and construction', body: 'Dedicated pages for the trades we know best, from emergency calls to bids and replacements.' },
+            { title: 'Professional and local services', body: 'Clinics, practices, and other appointment-based businesses that depend on search, reviews, and fast follow-up.' },
+            { title: 'B2B service companies', body: 'Firms that win work through credibility, clear offers, and a sales path that does not leak inquiries.' },
+            { title: 'Systems you own', body: 'Accounts, pages, and tracking stay with the business, whatever service you sell.' },
+          ]}
+        />
+      </Section>
+
+      <Section eyebrow="Home services playbooks" title="Home services and construction">
         <p>
           Home service and construction buyers search locally, compare a short list, and call whoever looks credible and answers. The pages below cover that buying pattern for the trades we know best.
         </p>
@@ -51,9 +66,9 @@ export default function IndustriesHub() {
         </div>
       </Section>
 
-      <Section paper eyebrow="Also served" title="Other local and service businesses">
+      <Section paper eyebrow="All service-based businesses" title="Work in another service business?">
         <p>
-          If you run a clinic, professional practice, local retail or service company, or another business that depends on being found and followed up with, the same systems apply. Start with the services hub or book a strategy session and we will map the work to your market.
+          If you run a clinic, professional practice, local service company, B2B service firm, or another business that depends on being found and followed up with, the same systems apply. Book a strategy call and we will map the work to your market.
         </p>
         <CardGrid
           paper
@@ -64,7 +79,8 @@ export default function IndustriesHub() {
             { title: 'Systems you own', body: 'Accounts, pages, and tracking stay with the business.' },
           ]}
         />
-        <p>
+        <p className="flex flex-wrap gap-4">
+          <Link to="/free-proposal" className="font-medium underline decoration-[#8a6a1f]/50 underline-offset-[3px] hover:text-[#8a6a1f]">Book a strategy call</Link>
           <Link to="/solutions" className="font-medium underline decoration-[#8a6a1f]/50 underline-offset-[3px] hover:text-[#8a6a1f]">See all services</Link>
         </p>
       </Section>
