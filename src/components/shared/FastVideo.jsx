@@ -79,6 +79,27 @@ export default function FastVideo({
     const video = videoRef.current;
     if (!video || !shouldRender || !shouldLoadVideo) return;
 
+    // iOS Safari only autoplays muted inline video. Set the properties directly
+    // and retry play() on canplay and the first touch, including Low Power Mode.
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.setAttribute('playsinline', 'true');
+    video.setAttribute('webkit-playsinline', 'true');
+
+    const tryPlay = () => {
+      if (!autoplay) return;
+      const playAttempt = video.play();
+      if (playAttempt && typeof playAttempt.catch === 'function') {
+        playAttempt.catch(() => {});
+      }
+    };
+
+    tryPlay();
+    video.addEventListener('canplay', tryPlay);
+    const onFirstTouch = () => tryPlay();
+    window.addEventListener('touchstart', onFirstTouch, { once: true, passive: true });
+
     // Enable range request support (allows seeking before full download)
     video.setAttribute('crossorigin', 'anonymous');
 
@@ -119,10 +140,12 @@ export default function FastVideo({
 
     return () => {
       video.removeEventListener('canplay', handleCanPlay);
+      video.removeEventListener('canplay', tryPlay);
       video.removeEventListener('play', handlePlay);
       video.removeEventListener('error', handleError);
+      window.removeEventListener('touchstart', onFirstTouch);
     };
-  }, [shouldRender, shouldLoadVideo, optimizedVideoUrl, videoDimensions, fetchpriority, isVisible, onLoad, onPlay]);
+  }, [shouldRender, shouldLoadVideo, optimizedVideoUrl, videoDimensions, fetchpriority, isVisible, onLoad, onPlay, autoplay]);
 
   // Skip heavy background videos on mobile (opt-in): saves bandwidth, shows poster or the
   // parent section's background. Avoids pulling multi-MB videos on phones.
@@ -172,7 +195,8 @@ export default function FastVideo({
             loop={loop}
             controls={controls}
             playsInline={playsInline}
-            preload={preload}
+            webkit-playsinline="true"
+            preload={autoplay ? 'auto' : preload}
             // @ts-ignore - fetchpriority is valid but TypeScript may not recognize it
             fetchpriority={fetchpriority}
             {...props}
