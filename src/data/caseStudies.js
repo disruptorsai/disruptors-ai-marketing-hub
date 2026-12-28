@@ -130,23 +130,6 @@ export const caseStudies = [
     ],
   },
   {
-    name: "joxel-group",
-    client: "Joxel Group",
-    title: "Joxel Group",
-    path: "work-joxel-group",
-    hasDetailPage: false,
-    logo: "/images/clients/work/joxel-group-logo.png",
-    heroImage: null,
-    video: null,
-    industry: "Healthcare Consulting",
-    overview: "Disruptors Media works with Joxel Group, a behavioral health EHR and revenue cycle consulting firm, providing SEO and CRM Integration.",
-    results: [],
-    services: [
-      { name: "SEO" },
-      { name: "CRM Integration" },
-    ],
-  },
-  {
     name: "core-benefits",
     client: "Core Benefits",
     title: "Core Benefits",
