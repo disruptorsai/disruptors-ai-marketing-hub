@@ -15,6 +15,7 @@
 - [Free proposal](https://disruptorsmedia.com/free-proposal): Schedule a call for a free proposal
 - [Careers](https://disruptorsmedia.com/careers): Careers contact page
 - [Free SEO tools](https://disruptorsmedia.com/tools): Public SEO and AI search tools, no signup
+- [ROAS calculator](https://disruptorsmedia.com/tools/roas-calculator): Model service-business leads, shows, closes, revenue, and ROAS from ad spend and funnel rates
 - [Free resources](https://disruptorsmedia.com/free-resources): Downloadable local SEO, AI search, conversion, and reporting checklists
 
 ## Services
