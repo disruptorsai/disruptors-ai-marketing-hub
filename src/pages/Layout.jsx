@@ -164,8 +164,7 @@ export default function Layout({ children, currentPageName }) {
           children: [
             { name: "Our Work", path: "work", desc: "Client projects and published results." },
             { name: "TradeWorx USA", path: "work-tradeworx-usa", desc: "Staffing company digital transformation." },
-            { name: "Granite Paving", path: "work-granite-paving", desc: "Contractor website and lead generation." },
-            { name: "Timberview Capital", path: "work-timber-view-financial", desc: "Brand and digital strategy for finance." },
+            { name: "SegPro Solutions", path: "work-segpro", desc: "Cost segregation digital presence and lead systems." },
             { name: "Client Reviews", path: "reviews", desc: "Video testimonials and Google reviews." },
           ],
         },

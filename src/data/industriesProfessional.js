@@ -10,10 +10,10 @@ const PROOF = {
     to: '/work-the-wellness-way',
     body: 'The Wellness Way is a healthcare and wellness practice. The published case study covers the digital platform and patient-facing work Disruptors Media did for that business.',
   },
-  timberview: {
-    label: 'Timberview Capital case study',
-    to: '/work-timber-view-financial',
-    body: 'Timberview Capital is a real estate investment firm. The published case study covers brand and digital strategy for that financial business.',
+  coreBenefits: {
+    label: 'Core Benefits',
+    to: '/work',
+    body: 'Core Benefits is an employee benefits consulting firm. Disruptors Media currently lists that active client on the Our Work page.',
   },
   segpro: {
     label: 'SegPro Solutions case study',
@@ -120,7 +120,7 @@ export const PROFESSIONAL_INDUSTRIES = [
       'Advisors, benefits brokers, and tax practices need pages that explain the work without promising outcomes the firm cannot guarantee.',
       'The firms that grow without renting every lead own the search presence, the website, and the follow-up.',
     ],
-    proof: PROOF.timberview,
+    proof: PROOF.coreBenefits,
     faqs: professionalFaqs('financial and insurance', [
       { question: 'Do you work with financial advisors and insurance agencies?', answer: 'Yes. We help financial advisors, employee benefits firms, tax practices, and accounting firms with search, websites, and follow-up.' },
       { question: 'Will you publish performance claims?', answer: 'No. We do not invent returns, savings, or client results. Copy stays within facts the firm can support.' },

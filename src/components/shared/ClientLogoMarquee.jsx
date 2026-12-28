@@ -1,87 +1,99 @@
-import React, { useState, useEffect } from 'react';
-import Marquee from 'react-fast-marquee';
+import React from 'react';
+import { Link } from 'react-router-dom';
+import MarqueeModule from 'react-fast-marquee';
 import { optimizeSupabaseImage } from '@/utils/supabase-media-optimizer';
 
+// Vite/CJS interop: the package default export can land on `.default`.
+const Marquee = MarqueeModule?.default ?? MarqueeModule;
+
 const clientLogos = [
-  { src: "https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-images/case-studies/case-studies/tradeworxusa_logo.svg", alt: "TradeWorx USA", slug: "work-tradeworx-usa" },
-  { src: "https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-images/case-studies/logos/timberviewfinancial-logo.webp", alt: "Timberview Capital", slug: "work-timber-view-financial" },
-  { src: "https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-images/case-studies/logos/thewellnessway-logo.webp", alt: "The Wellness Way", slug: "work-the-wellness-way" },
-  { src: "https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-images/case-studies/case-studies/soundcorrections_logo.svg", alt: "Sound Corrections", slug: "work-sound-corrections" },
-  { src: "https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-images/case-studies/logos/segpro-logo.png", alt: "SegPro Solutions", slug: "work-segpro" },
-  { src: "https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-images/case-studies/logos/neuromastery-logo.webp", alt: "Neuro Mastery", slug: "work-neuro-mastery" },
-  { src: "https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-images/case-studies/logos/muscleworks-logo.png", alt: "Muscle Works", slug: "work-muscle-works" },
-  { src: "https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-images/case-studies/logos/granitepaving-logo.png", alt: "Granite Paving", slug: "work-granite-paving" },
-  { src: "https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-images/case-studies/logos/autotrimutah-logo.png", alt: "Auto Trim Utah", slug: "work-auto-trim-utah" },
+  { src: '/images/clients/carousel/maeser-prep.png', alt: 'Maeser Prep', href: '/work' },
+  { src: '/images/clients/carousel/greene-design-build.png', alt: 'Greene Design & Build', href: '/work' },
+  { src: '/images/clients/carousel/badass-labs.png', alt: 'BadAss Labs', href: '/work' },
+  { src: '/images/clients/carousel/paragon-electric.png', alt: 'Paragon Electric', href: '/work' },
+  { src: '/images/clients/carousel/tittle-financial.png', alt: 'Tittle Financial', href: '/work' },
+  { src: '/images/clients/carousel/segpro.png', alt: 'SegPro Solutions', href: '/work-segpro' },
+  { src: '/images/clients/carousel/d-express-lock.png', alt: 'D Express Lock', href: '/work' },
+  { src: '/images/clients/carousel/joxel-group.png', alt: 'Joxel Group', href: '/work' },
+  { src: '/images/clients/carousel/core-benefits.png', alt: 'Core Benefits', href: '/work' },
+  { src: '/images/clients/carousel/wise-abatement.png', alt: 'Wise Abatement', href: '/work' },
+  { src: '/images/clients/carousel/slice-utah.png', alt: 'Slice Utah', href: '/work' },
+  { src: '/images/clients/carousel/md-diet.png', alt: 'MD Diet & SlimmerU', href: '/work' },
+  { src: '/images/clients/carousel/hyper-equity.png', alt: 'Hyper Equity', href: '/work' },
+  { src: '/images/clients/carousel/alarm-security.png', alt: 'Alarm Security LLC', href: '/work' },
+  { src: '/images/clients/carousel/fernwood.png', alt: 'Fernwood', href: '/work' },
+  { src: '/images/clients/carousel/mass-eng.png', alt: 'Mass ENG', href: '/work' },
+  { src: '/images/clients/carousel/strada-wealth-management.png', alt: 'Strada Wealth Management', href: '/work' },
+  { src: '/images/clients/carousel/foundation-financial.png', alt: 'Foundation Financial', href: '/work' },
+  { src: '/images/clients/carousel/j-rod-electrical.png', alt: 'J Rod Electrical', href: '/work' },
+  { src: '/images/clients/carousel/venado-partners.png', alt: 'Venado Partners', href: '/work' },
+  { src: '/images/clients/carousel/acumen.png', alt: 'Acumen FL', href: '/work' },
+  { src: '/images/clients/carousel/dream-coast-builders.png', alt: 'Dream Coast Builders', href: '/work' },
+  { src: '/images/clients/carousel/hrti.png', alt: 'HRTI', href: '/work' },
+  { src: '/images/clients/carousel/west-crow-contracting.png', alt: 'West Crow Contracting', href: '/work' },
+  { src: '/images/clients/carousel/dedicated-care-living.png', alt: 'Dedicated Care Living', href: '/work' },
+  { src: '/images/clients/carousel/pmbill.png', alt: 'Pmbill', href: '/work' },
+  { src: '/images/clients/carousel/mike-schindler.png', alt: 'Mike Schindler', href: '/work' },
+  { src: '/images/clients/carousel/aisound.png', alt: 'AuClair by AiSound', href: '/work' },
+  { src: '/images/clients/carousel/we-eat-clay.png', alt: 'We Eat Clay', href: '/work' },
+  { src: '/images/clients/carousel/bolt-lighting.png', alt: 'Bolt Lighting', href: '/work' },
+  { src: '/images/clients/carousel/hull-knarr.png', alt: 'Hull & Knarr LLP', href: '/work' },
+  { src: '/images/clients/carousel/nanopass.png', alt: 'NanoPass', href: '/work' },
+  { src: '/images/clients/carousel/wyoming-building-supply.png', alt: 'Wyoming Building Supply', href: '/work' },
+  { src: '/images/clients/carousel/gh-electric-services.png', alt: 'GH Electric Services', href: '/work' },
+  { src: '/images/clients/carousel/jimco-electric.png', alt: 'Jimco Electric', href: '/work' },
 ];
-
-function SvgImage({ src, alt, className, style }) {
-  const [dataUri, setDataUri] = useState(null);
-
-  useEffect(() => {
-    fetch(src)
-      .then(res => res.text())
-      .then(svgText => {
-        const encoded = btoa(unescape(encodeURIComponent(svgText)));
-        setDataUri(`data:image/svg+xml;base64,${encoded}`);
-      })
-      .catch(() => setDataUri(null));
-  }, [src]);
-
-  if (!dataUri) return null;
-  return <img src={dataUri} alt={alt} className={className} style={style} draggable="false" />;
-}
 
 export default function ClientLogoMarquee({
   logos = clientLogos,
-  title = "Trusted by Industry Leaders"
+  title = 'Trusted by Industry Leaders',
 }) {
   return (
-    <section className="py-8 md:py-2 overflow-hidden bg-[#191919]">
-      <h2 className="block md:hidden text-center text-2xl font-bold text-white mb-6 px-4">
+    <section className="overflow-hidden bg-[#191919] py-8 md:py-2" aria-label={title}>
+      <h2 className="mb-6 block px-4 text-center text-2xl font-bold text-white md:hidden">
         Our Clients
       </h2>
 
       <Marquee
-        speed={80}
+        speed={42}
         gradient={true}
         gradientColor="rgb(25, 25, 25)"
         gradientWidth={100}
         pauseOnHover={true}
-        className="py-2 overflow-y-hidden"
+        autoFill={true}
+        className="overflow-y-hidden py-2"
         style={{ overflowY: 'hidden' }}
       >
-        {logos.map((logo, index) => (
-          <div
-            key={index}
-            className="mx-12 md:mx-20 inline-block"
-          >
-            <div className="flex items-center justify-center h-36 w-48 md:h-48 md:w-64">
-              {logo.src ? (
-                logo.src.endsWith('.svg') ? (
-                  <SvgImage
-                    src={logo.src}
-                    alt={logo.alt}
-                    className="max-h-[120px] max-w-[176px] md:max-h-[150px] md:max-w-[230px] w-auto h-auto object-contain opacity-60 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300 drop-shadow-[0_0_24px_rgba(0,0,0,0.75)]"
-                    style={logo.alt === "Sound Corrections" ? { transform: "scale(1.1)" } : {}}
-                  />
+        {logos.map((logo) => {
+          const image = (
+            <img
+              src={optimizeSupabaseImage(logo.src, { width: 280, quality: 80, resize: 'contain' })}
+              alt={logo.alt}
+              loading="eager"
+              decoding="async"
+              className="h-auto max-h-[88px] w-auto max-w-[168px] object-contain opacity-90 transition-opacity duration-300 hover:opacity-100 md:max-h-[112px] md:max-w-[220px]"
+              draggable="false"
+            />
+          );
+
+          return (
+            <div key={logo.src} className="mx-10 inline-block md:mx-16">
+              <div className="flex h-28 w-44 items-center justify-center md:h-36 md:w-56">
+                {logo.href ? (
+                  <Link
+                    to={logo.href}
+                    aria-label={logo.href === '/work-segpro' ? `View the ${logo.alt} case study` : `View ${logo.alt} on Our Work`}
+                    className="flex h-full w-full items-center justify-center"
+                  >
+                    {image}
+                  </Link>
                 ) : (
-                  <img
-                    src={optimizeSupabaseImage(logo.src, { width: 280, quality: 80, resize: 'contain' })}
-                    alt={logo.alt}
-                    loading="lazy"
-                    className="max-h-[120px] max-w-[176px] md:max-h-[150px] md:max-w-[230px] w-auto h-auto object-contain opacity-60 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300 drop-shadow-[0_0_24px_rgba(0,0,0,0.75)]"
-                    style={logo.alt === "Sound Corrections" ? { transform: "scale(1.1)" } : {}}
-                    draggable="false"
-                  />
-                )
-              ) : (
-                <div className="text-xs font-mono text-gray-400 text-center px-2">
-                  [{logo.alt}]
-                </div>
-              )}
+                  image
+                )}
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </Marquee>
     </section>
   );

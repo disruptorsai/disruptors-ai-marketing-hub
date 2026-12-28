@@ -111,7 +111,7 @@ export const EXTRA_SERVICES = [
     related: [
       { kind: 'Service', label: 'Website design', to: '/services/website-design', desc: 'Marketing sites built around the offer.' },
       { kind: 'Service', label: 'Social media', to: '/solutions-social-media', desc: 'Organic social that supports real demand.' },
-      { kind: 'Work', label: 'Timberview Capital', to: '/work-timber-view-financial', desc: 'Published brand and digital strategy work.' },
+      { kind: 'Work', label: 'SegPro Solutions', to: '/work-segpro', desc: 'Published cost segregation case study.' },
     ],
   },
   {
