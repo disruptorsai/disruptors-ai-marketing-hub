@@ -2,9 +2,9 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { usePageMeta, breadcrumb } from '@/hooks/usePageMeta';
 
-const EMAIL = 'tyler@disruptorsmedia.com';
-const PHONE_DISPLAY = '(801) 918-0223';
-const PHONE_HREF = 'tel:+18019180223';
+const EMAIL = 'support@disruptorsmedia.com';
+const PHONE_DISPLAY = '(435) 264-8667';
+const PHONE_HREF = 'tel:+14352648667';
 const TERMS_MAIL = `mailto:${EMAIL}?subject=${encodeURIComponent('Terms question')}`;
 
 const TOC = [
