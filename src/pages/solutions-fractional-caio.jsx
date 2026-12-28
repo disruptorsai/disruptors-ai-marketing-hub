@@ -135,7 +135,7 @@ const service = {
     },
     {
       question: 'How is a fractional CAIO priced?',
-      answer: 'Pricing is monthly, with no long-term contracts. Current packages are listed on our pricing page, and the first call is where we scope what your business actually needs.',
+      answer: 'Engagements are monthly, with no long-term contracts. The first call is where we scope what your business actually needs.',
     },
     {
       question: 'How is a Chief AI Officer different from a CTO?',

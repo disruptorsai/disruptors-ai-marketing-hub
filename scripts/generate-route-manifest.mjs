@@ -32,10 +32,16 @@ const src = readFileSync(ROUTER, 'utf8')
 const exact = new Set();
 const prefixes = new Set(['/admin/']);
 
+// Redirect-only paths must not be treated as app routes: the Worker 301s them
+// before the SPA shell is served. /pricing now goes to /free-proposal.
+const REDIRECT_ONLY = new Set(['/pricing']);
+
 for (const [, path] of src.matchAll(/<Route\s+path="([^"]+)"/g)) {
   if (path === '*' || DATA_ROUTE_PATTERNS.includes(path)) continue;
+  const normalized = path.toLowerCase().replace(/\/+$/, '') || '/';
+  if (REDIRECT_ONLY.has(normalized)) continue;
   const dyn = path.search(/\/(:|\*)/);
-  if (dyn === -1) exact.add(path.toLowerCase().replace(/\/+$/, '') || '/');
+  if (dyn === -1) exact.add(normalized);
   else prefixes.add(`${path.slice(0, dyn).toLowerCase()}/`);
 }
 

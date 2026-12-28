@@ -111,7 +111,7 @@ export default function Privacy() {
           <h1 className="text-4xl font-bold mb-8">Privacy Policy</h1>
           <div className="prose prose-lg max-w-none text-gray-700 prose-headings:text-gray-900 prose-headings:scroll-mt-36 prose-a:text-indigo-600 hover:prose-a:text-indigo-800">
             <p><strong>Effective date: December 8, 2026</strong></p>
-            <p><strong>Last updated: December 8, 2026</strong></p>
+            <p><strong>Last updated: 01/01/2027</strong></p>
 
             <p>
               This policy explains what Disruptors Media LLC does with personal information when you use disruptorsmedia.com, contact us, book time with us, or use a signed-in tool on the site. It also explains the choices you have, including how to opt out of the advertising measurement described below.

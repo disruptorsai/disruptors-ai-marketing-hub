@@ -69,6 +69,15 @@ export default {
 
   async fetch(request, env) {
     const url = new URL(request.url);
+    const path = url.pathname.replace(/\/+$/, '') || '/';
+
+    // Pricing is no longer advertised. Old bookmarks and inbound links go to the
+    // proposal-call booking page instead of a dead end.
+    if (path.toLowerCase() === '/pricing') {
+      const dest = new URL('/free-proposal', url);
+      dest.search = url.search;
+      return Response.redirect(dest, 301);
+    }
 
     if (isAppRoute(url.pathname)) {
       // The SPA shell is the root document; the router renders the right page in the browser.

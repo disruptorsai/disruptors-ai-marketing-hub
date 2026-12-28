@@ -210,7 +210,7 @@ const BASE = [
           'A fractional CMO is usually paid a monthly retainer for an agreed amount of time, which costs far less than a full-time executive\'s salary, benefits and equity. The price depends mainly on the time commitment, the scope, and whether hands-on execution is included.',
         links: [
           { label: 'What a fractional CMO really costs', to: B('what-a-fractional-cmo-really-costs-in-2026-and-how-to-tell-if-you-re-overpaying') },
-          { label: 'Pricing', to: '/pricing' },
+          { label: 'Book a strategy session', to: '/book-strategy-session' },
         ],
       },
       {

@@ -384,7 +384,7 @@ export default function Footer() {
             {/* Copyright */}
             <div className="text-center md:text-left order-2 md:order-1">
               <p className="font-montreal text-xs sm:text-sm text-[#C7C7C7]">
-                © {new Date().getFullYear()} Disruptors Media Inc. All rights reserved.
+                © 2027 Disruptors Media LLC. All rights reserved.
               </p>
             </div>
 
