@@ -4,7 +4,8 @@ import { Sparkles, X } from 'lucide-react';
 
 export const TOP_BANNER_STORAGE_KEY = 'disruptors-top-banner-dismissed';
 export const TOP_BANNER_HEIGHT_PX = 40;
-export const TOP_BANNER_ROTATE_MS = 5000;
+export const TOP_BANNER_ROTATE_MS = 4500;
+export const TOP_BANNER_TRANSITION_MS = 500;
 
 /** Live public routes only. Copy matches what each page actually offers. */
 export const TOP_BANNER_SLIDES = [
@@ -39,21 +40,6 @@ export const TOP_BANNER_SLIDES = [
     cta: 'Start',
   },
   {
-    id: 'tools',
-    href: '/tools',
-    headline: (
-      <>
-        Use <strong className="font-semibold text-white">free SEO and AI search tools</strong> in the browser. No signup.
-      </>
-    ),
-    mobileHeadline: (
-      <>
-        <strong className="font-semibold text-white">Free SEO tools</strong>
-      </>
-    ),
-    cta: 'Open tools',
-  },
-  {
     id: 'marketing-audit',
     href: '/marketing-audit',
     headline: (
@@ -67,21 +53,6 @@ export const TOP_BANNER_SLIDES = [
       </>
     ),
     cta: 'Start audit',
-  },
-  {
-    id: 'llms-txt',
-    href: '/tools/llms-txt-generator',
-    headline: (
-      <>
-        Build a clean <strong className="font-semibold text-white">llms.txt file</strong> from your business details. Copy or download it.
-      </>
-    ),
-    mobileHeadline: (
-      <>
-        <strong className="font-semibold text-white">llms.txt generator</strong>
-      </>
-    ),
-    cta: 'Try it',
   },
 ];
 
@@ -106,6 +77,9 @@ export default function TopAnnouncementBanner({ onVisibilityChange }) {
   const [index, setIndex] = React.useState(0);
   const [paused, setPaused] = React.useState(false);
   const [reducedMotion, setReducedMotion] = React.useState(false);
+  // Ignore hover-pause until the pointer actually moves. A cursor left sitting on the
+  // 40px bar after page load used to freeze rotation before the first slide change.
+  const hoverArmed = React.useRef(false);
 
   React.useEffect(() => {
     const media = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -116,16 +90,28 @@ export default function TopAnnouncementBanner({ onVisibilityChange }) {
   }, []);
 
   React.useEffect(() => {
+    const armHover = () => {
+      hoverArmed.current = true;
+    };
+    window.addEventListener('pointermove', armHover, { once: true, passive: true });
+    return () => window.removeEventListener('pointermove', armHover);
+  }, []);
+
+  React.useEffect(() => {
     onVisibilityChange?.(!dismissed);
   }, [dismissed, onVisibilityChange]);
 
   React.useEffect(() => {
     if (dismissed || paused || reducedMotion) return undefined;
-    const timer = window.setInterval(() => {
+    const timer = window.setTimeout(() => {
       setIndex((current) => (current + 1) % TOP_BANNER_SLIDES.length);
     }, TOP_BANNER_ROTATE_MS);
-    return () => window.clearInterval(timer);
-  }, [dismissed, paused, reducedMotion]);
+    return () => window.clearTimeout(timer);
+  }, [dismissed, paused, reducedMotion, index]);
+
+  const pauseIfArmed = () => {
+    if (hoverArmed.current) setPaused(true);
+  };
 
   const dismiss = () => {
     writeDismissed();
@@ -143,7 +129,7 @@ export default function TopAnnouncementBanner({ onVisibilityChange }) {
         height: TOP_BANNER_HEIGHT_PX,
         backgroundImage: 'linear-gradient(90deg, #121212 0%, #1a1610 50%, #121212 100%)',
       }}
-      onMouseEnter={() => setPaused(true)}
+      onMouseEnter={pauseIfArmed}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
       onBlurCapture={(event) => {
@@ -151,26 +137,30 @@ export default function TopAnnouncementBanner({ onVisibilityChange }) {
       }}
       role="region"
       aria-label="Free resources announcement"
+      aria-live="polite"
       data-top-banner
       data-slide-id={slide.id}
       data-slide-index={index}
+      data-rotate-ms={TOP_BANNER_ROTATE_MS}
     >
       <div className="flex h-full items-center px-2 sm:px-3">
         <div className="relative mx-auto flex h-full min-w-0 max-w-6xl flex-1 items-center justify-center gap-1.5 pr-8 sm:gap-2.5 sm:pr-10">
           <Sparkles className="hidden h-3.5 w-3.5 shrink-0 text-[#D4AF37] sm:block" aria-hidden="true" />
-          <div className="relative min-w-0 flex-1 overflow-hidden sm:flex-none">
+          <div className="grid h-full min-w-0 flex-1 overflow-hidden sm:flex-none">
             {TOP_BANNER_SLIDES.map((item, itemIndex) => {
               const active = itemIndex === index;
               return (
                 <p
                   key={item.id}
-                  className={`truncate text-center text-[11px] leading-none text-white/90 sm:text-sm ${
-                    reducedMotion ? '' : 'transition-opacity duration-500'
-                  } ${active ? 'relative opacity-100' : 'pointer-events-none absolute inset-0 opacity-0'}`}
+                  className={`col-start-1 row-start-1 flex items-center justify-center truncate text-center text-[11px] leading-none text-white/90 sm:text-sm ${
+                    reducedMotion
+                      ? ''
+                      : 'transition-[opacity,transform] duration-500 ease-out'
+                  } ${active ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-1.5 opacity-0'}`}
                   aria-hidden={!active}
                 >
-                  <span className="sm:hidden">{item.mobileHeadline}</span>
-                  <span className="hidden sm:inline">{item.headline}</span>
+                  <span className="truncate sm:hidden">{item.mobileHeadline}</span>
+                  <span className="hidden whitespace-nowrap sm:inline">{item.headline}</span>
                 </p>
               );
             })}
