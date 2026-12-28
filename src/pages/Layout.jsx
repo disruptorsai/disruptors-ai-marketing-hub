@@ -3,7 +3,7 @@
 import React from "react";
 import { Link, useLocation } from "react-router-dom";
 import { createPageUrl } from "@/utils";
-import { Menu, X, ArrowRight, ChevronDown } from "lucide-react";
+import { Menu, X, ArrowRight, ChevronDown, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
 import { optimizeSupabaseImage } from "@/utils/supabase-media-optimizer";
@@ -21,6 +21,10 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
+
+const CALL_PHONE_DISPLAY = "(435) 264-8667";
+const CALL_PHONE_HREF = "tel:+14352648667";
+const CALL_PHONE_ARIA = "Call Disruptors Media at (435) 264-8667";
 
 // Admin panel is loaded only when an admin logs in, keeping it out of the public bundle.
 const DisruptorsAdmin = lazyWithRetry(() => import("@/components/admin/DisruptorsAdmin"));
@@ -399,7 +403,7 @@ export default function Layout({ children, currentPageName }) {
             <div className={`w-full text-white transition-all duration-500 ease-in-out ${
               scrolled ? 'bg-black/70 backdrop-blur-md' : isHomePage ? 'bg-black/30 backdrop-blur-sm' : 'bg-black/70 backdrop-blur-md'
             }`}>
-            <div className="px-3 sm:px-4 md:px-6 lg:px-8">
+            <div className="px-3 sm:px-4 md:px-6 lg:px-4 xl:px-6 2xl:px-8">
               <div
                 ref={headerBarRef}
                 className={`flex justify-between items-center transition-all duration-500 ease-in-out ${
@@ -417,13 +421,13 @@ export default function Layout({ children, currentPageName }) {
                       height="160"
                       fetchpriority="high"
                       className={`object-contain h-auto brightness-0 invert transition-all duration-500 ease-in-out ${
-                        scrolled ? 'w-24 sm:w-32' : 'w-48 sm:w-64'
+                        scrolled ? 'w-24 sm:w-32' : 'w-40 sm:w-52 lg:w-40 xl:w-48 2xl:w-64'
                       }`}
                     />
                   </div>
                 </Link>
 
-                <nav className="hidden lg:flex items-center space-x-6 xl:space-x-8">
+                <nav className="hidden lg:flex items-center space-x-3 xl:space-x-4 2xl:space-x-8">
                   {navItems.map((item) => (item.children || item.groups) ? (
                     <div
                       key={item.name}
@@ -445,7 +449,7 @@ export default function Layout({ children, currentPageName }) {
                           if (openMenu === item.name && Date.now() - hoverOpenedAt.current < 600) return;
                           setOpenMenu(openMenu === item.name ? null : item.name);
                         }}
-                        className={`font-supply inline-flex items-center gap-1.5 text-base font-normal uppercase tracking-widest transition-colors hover:text-gray-300 py-2 ${menuIsActive(item) ? 'text-[#BF953F]' : ''}`}
+                        className={`font-supply inline-flex items-center gap-1 xl:gap-1.5 text-sm xl:text-base font-normal uppercase tracking-wider xl:tracking-widest transition-colors hover:text-gray-300 py-2 whitespace-nowrap ${menuIsActive(item) ? 'text-[#BF953F]' : ''}`}
                       >
                         <GsapScrambleText text={item.name} />
                         <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${openMenu === item.name ? 'rotate-180' : ''}`} />
@@ -519,7 +523,7 @@ export default function Layout({ children, currentPageName }) {
                     <Link
                       key={item.name}
                       to={createPageUrl(item.path)}
-                      className="font-supply text-base font-normal uppercase tracking-widest transition-colors hover:text-gray-300 py-2"
+                      className="font-supply text-sm xl:text-base font-normal uppercase tracking-wider xl:tracking-widest transition-colors hover:text-gray-300 py-2 whitespace-nowrap"
                     >
                       <GsapScrambleText
                         text={item.name}
@@ -528,14 +532,31 @@ export default function Layout({ children, currentPageName }) {
                   ))}
                 </nav>
 
-                <div className="hidden lg:flex items-center gap-4">
+                <div className="hidden lg:flex items-center gap-2.5 xl:gap-4">
                    {/* User Profile Dropdown */}
                    <UserProfileDropdown />
+
+                   {/* Click-to-call */}
+                   <a
+                     href={CALL_PHONE_HREF}
+                     aria-label={CALL_PHONE_ARIA}
+                     className="group flex flex-col items-end justify-center leading-none touch-manipulation transition-opacity duration-200 hover:opacity-90"
+                   >
+                     <span className="font-supply text-[10px] font-semibold uppercase tracking-[0.18em] text-[#BF953F] transition-colors duration-200 group-hover:text-[#d4ab55]">
+                       Call Us
+                     </span>
+                     <span className="mt-1 inline-flex items-center gap-1.5 whitespace-nowrap text-[13px] xl:text-[15px] font-bold tabular-nums text-white transition-colors duration-200 group-hover:text-[#FCF6BA]">
+                       <Phone className="h-3.5 w-3.5 xl:h-4 xl:w-4 flex-shrink-0 text-[#BF953F]" aria-hidden="true" />
+                       {CALL_PHONE_DISPLAY}
+                     </span>
+                   </a>
+
+                   <span className="h-7 w-px bg-white/20" aria-hidden="true" />
 
                    {/* CTA Button */}
                    <Link
                      to={createPageUrl('book-strategy-session')}
-                     className="font-supply group relative inline-flex items-center justify-center h-12 px-6 xl:px-8 text-base font-bold text-gold-shine uppercase bg-transparent border-2 border-[#BF953F] hover:bg-[#BF953F]/10 touch-manipulation transition-all duration-300 whitespace-nowrap"
+                     className="font-supply group relative inline-flex items-center justify-center h-12 px-4 xl:px-5 2xl:px-8 text-sm xl:text-base font-bold text-gold-shine uppercase bg-transparent border-2 border-[#BF953F] hover:bg-[#BF953F]/10 touch-manipulation transition-all duration-300 whitespace-nowrap"
                      style={{
                        clipPath: 'polygon(0 0, 100% 0, 100% 70%, 90% 100%, 0 100%)',
                        animation: 'goldPulse 3s ease-in-out infinite',
@@ -551,7 +572,16 @@ export default function Layout({ children, currentPageName }) {
                    </Link>
                 </div>
 
-                <div className="lg:hidden flex items-center gap-2">
+                <div className="lg:hidden flex items-center gap-1.5 sm:gap-2">
+                  {/* Mobile click-to-call */}
+                  <a
+                    href={CALL_PHONE_HREF}
+                    aria-label={CALL_PHONE_ARIA}
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-[#BF953F] transition-colors duration-200 hover:bg-white/10 hover:text-[#d4ab55] touch-manipulation"
+                  >
+                    <Phone className="h-5 w-5" aria-hidden="true" />
+                  </a>
+
                   {/* Mobile User Profile */}
                   <div className="block lg:hidden">
                     <UserProfileDropdown />
@@ -636,7 +666,19 @@ export default function Layout({ children, currentPageName }) {
                         {item.name}
                       </Link>
                     ))}
-                     <Button asChild className="mt-4 h-12 w-full bg-white text-base text-black hover:bg-gray-200 touch-manipulation">
+                     <a
+                       href={CALL_PHONE_HREF}
+                       aria-label={CALL_PHONE_ARIA}
+                       onClick={() => setMobileMenuOpen(false)}
+                       className="mt-4 flex min-h-[52px] w-full items-center justify-center gap-3 rounded-lg border border-white/15 bg-white/[0.04] px-4 py-3 touch-manipulation transition-colors duration-200 hover:border-[#BF953F]/50 hover:bg-[#BF953F]/10"
+                     >
+                       <Phone className="h-5 w-5 flex-shrink-0 text-[#BF953F]" aria-hidden="true" />
+                       <span className="flex flex-col items-start leading-none">
+                         <span className="font-supply text-[10px] font-semibold uppercase tracking-[0.18em] text-[#BF953F]">Call Us</span>
+                         <span className="mt-1 whitespace-nowrap text-lg font-bold tabular-nums text-white">{CALL_PHONE_DISPLAY}</span>
+                       </span>
+                     </a>
+                     <Button asChild className="mt-3 h-12 w-full bg-white text-base text-black hover:bg-gray-200 touch-manipulation">
                         <Link to={createPageUrl('book-strategy-session')} onClick={() => setMobileMenuOpen(false)} className="whitespace-nowrap">
                           Let's Talk
                         </Link>
