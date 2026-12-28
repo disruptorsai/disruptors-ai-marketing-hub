@@ -1,0 +1,197 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { Sparkles, X } from 'lucide-react';
+
+export const TOP_BANNER_STORAGE_KEY = 'disruptors-top-banner-dismissed';
+export const TOP_BANNER_HEIGHT_PX = 40;
+export const TOP_BANNER_ROTATE_MS = 5000;
+
+/** Live public routes only. Copy matches what each page actually offers. */
+export const TOP_BANNER_SLIDES = [
+  {
+    id: 'free-resources',
+    href: '/free-resources',
+    headline: (
+      <>
+        Download <strong className="font-semibold text-white">free marketing checklists</strong> for local SEO, conversion, and reporting.
+      </>
+    ),
+    mobileHeadline: (
+      <>
+        <strong className="font-semibold text-white">Free checklists</strong>
+      </>
+    ),
+    cta: 'Get them',
+  },
+  {
+    id: 'assessment',
+    href: '/assessment',
+    headline: (
+      <>
+        Take the <strong className="font-semibold text-white">free AI marketing assessment</strong> for a 90-day pilot plan outline.
+      </>
+    ),
+    mobileHeadline: (
+      <>
+        <strong className="font-semibold text-white">Free AI assessment</strong>
+      </>
+    ),
+    cta: 'Start',
+  },
+  {
+    id: 'tools',
+    href: '/tools',
+    headline: (
+      <>
+        Use <strong className="font-semibold text-white">free SEO and AI search tools</strong> in the browser. No signup.
+      </>
+    ),
+    mobileHeadline: (
+      <>
+        <strong className="font-semibold text-white">Free SEO tools</strong>
+      </>
+    ),
+    cta: 'Open tools',
+  },
+  {
+    id: 'marketing-audit',
+    href: '/marketing-audit',
+    headline: (
+      <>
+        Get a <strong className="font-semibold text-white">free marketing audit</strong> with tailored recommendations.
+      </>
+    ),
+    mobileHeadline: (
+      <>
+        <strong className="font-semibold text-white">Free marketing audit</strong>
+      </>
+    ),
+    cta: 'Start audit',
+  },
+  {
+    id: 'llms-txt',
+    href: '/tools/llms-txt-generator',
+    headline: (
+      <>
+        Build a clean <strong className="font-semibold text-white">llms.txt file</strong> from your business details. Copy or download it.
+      </>
+    ),
+    mobileHeadline: (
+      <>
+        <strong className="font-semibold text-white">llms.txt generator</strong>
+      </>
+    ),
+    cta: 'Try it',
+  },
+];
+
+function readDismissed() {
+  try {
+    return sessionStorage.getItem(TOP_BANNER_STORAGE_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function writeDismissed() {
+  try {
+    sessionStorage.setItem(TOP_BANNER_STORAGE_KEY, '1');
+  } catch {
+    // Ignore private-mode storage failures; the banner can still hide for this mount.
+  }
+}
+
+export default function TopAnnouncementBanner({ onVisibilityChange }) {
+  const [dismissed, setDismissed] = React.useState(() => (typeof window === 'undefined' ? false : readDismissed()));
+  const [index, setIndex] = React.useState(0);
+  const [paused, setPaused] = React.useState(false);
+  const [reducedMotion, setReducedMotion] = React.useState(false);
+
+  React.useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => setReducedMotion(media.matches);
+    sync();
+    media.addEventListener('change', sync);
+    return () => media.removeEventListener('change', sync);
+  }, []);
+
+  React.useEffect(() => {
+    onVisibilityChange?.(!dismissed);
+  }, [dismissed, onVisibilityChange]);
+
+  React.useEffect(() => {
+    if (dismissed || paused || reducedMotion) return undefined;
+    const timer = window.setInterval(() => {
+      setIndex((current) => (current + 1) % TOP_BANNER_SLIDES.length);
+    }, TOP_BANNER_ROTATE_MS);
+    return () => window.clearInterval(timer);
+  }, [dismissed, paused, reducedMotion]);
+
+  const dismiss = () => {
+    writeDismissed();
+    setDismissed(true);
+  };
+
+  if (dismissed) return null;
+
+  const slide = TOP_BANNER_SLIDES[index];
+
+  return (
+    <div
+      className="relative z-[51] w-full overflow-hidden border-b border-[#BF953F]/25 bg-[#121212] text-white"
+      style={{
+        height: TOP_BANNER_HEIGHT_PX,
+        backgroundImage: 'linear-gradient(90deg, #121212 0%, #1a1610 50%, #121212 100%)',
+      }}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocusCapture={() => setPaused(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false);
+      }}
+      role="region"
+      aria-label="Free resources announcement"
+      data-top-banner
+      data-slide-id={slide.id}
+      data-slide-index={index}
+    >
+      <div className="flex h-full items-center px-2 sm:px-3">
+        <div className="relative mx-auto flex h-full min-w-0 max-w-6xl flex-1 items-center justify-center gap-1.5 pr-8 sm:gap-2.5 sm:pr-10">
+          <Sparkles className="hidden h-3.5 w-3.5 shrink-0 text-[#D4AF37] sm:block" aria-hidden="true" />
+          <div className="relative min-w-0 flex-1 overflow-hidden sm:flex-none">
+            {TOP_BANNER_SLIDES.map((item, itemIndex) => {
+              const active = itemIndex === index;
+              return (
+                <p
+                  key={item.id}
+                  className={`truncate text-center text-[11px] leading-none text-white/90 sm:text-sm ${
+                    reducedMotion ? '' : 'transition-opacity duration-500'
+                  } ${active ? 'relative opacity-100' : 'pointer-events-none absolute inset-0 opacity-0'}`}
+                  aria-hidden={!active}
+                >
+                  <span className="sm:hidden">{item.mobileHeadline}</span>
+                  <span className="hidden sm:inline">{item.headline}</span>
+                </p>
+              );
+            })}
+          </div>
+          <Link
+            to={slide.href}
+            className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#BF953F]/60 px-2.5 py-0.5 text-[10px] font-semibold text-[#F5E1A4] transition-colors hover:bg-[#BF953F]/15 sm:px-3 sm:text-xs"
+          >
+            {slide.cta}
+            <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+        <button
+          type="button"
+          onClick={dismiss}
+          className="absolute right-1.5 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-white/70 transition-colors hover:bg-white/10 hover:text-white sm:right-2"
+          aria-label="Dismiss announcement"
+        >
+          <X className="h-3.5 w-3.5" />
+        </button>
+      </div>
+    </div>
+  );
+}
