@@ -26,7 +26,6 @@ const caseData = {
   ],
   testimonial: "The automation suite has been a game-changer. Our campaigns are more targeted and effective than ever.",
   clientLogo: "https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-images/case-studies/logos/segpro-logo.png",
-  heroImage: "https://images.unsplash.com/photo-1554224311-beee460c201a?q=80&w=2070&auto=format&fit=crop"
 };
 
 export default function WorkSegPro() {
@@ -44,7 +43,7 @@ export default function WorkSegPro() {
     <div className="bg-transparent text-black min-h-screen">
       {/* Hero */}
       <div className="relative bg-transparent py-24 sm:py-32 -mt-20">
-        <img src={caseData.heroImage} alt="" className="absolute inset-0 h-full w-full object-cover opacity-20" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black via-[#111111] to-black"></div>
         <div className="absolute inset-0 bg-black/70"></div>
         <div className="mx-auto max-w-5xl px-6 lg:px-8 text-center relative pt-20">
           <motion.div initial={{ opacity: 0, y:20 }} animate={{ opacity: 1, y:0 }} transition={{ duration: 0.6 }}>

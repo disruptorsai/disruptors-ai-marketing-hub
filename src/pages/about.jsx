@@ -171,8 +171,8 @@ export default function About() {
       backgroundColor: "bg-transparent backdrop-blur-sm",
       textColor: "text-black",
       cta: {
-        label: "Live Events",
-        link: "event-checkin",
+        label: "Podcast",
+        link: "podcast",
         variant: "solid"
       }
     }
