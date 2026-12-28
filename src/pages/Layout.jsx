@@ -108,6 +108,7 @@ export default function Layout({ children, currentPageName }) {
             "Plumbing",
             "Electrical",
             "Landscaping",
+            "Pest Control",
           ].includes(item.name)),
         },
         {
@@ -116,35 +117,42 @@ export default function Layout({ children, currentPageName }) {
             "Handyman",
             "Flooring",
             "Pool Builders",
+            "Painting",
+            "Concrete & Masonry",
+            "Garage Doors",
           ].includes(item.name)),
         },
         {
-          name: "Construction & Remodeling",
+          name: "Construction",
           children: INDUSTRY_MENU.filter((item) => [
             "Construction",
-            "General Contractors",
+            "Contractors",
             "Roofing",
-            "Windows and Doors",
+            "Windows & Doors",
             "Solar",
             "Deck Builders",
           ].includes(item.name)),
         },
         {
-          name: "Professional & Medical",
+          name: "Professional",
           children: INDUSTRY_MENU.filter((item) => [
-            "Healthcare & Wellness",
-            "Financial & Insurance",
-            "Legal & Professional Services",
-            "Real Estate & Property Management",
+            "Healthcare",
+            "Finance",
+            "Legal Services",
+            "Real Estate",
+            "Senior Care",
+            "Veterinary Clinics",
           ].includes(item.name)),
         },
         {
-          name: "Commercial & Local",
+          name: "Commercial",
           children: INDUSTRY_MENU.filter((item) => [
-            "Commercial & Facility Services",
-            "Automotive & Local Services",
-            "Education & Private Schools",
-            "B2B, SaaS & Technology",
+            "Facility Services",
+            "Automotive",
+            "Private Schools",
+            "B2B & Technology",
+            "Cleaning & Janitorial",
+            "Security & Alarm",
           ].includes(item.name)),
         },
       ],
@@ -452,7 +460,9 @@ export default function Layout({ children, currentPageName }) {
                             className="fixed left-1/2 z-[60] px-4 pt-3"
                             style={{
                               top: dropdownTop,
-                              width: item.groups && item.groups.length >= 3
+                              width: item.groups && item.groups.length >= 5
+                                ? 'min(96vw, 1360px)'
+                                : item.groups && item.groups.length >= 3
                                 ? 'min(96vw, 1220px)'
                                 : item.groups && item.groups.length === 2
                                   ? 'min(94vw, 1040px)'

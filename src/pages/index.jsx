@@ -384,6 +384,14 @@ function PagesContent() {
                             <Route path="/industries/automotive-and-local-services" element={<IndustryDetail slug="automotive-and-local-services" />} />
                             <Route path="/industries/education-and-schools" element={<IndustryDetail slug="education-and-schools" />} />
                             <Route path="/industries/b2b-and-technology" element={<IndustryDetail slug="b2b-and-technology" />} />
+                            <Route path="/industries/pest-control" element={<IndustryDetail slug="pest-control" />} />
+                            <Route path="/industries/painting" element={<IndustryDetail slug="painting" />} />
+                            <Route path="/industries/concrete-masonry" element={<IndustryDetail slug="concrete-masonry" />} />
+                            <Route path="/industries/garage-doors" element={<IndustryDetail slug="garage-doors" />} />
+                            <Route path="/industries/senior-care" element={<IndustryDetail slug="senior-care" />} />
+                            <Route path="/industries/veterinary-clinics" element={<IndustryDetail slug="veterinary-clinics" />} />
+                            <Route path="/industries/cleaning-janitorial" element={<IndustryDetail slug="cleaning-janitorial" />} />
+                            <Route path="/industries/security-alarm" element={<IndustryDetail slug="security-alarm" />} />
 
                             <Route path="/reviews" element={<ReviewsPage />} />
                             <Route path="/tools/llms-txt-generator" element={<LlmsTxtGenerator />} />

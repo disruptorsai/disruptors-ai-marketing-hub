@@ -69,6 +69,10 @@ const INDUSTRY_HERO = {
   handyman: HERO_VIDEOS.leadGeneration,
   flooring: HERO_VIDEOS.paidAdvertising,
   'pool-builders': HERO_VIDEOS.seoGeo,
+  'pest-control': HERO_VIDEOS.leadGeneration,
+  painting: HERO_VIDEOS.seoGeo,
+  'concrete-masonry': HERO_VIDEOS.customApps,
+  'garage-doors': HERO_VIDEOS.crm,
   'healthcare-and-wellness': HERO_VIDEOS.gallery,
   'financial-and-insurance': HERO_VIDEOS.fractionalCaio,
   'legal-and-professional-services': HERO_VIDEOS.crm,
@@ -77,6 +81,10 @@ const INDUSTRY_HERO = {
   'automotive-and-local-services': HERO_VIDEOS.leadGeneration,
   'education-and-schools': HERO_VIDEOS.romanArmy,
   'b2b-and-technology': HERO_VIDEOS.geo,
+  'senior-care': HERO_VIDEOS.gallery,
+  'veterinary-clinics': HERO_VIDEOS.handshake,
+  'cleaning-janitorial': HERO_VIDEOS.paidAdvertising,
+  'security-alarm': HERO_VIDEOS.fractionalCaio,
 };
 
 const PROBLEM_HERO = {
