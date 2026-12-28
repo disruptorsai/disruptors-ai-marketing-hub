@@ -222,6 +222,7 @@ export default function Layout({ children, currentPageName }) {
           name: "Tools",
           children: [
             { name: "Free Tools", path: "tools", desc: "SEO and AI search tools, no signup." },
+            { name: "ROAS Calculator", path: "tools/roas-calculator", desc: "Model leads, closes, revenue, and ROAS." },
             { name: "Free Resources", path: "free-resources", desc: "Downloadable checklists and guides." },
           ],
         },

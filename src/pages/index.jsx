@@ -134,6 +134,7 @@ const LlmsTxtGenerator = lazyWithRetry(() => import('./tools-llms-txt.jsx'));
 const SchemaMarkupGenerator = lazyWithRetry(() => import('./tools-schema.jsx'));
 const SerpSnippetPreview = lazyWithRetry(() => import('./tools-serp.jsx'));
 const OnPageSeoChecker = lazyWithRetry(() => import('./tools-onpage.jsx'));
+const RoasCalculator = lazyWithRetry(() => import('./tools-roas.jsx'));
 const ProblemPage = lazyWithRetry(() => import('./problem-page.jsx'));
 const FreeProposal = lazyWithRetry(() => import('./free-proposal.jsx'));
 const ProcessPage = lazyWithRetry(() => import('./process.jsx'));
@@ -398,7 +399,7 @@ function PagesContent() {
                             <Route path="/tools/schema-markup-generator" element={<SchemaMarkupGenerator />} />
                             <Route path="/tools/serp-snippet-preview" element={<SerpSnippetPreview />} />
                             <Route path="/tools/on-page-seo-checker" element={<OnPageSeoChecker />} />
-                            <Route path="/tools/roas-calculator" element={<Navigate to="/tools" replace />} />
+                            <Route path="/tools/roas-calculator" element={<RoasCalculator />} />
 
                             <Route path="/website-not-appearing-in-ai-search" element={<ProblemPage />} />
                             <Route path="/website-traffic-dropping" element={<ProblemPage />} />
