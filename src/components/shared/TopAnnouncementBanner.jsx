@@ -146,21 +146,21 @@ export default function TopAnnouncementBanner({ onVisibilityChange }) {
       <div className="flex h-full items-center px-2 sm:px-3">
         <div className="relative mx-auto flex h-full min-w-0 max-w-6xl flex-1 items-center justify-center gap-1.5 pr-8 sm:gap-2.5 sm:pr-10">
           <Sparkles className="hidden h-3.5 w-3.5 shrink-0 text-[#D4AF37] sm:block" aria-hidden="true" />
-          <div className="relative h-full min-w-0 flex-1 overflow-hidden sm:min-w-[28rem] sm:flex-none">
+          <div className="grid h-full min-w-0 flex-1 overflow-hidden sm:flex-none">
             {TOP_BANNER_SLIDES.map((item, itemIndex) => {
               const active = itemIndex === index;
               return (
                 <p
                   key={item.id}
-                  className={`absolute inset-0 flex items-center justify-center truncate text-center text-[11px] leading-none text-white/90 sm:text-sm ${
+                  className={`col-start-1 row-start-1 flex items-center justify-center truncate text-center text-[11px] leading-none text-white/90 sm:text-sm ${
                     reducedMotion
                       ? ''
                       : 'transition-[opacity,transform] duration-[450ms] ease-out'
                   } ${active ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-1.5 opacity-0'}`}
                   aria-hidden={!active}
                 >
-                  <span className="sm:hidden">{item.mobileHeadline}</span>
-                  <span className="hidden truncate sm:inline">{item.headline}</span>
+                  <span className="truncate sm:hidden">{item.mobileHeadline}</span>
+                  <span className="hidden whitespace-nowrap sm:inline">{item.headline}</span>
                 </p>
               );
             })}
