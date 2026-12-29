@@ -8,6 +8,7 @@ import {
     cityBySlug, cityPath, cityStats, cityInsights, cityTitle, cityDescription, nearbyLive, sameStateLive,
     moreSameStateLive, majorCitiesLive, MORE_SAME_STATE_LINKS, MAJOR_CITY_LINKS, SOURCE, POP_YEAR,
 } from '@/lib/service-areas';
+import { CITY_BLOG_LINKS } from '@/lib/blog-public';
 
 // One page per city: /service-areas/<city>-<st>. See src/lib/service-areas.js for the data,
 // the wave rollout and the rules for what these pages may claim.
@@ -159,6 +160,25 @@ export default function ServiceArea() {
 
             {/* ===== FAQ (dark) ===== */}
             <FaqList faqs={faqList} title={`Working with ${c.name} businesses.`} />
+
+            <section className="py-[clamp(40px,6vw,72px)] text-[#0b0b0c]" style={PAPER_BG}>
+                <div className="mx-auto max-w-6xl px-[clamp(18px,5vw,24px)]">
+                    <Eyebrow light>From the blog</Eyebrow>
+                    <h2 className="mt-3.5 text-[clamp(24px,3.2vw,36px)] font-bold tracking-tight">Guides for {c.name} service businesses.</h2>
+                    <ul className="mt-6 space-y-3">
+                        {CITY_BLOG_LINKS.map((item) => (
+                            <li key={item.href}>
+                                <Link to={item.href} className="text-[16.5px] font-semibold underline-offset-4 hover:underline" style={{ color: GOLD_DEEP }}>
+                                    {item.label}
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                    <p className="mt-5 text-[15px]">
+                        <Link to="/blog" className="font-mono text-[12px] uppercase tracking-[0.12em] hover:underline" style={{ color: GOLD_DEEP }}>All articles →</Link>
+                    </p>
+                </div>
+            </section>
 
             {/* ===== NEARBY + OTHER LIVE CITIES (paper) ===== */}
             {(hasNear || hasMore || hasMajors) && (

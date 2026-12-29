@@ -99,7 +99,8 @@ export function usePageMeta({
     upsertMeta('name', 'twitter:card', 'summary_large_image');
     upsertMeta('name', 'robots', noindex ? 'noindex, follow' : 'index, follow');
 
-    const img = ogImage || DEFAULT_OG_IMAGE;
+    const rawImg = ogImage || DEFAULT_OG_IMAGE;
+    const img = /^https?:\/\//i.test(rawImg) ? rawImg : `${SITE_URL}${rawImg.startsWith('/') ? '' : '/'}${rawImg}`;
     upsertMeta('property', 'og:image', img);
     upsertMeta('name', 'twitter:image', img);
 

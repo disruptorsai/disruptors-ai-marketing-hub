@@ -110,6 +110,7 @@ export const EXTRA_SERVICES = [
     ],
     related: [
       { kind: 'Service', label: 'Website design', to: '/services/website-design', desc: 'Marketing sites built around the offer.' },
+      { kind: 'Service', label: 'Video production', to: '/services/video-production', desc: 'Brand, proof, and campaign video.' },
       { kind: 'Service', label: 'Social media', to: '/solutions-social-media', desc: 'Organic social that supports real demand.' },
       { kind: 'Work', label: 'SegPro Solutions', to: '/work-segpro', desc: 'Published cost segregation case study.' },
     ],
@@ -182,6 +183,7 @@ export const EXTRA_SERVICES = [
     ],
     related: [
       { kind: 'Service', label: 'CRM management', to: '/solutions-crm-management', desc: 'Pipeline setup, hygiene, and reporting.' },
+      { kind: 'Service', label: 'Brand strategy', to: '/services/brand-strategy', desc: 'Positioning and messaging the rest of the marketing can follow.' },
       { kind: 'Service', label: 'Lead generation', to: '/solutions-lead-generation', desc: 'Fill the pipeline with people ready to buy.' },
       { kind: 'Service', label: 'AI automation', to: '/solutions-ai-automation', desc: 'Automate repetitive work in systems you own.' },
     ],

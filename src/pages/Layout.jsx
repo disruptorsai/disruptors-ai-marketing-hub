@@ -548,6 +548,28 @@ export default function Layout({ children, currentPageName }) {
                   ))}
                 </nav>
 
+                {/* Crawlable copies of the dropdown destinations. Visually hidden so the
+                    header looks the same; present in prerendered HTML for search engines. */}
+                <nav className="sr-only" aria-label="All services, industries, and company pages">
+                  {navItems.flatMap((item) => {
+                    const children = (item.groups || []).flatMap((group) => group.children || []);
+                    const extras = item.note?.links || [];
+                    const top = item.path ? [{ name: item.name, path: item.path }] : [];
+                    return [...top, ...children, ...extras].map((link) => (
+                      <a key={`${item.name}-${link.path}-${link.name}`} href={createPageUrl(link.path)}>
+                        {link.name}
+                      </a>
+                    ));
+                  })}
+                  <a href="/service-areas">Service areas</a>
+                  <a href="/careers">Careers</a>
+                  <a href="/ai-tools">AI tools</a>
+                  <a href="/marketing-agency-not-delivering">Marketing agency not delivering</a>
+                  <a href="/services/brand-strategy">Brand strategy</a>
+                  <a href="/services/email-automation">Email automation</a>
+                  <a href="/services/video-production">Video production</a>
+                </nav>
+
                 <div className="hidden lg:flex items-center gap-2.5 xl:gap-4">
                    {/* User Profile Dropdown */}
                    <UserProfileDropdown />

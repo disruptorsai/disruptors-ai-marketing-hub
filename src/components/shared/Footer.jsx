@@ -9,6 +9,9 @@ const SERVICES = [
   { name: 'GEO (AI Search)', path: 'solutions-geo' },
   { name: 'Paid Advertising', path: 'solutions-paid-advertising' },
   { name: 'Website Design', path: 'services/website-design' },
+  { name: 'Brand Strategy', path: 'services/brand-strategy' },
+  { name: 'Email Automation', path: 'services/email-automation' },
+  { name: 'Video Production', path: 'services/video-production' },
   { name: 'AI Automation', path: 'solutions-ai-automation' },
   { name: 'Fractional CMO', path: 'solutions-fractional-cmo' },
   { name: 'All Services →', path: 'solutions' },
@@ -16,12 +19,15 @@ const SERVICES = [
 
 const COMPANY = [
   { name: 'About Us', path: 'about' },
+  { name: 'Careers', path: 'careers' },
   { name: 'Our Work', path: 'work' },
   { name: 'Industries', path: 'industries' },
   { name: 'Reviews', path: 'reviews' },
   { name: 'Blog', path: 'blog' },
   { name: 'Service Areas', path: 'service-areas' },
+  { name: 'AI Tools', path: 'ai-tools' },
   { name: 'Free Resources', path: 'free-resources' },
+  { name: 'Agency not delivering?', path: 'marketing-agency-not-delivering' },
 ];
 
 const SOCIALS = [

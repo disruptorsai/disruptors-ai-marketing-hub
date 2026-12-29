@@ -66,6 +66,8 @@ export default function ClientLogoMarquee({
             <img
               src={optimizeSupabaseImage(logo.src, { width: 280, quality: 80, resize: 'contain' })}
               alt={logo.alt}
+              width="280"
+              height="112"
               loading="eager"
               decoding="async"
               className="h-auto max-h-[88px] w-auto max-w-[168px] object-contain opacity-90 transition-opacity duration-300 hover:opacity-100 md:max-h-[112px] md:max-w-[220px]"

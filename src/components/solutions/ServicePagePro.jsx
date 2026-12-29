@@ -365,7 +365,7 @@ export default function ServicePagePro({ service }) {
     const jsonLd = service ? [
         {
             '@context': 'https://schema.org', '@type': 'Service', name: service.title,
-            description: metaDescription, provider: { '@type': 'Organization', name: 'Disruptors Media' },
+            description: metaDescription, provider: { '@id': 'https://disruptorsmedia.com/#organization' },
             areaServed: { '@type': 'Country', name: 'United States' }, url: `https://disruptorsmedia.com${metaPath}`,
         },
         breadcrumb(service.title, metaPath),

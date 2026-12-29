@@ -55,11 +55,15 @@ export default function InteractiveMap() {
         mapRef.current = map;
         map.fitBounds(LOWER_48, { padding: [10, 10] });
         L.control.zoom({ position: 'topright' }).addTo(map);
-        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
             maxZoom: 19,
             className: 'dm-dark-tiles',
             attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors',
         }).addTo(map);
+        tiles.on('tileload', (event) => {
+            event.tile.alt = '';
+            event.tile.setAttribute('aria-hidden', 'true');
+        });
 
         // State outlines: hover highlight, click to zoom (only while zoomed out).
         const baseStyle = { color: GOLD, weight: 0, opacity: 0, fillColor: GOLD, fillOpacity: 0 };

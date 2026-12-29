@@ -230,15 +230,34 @@ const MANAGED_TAG_RE = new RegExp(
   'g',
 );
 
+function optimizePrerenderedHtml(html) {
+  // createRoot() replaces the prerendered tree, so a <video><source> in the snapshot
+  // starts a download that React then starts again. Keep the poster, drop the file.
+  let out = html.replace(/<video\b([^>]*)>/gi, (_, attrs) => {
+    const cleaned = attrs
+      .replace(/\spreload="[^"]*"/gi, '')
+      .replace(/\sautoplay(="[^"]*")?/gi, '');
+    return `<video${cleaned} preload="none">`;
+  });
+  out = out.replace(/<source\b[^>]*>/gi, '');
+  out = out.replace(/<img\b([^>]*?)>/gi, (full, attrs) => {
+    if (/\bloading=/i.test(attrs) || /\bfetchpriority=["']high["']/i.test(attrs)) return full;
+    return `<img${attrs} loading="lazy">`;
+  });
+  return out;
+}
+
 function buildHtml(snap) {
   const schema = snap.schema
     .map((json) => `<script type="application/ld+json" data-page-schema data-prerendered>${json.replace(/<\//g, '<\\/')}</script>`)
     .join('\n    ');
-  return SHELL
-    .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(snap.title)}</title>`)
-    .replace(MANAGED_TAG_RE, '')
-    .replace('</head>', `    ${snap.tags.join('\n    ')}\n    ${schema}\n  </head>`)
-    .replace('<div id="root"></div>', `<div id="root">${snap.root}</div>`);
+  return optimizePrerenderedHtml(
+    SHELL
+      .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(snap.title)}</title>`)
+      .replace(MANAGED_TAG_RE, '')
+      .replace('</head>', `    ${snap.tags.join('\n    ')}\n    ${schema}\n  </head>`)
+      .replace('<div id="root"></div>', `<div id="root">${snap.root}</div>`),
+  );
 }
 
 function outputFile(path) {

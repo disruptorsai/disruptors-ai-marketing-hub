@@ -86,6 +86,7 @@ export const PROBLEM_PAGES = [
       { kind: 'Service', label: 'AI SEO & local SEO', to: '/solutions-seo-geo', desc: 'Rank on Google and get named in AI search.' },
       { kind: 'Offer', label: 'Free marketing audit', to: '/marketing-audit', desc: 'Answer a few questions and get tailored recommendations.' },
       { kind: 'Page', label: 'Traffic not converting', to: '/website-traffic-not-converting', desc: 'When visits arrive but leads do not.' },
+      { kind: 'Page', label: 'Agency not delivering', to: '/marketing-agency-not-delivering', desc: 'When the current agency is not producing leads or reporting.' },
     ],
   },
   {

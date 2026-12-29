@@ -364,7 +364,7 @@ export default function BlogDetailNew() {
                     <h3 className="text-lg font-semibold text-gray-900 mb-4">Share this article</h3>
                     <div className="flex gap-4">
                         <a
-                            href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(post.title)}`}
+                            href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(`https://disruptorsmedia.com/blog/${post.slug}`)}&text=${encodeURIComponent(post.title)}`}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="px-6 py-3 bg-blue-500 text-white rounded-lg font-medium hover:bg-blue-600 transition-colors"
@@ -372,7 +372,7 @@ export default function BlogDetailNew() {
                             Share on Twitter
                         </a>
                         <a
-                            href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(window.location.href)}`}
+                            href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`https://disruptorsmedia.com/blog/${post.slug}`)}`}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="px-6 py-3 bg-blue-700 text-white rounded-lg font-medium hover:bg-blue-800 transition-colors"

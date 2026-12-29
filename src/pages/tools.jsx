@@ -28,6 +28,7 @@ export default function Tools() {
       related={[
         { kind: 'Service', label: 'AI SEO & local SEO', to: '/solutions-seo-geo', desc: 'Have the team implement the fixes these tools surface.' },
         { kind: 'Offer', label: 'Free marketing audit', to: '/marketing-audit', desc: 'A guided review of your current marketing.' },
+        { kind: 'Page', label: 'AI tools', to: '/ai-tools', desc: 'Tools Disruptors Media builds for content, images, and automation.' },
       ]}
     >
       <Section title="Self-serve tools">

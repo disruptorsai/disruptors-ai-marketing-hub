@@ -283,6 +283,9 @@ export default function AITools() {
               <p className="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto leading-relaxed font-light">
                 Everything you need to grow your business with AI-powered tools, analytics, and automation
               </p>
+              <p className="mt-4 text-sm text-gray-400">
+                Prefer the free no-signup utilities? Open the <a href="/tools" className="text-[#BF953F] hover:underline">SEO and AI search tools</a>.
+              </p>
             </motion.div>
           </div>
         </div>

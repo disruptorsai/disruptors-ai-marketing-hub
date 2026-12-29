@@ -90,13 +90,34 @@ const PostCard = ({ post, isFeatured = false }) => {
 
 
 export default function Blog() {
+  const [posts, setPosts] = useState([]);
   usePageMeta({
     title: 'Blog — AI Marketing, SEO & Growth | Disruptors Media',
     description: 'Insights on AI-powered marketing, SEO and GEO, lead generation, and growth from the Disruptors Media team.',
     path: '/blog',
-    jsonLd: breadcrumb('Blog', '/blog'),
+    jsonLd: [
+      breadcrumb('Blog', '/blog'),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: 'Disruptors Media Blog',
+        url: 'https://disruptorsmedia.com/blog',
+        ...(posts.length
+          ? {
+              mainEntity: {
+                '@type': 'ItemList',
+                itemListElement: posts.slice(0, 20).map((post, index) => ({
+                  '@type': 'ListItem',
+                  position: index + 1,
+                  url: `https://disruptorsmedia.com${blogPostHref(post.slug)}`,
+                  name: post.title,
+                })),
+              },
+            }
+          : {}),
+      },
+    ],
   });
-  const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');

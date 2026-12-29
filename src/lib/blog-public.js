@@ -1,6 +1,14 @@
 /** Public blog helpers: card images, canonical hrefs, and in-post link rewrites. */
 
+export const SITE_URL = 'https://disruptorsmedia.com';
 export const BLOG_CARD_FALLBACK_IMAGE = '/blog-images/generated/ai-marketing-roi-2025.png';
+
+export function absoluteSiteUrl(pathOrUrl) {
+  if (!pathOrUrl) return pathOrUrl;
+  const value = String(pathOrUrl);
+  if (/^https?:\/\//i.test(value)) return value;
+  return `${SITE_URL}${value.startsWith('/') ? '' : '/'}${value}`;
+}
 
 const BROKEN_UNSPLASH_PHOTO = 'photo-1677756119517-756a188d2d94';
 
@@ -150,6 +158,42 @@ export function resolveBlogImage(src, slug) {
   return poolImageFor(slug || src);
 }
 
+export function resolveBlogImageAbsolute(src, slug) {
+  return absoluteSiteUrl(resolveBlogImage(src, slug));
+}
+
+const RELATED_BLOG_SLUGS = Object.keys(BLOG_SLUG_IMAGES);
+
+export function relatedBlogPosts(slug, count = 3) {
+  const pool = RELATED_BLOG_SLUGS.filter((item) => item !== slug && !BLOG_CANONICAL_PATHS[item]);
+  if (!pool.length) return [];
+  const start = Math.abs([...String(slug || '')].reduce((hash, ch) => hash + ch.charCodeAt(0), 0)) % pool.length;
+  const picked = [];
+  for (let i = 0; i < pool.length && picked.length < count; i += 1) {
+    picked.push(pool[(start + i) % pool.length]);
+  }
+  return picked.map((item) => ({
+    slug: item,
+    href: blogPostHref(item),
+    label: item.replace(/-/g, ' ').replace(/\b\w/g, (ch) => ch.toUpperCase()),
+  }));
+}
+
+export const CITY_BLOG_LINKS = [
+  {
+    href: '/blog/local-seo-checklist-for-service-businesses-10-fixes-that',
+    label: 'Local SEO checklist for service businesses',
+  },
+  {
+    href: '/blog/how-to-rank-in-chatgpt-the-playbook-for-getting-recommended-by-ai-search',
+    label: 'How to rank in ChatGPT',
+  },
+  {
+    href: '/blog/every-missed-call-is-a-missed-invoice-how-missed-call-text-back-wins-back-lost-j',
+    label: 'Missed-call text back for service businesses',
+  },
+];
+
 // Posts that stay published in Supabase but 301 to a merged page (public/_redirects).
 export const BLOG_CANONICAL_PATHS = {
   'the-role-of-a-chief-ai-officer-what-every-business-owner-needs-to-know':
@@ -168,6 +212,10 @@ const CONTENT_LINK_REWRITES = [
     '/solutions-ai-automation',
   ],
   [/\/digital-marketing-automation-strategies\/?/gi, '/solutions-ai-automation'],
+  [/https?:\/\/blog\.hubspot\.com\/marketing\/ai-marketing-statistics\/?/gi, 'https://www.hubspot.com/marketing-statistics'],
+  [/https?:\/\/(?:www\.)?searchenginejournal\.com\/ai-content-seo\/?/gi, 'https://developers.google.com/search/docs/fundamentals/creating-helpful-content'],
+  [/https?:\/\/(?:www\.)?salesforce\.com\/resources\/articles\/marketing-intelligence\/?/gi, 'https://www.salesforce.com/marketing/intelligence/'],
+  [/https?:\/\/(?:www\.)?salesforce\.com\/resources\/research-reports\/marketing-automation\/?/gi, 'https://www.salesforce.com/marketing/automation/'],
 ];
 
 export function rewriteBlogContentLinks(content) {

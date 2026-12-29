@@ -12,7 +12,10 @@
   "main": "worker/index.js",
   "assets": {
     "directory": "./dist",
-    "binding": "ASSETS"
+    "binding": "ASSETS",
+    // Worker runs first so trailing-slash and uppercase URLs can 301, unknown
+    // /blog slugs can 404, and internal routes can send X-Robots-Tag: noindex.
+    "run_worker_first": true
   },
   // Every 3 days at 09:17 UTC: send recently changed sitemap URLs to IndexNow (worker/index.js).
   "triggers": {
