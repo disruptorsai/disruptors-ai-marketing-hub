@@ -450,6 +450,23 @@ svg.text-gold-shine {
   }
 }
 
+/* Blog article tables: keep text at WCAG AA on the dark page. */
+.blog-article-dark .prose table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.blog-article-dark .prose .overflow-x-auto {
+  max-width: 100%;
+}
+.blog-article-dark .prose th,
+.blog-article-dark .prose td {
+  color: #fafafa;
+}
+.blog-article-dark .prose th {
+  background: rgba(255, 255, 255, 0.08);
+  font-weight: 600;
+}
+
 /* Legal pages: typography plugin is not installed, so prose classes do not style these. */
 .legal-doc {
   color: rgba(250, 250, 250, 0.78);
