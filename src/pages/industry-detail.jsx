@@ -49,24 +49,35 @@ export default function IndustryDetail({ slug: slugProp }) {
         </div>
       </Section>
 
-      <Section eyebrow="02 · Deliverables" title={`What we build for ${industry.name.toLowerCase()} companies`}>
+      {industry.howWeGetLeads?.length ? (
+        <Section eyebrow="02 · Leads" title="How we get you leads">
+          {industry.howWeGetLeads.map((para) => (
+            <p key={para}>{para}</p>
+          ))}
+        </Section>
+      ) : null}
+
+      <Section eyebrow="03 · Deliverables" title={`What we build for ${industry.name.toLowerCase()} companies`}>
+        <p>
+          Paid advertising and SEO come first. Those are the channels that put {industry.name.toLowerCase()} companies in front of people who are ready to call, book, or request an estimate. Website, tracking, and follow-up work sit after that so the leads get answered.
+        </p>
         <div className="mt-2 border-t border-white/10">
           {industry.deliverables.map((item, i) => (
             <div key={item} className="grid grid-cols-12 items-baseline gap-x-4 gap-y-2 border-b border-white/10 py-5">
-              <div className="col-span-12 font-mono text-sm text-[#BF953F] sm:col-span-2">0{i + 1}</div>
+              <div className="col-span-12 font-mono text-sm text-[#BF953F] sm:col-span-2">{String(i + 1).padStart(2, '0')}</div>
               <p className="col-span-12 text-[15px] text-white/70 sm:col-span-10">{item}</p>
             </div>
           ))}
         </div>
       </Section>
 
-      <Section paper eyebrow="03 · Market" title="How this industry buys and searches">
+      <Section paper eyebrow="04 · Market" title="How this industry buys and searches">
         {industry.landscape.map((para) => (
           <p key={para}>{para}</p>
         ))}
       </Section>
 
-      <Section eyebrow="04 · Proof" title="Verified Disruptors work">
+      <Section eyebrow="05 · Proof" title="Verified Disruptors work">
         <p>{industry.proof.body}</p>
         <p>
           <Link to={industry.proof.to} className="text-[#BF953F] underline underline-offset-4">{industry.proof.label}</Link>
@@ -79,7 +90,7 @@ export default function IndustryDetail({ slug: slugProp }) {
 
       <Section eyebrow="Other service businesses" title="We help all service-based businesses">
         <p>
-          This page covers {industry.name.toLowerCase()}. Disruptors Media also works with other service businesses, including professional services, clinics, and local or B2B service companies that need search, websites, lead generation, and follow-up.
+          This page covers {industry.name.toLowerCase()}. Disruptors Media also works with other service businesses, including professional services, clinics, and local or B2B service companies that need paid advertising, SEO, websites, lead generation, and follow-up.
         </p>
         <p>
           <Link to="/industries" className="text-[#BF953F] underline underline-offset-4">See all industries</Link>
