@@ -243,6 +243,9 @@ function optimizePrerenderedHtml(html) {
     return `<video${cleaned} preload="none">`;
   });
   out = out.replace(/<source\b[^>]*>/gi, '');
+  // A booking iframe in the snapshot starts the calendar widget before React mounts.
+  // The live page adds the iframe again after load. Keep the fallback booking link.
+  out = out.replace(/<iframe\b[^>]*>[\s\S]*?<\/iframe>/gi, '');
   out = out.replace(/<img\b([^>]*?)>/gi, (full, attrs) => {
     if (/\bloading=/i.test(attrs) || /\bfetchpriority=["']high["']/i.test(attrs)) return full;
     return `<img${attrs} loading="lazy">`;
