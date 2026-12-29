@@ -6,8 +6,10 @@ import {
   descriptionExcerpt,
   embedUrl,
   formatDuration,
+  hasVideoObjectFields,
   isoDuration,
   longFormVideos,
+  schemaDescription,
   shortFormVideos,
   shortsWatchUrl,
   watchUrl,
@@ -29,25 +31,28 @@ function formatPublishDate(iso) {
 }
 
 function videoObject(video, contentUrl) {
+  if (!hasVideoObjectFields(video)) return null;
   const item = {
     '@type': 'VideoObject',
     name: video.title,
+    description: schemaDescription(video),
     thumbnailUrl: video.thumbnailUrl,
+    uploadDate: video.uploadDate,
     embedUrl: embedUrl(video.id),
     contentUrl,
     publisher: { '@id': ORG_ID },
   };
-  if (video.description) item.description = video.description;
-  if (video.uploadDate) item.uploadDate = video.uploadDate;
   if (video.durationSeconds) item.duration = isoDuration(video.durationSeconds);
   return item;
 }
 
 function videosSchema(longs, shorts) {
+  // First paint shows every long-form video and the first Shorts batch.
+  // Schema follows that visible set so the prerendered HTML stays small.
   const items = [
     ...longs.map((video) => videoObject(video, watchUrl(video.id))),
-    ...shorts.map((video) => videoObject(video, shortsWatchUrl(video.id))),
-  ];
+    ...shorts.slice(0, SHORTS_PAGE_SIZE).map((video) => videoObject(video, shortsWatchUrl(video.id))),
+  ].filter(Boolean);
   return {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
