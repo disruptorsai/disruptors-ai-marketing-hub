@@ -11,6 +11,8 @@ import { heroForService } from '@/data/serviceHeroVideos';
 import { optimizeCloudinaryVideo, getVideoThumbnail } from '@/utils/cloudinary-optimizer';
 import { SITE_PAPER_BG } from '@/utils/site-background';
 import { ArrowUpRight, Search, Crosshair, Cpu, Rocket, SlidersHorizontal } from 'lucide-react';
+import RelatedLinksGrid from '@/components/shared/RelatedLinksGrid';
+import { EXTRA_SERVICE_BY_SLUG } from '@/data/extraServices';
 const PAPER_BG = SITE_PAPER_BG;
 
 
@@ -251,16 +253,15 @@ export default function Solutions() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-[#080a0d] py-16">
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-[clamp(28px,4vw,40px)] font-bold tracking-tight text-[#fafafa]">More services</h2>
-          <ul className="mt-6 grid gap-3 sm:grid-cols-3">
-            <li><Link to="/services/brand-strategy" className="text-[#BF953F] hover:underline">Brand strategy</Link></li>
-            <li><Link to="/services/email-automation" className="text-[#BF953F] hover:underline">Email and CRM automation</Link></li>
-            <li><Link to="/services/video-production" className="text-[#BF953F] hover:underline">Video production</Link></li>
-          </ul>
-        </div>
-      </section>
+      <RelatedLinksGrid
+        id="more-services"
+        title="More services"
+        items={[
+          { to: '/services/brand-strategy', label: 'Brand strategy', desc: EXTRA_SERVICE_BY_SLUG['brand-strategy'].menuDesc, kind: 'Service' },
+          { to: '/services/email-automation', label: 'Email and CRM automation', desc: EXTRA_SERVICE_BY_SLUG['email-automation'].menuDesc, kind: 'Service' },
+          { to: '/services/video-production', label: 'Video production', desc: EXTRA_SERVICE_BY_SLUG['video-production'].menuDesc, kind: 'Service' },
+        ]}
+      />
 
       {/* Closing CTA. The YouTube walkthrough that used to sit here was removed 2026-08-22. */}
       <section className="relative overflow-hidden bg-[#080a0d] py-20 sm:py-28">

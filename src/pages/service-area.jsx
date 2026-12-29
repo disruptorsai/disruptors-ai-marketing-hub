@@ -3,7 +3,8 @@ import { Link, useParams } from 'react-router-dom';
 import { usePageMeta, truncateDescription } from '@/hooks/usePageMeta';
 import NotFound from './404.jsx';
 import BookWithKyle from '@/components/shared/BookWithKyle';
-import { SITE_URL, ORG_ID, DARK_BG, PAPER_BG, GOLD_DEEP, breadcrumbTrail, faqSchema, Crumbs, Eyebrow, FaqList, LinkCards } from '@/components/shared/SeoPageParts';
+import { SITE_URL, ORG_ID, DARK_BG, PAPER_BG, breadcrumbTrail, faqSchema, Crumbs, Eyebrow, FaqList } from '@/components/shared/SeoPageParts';
+import RelatedLinksGrid, { cityLinkItem } from '@/components/shared/RelatedLinksGrid';
 import {
     cityBySlug, cityPath, cityStats, cityInsights, cityTitle, cityDescription, cityHasCustomSeo, nearbyLive, sameStateLive,
     moreSameStateLive, majorCitiesLive, MORE_SAME_STATE_LINKS, MAJOR_CITY_LINKS, SOURCE, POP_YEAR,
@@ -147,111 +148,88 @@ export default function ServiceArea() {
                 </div>
             </section>
 
-            {/* ===== SERVICES (paper, continued) ===== */}
-            <section className="border-t border-black/10 pb-[clamp(56px,9vw,110px)] pt-[clamp(48px,7vw,80px)] text-[#0b0b0c]" style={PAPER_BG}>
-                <div className="mx-auto max-w-6xl px-[clamp(18px,5vw,24px)]">
-                    <Eyebrow light>What we build</Eyebrow>
-                    <h2 className="mt-3.5 max-w-[24ch] text-[clamp(28px,4.4vw,48px)] font-bold tracking-tight">Marketing systems for {c.name} businesses.</h2>
-                    <div className="mt-9">
-                        <LinkCards links={services(c)} />
-                    </div>
-                </div>
-            </section>
+            <RelatedLinksGrid
+                id="city-services"
+                eyebrow="What we build"
+                title={`Marketing systems for ${c.name} businesses.`}
+                items={services(c)}
+                contained={false}
+            />
 
             {/* ===== FAQ (dark) ===== */}
             <FaqList faqs={faqList} title={`Working with ${c.name} businesses.`} />
 
-            <section className="py-[clamp(40px,6vw,72px)] text-[#0b0b0c]" style={PAPER_BG}>
-                <div className="mx-auto max-w-6xl px-[clamp(18px,5vw,24px)]">
-                    <Eyebrow light>From the blog</Eyebrow>
-                    <h2 className="mt-3.5 text-[clamp(24px,3.2vw,36px)] font-bold tracking-tight">Guides for {c.name} service businesses.</h2>
-                    <ul className="mt-6 space-y-3">
-                        {CITY_BLOG_LINKS.map((item) => (
-                            <li key={item.href}>
-                                <Link to={item.href} className="text-[16.5px] font-semibold underline-offset-4 hover:underline" style={{ color: GOLD_DEEP }}>
-                                    {item.label}
-                                </Link>
-                            </li>
-                        ))}
-                    </ul>
-                    <p className="mt-5 text-[15px]">
-                        <Link to="/blog" className="font-mono text-[12px] uppercase tracking-[0.12em] hover:underline" style={{ color: GOLD_DEEP }}>All articles →</Link>
-                    </p>
-                </div>
-            </section>
+            <RelatedLinksGrid
+                id="city-guides"
+                eyebrow="From the blog"
+                title={`Guides for ${c.name} service businesses.`}
+                items={CITY_BLOG_LINKS.map((item) => ({ ...item, to: item.href, kind: 'Guide' }))}
+                contained={false}
+                footer={(
+                    <Link to="/blog" className="font-mono text-[12px] uppercase tracking-[0.12em] text-[#BF953F] hover:underline">All articles →</Link>
+                )}
+            />
 
-            {/* ===== NEARBY + OTHER LIVE CITIES (paper) ===== */}
             {(hasNear || hasMore || hasMajors) && (
-                <section className="py-[clamp(48px,7vw,80px)] text-[#0b0b0c]" style={PAPER_BG}>
-                    <div className="mx-auto max-w-6xl px-[clamp(18px,5vw,24px)]">
-                        {hasNear && (
-                            <>
-                                <Eyebrow light>Nearby</Eyebrow>
-                                <h2 className="mt-3.5 text-[clamp(24px,3.2vw,36px)] font-bold tracking-tight">Other cities we serve near {c.name}.</h2>
-                                <ul className="mt-7 flex flex-wrap gap-2.5">
-                                    {nearby.map(({ city: n, mi }) => (
-                                        <li key={n.slug}>
-                                            <Link to={cityPath(n)} className="inline-flex items-baseline gap-2 rounded-full border border-black/15 bg-white px-4 py-2 text-[15px] font-semibold transition-colors hover:border-[#8a6a1f]">
-                                                {n.name}, {n.st} <span className="font-mono text-[11px] font-normal text-black/65">{mi} mi</span>
-                                            </Link>
-                                        </li>
-                                    ))}
-                                    {sameState.map((n) => (
-                                        <li key={n.slug}>
-                                            <Link to={cityPath(n)} className="inline-flex rounded-full border border-black/15 bg-white px-4 py-2 text-[15px] font-semibold transition-colors hover:border-[#8a6a1f]">
-                                                {n.name}, {n.st}
-                                            </Link>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </>
-                        )}
-                        {hasMore && (
-                            <div className={hasNear ? 'mt-10' : ''}>
-                                <h3 className="text-[clamp(20px,2.6vw,28px)] font-bold tracking-tight">More cities in {c.state}.</h3>
-                                <ul className="mt-5 flex flex-wrap gap-2.5">
-                                    {moreInState.map((n) => (
-                                        <li key={n.slug}>
-                                            <Link to={cityPath(n)} className="inline-flex rounded-full border border-black/15 bg-white px-4 py-2 text-[15px] font-semibold transition-colors hover:border-[#8a6a1f]">
-                                                {n.name}, {n.st}
-                                            </Link>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
-                        )}
-                        {hasMajors && (
-                            <div className={hasNear || hasMore ? 'mt-10' : ''}>
-                                {hasNear || hasMore ? (
-                                    <h3 className="text-[clamp(20px,2.6vw,28px)] font-bold tracking-tight">Major cities we serve.</h3>
-                                ) : (
-                                    <>
-                                        <Eyebrow light>Also serving</Eyebrow>
-                                        <h2 className="mt-3.5 text-[clamp(24px,3.2vw,36px)] font-bold tracking-tight">Major cities we serve.</h2>
-                                    </>
-                                )}
-                                <ul className={`${hasNear || hasMore ? 'mt-5' : 'mt-7'} flex flex-wrap gap-2.5`}>
-                                    {majors.map((n) => (
-                                        <li key={n.slug}>
-                                            <Link to={cityPath(n)} className="inline-flex rounded-full border border-black/15 bg-white px-4 py-2 text-[15px] font-semibold transition-colors hover:border-[#8a6a1f]">
-                                                {n.name}, {n.st}
-                                            </Link>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
-                        )}
-                        <p className="mt-6 text-[15px]">
-                            <Link to="/service-areas" className="font-mono text-[12px] uppercase tracking-[0.12em] hover:underline" style={{ color: GOLD_DEEP }}>All service areas →</Link>
-                            {c.st === 'UT' && (
-                                <>
-                                    <span className="mx-3 text-black/30">·</span>
-                                    <Link to="/utah" className="font-mono text-[12px] uppercase tracking-[0.12em] hover:underline" style={{ color: GOLD_DEEP }}>Disruptors in Utah →</Link>
-                                </>
+                <>
+                    {hasNear && (
+                        <RelatedLinksGrid
+                            id="nearby-cities"
+                            eyebrow="Nearby"
+                            title={`Other cities we serve near ${c.name}.`}
+                            items={[
+                                ...nearby.map(({ city: n, mi }) => cityLinkItem(n, { miles: mi, fromName: c.name })),
+                                ...sameState.map((n) => cityLinkItem(n)),
+                            ]}
+                            contained={false}
+                        />
+                    )}
+                    {hasMore && (
+                        <RelatedLinksGrid
+                            id="more-cities"
+                            title={`More cities in ${c.state}.`}
+                            headingAs="h3"
+                            items={moreInState.map((n) => cityLinkItem(n))}
+                            contained={false}
+                        />
+                    )}
+                    {hasMajors && (
+                        <RelatedLinksGrid
+                            id="major-cities"
+                            eyebrow={hasNear || hasMore ? undefined : 'Also serving'}
+                            title="Major cities we serve."
+                            headingAs={hasNear || hasMore ? 'h3' : 'h2'}
+                            items={majors.map((n) => cityLinkItem(n))}
+                            contained={false}
+                            footer={(
+                                <p className="text-[15px]">
+                                    <Link to="/service-areas" className="font-mono text-[12px] uppercase tracking-[0.12em] text-[#BF953F] hover:underline">All service areas →</Link>
+                                    {c.st === 'UT' && (
+                                        <>
+                                            <span className="mx-3 text-white/30">·</span>
+                                            <Link to="/utah" className="font-mono text-[12px] uppercase tracking-[0.12em] text-[#BF953F] hover:underline">Disruptors in Utah →</Link>
+                                        </>
+                                    )}
+                                </p>
                             )}
-                        </p>
-                    </div>
-                </section>
+                        />
+                    )}
+                    {!hasMajors && (
+                        <section className="bg-[#080a0d] pb-10">
+                            <div className="mx-auto max-w-6xl px-[clamp(18px,5vw,24px)]">
+                                <p className="text-[15px]">
+                                    <Link to="/service-areas" className="font-mono text-[12px] uppercase tracking-[0.12em] text-[#BF953F] hover:underline">All service areas →</Link>
+                                    {c.st === 'UT' && (
+                                        <>
+                                            <span className="mx-3 text-white/30">·</span>
+                                            <Link to="/utah" className="font-mono text-[12px] uppercase tracking-[0.12em] text-[#BF953F] hover:underline">Disruptors in Utah →</Link>
+                                        </>
+                                    )}
+                                </p>
+                            </div>
+                        </section>
+                    )}
+                </>
             )}
 
             <BookWithKyle

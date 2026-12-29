@@ -247,6 +247,7 @@ export function relatedBlogPosts(slug, count = 3) {
     slug: item,
     href: blogPostHref(item),
     label: item.replace(/-/g, ' ').replace(/\b\w/g, (ch) => ch.toUpperCase()),
+    desc: 'An article from the Disruptors Media blog.',
   }));
 }
 
@@ -254,14 +255,17 @@ export const CITY_BLOG_LINKS = [
   {
     href: '/blog/local-seo-checklist-for-service-businesses-10-fixes-that',
     label: 'Local SEO checklist for service businesses',
+    desc: 'Ten local SEO fixes a service business can work through.',
   },
   {
     href: '/blog/how-to-rank-in-chatgpt-the-playbook-for-getting-recommended-by-ai-search',
     label: 'How to rank in ChatGPT',
+    desc: 'A playbook for getting recommended by AI search.',
   },
   {
     href: '/blog/every-missed-call-is-a-missed-invoice-how-missed-call-text-back-wins-back-lost-j',
     label: 'Missed-call text back for service businesses',
+    desc: 'How missed-call text back helps recover lost jobs.',
   },
 ];
 
