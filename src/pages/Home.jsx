@@ -69,7 +69,7 @@ export default function Home() {
             loop={true}
             muted={true}
             playsInline={true}
-            preload="auto"
+            preload="metadata"
             fetchpriority="high"
             lazy={false}
             className="w-full h-full object-cover"

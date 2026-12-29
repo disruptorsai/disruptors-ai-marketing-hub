@@ -128,8 +128,8 @@ export default function FastVideo({
 
     // Preload strategy optimization
     if (fetchpriority === 'high') {
-      // For critical videos, use auto preload
-      video.preload = 'auto';
+      // Keep the caller’s preload (usually metadata) so the hero file is not fetched twice.
+      video.preload = preload || 'metadata';
     } else if (isVisible) {
       // For visible videos, load metadata
       video.preload = 'metadata';
@@ -145,7 +145,7 @@ export default function FastVideo({
       video.removeEventListener('error', handleError);
       window.removeEventListener('touchstart', onFirstTouch);
     };
-  }, [shouldRender, shouldLoadVideo, optimizedVideoUrl, videoDimensions, fetchpriority, isVisible, onLoad, onPlay, autoplay]);
+  }, [shouldRender, shouldLoadVideo, optimizedVideoUrl, videoDimensions, fetchpriority, isVisible, onLoad, onPlay, autoplay, preload]);
 
   // Skip heavy background videos on mobile (opt-in): saves bandwidth, shows poster or the
   // parent section's background. Avoids pulling multi-MB videos on phones.
@@ -196,7 +196,7 @@ export default function FastVideo({
             controls={controls}
             playsInline={playsInline}
             webkit-playsinline="true"
-            preload={autoplay ? 'auto' : preload}
+            preload={preload}
             // @ts-ignore - fetchpriority is valid but TypeScript may not recognize it
             fetchpriority={fetchpriority}
             {...props}

@@ -68,7 +68,7 @@ export default function MarketingPage({
           '@type': 'Service',
           name: serviceName,
           description,
-          provider: { '@type': 'Organization', name: 'Disruptors Media', url: 'https://disruptorsmedia.com' },
+          provider: { '@id': 'https://disruptorsmedia.com/#organization' },
           areaServed: { '@type': 'Country', name: 'United States' },
           url: `https://disruptorsmedia.com${path}`,
         }]

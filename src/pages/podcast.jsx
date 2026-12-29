@@ -15,10 +15,10 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 const studioImages = [
-  "https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-images/podcast-studio/GL3A9909.JPG",
-  "https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-images/podcast-studio/GL3A9917.JPG",
-  "https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-images/podcast-studio/GL3A9918.JPG",
-  "https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-images/podcast-studio/GL3A9931.JPG"
+  { src: "/images/podcast-studio/gl3a9909.webp", width: 1600, height: 1067 },
+  { src: "/images/podcast-studio/gl3a9917.webp", width: 1600, height: 1067 },
+  { src: "/images/podcast-studio/gl3a9918.webp", width: 1600, height: 1067 },
+  { src: "/images/podcast-studio/gl3a9931.webp", width: 1067, height: 1600 },
 ];
 
 const corporateStudioImages = [
@@ -534,8 +534,12 @@ export default function Podcast() {
                 style={{ minHeight: '800px' }}
               >
                 <img
-                  src={studioImages[activeImage]}
+                  src={studioImages[activeImage].src}
                   alt="Studio Setup"
+                  width={studioImages[activeImage].width}
+                  height={studioImages[activeImage].height}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
               </motion.div>
@@ -551,7 +555,7 @@ export default function Podcast() {
                         : 'border-white/20 opacity-70 hover:opacity-100 hover:border-yellow-500/50 hover:scale-110'
                     }`}
                   >
-                    <img src={image} alt={`Studio ${index + 1}`} className="w-full h-full object-cover" />
+                    <img src={image.src} alt={`Studio ${index + 1}`} width={image.width} height={image.height} className="w-full h-full object-cover" loading="lazy" decoding="async" />
                   </button>
                 ))}
               </div>

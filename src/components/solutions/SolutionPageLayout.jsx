@@ -68,7 +68,7 @@ export default function SolutionPageLayout({ service }) {
             '@type': 'Service',
             name: service.title,
             description: metaDescription,
-            provider: { '@type': 'Organization', name: 'Disruptors Media' },
+            provider: { '@id': 'https://disruptorsmedia.com/#organization' },
             areaServed: { '@type': 'Country', name: 'United States' },
             url: `https://disruptorsmedia.com${metaPath}`,
         },

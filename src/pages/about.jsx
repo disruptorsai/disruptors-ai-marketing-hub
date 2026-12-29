@@ -166,7 +166,7 @@ export default function About() {
       {
         '@context': 'https://schema.org',
         '@type': 'Person',
-        name: 'Tyler Welsh',
+        name: 'Tyler Gordon',
         jobTitle: 'Founder',
         worksFor: { '@type': 'Organization', name: 'Disruptors Media', url: 'https://disruptorsmedia.com' },
         url: 'https://disruptorsmedia.com/about',
@@ -619,6 +619,15 @@ export default function About() {
               </p>
             </motion.div>
           </div>
+        </div>
+      </section>
+
+      <section className="relative bg-[#080a0d] py-12">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <p className="text-white/70">
+            Want to work with us? See open roles on the{' '}
+            <Link to="/careers" className="text-[#BF953F] hover:underline">Careers</Link> page.
+          </p>
         </div>
       </section>
 

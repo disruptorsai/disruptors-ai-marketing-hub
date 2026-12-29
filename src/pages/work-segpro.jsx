@@ -1,37 +1,29 @@
 import React from 'react';
 import { usePageMeta, breadcrumb, caseStudySchema } from '@/hooks/usePageMeta';
 import { Link } from 'react-router-dom';
-import { createPageUrl } from '@/utils';
 import { Button } from '@/components/ui/button';
-import { CheckCircle, TrendingUp, Clock, Users, ArrowRight, Target, Globe, Zap } from 'lucide-react';
+import { ArrowRight, Target, Globe, Zap } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const caseData = {
   title: "SegPro Solutions Marketing Automation Suite",
   client: "SegPro Solutions",
   meta: { industry: "Marketing Technology", services: "AI Strategy, Content Production, Digital Transformation" },
-  overview: "Developed a comprehensive marketing automation platform that enables SegPro Solutions to deliver personalized campaigns at scale with AI-driven insights.",
-  challenge: "Fragmented marketing tools, manual campaign management, and inability to personalize at scale were limiting growth potential and efficiency.",
-  approach: "Built an integrated marketing automation suite with AI-powered segmentation, automated content delivery, and comprehensive analytics dashboard.",
-  results: [
-    { icon: TrendingUp, value: "+450%", label: "Campaign ROI" },
-    { icon: Clock, value: "-85%", label: "Setup Time" },
-    { icon: Users, value: "+300%", label: "Lead Quality" },
-    { icon: CheckCircle, value: "97%", label: "Automation Success" }
-  ],
+  overview: "Disruptors Media built a marketing automation setup for SegPro Solutions covering campaign delivery, audience segmentation, and reporting.",
+  challenge: "SegPro Solutions needed a more organized way to run campaigns across separate tools, with less manual setup and clearer reporting.",
+  approach: "The work covered an integrated marketing workflow: audience segmentation, scheduled content delivery, and a reporting dashboard the team could use.",
   services: [
     { icon: Globe, name: "Marketing Platform" },
     { icon: Zap, name: "AI Segmentation" },
     { icon: Target, name: "Content Automation" }
   ],
-  testimonial: "The automation suite has been a game-changer. Our campaigns are more targeted and effective than ever.",
   clientLogo: "https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-images/case-studies/logos/segpro-logo.png",
 };
 
 export default function WorkSegPro() {
   usePageMeta({
     title: 'SegPro Solutions Case Study | Disruptors Media',
-    description: 'How Disruptors Media drove +450% campaign ROI and +300% lead quality for SegPro Solutions with an AI-powered marketing automation suite.',
+    description: 'How Disruptors Media built a marketing automation workflow for SegPro Solutions, covering campaign delivery, segmentation, and reporting.',
     path: '/work-segpro',
     jsonLd: [
       breadcrumb('SegPro Solutions Case Study', '/work-segpro'),
@@ -86,15 +78,9 @@ export default function WorkSegPro() {
             </div>
           </motion.div>
 
-          {/* Testimonial */}
-          <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-8 text-center sm:p-12">
-            <p className="mb-4 text-xl italic text-[#fafafa] sm:text-2xl">"{caseData.testimonial}"</p>
-            <p className="text-white/70">- {caseData.client}</p>
-          </div>
-
           {/* CTA */}
           <div className="text-center pt-8">
-            <h2 className="mb-6 text-2xl font-bold text-[#fafafa]">Ready to talk through your project?</h2>
+            <h2 className="mb-6 text-2xl font-bold text-[#fafafa]">Want to talk through a similar project?</h2>
             <Button asChild size="lg" className="rounded-[3px] bg-[#BF953F] px-8 py-3 font-semibold text-[#0b0b0c] hover:bg-[#AA771C]">
               <Link to="/free-proposal">Book a free strategy call <ArrowRight className="ml-2 h-5 w-5" /></Link>
             </Button>

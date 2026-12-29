@@ -7,7 +7,8 @@ import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
 import usePageMeta, { truncateDescription } from '@/hooks/usePageMeta';
 import { useParams } from 'react-router-dom';
-import { resolveBlogImage, rewriteBlogContentLinks, BLOG_SEO_OVERRIDES } from '@/lib/blog-public';
+import { resolveBlogImage, resolveBlogImageAbsolute, rewriteBlogContentLinks, relatedBlogPosts, BLOG_SEO_OVERRIDES } from '@/lib/blog-public';
+import { Link } from 'react-router-dom';
 
 const ORG_ID = 'https://disruptorsmedia.com/#organization';
 
@@ -101,7 +102,7 @@ export default function BlogDetail() {
         title: pageTitle,
         description: metaDescription,
         path: postPath,
-        ogImage: resolveBlogImage(post.featured_image, post.slug),
+        ogImage: resolveBlogImageAbsolute(post.featured_image, post.slug),
         type: 'article',
         article: {
             publishedTime: publishedAt,
@@ -113,7 +114,7 @@ export default function BlogDetail() {
             '@type': 'BlogPosting',
             headline: post.title,
             ...(metaDescription ? { description: metaDescription } : {}),
-            image: resolveBlogImage(post.featured_image, post.slug),
+            image: resolveBlogImageAbsolute(post.featured_image, post.slug),
             datePublished: publishedAt,
             dateModified: modifiedAt,
             author: post.author_name
@@ -203,6 +204,8 @@ export default function BlogDetail() {
                     <img
                         src={resolveBlogImage(post.featured_image, post.slug)}
                         alt={post.title}
+                        width="1600"
+                        height="900"
                         className="w-full h-auto"
                     />
                 </div>
@@ -431,12 +434,27 @@ export default function BlogDetail() {
                     </div>
                 )}
 
+                {relatedBlogPosts(post.slug).length > 0 && (
+                    <nav className="mt-16 border-t border-white/10 pt-8" aria-label="Related articles">
+                        <h2 className="mb-4 text-2xl font-bold text-[#fafafa]">Related articles</h2>
+                        <ul className="space-y-3">
+                            {relatedBlogPosts(post.slug).map((item) => (
+                                <li key={item.slug}>
+                                    <Link to={item.href} className="text-[#BF953F] hover:underline">
+                                        {item.label}
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </nav>
+                )}
+
                 {/* Share Buttons */}
                 <div className="mt-12 border-t border-white/10 pt-8">
                     <h3 className="mb-4 text-lg font-semibold text-[#fafafa]">Share this article</h3>
                     <div className="flex gap-4">
                         <a
-                            href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(post.title)}`}
+                            href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(postUrl)}&text=${encodeURIComponent(post.title)}`}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="px-6 py-3 bg-blue-500 text-white rounded-lg font-medium hover:bg-blue-600 transition-colors"
@@ -444,7 +462,7 @@ export default function BlogDetail() {
                             Share on Twitter
                         </a>
                         <a
-                            href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(window.location.href)}`}
+                            href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(postUrl)}`}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="px-6 py-3 bg-blue-700 text-white rounded-lg font-medium hover:bg-blue-800 transition-colors"

@@ -13,9 +13,9 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    // Serve /api/* from the Worker before static assets, so POST /api/seo-audit
-    // is not treated as a missing file or SPA fallback.
-    "run_worker_first": ["/api/*"]
+    // Worker runs first so /api/* handlers win, trailing-slash and uppercase URLs
+    // can 301, unknown /blog slugs can 404, and internal routes can send noindex.
+    "run_worker_first": true
   },
   // Every 3 days at 09:17 UTC: send recently changed sitemap URLs to IndexNow (worker/index.js).
   "triggers": {

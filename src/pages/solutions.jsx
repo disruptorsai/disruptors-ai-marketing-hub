@@ -256,6 +256,17 @@ export default function Solutions() {
         </div>
       </section>
 
+      <section className="relative overflow-hidden bg-[#080a0d] py-16">
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 className="text-[clamp(28px,4vw,40px)] font-bold tracking-tight text-[#fafafa]">More services</h2>
+          <ul className="mt-6 grid gap-3 sm:grid-cols-3">
+            <li><Link to="/services/brand-strategy" className="text-[#BF953F] hover:underline">Brand strategy</Link></li>
+            <li><Link to="/services/email-automation" className="text-[#BF953F] hover:underline">Email and CRM automation</Link></li>
+            <li><Link to="/services/video-production" className="text-[#BF953F] hover:underline">Video production</Link></li>
+          </ul>
+        </div>
+      </section>
+
       {/* Closing CTA. The YouTube walkthrough that used to sit here was removed 2026-08-22. */}
       <section className="relative overflow-hidden bg-[#080a0d] py-20 sm:py-28">
         {/* Gold divider top */}

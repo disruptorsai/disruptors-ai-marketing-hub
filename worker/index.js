@@ -1,14 +1,16 @@
 /**
  * Cloudflare Worker for disruptorsmedia.com: real 404s for the static site.
  *
- * Static assets are served first by Cloudflare (wrangler.jsonc `assets`): prerendered pages
- * (/about -> about.html), JS/CSS/images, robots.txt, sitemap.xml and the _redirects rules all
- * resolve without running this code. This Worker only runs for requests that match no file:
+ * run_worker_first is on so this Worker can 301 trailing slashes and uppercase
+ * paths before Cloudflare's default 307 slash redirect, then hand real files
+ * back to the static-asset binding.
  *
- *   - a real app route that has no prerendered file (e.g. /tools, /app/..., a blog post
- *     published after the last deploy): serve the app shell with 200, as before;
- *   - anything else: serve 404.html with a 404 status, so search engines stop indexing
- *     made-up URLs as copies of the homepage ("soft 404s").
+ *   - trailing slash → 301 to the slashless URL
+ *   - uppercase path → 301 to the lowercase canonical when that page exists
+ *   - prerendered / static file → serve as-is
+ *   - internal/demo/app route with no file → SPA shell, 200, X-Robots-Tag: noindex
+ *   - public route with no file (SPA fallback) → shell, 200
+ *   - anything else, including unknown /blog/<slug> → 404.html with a real 404
  *
  * The list of real routes is generated from the React router at build time
  * (scripts/generate-route-manifest.mjs -> worker/routes.json).
@@ -23,20 +25,80 @@ import { handleSeoAuditRequest, jsonResponse } from './seo-audit.js';
 import { handleSeoAuditLeadRequest } from './seo-audit-lead.js';
 
 const EXACT = new Set(ROUTES.exact);
+const PUBLIC = new Set(ROUTES.public || ROUTES.exact);
+const INTERNAL = new Set(ROUTES.internal || []);
 const SITE = 'https://disruptorsmedia.com';
 const INDEXNOW_KEY = '1a30b59c355ca7eb98adc0a7ce2859d5'; // public by design: served at /<key>.txt
 const INDEXNOW_DAYS = 4; // runs every 3 days; a day of overlap
 const PREFIXES = ROUTES.prefixes;
+const INTERNAL_PREFIXES = ROUTES.internalPrefixes || ['/admin/', '/app/', '/demos/', '/connectqr1/', '/auth/'];
 
-function isAppRoute(pathname) {
-  let path;
+const CANONICAL_REDIRECTS = {
+  '/pricing': '/free-proposal',
+  '/home': '/',
+  '/resources': '/ai-tools',
+  '/privacy-policy': '/privacy',
+  '/work-granite-paving': '/work',
+  '/work-timber-view-financial': '/work',
+  '/work-auto-trim-utah': '/work',
+  '/work-muscle-works': '/work',
+  '/work-neuro-mastery': '/work',
+  '/work-saas-content-engine': '/work',
+  '/work-sound-corrections': '/work',
+  '/work-the-wellness-way': '/work',
+  '/work-tradeworx-usa': '/work',
+  '/work-joxel-group': '/work',
+};
+
+function decodePath(pathname) {
   try {
-    path = decodeURIComponent(pathname);
+    return decodeURIComponent(pathname);
   } catch {
-    return false;
+    return null;
   }
-  path = path.toLowerCase().replace(/\/+$/, '') || '/';
-  return EXACT.has(path) || PREFIXES.some((p) => `${path}/`.startsWith(p));
+}
+
+function slashless(pathname) {
+  return pathname.replace(/\/+$/, '') || '/';
+}
+
+function isInternalRoute(path) {
+  return INTERNAL.has(path) || INTERNAL_PREFIXES.some((p) => path === p.slice(0, -1) || path.startsWith(p));
+}
+
+function isPublicRoute(path) {
+  return PUBLIC.has(path) || PREFIXES.some((p) => `${path}/`.startsWith(p) && !INTERNAL_PREFIXES.includes(p));
+}
+
+function isKnownRoute(path) {
+  return EXACT.has(path) || isInternalRoute(path) || isPublicRoute(path);
+}
+
+function redirectTo(url, pathname, status = 301) {
+  const dest = new URL(url);
+  dest.pathname = pathname;
+  return Response.redirect(dest, status);
+}
+
+async function assetResponse(env, request, url, pathname) {
+  const assetUrl = new URL(url);
+  assetUrl.pathname = pathname;
+  return env.ASSETS.fetch(new Request(assetUrl, request));
+}
+
+async function spaShell(env, request, url, { noindex = false } = {}) {
+  const shell = await env.ASSETS.fetch(new Request(new URL('/', url), request));
+  const headers = new Headers(shell.headers);
+  if (noindex) headers.set('X-Robots-Tag', 'noindex, nofollow');
+  return new Response(request.method === 'HEAD' ? null : shell.body, { status: 200, headers });
+}
+
+async function notFound(env, request, url) {
+  const page = await env.ASSETS.fetch(new Request(new URL('/404', url), { method: 'GET' }));
+  const headers = new Headers(page.headers);
+  headers.set('X-Robots-Tag', 'noindex');
+  headers.set('Cache-Control', 'no-cache');
+  return new Response(request.method === 'HEAD' ? null : page.body, { status: 404, headers });
 }
 
 async function submitRecentToIndexNow(env) {
@@ -68,60 +130,66 @@ export default {
     ctx.waitUntil(submitRecentToIndexNow(env));
   },
 
-
   async fetch(request, env) {
     const url = new URL(request.url);
-    const path = url.pathname.replace(/\/+$/, '') || '/';
+    const decoded = decodePath(url.pathname);
+    if (decoded == null) return notFound(env, request, url);
 
     // API routes must run in the Worker even when a static file would otherwise match.
-    // wrangler.jsonc sets assets.run_worker_first to ["/api/*"] so these handlers win.
-    if (path === '/api/seo-audit') {
+    if (decoded === '/api/seo-audit') {
       return handleSeoAuditRequest(request, env);
     }
-    if (path === '/api/seo-audit-lead') {
+    if (decoded === '/api/seo-audit-lead') {
       return handleSeoAuditLeadRequest(request, env);
     }
-    if (path.startsWith('/api/')) {
+    if (decoded.startsWith('/api/')) {
       return jsonResponse({ error: 'Not found' }, 404);
     }
 
-    // Pricing is no longer advertised. Old bookmarks and inbound links go to the
-    // proposal-call booking page instead of a dead end.
-    if (path.toLowerCase() === '/pricing') {
-      const dest = new URL('/free-proposal', url);
-      dest.search = url.search;
-      return Response.redirect(dest, 301);
+    // Permanent slashless URLs. Cloudflare's default html_handling issues a 307.
+    if (decoded.length > 1 && decoded.endsWith('/')) {
+      return redirectTo(url, slashless(decoded));
     }
 
-    // Former client case studies that were unpublished. Keep old URLs from 404ing.
-    const unpublishedWork = new Set([
-      '/work-granite-paving',
-      '/work-timber-view-financial',
-      '/work-auto-trim-utah',
-      '/work-muscle-works',
-      '/work-neuro-mastery',
-      '/work-saas-content-engine',
-      '/work-sound-corrections',
-      '/work-the-wellness-way',
-      '/work-tradeworx-usa',
-      '/work-joxel-group',
-    ]);
-    if (unpublishedWork.has(path.toLowerCase())) {
-      const dest = new URL('/work', url);
-      dest.search = url.search;
-      return Response.redirect(dest, 301);
+    const path = slashless(decoded);
+    const lower = path.toLowerCase();
+
+    // Serve the exact file first. Hashed JS/CSS names are mixed-case and must not
+    // be treated as uppercase page URLs.
+    const asset = await assetResponse(env, request, url, path);
+    if (asset.status !== 404) {
+      if (isInternalRoute(lower)) {
+        const headers = new Headers(asset.headers);
+        headers.set('X-Robots-Tag', 'noindex, nofollow');
+        return new Response(request.method === 'HEAD' ? null : asset.body, { status: asset.status, headers });
+      }
+      return asset;
     }
 
-    if (isAppRoute(url.pathname)) {
-      // The SPA shell is the root document; the router renders the right page in the browser.
-      const shell = await env.ASSETS.fetch(new Request(new URL('/', url), request));
-      return new Response(shell.body, { status: 200, headers: shell.headers });
+    // Case variants of a real page go to the lowercase canonical. Unknown mixed-case
+    // paths 404 instead of serving the homepage.
+    if (path !== lower) {
+      const lowerAsset = await assetResponse(env, request, url, lower);
+      if (lowerAsset.status !== 404 || isKnownRoute(lower) || CANONICAL_REDIRECTS[lower]) {
+        return redirectTo(url, lower);
+      }
+      return notFound(env, request, url);
     }
 
-    const page = await env.ASSETS.fetch(new Request(new URL('/404', url), { method: 'GET' }));
-    const headers = new Headers(page.headers);
-    headers.set('X-Robots-Tag', 'noindex');
-    headers.set('Cache-Control', 'no-cache');
-    return new Response(request.method === 'HEAD' ? null : page.body, { status: 404, headers });
+    if (CANONICAL_REDIRECTS[lower]) {
+      return redirectTo(url, CANONICAL_REDIRECTS[lower]);
+    }
+
+    if (isInternalRoute(path)) {
+      return spaShell(env, request, url, { noindex: true });
+    }
+
+    // Public marketing routes that failed prerender still need the SPA shell.
+    // Unknown /blog/<slug> values are not public routes, so they 404.
+    if (isPublicRoute(path)) {
+      return spaShell(env, request, url);
+    }
+
+    return notFound(env, request, url);
   },
 };
