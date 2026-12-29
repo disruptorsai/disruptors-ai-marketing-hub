@@ -14,6 +14,7 @@ import TopAnnouncementBanner, { TOP_BANNER_HEIGHT_PX, TOP_BANNER_STORAGE_KEY } f
 import MobileCtaBar from "@/components/shared/MobileCtaBar";
 import SiteBackground from "@/components/shared/SiteBackground";
 import Footer from "@/components/shared/Footer";
+import UserProfileDropdown from "@/components/shared/UserProfileDropdown";
 import { useSecretAccess } from "@/hooks/useSecretAccess";
 import { INDUSTRY_MENU } from "@/data/industries";
 import { useSmartPreloading } from "@/hooks/useSmartPreloading";
@@ -26,7 +27,6 @@ const CALL_PHONE_ARIA = "Call Disruptors Media at (435) 264-8667";
 // Admin panel is loaded only when an admin logs in, keeping it out of the public bundle.
 const DisruptorsAdmin = lazyWithRetry(() => import("@/components/admin/DisruptorsAdmin"));
 const MatrixLogin = lazyWithRetry(() => import("@/components/admin/MatrixLogin"));
-const UserProfileDropdown = lazyWithRetry(() => import("@/components/shared/UserProfileDropdown"));
 
 export default function Layout({ children, currentPageName }) {
   const location = useLocation();
@@ -577,9 +577,7 @@ export default function Layout({ children, currentPageName }) {
 
                 <div className="hidden lg:flex items-center gap-2.5 xl:gap-4">
                    {/* User Profile Dropdown */}
-                   <React.Suspense fallback={<span className="inline-block h-10 w-10" aria-hidden="true" />}>
-                     <UserProfileDropdown />
-                   </React.Suspense>
+                   <UserProfileDropdown />
 
                    {/* Click-to-call */}
                    <a
@@ -629,9 +627,7 @@ export default function Layout({ children, currentPageName }) {
 
                   {/* Mobile User Profile */}
                   <div className="block lg:hidden">
-                    <React.Suspense fallback={<span className="inline-block h-10 w-10" aria-hidden="true" />}>
-                      <UserProfileDropdown />
-                    </React.Suspense>
+                    <UserProfileDropdown />
                   </div>
 
                   {/* Mobile Menu Button */}

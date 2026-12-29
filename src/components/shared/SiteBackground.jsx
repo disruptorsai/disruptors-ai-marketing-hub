@@ -9,20 +9,19 @@ export default function SiteBackground() {
   useEffect(() => {
     let idleId;
     let timeoutId;
-    let raf2;
     const start = () => enableSiteBackground();
-    const raf1 = requestAnimationFrame(() => {
-      raf2 = requestAnimationFrame(() => {
-        if (typeof window.requestIdleCallback === 'function') {
-          idleId = window.requestIdleCallback(start, { timeout: 1200 });
-        } else {
-          timeoutId = window.setTimeout(start, 200);
-        }
-      });
-    });
+    // Wait until load, then idle, so the texture swap is outside first paint and TBT.
+    const afterLoad = () => {
+      if (typeof window.requestIdleCallback === 'function') {
+        idleId = window.requestIdleCallback(start, { timeout: 2500 });
+      } else {
+        timeoutId = window.setTimeout(start, 1500);
+      }
+    };
+    if (document.readyState === 'complete') afterLoad();
+    else window.addEventListener('load', afterLoad, { once: true });
     return () => {
-      cancelAnimationFrame(raf1);
-      if (raf2) cancelAnimationFrame(raf2);
+      window.removeEventListener('load', afterLoad);
       if (idleId) window.cancelIdleCallback(idleId);
       if (timeoutId) window.clearTimeout(timeoutId);
     };
