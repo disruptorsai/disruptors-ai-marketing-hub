@@ -13,8 +13,9 @@ const service = {
   eyebrow: 'Fractional Chief AI Officer',
   headline: 'Turn ad spend into predictable pipeline.',
   headlineAccent: 'predictable',
-  heroImage: 'https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-assets/videos/v1/dmsite/services/paid-advertising.jpg',
-  heroVideo: '/site-assets/videos/dmsite/services/paid-advertising.mp4',
+  heroImage: '/site-assets/videos/dmsite/services/heroes-2026-12-28/solutions-paid-advertising.webp',
+  heroVideo: '/site-assets/videos/dmsite/services/heroes-2026-12-28/solutions-paid-advertising.mp4',
+  ogImage: 'https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-assets/videos/v1/dmsite/services/paid-advertising.jpg',
   stats: [
     { display: '100s', suffix: '', label: 'Ad variations tested' },
     { display: '7 – 14', suffix: ' days', label: 'To first signal' },

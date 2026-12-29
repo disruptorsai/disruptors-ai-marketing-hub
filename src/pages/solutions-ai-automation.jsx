@@ -20,8 +20,9 @@ const service = {
   eyebrow: 'AI Automation Agency',
   headline: 'An AI automation agency that builds systems you own.',
   headlineAccent: 'own',
-  heroImage: 'https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-assets/videos/v1/dmsite/services/ai-automation.jpg',
-  // heroVideo omitted — no ai-automation.mp4 exists (404 on Supabase); uses the poster image.
+  heroImage: '/site-assets/videos/dmsite/services/heroes-2026-12-28/solutions-ai-automation.webp',
+  heroVideo: '/site-assets/videos/dmsite/services/heroes-2026-12-28/solutions-ai-automation.mp4',
+  ogImage: 'https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-assets/videos/v1/dmsite/services/ai-automation.jpg',
   stats: [
     { value: 24, suffix: '/7', label: 'Always-on operation' },
     { display: '10 – 30', suffix: ' hrs', label: 'Reclaimed / week' },

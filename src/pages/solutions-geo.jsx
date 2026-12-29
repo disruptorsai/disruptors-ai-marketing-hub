@@ -23,8 +23,8 @@ const service = {
   // Hero: the "ancient scribe" clip from the August service-video set (never used live) — a
   // scribe whose writing is carried off by messengers, i.e. content written to be quoted.
   // Encoded to match the other service videos (1080², H.264, 24 fps, ~2.3 Mbps, no audio).
-  heroImage: '/site-assets/images/dmsite/services/geo.jpg',
-  heroVideo: '/site-assets/videos/dmsite/services/geo.mp4',
+  heroImage: '/site-assets/videos/dmsite/services/heroes-2026-12-28/solutions-geo.webp',
+  heroVideo: '/site-assets/videos/dmsite/services/heroes-2026-12-28/solutions-geo.mp4',
   heroPosition: '40% 38%',
   ogImage: 'https://disruptorsmedia.com/site-assets/images/dmsite/services/geo.jpg',
   subhead:

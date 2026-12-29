@@ -13,8 +13,9 @@ const service = {
   eyebrow: 'Fractional Chief AI Officer',
   headline: 'Record once. Show up everywhere.',
   headlineAccent: 'everywhere',
-  heroImage: 'https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-assets/videos/v1/dmsite/services/podcasting.jpg',
-  heroVideo: '/site-assets/videos/dmsite/services/podcasting.mp4',
+  heroImage: '/site-assets/videos/dmsite/services/heroes-2026-12-28/solutions-podcasting.webp',
+  heroVideo: '/site-assets/videos/dmsite/services/heroes-2026-12-28/solutions-podcasting.mp4',
+  ogImage: 'https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-assets/videos/v1/dmsite/services/podcasting.jpg',
   stats: [
     { value: 1, suffix: ' shoot', label: 'Weeks of content' },
     { display: '20 – 40', suffix: ' clips', label: 'Per recording day' },

@@ -24,8 +24,8 @@ const service = {
   // Hero: the "survey device" clip from the August service-video set (never used live) — a team
   // setting up and running a new instrument, i.e. an operator who builds, not advises.
   // Encoded to match the other service videos (1080², H.264, 24 fps, ~2.3 Mbps, no audio).
-  heroImage: '/site-assets/images/dmsite/services/fractional-caio.jpg',
-  heroVideo: '/site-assets/videos/dmsite/services/fractional-caio.mp4',
+  heroImage: '/site-assets/videos/dmsite/services/heroes-2026-12-28/solutions-fractional-caio.webp',
+  heroVideo: '/site-assets/videos/dmsite/services/heroes-2026-12-28/solutions-fractional-caio.mp4',
   heroPosition: '50% 50%',
   ogImage: 'https://disruptorsmedia.com/site-assets/images/dmsite/services/fractional-caio.jpg',
   subhead:

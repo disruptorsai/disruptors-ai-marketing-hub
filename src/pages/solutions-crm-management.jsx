@@ -13,8 +13,9 @@ const service = {
   eyebrow: 'Fractional Chief AI Officer',
   headline: 'Your pipeline, finally running itself.',
   headlineAccent: 'itself',
-  heroImage: 'https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-assets/videos/v1/dmsite/services/crm-management.jpg',
-  heroVideo: '/site-assets/videos/dmsite/services/crm-management.mp4',
+  heroImage: '/site-assets/videos/dmsite/services/heroes-2026-12-28/solutions-crm-management.webp',
+  heroVideo: '/site-assets/videos/dmsite/services/heroes-2026-12-28/solutions-crm-management.mp4',
+  ogImage: 'https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-assets/videos/v1/dmsite/services/crm-management.jpg',
   stats: [
     { value: 100, suffix: '%', label: 'Follow-ups logged' },
     { display: '8 – 15', suffix: ' hrs', label: 'Reclaimed / week' },

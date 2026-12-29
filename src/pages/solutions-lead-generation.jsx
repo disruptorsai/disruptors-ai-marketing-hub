@@ -12,8 +12,9 @@ const service = {
   eyebrow: 'Fractional Chief AI Officer',
   headline: 'Fill your pipeline. Talk to buyers, not tire-kickers.',
   headlineAccent: 'buyers',
-  heroImage: 'https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-assets/videos/v1/dmsite/services/lead-generation.jpg',
-  heroVideo: '/site-assets/videos/dmsite/services/lead-generation.mp4',
+  heroImage: '/site-assets/videos/dmsite/services/heroes-2026-12-28/solutions-lead-generation.webp',
+  heroVideo: '/site-assets/videos/dmsite/services/heroes-2026-12-28/solutions-lead-generation.mp4',
+  ogImage: 'https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-assets/videos/v1/dmsite/services/lead-generation.jpg',
   stats: [
     { display: '10 – 50', suffix: ' /mo', label: 'Qualified meetings' },
     { display: '40 – 60', suffix: '%', label: 'Email open rates' },

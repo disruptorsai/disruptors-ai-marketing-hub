@@ -24,7 +24,9 @@ const service = {
   eyebrow: 'AI Agent Development',
   headline: 'AI agent development that puts agents to work.',
   headlineAccent: 'work',
-  heroImage: 'https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-assets/videos/v1/dmsite/services/ai-automation.jpg',
+  heroImage: '/site-assets/videos/dmsite/services/heroes-2026-12-28/solutions-ai-agents.webp',
+  heroVideo: '/site-assets/videos/dmsite/services/heroes-2026-12-28/solutions-ai-agents.mp4',
+  ogImage: 'https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-assets/videos/v1/dmsite/services/ai-automation.jpg',
   stats: [
     { value: 24, suffix: '/7', label: 'Always-on operation' },
     { display: '10 – 30', suffix: ' hrs', label: 'Reclaimed / week' },
