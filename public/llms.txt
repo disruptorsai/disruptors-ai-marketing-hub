@@ -13,10 +13,15 @@
 - [Reviews](https://disruptorsmedia.com/reviews): Client video testimonials and Google reviews
 - [Process](https://disruptorsmedia.com/process): How Disruptors Media works and reports
 - [Free proposal](https://disruptorsmedia.com/free-proposal): Schedule a call for a free proposal
+- [Contact](https://disruptorsmedia.com/contact): Phone, email, and North Salt Lake office
 - [Careers](https://disruptorsmedia.com/careers): Careers contact page
 - [Free SEO tools](https://disruptorsmedia.com/tools): Public SEO and AI search tools, no signup
 - [ROAS calculator](https://disruptorsmedia.com/tools/roas-calculator): Model service-business leads, shows, closes, revenue, and ROAS from ad spend and funnel rates
-- [Free resources](https://disruptorsmedia.com/free-resources): Downloadable local SEO, AI search, conversion, and reporting checklists
+- [Free resources](https://disruptorsmedia.com/free-resources): Printable local SEO, AI search, conversion, and reporting checklists
+- [Home services local SEO checklist](https://disruptorsmedia.com/free-resources/home-services-local-seo-gbp): Google Business Profile, reviews, service pages, and local tracking
+- [AI search readiness checklist](https://disruptorsmedia.com/free-resources/ai-search-aeo-readiness): Make a service business easier for Google and AI answers to cite
+- [Contractor website conversion checklist](https://disruptorsmedia.com/free-resources/contractor-website-conversion): Turn visits into calls and estimate requests
+- [Marketing reporting checklist](https://disruptorsmedia.com/free-resources/marketing-reporting-checklist): Questions that show whether a marketing report is useful
 
 ## Services
 - [Fractional Chief AI Officer](https://disruptorsmedia.com/solutions-fractional-caio): Part-time senior AI leadership that installs AI systems across marketing, sales, and operations

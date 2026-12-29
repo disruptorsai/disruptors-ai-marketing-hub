@@ -1,0 +1,15 @@
+AI Search / AEO Readiness Checklist
+
+A checklist for making a service business easier for Google and AI answers to understand and cite.
+
+1. State who you are, what you do, and where you work in plain language on the homepage and about page.
+2. Give each core service its own page with a clear answer-first opening.
+3. Add FAQs that match questions buyers actually ask.
+4. Keep name, address, phone, and service area consistent across the site and profiles.
+5. Add LocalBusiness or HomeAndConstructionBusiness schema where it fits.
+6. Publish an llms.txt file that lists key services and URLs.
+7. Make sure important pages are crawlable and have unique titles and descriptions.
+8. Check whether ChatGPT, Gemini, Perplexity, or AI Overviews mention the brand today.
+
+Printable page: https://disruptorsmedia.com/free-resources/ai-search-aeo-readiness
+From Disruptors Media: https://disruptorsmedia.com/free-resources

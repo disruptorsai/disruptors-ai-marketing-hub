@@ -80,7 +80,7 @@ const TOOL_CATEGORIES = [
         description: 'Paste a website URL for a live SEO and AI-search audit with real crawl signals and a prioritized fix list.',
         category: 'Marketing',
         icon: Search,
-        image: '/images/resource-icons/seo-optimizer.webp',        route: '/tools-seo-audit',
+        image: '/images/resource-icons/seo-optimizer.webp',        route: '/marketing-audit',
         isLive: true,
         badge: 'NEW'
       },

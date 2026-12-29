@@ -8,7 +8,7 @@
  */
 
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {
   Search,
@@ -24,19 +24,9 @@ import {
   ArrowRight,
 } from 'lucide-react'
 import { usePageMeta, breadcrumb } from '@/hooks/usePageMeta'
-import { FREE_CHECKLISTS, checklistText } from '@/data/freeChecklists'
+import { FREE_CHECKLISTS } from '@/data/freeChecklists'
 import HeroBackground from '@/components/shared/HeroBackground'
 import { HERO_VIDEOS } from '@/data/heroVideos'
-
-function downloadChecklist(checklist) {
-  const blob = new Blob([checklistText(checklist)], { type: 'text/plain;charset=utf-8' })
-  const url = URL.createObjectURL(blob)
-  const a = document.createElement('a')
-  a.href = url
-  a.download = `${checklist.slug}.txt`
-  a.click()
-  URL.revokeObjectURL(url)
-}
 
 // Icon mapping for dynamic icons
 const ICON_MAP = {
@@ -83,7 +73,8 @@ export default function FreeResources() {
       created_at: '2026-12-27',
       localChecklist: true,
       icon_name: 'FileText',
-      file_type: 'txt',
+      file_type: 'checklist',
+      href: `/free-resources/${item.slug}`,
     }))
     setResources(local)
     setCategories([...new Set(local.map((r) => r.category).filter(Boolean))])
@@ -129,7 +120,7 @@ export default function FreeResources() {
   }
 
   const handleResourceClick = (resource) => {
-    downloadChecklist(resource)
+    navigate(resource.href || `/free-resources/${resource.slug}`)
   }
 
   const getIconComponent = (iconName) => {
@@ -170,7 +161,7 @@ export default function FreeResources() {
             </h1>
 
             <p className="text-xl text-white/70 max-w-2xl mx-auto mb-8">
-              Download templates, workflows, and guides you can actually use.
+              Open printable checklists for local SEO, AI search, conversion, and reporting.
             </p>
 
             {/* Search Bar */}
@@ -307,22 +298,21 @@ function ResourceCard({ resource, index, onClick, getIconComponent }) {
       onClick={onClick}
       className="group bg-white/5 border border-white/10 rounded-xl p-6 hover:bg-white/10 hover:border-[#BF953F]/60 transition-all cursor-pointer"
     >
+      <Link to={resource.href || `/free-resources/${resource.slug}`} className="sr-only">
+        Open {resource.title}
+      </Link>
       {/* Header */}
       <div className="flex items-start justify-between mb-4">
         <div className="text-[#BF953F] p-3 bg-white/5 rounded-lg group-hover:scale-110 transition-transform">
           <IconComponent size={24} />
         </div>
 
-        <div className="flex items-center gap-3 text-white/70 text-sm">
+          <div className="flex items-center gap-3 text-white/70 text-sm">
           {resource.is_featured && (
             <div className="flex items-center gap-1 text-gold-shine">
               <Star size={14} fill="currentColor" />
             </div>
           )}
-          <div className="flex items-center gap-1">
-            <Download size={14} />
-            <span>{resource.download_count || 0}</span>
-          </div>
         </div>
       </div>
 
@@ -384,7 +374,7 @@ function ResourceCard({ resource, index, onClick, getIconComponent }) {
         </div>
 
         <div className="flex items-center gap-2 text-[#BF953F] text-sm font-medium group-hover:gap-3 transition-all">
-          <span>Download</span>
+          <span>Open checklist</span>
           <ArrowRight size={16} />
         </div>
       </div>

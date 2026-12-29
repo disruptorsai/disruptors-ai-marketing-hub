@@ -19,6 +19,7 @@ const SERVICES = [
 
 const COMPANY = [
   { name: 'About Us', path: 'about' },
+  { name: 'Contact', path: 'contact' },
   { name: 'Careers', path: 'careers' },
   { name: 'Our Work', path: 'work' },
   { name: 'Industries', path: 'industries' },
@@ -133,7 +134,9 @@ export default function Footer() {
               </li>
               <li className="flex items-start gap-2 font-montreal text-[13px] leading-5 text-[#C7C7C7]">
                 <MapPin className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-[#BF953F]" />
-                <span>650 N Main St, North Salt Lake, UT 84054</span>
+                <Link to={createPageUrl('contact')} className="hover:text-[#FFD700] transition-colors">
+                  650 N Main St, North Salt Lake, UT 84054
+                </Link>
               </li>
             </ul>
 

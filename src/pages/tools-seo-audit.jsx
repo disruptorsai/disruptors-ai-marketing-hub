@@ -1,5 +1,5 @@
-import SeoAuditApp from '@/components/seo-audit/SeoAuditApp';
+import { Navigate } from 'react-router-dom';
 
 export default function ToolsSEOAudit() {
-  return <SeoAuditApp path="/tools-seo-audit" />;
+  return <Navigate to="/marketing-audit" replace />;
 }

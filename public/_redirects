@@ -9,6 +9,7 @@
 # paths should be blocked with Cloudflare WAF rules or a Worker request handler.
 
 /free-business-audit   /marketing-audit   301
+/tools-seo-audit       /marketing-audit   301
 /gallery               /work              301
 /privacy-policy        /privacy           301
 /pricing               /free-proposal     301
