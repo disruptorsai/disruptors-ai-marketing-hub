@@ -180,9 +180,11 @@ async function render(path) {
     const expected = `${SITE_URL}${path}`;
     await page.goto(`${ORIGIN}${encodeURI(path)}`, { waitUntil: 'domcontentloaded', timeout: PAGE_TIMEOUT_MS });
     // usePageMeta sets the canonical once the route (and, for posts, the post data) has loaded.
+    // The homepage shell already ships that canonical, and the toaster mounts before the
+    // lazy route, so also wait for a real heading instead of any #root child.
     await page.waitForFunction(
       (want) => document.querySelector('link[rel="canonical"]')?.getAttribute('href') === want
-        && document.getElementById('root')?.children.length > 0,
+        && Boolean(document.querySelector('#root h1, #root main')),
       expected,
       { timeout: PAGE_TIMEOUT_MS },
     );
