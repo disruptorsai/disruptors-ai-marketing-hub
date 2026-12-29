@@ -70,7 +70,7 @@ export default function Home() {
         {/* Hero Content */}
         <div className="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
           <motion.div
-            initial={false}
+            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease: "easeOut" }}
           >
@@ -85,7 +85,7 @@ export default function Home() {
                 fetchpriority="high"
                 decoding="async"
                 className="h-24 sm:h-32 lg:h-40 w-auto max-w-full object-contain object-center [@media(max-height:820px)]:h-20 [@media(max-height:820px)]:sm:h-24 [@media(max-height:820px)]:lg:h-28"
-                initial={false}
+                initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 1, delay: 0.2 }}
               />

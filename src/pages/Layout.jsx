@@ -10,10 +10,10 @@ import { optimizeSupabaseImage } from "@/utils/supabase-media-optimizer";
 import { lazyWithRetry } from "@/utils/lazyWithRetry";
 import { adsMeasurementAllowed, trackPageView } from "@/lib/analytics";
 import GsapScrambleText from "@/components/shared/GsapScrambleText";
-import UserProfileDropdown from "@/components/shared/UserProfileDropdown";
 import TopAnnouncementBanner, { TOP_BANNER_HEIGHT_PX, TOP_BANNER_STORAGE_KEY } from "@/components/shared/TopAnnouncementBanner";
 import MobileCtaBar from "@/components/shared/MobileCtaBar";
 import SiteBackground from "@/components/shared/SiteBackground";
+import Footer from "@/components/shared/Footer";
 import { useSecretAccess } from "@/hooks/useSecretAccess";
 import { INDUSTRY_MENU } from "@/data/industries";
 import { useSmartPreloading } from "@/hooks/useSmartPreloading";
@@ -26,7 +26,7 @@ const CALL_PHONE_ARIA = "Call Disruptors Media at (435) 264-8667";
 // Admin panel is loaded only when an admin logs in, keeping it out of the public bundle.
 const DisruptorsAdmin = lazyWithRetry(() => import("@/components/admin/DisruptorsAdmin"));
 const MatrixLogin = lazyWithRetry(() => import("@/components/admin/MatrixLogin"));
-const Footer = lazyWithRetry(() => import("@/components/shared/Footer"));
+const UserProfileDropdown = lazyWithRetry(() => import("@/components/shared/UserProfileDropdown"));
 
 export default function Layout({ children, currentPageName }) {
   const location = useLocation();
@@ -577,7 +577,9 @@ export default function Layout({ children, currentPageName }) {
 
                 <div className="hidden lg:flex items-center gap-2.5 xl:gap-4">
                    {/* User Profile Dropdown */}
-                   <UserProfileDropdown />
+                   <React.Suspense fallback={<span className="inline-block h-10 w-10" aria-hidden="true" />}>
+                     <UserProfileDropdown />
+                   </React.Suspense>
 
                    {/* Click-to-call */}
                    <a
@@ -627,7 +629,9 @@ export default function Layout({ children, currentPageName }) {
 
                   {/* Mobile User Profile */}
                   <div className="block lg:hidden">
-                    <UserProfileDropdown />
+                    <React.Suspense fallback={<span className="inline-block h-10 w-10" aria-hidden="true" />}>
+                      <UserProfileDropdown />
+                    </React.Suspense>
                   </div>
 
                   {/* Mobile Menu Button */}
@@ -748,9 +752,7 @@ export default function Layout({ children, currentPageName }) {
             </AnimatePresence>
           </div>
 
-          <React.Suspense fallback={<div className="min-h-[16rem]" aria-hidden="true" />}>
-            <Footer />
-          </React.Suspense>
+          <Footer />
           <MobileCtaBar hidden={mobileMenuOpen} />
             </>
           )}

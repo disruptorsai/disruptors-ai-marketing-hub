@@ -7,8 +7,7 @@ import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
 import usePageMeta, { truncateDescription } from '@/hooks/usePageMeta';
 import { useParams } from 'react-router-dom';
-import { resolveBlogImage, resolveBlogImageAbsolute, resolveBlogImageSize, rewriteBlogContentLinks, relatedBlogPosts, BLOG_SEO_OVERRIDES, normalizeBlogHeadings } from '@/lib/blog-public';
-import { blogTitleOverride } from '@/data/blogTitleOverrides';
+import { resolveBlogImage, resolveBlogImageAbsolute, resolveBlogImageSize, rewriteBlogContentLinks, relatedBlogPosts, BLOG_SEO_OVERRIDES, normalizeBlogHeadings, blogTitleOverride } from '@/lib/blog-public';
 import { Link } from 'react-router-dom';
 
 const ORG_ID = 'https://disruptorsmedia.com/#organization';

@@ -25,24 +25,6 @@ export function lazyWithRetry(importFunc, maxRetries = 1) {
     const pageLoadKey = 'page-load-attempt';
     const hasRefreshed = sessionStorage.getItem(pageLoadKey);
 
-    console.log('🔵 [lazyWithRetry] Starting import...');
-    console.log('🔵 [lazyWithRetry] hasRefreshed:', hasRefreshed);
-
-    // ⚡ AGGRESSIVE CACHE BUSTING: Clear chunk caches on EVERY lazy load
-    try {
-      if ('caches' in window) {
-        const cacheNames = await caches.keys();
-        for (const cacheName of cacheNames) {
-          if (cacheName.includes('chunk') || cacheName.includes('page') || cacheName.includes('assets')) {
-            console.log('🧹 [CACHE CLEAR] Clearing cache:', cacheName);
-            await caches.delete(cacheName);
-          }
-        }
-      }
-    } catch (cacheError) {
-      console.warn('⚠️ [CACHE CLEAR] Failed to clear caches:', cacheError);
-    }
-
     try {
       // Try to import the component
       console.log('🔵 [lazyWithRetry] Calling importFunc()...');

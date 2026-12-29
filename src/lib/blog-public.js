@@ -1,5 +1,7 @@
 /** Public blog helpers: card images, canonical hrefs, and in-post link rewrites. */
 
+export { blogTitleOverride } from '@/data/blogTitleOverrides';
+
 export const SITE_URL = 'https://disruptorsmedia.com';
 export const BLOG_CARD_FALLBACK_IMAGE = '/blog-images/generated/ai-marketing-roi-2025.webp';
 

@@ -6,8 +6,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
 import { usePageMeta } from '@/hooks/usePageMeta';
-import { resolveBlogImage, resolveBlogImageSize, normalizeBlogHeadings, rewriteBlogContentLinks } from '@/lib/blog-public';
-import { blogTitleOverride } from '@/data/blogTitleOverrides';
+import { resolveBlogImage, resolveBlogImageSize, normalizeBlogHeadings, rewriteBlogContentLinks, blogTitleOverride } from '@/lib/blog-public';
 
 // Legacy route (`?slug=` query param). The real blog post page (`blog-detail.jsx`, mounted
 // at `/blog/:slug`) supersedes this — it supports both the clean path and this same query
