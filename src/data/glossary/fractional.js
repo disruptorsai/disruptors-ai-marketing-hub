@@ -55,6 +55,8 @@ export const TERMS = [
   {
     slug: 'marketing-strategy',
     term: 'Marketing strategy',
+    seoTitle: 'Marketing Strategies: How to Build a Plan That Works',
+    seoDescription: 'Learn how to choose your customers, offer and channels, and how strategy differs from daily tactics. Book a free strategy call to plan yours.',
     definition:
       'A marketing strategy is the plan for how a business will win customers: who it targets, what it offers them and why they should choose it, which channels it uses to reach them, how much it spends, and how it measures results.',
     links: [{ label: 'Fractional CMO services', to: '/solutions-fractional-cmo' }],

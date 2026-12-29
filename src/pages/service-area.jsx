@@ -5,7 +5,7 @@ import NotFound from './404.jsx';
 import BookWithKyle from '@/components/shared/BookWithKyle';
 import { SITE_URL, ORG_ID, DARK_BG, PAPER_BG, GOLD_DEEP, breadcrumbTrail, faqSchema, Crumbs, Eyebrow, FaqList, LinkCards } from '@/components/shared/SeoPageParts';
 import {
-    cityBySlug, cityPath, cityStats, cityInsights, cityTitle, cityDescription, nearbyLive, sameStateLive,
+    cityBySlug, cityPath, cityStats, cityInsights, cityTitle, cityDescription, cityHasCustomSeo, nearbyLive, sameStateLive,
     moreSameStateLive, majorCitiesLive, MORE_SAME_STATE_LINKS, MAJOR_CITY_LINKS, SOURCE, POP_YEAR,
 } from '@/lib/service-areas';
 
@@ -65,7 +65,7 @@ export default function ServiceArea() {
         c
             ? {
                 title: cityTitle(c),
-                description: truncateDescription(cityDescription(c)),
+                description: cityHasCustomSeo(c) ? cityDescription(c) : truncateDescription(cityDescription(c)),
                 path,
                 jsonLd: [
                     {
