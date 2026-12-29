@@ -1,6 +1,27 @@
 /** Existing Google reviews already shown on the homepage. Do not add fabricated reviews. */
 export const GOOGLE_REVIEWS = [
   {
+    name: 'Cleo Li',
+    timeAgo: '1 day ago',
+    quote:
+      "Disciplined, knowledgable, dependable, hard working. Delivering a ton of value for our business. I'm very glad to have them as our fractional CAIO/CMO team.",
+    rating: 5,
+  },
+  {
+    name: 'Eric Fernwood',
+    timeAgo: '1 day ago',
+    quote:
+      "After spending thousands elsewhere with no results, partnering with Disruptors Media increased our leads, closed deals, and increased revenue. We're even getting leads from ChatGPT, Claude, Grok, and Gemini thanks to their team's great work. Thank you, and well done!",
+    rating: 5,
+  },
+  {
+    name: 'Clint Robison',
+    timeAgo: '1 day ago',
+    quote:
+      "Started working with disruptors media and Tyler specifically about 2 and 1/2 months ago. Best business decision I've made since starting my business. I would definitely recommend these guys to anybody trying to be successful.",
+    rating: 5,
+  },
+  {
     name: 'Reuben Shears',
     timeAgo: '2 months ago',
     quote:

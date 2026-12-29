@@ -43,20 +43,24 @@ export default function Home() {
 
   return (
     <div className="text-gray-800">
-      {/* Full-Screen Hero with Video Background */}
+      {/* Full-Screen Hero with Video Background.
+          min-h (not fixed h) so the CTA row can never be clipped by overflow-hidden
+          on short desktop viewports after the header-clearance padding from #28. */}
       <section
-        className="relative h-[100svh] overflow-hidden flex items-center justify-center bg-[#0E0E0E] text-white
+        className="relative min-h-[100svh] flex items-center justify-center bg-[#0E0E0E] text-white
                    pt-[calc(var(--top-banner-height,40px)+5rem+1.25rem)]
                    sm:pt-[calc(var(--top-banner-height,40px)+6rem+1.25rem)]
                    md:pt-[calc(var(--top-banner-height,40px)+7rem+1.25rem)]
                    lg:pt-[calc(var(--top-banner-height,40px)+8rem+1.5rem)]
-                   pb-6 sm:pb-8"
+                   pb-12 sm:pb-14 lg:pb-16
+                   [@media(max-height:820px)]:pt-[calc(var(--top-banner-height,40px)+4.5rem+0.75rem)]
+                   [@media(max-height:820px)]:pb-12"
       >
         {/* Background Video */}
         {/* PERF TODO: website-demo-reel.mp4 is 7.4 MB (the mobile hero payload now that it plays
             on mobile). Re-encode to ~2-3 MB (H.264 CRF ~26 / two-pass, or add an H.265/AV1 source)
             for a faster mobile LCP. gallery-bg.mp4 (2.4 MB, ~uncompressed) is also worth a pass. */}
-        <div className="absolute inset-0 z-0">
+        <div className="absolute inset-0 z-0 overflow-hidden">
           <FastVideo
             src="https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-videos/web/home/website-demo-reel.mp4"
             poster="/site-videos/dmsite/home/website-demo-reel-poster.webp"
@@ -83,7 +87,7 @@ export default function Home() {
           >
             {/* Logo — PNG artwork sits flush on the canvas edges, so keep a padded,
                 overflow-visible frame and leave the section clip to the background video. */}
-            <div className="mx-auto mb-8 flex w-full max-w-[min(100%,22rem)] items-center justify-center overflow-visible px-3 py-2 sm:max-w-[26rem] sm:py-3">
+            <div className="mx-auto mb-8 flex w-full max-w-[min(100%,22rem)] items-center justify-center overflow-visible px-3 py-2 sm:max-w-[26rem] sm:py-3 [@media(max-height:820px)]:mb-4 [@media(max-height:820px)]:py-1">
               <motion.img
                 src="https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-images/disruptors-media/brand/logos/gold-logo-banner.png"
                 alt="Disruptors AI"
@@ -91,14 +95,14 @@ export default function Home() {
                 height="373"
                 fetchpriority="high"
                 decoding="async"
-                className="h-24 sm:h-32 lg:h-40 w-auto max-w-full object-contain object-center"
+                className="h-24 sm:h-32 lg:h-40 w-auto max-w-full object-contain object-center [@media(max-height:820px)]:h-20 [@media(max-height:820px)]:sm:h-24 [@media(max-height:820px)]:lg:h-28"
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 1, delay: 0.2 }}
               />
             </div>
 
-            <h1 className="font-sans text-4xl sm:text-6xl lg:text-8xl font-bold mb-6 tracking-tight">
+            <h1 className="font-sans text-4xl sm:text-6xl lg:text-8xl font-bold mb-6 tracking-tight [@media(max-height:820px)]:mb-4 [@media(max-height:820px)]:lg:text-6xl">
               {/* Canonical page subject for SEO/GEO + screen readers (visual styling preserved below) */}
               <span className="sr-only">Disruptors Media: AI Marketing Agency and Fractional CAIO/CMO</span>
               <span aria-hidden="true">
@@ -113,16 +117,16 @@ export default function Home() {
             </p>
 
             {/* Crawlable hero CTAs: real anchors, reserved height to avoid CLS */}
-            <div className="mt-8 flex min-h-[56px] flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
+            <div className="mt-8 flex min-h-[56px] flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4 [@media(max-height:820px)]:mt-6">
               <Link
                 to="/free-proposal"
-                className="inline-flex min-h-[52px] w-full max-w-sm items-center justify-center rounded-[3px] bg-[#BF953F] px-7 py-3.5 text-center text-base font-semibold text-[#0b0b0c] shadow-[0_0_18px_rgba(191,149,63,0.35)] transition-colors duration-200 hover:bg-[#AA771C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FCF6BA] focus-visible:ring-offset-2 focus-visible:ring-offset-black sm:w-auto"
+                className="inline-flex min-h-[56px] w-full max-w-sm items-center justify-center rounded-[3px] bg-[#BF953F] px-8 py-4 text-center text-base font-semibold text-[#0b0b0c] shadow-[0_0_18px_rgba(191,149,63,0.35)] transition-colors duration-200 hover:bg-[#AA771C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FCF6BA] focus-visible:ring-offset-2 focus-visible:ring-offset-black sm:w-auto sm:min-w-[16.5rem] sm:text-lg"
               >
                 Book a free strategy call
               </Link>
               <Link
                 to="/solutions"
-                className="inline-flex min-h-[52px] w-full max-w-sm items-center justify-center rounded-[3px] border border-white/30 bg-transparent px-7 py-3.5 text-center text-base font-semibold text-white transition-colors duration-200 hover:border-[#BF953F] hover:text-[#BF953F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BF953F] focus-visible:ring-offset-2 focus-visible:ring-offset-black sm:w-auto"
+                className="inline-flex min-h-[56px] w-full max-w-sm items-center justify-center rounded-[3px] border border-white/30 bg-transparent px-8 py-4 text-center text-base font-semibold text-white transition-colors duration-200 hover:border-[#BF953F] hover:text-[#BF953F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BF953F] focus-visible:ring-offset-2 focus-visible:ring-offset-black sm:w-auto sm:min-w-[16.5rem] sm:text-lg"
               >
                 See AI marketing services
               </Link>
