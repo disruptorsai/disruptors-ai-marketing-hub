@@ -152,14 +152,18 @@ function ParallaxSection({ section, textOnLeft }) {
                 <Button
                   asChild
                   size="lg"
-                  className={`font-sans text-base sm:text-lg px-8 py-3 sm:py-4 h-auto font-semibold touch-manipulation w-auto max-w-xs transition-all duration-300 ${
+                  className={`inline-flex h-auto w-auto max-w-xs items-center justify-center px-8 py-3 font-sans text-base font-semibold leading-none touch-manipulation transition-all duration-300 sm:py-4 sm:text-lg ${
                     section.cta.variant === 'solid'
                       ? 'bg-gradient-to-r from-[#BF953F] via-[#FCF6BA] to-[#B38728] text-black hover:shadow-[0_0_25px_rgba(191,149,63,0.5)]'
-                      : 'bg-transparent border-2 border-[#BF953F] text-gold-shine hover:bg-[#BF953F]/10 hover:shadow-[0_0_20px_rgba(191,149,63,0.4)] partner-cta-mobile'
+                      : 'partner-cta border-2 border-[#BF953F] bg-transparent hover:bg-[#BF953F]/10 hover:shadow-[0_0_20px_rgba(191,149,63,0.4)]'
                   }`}
                 >
                   <Link to={createPageUrl(section.cta.link)}>
-                    {section.cta.label}
+                    {section.cta.variant === 'solid' ? (
+                      section.cta.label
+                    ) : (
+                      <span className="text-gold-shine leading-none">{section.cta.label}</span>
+                    )}
                   </Link>
                 </Button>
               </motion.div>

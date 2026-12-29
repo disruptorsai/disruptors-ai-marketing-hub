@@ -356,12 +356,35 @@ svg.text-gold-shine {
   color: #FFD700;
 }
 
+/* Keep outlined partner CTAs optically centered. Gold-shine padding is for
+   headline descenders and must not collapse the button's bottom padding. */
+.partner-cta {
+  line-height: 1;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.partner-cta .text-gold-shine {
+  line-height: 1;
+  padding-bottom: 0;
+}
+
+@media (min-width: 640px) {
+  .partner-cta {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+}
+
 /* Mobile outlined CTAs sit on busy photos. Solid cream-gold fill beats the
    shimmer clip, which can drop contrast as the gradient animates. */
 @media (max-width: 767px) {
-  .partner-cta-mobile.text-gold-shine {
+  .partner-cta {
     background-color: rgba(0, 0, 0, 0.8);
-    background-image: none;
+  }
+
+  .partner-cta .text-gold-shine {
+    background: none;
     animation: none;
     color: #FCF6BA;
     -webkit-text-fill-color: #FCF6BA;
