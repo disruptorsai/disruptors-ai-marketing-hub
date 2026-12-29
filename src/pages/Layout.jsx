@@ -7,22 +7,17 @@ import { Menu, X, ArrowRight, ChevronDown, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
 import { optimizeSupabaseImage } from "@/utils/supabase-media-optimizer";
-import MatrixLogin from "@/components/admin/MatrixLogin";
 import { lazyWithRetry } from "@/utils/lazyWithRetry";
 import { adsMeasurementAllowed, trackPageView } from "@/lib/analytics";
 import GsapScrambleText from "@/components/shared/GsapScrambleText";
 import UserProfileDropdown from "@/components/shared/UserProfileDropdown";
-import Footer from "@/components/shared/Footer";
 import TopAnnouncementBanner, { TOP_BANNER_HEIGHT_PX, TOP_BANNER_STORAGE_KEY } from "@/components/shared/TopAnnouncementBanner";
 import MobileCtaBar from "@/components/shared/MobileCtaBar";
+import SiteBackground from "@/components/shared/SiteBackground";
 import { useSecretAccess } from "@/hooks/useSecretAccess";
 import { INDUSTRY_MENU } from "@/data/industries";
 import { useSmartPreloading } from "@/hooks/useSmartPreloading";
 import { initResourcePriority } from "@/lib/resource-priority-manager";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const CALL_PHONE_DISPLAY = "(435) 264-8667";
 const CALL_PHONE_HREF = "tel:+14352648667";
@@ -30,6 +25,8 @@ const CALL_PHONE_ARIA = "Call Disruptors Media at (435) 264-8667";
 
 // Admin panel is loaded only when an admin logs in, keeping it out of the public bundle.
 const DisruptorsAdmin = lazyWithRetry(() => import("@/components/admin/DisruptorsAdmin"));
+const MatrixLogin = lazyWithRetry(() => import("@/components/admin/MatrixLogin"));
+const Footer = lazyWithRetry(() => import("@/components/shared/Footer"));
 
 export default function Layout({ children, currentPageName }) {
   const location = useLocation();
@@ -400,13 +397,8 @@ export default function Layout({ children, currentPageName }) {
 
   return (
     <div className="min-h-screen relative">
-        {/* Full-Screen Background Image */}
-        <div 
-          className="fixed inset-0 z-0 bg-cover bg-center bg-no-repeat"
-          style={{
-            backgroundImage: `url(${optimizeSupabaseImage('https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-assets/images/disruptors-media/ui/backgrounds/main-bg.jpg', { width: 1600, height: 1600, quality: 70 })})`
-          }}
-        />
+        {/* Full-Screen Background Image: solid paper first, then responsive AVIF/WebP. */}
+        <SiteBackground />
         
         {/* Content Layer */}
         <div className="relative z-10 min-h-screen">
@@ -419,7 +411,9 @@ export default function Layout({ children, currentPageName }) {
 
           {/* Matrix Login Modal */}
           {showMatrixLogin && (
-            <MatrixLogin onLogin={handleLoginSuccess} onClose={handleCloseMatrix} />
+            <React.Suspense fallback={null}>
+              <MatrixLogin onLogin={handleLoginSuccess} onClose={handleCloseMatrix} />
+            </React.Suspense>
           )}
 
           {/* Only show normal site content if not in admin mode */}
@@ -754,7 +748,9 @@ export default function Layout({ children, currentPageName }) {
             </AnimatePresence>
           </div>
 
-          <Footer />
+          <React.Suspense fallback={<div className="min-h-[16rem]" aria-hidden="true" />}>
+            <Footer />
+          </React.Suspense>
           <MobileCtaBar hidden={mobileMenuOpen} />
             </>
           )}

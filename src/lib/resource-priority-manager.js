@@ -39,13 +39,8 @@ export const RESOURCE_TYPE = {
  * These affect LCP (Largest Contentful Paint) and FCP (First Contentful Paint)
  */
 const CRITICAL_RESOURCES = [
-  // Critical images (hero, logo)
+  // Critical images (hero, logo). The homepage poster is only useful on /.
   '/images/gold-logo-banner.webp',
-  '/site-videos/dmsite/home/website-demo-reel-poster.webp',
-
-  // Critical fonts (if any)
-
-  // Critical styles are already inlined in HTML
 ];
 
 /**
@@ -218,7 +213,11 @@ class ResourcePriorityManager {
    * Preload critical resources immediately
    */
   preloadCritical() {
-    CRITICAL_RESOURCES.forEach((url) => {
+    const resources = [...CRITICAL_RESOURCES];
+    if (typeof window !== 'undefined' && window.location.pathname === '/') {
+      resources.push('/site-videos/dmsite/home/website-demo-reel-poster.webp');
+    }
+    resources.forEach((url) => {
       const type = this.getResourceType(url);
       this.loadResource(url, type, PRIORITY.CRITICAL);
     });

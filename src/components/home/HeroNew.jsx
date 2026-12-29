@@ -8,10 +8,13 @@ export default function HeroNew() {
     <section className="relative bg-transparent pt-24 pb-16 sm:pt-32 sm:pb-24 overflow-hidden">
       <div className="absolute inset-0 z-0 opacity-10">
         <img
-          src="https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-assets/images/disruptors-media/ui/backgrounds/main-bg.jpg"
+          src="/images/backgrounds/main-bg-800.webp"
           alt=""
+          width="800"
+          height="800"
           className="w-full h-full object-cover"
           loading="lazy"
+          decoding="async"
         />
       </div>
       <div className="absolute inset-0 z-[5] bg-black/70"></div>

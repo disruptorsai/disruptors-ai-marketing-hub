@@ -1,7 +1,12 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
     darkMode: ["class"],
-    content: ["./index.html", "./src/**/*.{ts,tsx,js,jsx}"],
+    content: [
+      "./index.html",
+      "./src/**/*.{ts,tsx,js,jsx}",
+      "!./src/**/*.test.{js,jsx,ts,tsx}",
+      "!./src/**/*.spec.{js,jsx,ts,tsx}",
+    ],
   theme: {
   	extend: {
   		fontFamily: {

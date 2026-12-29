@@ -68,7 +68,9 @@ export default defineConfig({
     chunkSizeWarningLimit: 1000,
     // Ensure proper cache busting with hash-based filenames
     assetsInlineLimit: 4096, // 4kb - inline small assets as base64
-    cssCodeSplit: false, // Disable CSS code splitting to reduce build complexity
+    // Split route CSS (Quill, Leaflet) out of the global stylesheet so public
+    // pages do not download editor and map rules they never use.
+    cssCodeSplit: true,
     // Source maps are NOT emitted in production. They were 18.23MB across 136 files
     // (73% of /assets), publicly downloadable, and linked via //# sourceMappingURL -
     // which vulnerability scanners actively crawl for. Bandwidth fix, 2026-08-21.
@@ -97,15 +99,25 @@ export default defineConfig({
         chunkFileNames: 'assets/[name]-[hash].js',
         assetFileNames: 'assets/[name]-[hash].[ext]',
 
-        // AUTOMATIC CHUNKING: Let Vite handle it
-        // Manual chunking causes React initialization errors when React is split from dependencies
-        // Vite's automatic chunking respects dependency order and prevents "Cannot read properties of undefined" errors
-        // Trade-off: May result in slightly larger initial bundle, but site actually works
-        //
-        // Previous manual chunking caused: "Cannot read properties of undefined (reading 'useLayoutEffect')"
-        // This happened because vendor-misc tried to use React before vendor-react loaded
-        //
-        // No manualChunks = automatic chunking based on Vite's smart defaults
+        // Keep React in one vendor chunk so dependents never execute first.
+        // Other large libraries are split so public pages download less unused JS.
+        manualChunks(id) {
+          if (!id.includes('node_modules')) return undefined;
+          if (
+            id.includes('node_modules/react/') ||
+            id.includes('node_modules/react-dom/') ||
+            id.includes('node_modules/scheduler/')
+          ) {
+            return 'vendor-react';
+          }
+          if (id.includes('node_modules/react-router')) return 'vendor-router';
+          if (id.includes('node_modules/framer-motion')) return 'vendor-motion';
+          if (id.includes('node_modules/gsap')) return 'vendor-gsap';
+          if (id.includes('node_modules/@supabase')) return 'vendor-supabase';
+          if (id.includes('node_modules/lucide-react')) return 'vendor-icons';
+          if (id.includes('node_modules/@radix-ui')) return 'vendor-radix';
+          return undefined;
+        },
       }
     }
   }

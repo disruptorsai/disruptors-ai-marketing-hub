@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { optimizeSupabaseImage } from '@/utils/supabase-media-optimizer';
+import { SITE_PAPER_BG } from '@/utils/site-background';
 
 // Shared pieces for the programmatic SEO pages (service areas, glossary terms), styled to match
 // ServicePagePro and /glossary: dark hero, paper content sections, gold accents.
@@ -15,12 +15,7 @@ export const DARK_BG = '#080a0d';
 // made the city lists and small text hard to read on these pages (Tyler, 3 Dec 2026).
 export const PAPER_BG = { backgroundColor: '#f1eee7' };
 // The textured version, kept for reference / other uses.
-export const PAPER_TEXTURE_BG = {
-    backgroundColor: '#efece5',
-    backgroundImage: `url(${optimizeSupabaseImage('https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-assets/images/disruptors-media/ui/backgrounds/main-bg.jpg', { width: 1600, height: 1600, quality: 70 })})`,
-    backgroundSize: 'cover',
-    backgroundPosition: 'center',
-};
+export const PAPER_TEXTURE_BG = SITE_PAPER_BG;
 
 /** BreadcrumbList for any depth: trail = [{ name, path }, ...] after Home. */
 export function breadcrumbTrail(trail) {

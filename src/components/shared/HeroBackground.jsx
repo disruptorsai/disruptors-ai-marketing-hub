@@ -42,8 +42,9 @@ export default function HeroBackground({ src, poster, className = '' }) {
           loop
           muted
           playsInline
-          preload="metadata"
+          preload="none"
           lazy={false}
+          disableOnMobile
           className="h-full w-full object-cover opacity-[0.75] grayscale-[.3] contrast-105"
         />
       )}

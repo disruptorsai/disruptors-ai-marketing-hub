@@ -236,7 +236,8 @@ function optimizePrerenderedHtml(html) {
   let out = html.replace(/<video\b([^>]*)>/gi, (_, attrs) => {
     const cleaned = attrs
       .replace(/\spreload="[^"]*"/gi, '')
-      .replace(/\sautoplay(="[^"]*")?/gi, '');
+      .replace(/\sautoplay(="[^"]*")?/gi, '')
+      .replace(/\ssrc="[^"]*"/gi, '');
     return `<video${cleaned} preload="none">`;
   });
   out = out.replace(/<source\b[^>]*>/gi, '');

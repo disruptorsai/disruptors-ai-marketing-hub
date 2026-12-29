@@ -1,5 +1,12 @@
 import React, { useRef, useEffect } from 'react';
-import gsap from 'gsap';
+
+let gsapLoader;
+function loadGsap() {
+  if (!gsapLoader) {
+    gsapLoader = import('gsap').then((mod) => mod.default || mod.gsap);
+  }
+  return gsapLoader;
+}
 
 /**
  * GsapScrambleText - GSAP-powered hover scramble text effect
@@ -62,11 +69,16 @@ export default function GsapScrambleText({
     return scrambleCharPool[Math.floor(Math.random() * scrambleCharPool.length)];
   };
 
-  const scrambleText = () => {
+  const scrambleText = async () => {
     if (isScrambling.current || !textRef.current) return;
 
     isScrambling.current = true;
     const targetText = originalText.current;
+    const gsap = await loadGsap();
+    if (!textRef.current) {
+      isScrambling.current = false;
+      return;
+    }
 
     // Kill any existing timeline
     if (timelineRef.current) {

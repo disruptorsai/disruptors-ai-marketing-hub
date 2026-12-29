@@ -9,11 +9,11 @@ import {
   Globe, Zap, TrendingUp, Eye, Shield, ArrowUpRight, Brain
 } from 'lucide-react';
 import FastVideo from '@/components/shared/FastVideo';
+import { SITE_PAPER_BG_FIXED } from '@/utils/site-background';
 
 // ─── URLs ─────────────────────────────────────────────────────────────
 const HERO_IMAGE = 'https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-assets/videos/v1/dmsite/services/crm-management.jpg';
 const HERO_IMAGE_MOBILE = 'https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-assets/videos/v1/dmsite/services/crm-management.jpg';
-const MAIN_BG = 'https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-assets/images/disruptors-media/ui/backgrounds/main-bg.jpg';
 const FRESCO_BG = 'https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-images/ui/backgrounds/renaissance-fresco-pyramids.png';
 const ADAPT_VIDEO = '/site-videos/dmsite/billboard/adapt-or-die.mp4';
 const ROMAN_VIDEO = 'https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-videos/web/home/roman-army-painting.mp4';
@@ -98,12 +98,7 @@ const frameworkSteps = [
 ];
 
 // ─── Parallax background style ───────────────────────────────────────
-const parallaxStyle = {
-  backgroundImage: `url(${MAIN_BG})`,
-  backgroundAttachment: 'fixed',
-  backgroundSize: 'cover',
-  backgroundPosition: 'center',
-};
+const parallaxStyle = SITE_PAPER_BG_FIXED;
 
 export default function Billboard() {
   usePageMeta({

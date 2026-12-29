@@ -75,7 +75,7 @@ const EventCheckin = lazyWithRetry(() => import('./event-checkin.jsx'));
 
 // Auth system
 const AuthCallback = lazyWithRetry(() => import('./auth-callback.jsx'));
-import ProtectedRoute from '@/components/auth/ProtectedRoute';
+const ProtectedRoute = lazyWithRetry(() => import('@/components/auth/ProtectedRoute'));
 
 // Disruptors Connect (Kiosk check-in system) - lazy loaded with retry
 const ConnectWelcome = lazyWithRetry(() => import('./connect/Welcome.jsx'));
