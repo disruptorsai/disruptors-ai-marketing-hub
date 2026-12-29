@@ -78,10 +78,10 @@ export default function Home() {
                 overflow-visible frame and leave the section clip to the background video. */}
             <div className="mx-auto mb-8 flex w-full max-w-[min(100%,22rem)] items-center justify-center overflow-visible px-3 py-2 sm:max-w-[26rem] sm:py-3 [@media(max-height:820px)]:mb-4 [@media(max-height:820px)]:py-1">
               <motion.img
-                src="https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-images/disruptors-media/brand/logos/gold-logo-banner.png"
-                alt="Disruptors AI"
-                width="652"
-                height="373"
+                src="/images/gold-logo-banner.webp"
+                alt="Disruptors Media gold globe logo"
+                width="520"
+                height="297"
                 fetchpriority="high"
                 decoding="async"
                 className="h-24 sm:h-32 lg:h-40 w-auto max-w-full object-contain object-center [@media(max-height:820px)]:h-20 [@media(max-height:820px)]:sm:h-24 [@media(max-height:820px)]:lg:h-28"

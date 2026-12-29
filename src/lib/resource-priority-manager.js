@@ -40,7 +40,8 @@ export const RESOURCE_TYPE = {
  */
 const CRITICAL_RESOURCES = [
   // Critical images (hero, logo)
-  'https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-images/disruptors-media/brand/logos/gold-logo-banner.png',
+  '/images/gold-logo-banner.webp',
+  '/site-videos/dmsite/home/website-demo-reel-poster.webp',
 
   // Critical fonts (if any)
 

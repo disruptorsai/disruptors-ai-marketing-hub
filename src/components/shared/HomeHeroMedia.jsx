@@ -27,18 +27,27 @@ export default function HomeHeroMedia() {
       if (!cancelled) setLoadVideo(true);
     };
 
-    if (typeof window.requestIdleCallback === 'function') {
-      const idleId = window.requestIdleCallback(start, { timeout: 2200 });
-      return () => {
-        cancelled = true;
-        window.cancelIdleCallback(idleId);
-      };
+    const begin = () => {
+      if (typeof window.requestIdleCallback === 'function') {
+        idleId = window.requestIdleCallback(start, { timeout: 4000 });
+      } else {
+        timer = window.setTimeout(start, 2800);
+      }
+    };
+
+    let idleId;
+    let timer;
+    if (document.readyState === 'complete') {
+      begin();
+    } else {
+      window.addEventListener('load', begin, { once: true });
     }
 
-    const timer = window.setTimeout(start, 1600);
     return () => {
       cancelled = true;
-      window.clearTimeout(timer);
+      window.removeEventListener('load', begin);
+      if (idleId) window.cancelIdleCallback(idleId);
+      if (timer) window.clearTimeout(timer);
     };
   }, [isMobile]);
 
