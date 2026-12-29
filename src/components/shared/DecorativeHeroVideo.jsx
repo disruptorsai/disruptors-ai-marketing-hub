@@ -1,10 +1,9 @@
 import { useEffect, useRef } from 'react';
-import { usePrefersReducedMotion } from '@/hooks/useImageOptimization';
+import { useDecorativeVideoEnabled } from '@/hooks/useDecorativeVideo';
 
 /**
- * Decorative looping hero background. Muted, plays inline, and uses
- * preload="metadata" so the poster can paint for LCP without pulling the
- * full file up front. Reduced-motion visitors see the poster only.
+ * Decorative looping hero background. Poster paints first. The MP4 loads only
+ * on desktop with motion allowed. Phones keep the poster and skip the download.
  */
 export default function DecorativeHeroVideo({
   src,
@@ -12,12 +11,12 @@ export default function DecorativeHeroVideo({
   className = '',
   style,
 }) {
-  const reduceMotion = usePrefersReducedMotion();
+  const playVideo = useDecorativeVideoEnabled();
   const videoRef = useRef(null);
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || reduceMotion || !src) return undefined;
+    if (!video || !playVideo || !src) return undefined;
 
     video.muted = true;
     video.defaultMuted = true;
@@ -37,37 +36,58 @@ export default function DecorativeHeroVideo({
     return () => {
       video.removeEventListener('canplay', tryPlay);
     };
-  }, [reduceMotion, src]);
+  }, [playVideo, src]);
 
   if (!src && !poster) return null;
 
-  if (reduceMotion || !src) {
+  const mediaClass = `${className} absolute inset-0`.trim();
+
+  if (!playVideo || !src) {
     return poster ? (
       <img
         src={poster}
         alt=""
         aria-hidden="true"
-        className={className}
+        width="1600"
+        height="900"
+        fetchpriority="high"
+        decoding="async"
+        className={mediaClass}
         style={style}
       />
     ) : null;
   }
 
   return (
-    <video
-      ref={videoRef}
-      className={className}
-      style={style}
-      src={src}
-      poster={poster}
-      muted
-      autoPlay
-      loop
-      playsInline
-      preload="metadata"
-      aria-hidden="true"
-      disablePictureInPicture
-      disableRemotePlayback
-    />
+    <>
+      {poster ? (
+        <img
+          src={poster}
+          alt=""
+          aria-hidden="true"
+          width="1600"
+          height="900"
+          fetchpriority="high"
+          decoding="async"
+          className={mediaClass}
+          style={style}
+        />
+      ) : null}
+      <video
+        ref={videoRef}
+        className={mediaClass}
+        style={style}
+        src={src}
+        poster={poster}
+        muted
+        autoPlay
+        loop
+        playsInline
+        preload="none"
+        aria-hidden="true"
+        disablePictureInPicture
+        disableRemotePlayback
+      />
+    </>
   );
 }

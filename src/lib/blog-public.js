@@ -1,7 +1,9 @@
 /** Public blog helpers: card images, canonical hrefs, and in-post link rewrites. */
 
+export { blogTitleOverride } from '@/data/blogTitleOverrides';
+
 export const SITE_URL = 'https://disruptorsmedia.com';
-export const BLOG_CARD_FALLBACK_IMAGE = '/blog-images/generated/ai-marketing-roi-2025.png';
+export const BLOG_CARD_FALLBACK_IMAGE = '/blog-images/generated/ai-marketing-roi-2025.webp';
 
 /** Blog index cards must not ship em dashes; post bodies are left as stored. */
 export function withoutEmDash(value) {
@@ -25,109 +27,109 @@ const GENERATED = '/blog-images/generated';
 
 /** Known published slugs mapped to a unique local cover. */
 export const BLOG_SLUG_IMAGES = {
-  'ai-social-media-content-calendar': `${GENERATED}/ai-social-media-content-calendar.png`,
+  'ai-social-media-content-calendar': `${GENERATED}/ai-social-media-content-calendar.webp`,
   'the-practice-growth-playbook-turning-clicks-into-booked-chairs-for-dental-and-me':
-    `${GENERATED}/the-practice-growth-playbook-turning-clicks-into-booked-chairs-for-dental-and-me.png`,
+    `${GENERATED}/the-practice-growth-playbook-turning-clicks-into-booked-chairs-for-dental-and-me.webp`,
   'autonomous-ai-agents-separating-the-770-growth-hype-from-what-actually-ships-tod':
-    `${GENERATED}/autonomous-ai-agents-separating-the-770-growth-hype-from-what-actually-ships-tod.png`,
+    `${GENERATED}/autonomous-ai-agents-separating-the-770-growth-hype-from-what-actually-ships-tod.webp`,
   'stop-buying-shared-solar-leads-a-smarter-way-to-fill-your-installer-pipeline':
-    `${GENERATED}/stop-buying-shared-solar-leads-a-smarter-way-to-fill-your-installer-pipeline.png`,
+    `${GENERATED}/stop-buying-shared-solar-leads-a-smarter-way-to-fill-your-installer-pipeline.webp`,
   'hipaa-safe-patient-acquisition-how-behavioral-health-practices-fill-caseloads-wi':
-    `${GENERATED}/hipaa-safe-patient-acquisition-how-behavioral-health-practices-fill-caseloads-wi.png`,
+    `${GENERATED}/hipaa-safe-patient-acquisition-how-behavioral-health-practices-fill-caseloads-wi.webp`,
   'local-seo-checklist-for-service-businesses-10-fixes-that':
-    `${GENERATED}/ai-local-seo-service-business.png`,
+    `${GENERATED}/ai-local-seo-service-business.webp`,
   'the-email-automation-sequences-that-actually-nurture-leads-not-annoy-them':
-    `${GENERATED}/the-email-automation-sequences-that-actually-nurture-leads-not-annoy-them.png`,
+    `${GENERATED}/the-email-automation-sequences-that-actually-nurture-leads-not-annoy-them.webp`,
   'business-process-automation-audit-how-to-audit-your-business':
-    `${GENERATED}/ai-growth-audits-guide.png`,
+    `${GENERATED}/ai-growth-audits-guide.webp`,
   'how-to-automate-your-small-business-without-hiring-a-single-developer':
-    `${GENERATED}/how-to-automate-your-small-business-without-hiring-a-single-developer.png`,
+    `${GENERATED}/how-to-automate-your-small-business-without-hiring-a-single-developer.webp`,
   'ai-agents-vs-automation-which-one-your-business-actually-needs-and-when-you-need':
-    `${GENERATED}/ai-maturity-gap-explained.png`,
+    `${GENERATED}/ai-maturity-gap-explained.webp`,
   'pay-per-lead-vs-retainer-vs-pay-on-results-which-lead-gen-deal-won-t-torch-your-':
-    `${GENERATED}/pay-per-lead-vs-retainer-vs-pay-on-results-which-lead-gen-deal-won-t-torch-your-.png`,
+    `${GENERATED}/pay-per-lead-vs-retainer-vs-pay-on-results-which-lead-gen-deal-won-t-torch-your-.webp`,
   'how-to-vet-a-marketing-agency-the-questions-the-pitch-deck-hopes-you-never-ask':
-    `${GENERATED}/how-to-vet-a-marketing-agency-the-questions-the-pitch-deck-hopes-you-never-ask.png`,
+    `${GENERATED}/how-to-vet-a-marketing-agency-the-questions-the-pitch-deck-hopes-you-never-ask.webp`,
   'meet-the-fractional-chief-ai-officer-the-role-every-smb-will-wish-it-hired-first':
-    `${GENERATED}/meet-the-fractional-chief-ai-officer-the-role-every-smb-will-wish-it-hired-first.png`,
+    `${GENERATED}/meet-the-fractional-chief-ai-officer-the-role-every-smb-will-wish-it-hired-first.webp`,
   'how-to-vet-an-ai-automation-agency-before-you-hand-over-50k':
-    `${GENERATED}/how-to-vet-an-ai-automation-agency-before-you-hand-over-50k.png`,
+    `${GENERATED}/how-to-vet-an-ai-automation-agency-before-you-hand-over-50k.webp`,
   'ai-search-optimization-for-service-businesses-show-up-when-buyers-ask-ai-who-to-':
-    `${GENERATED}/ai-search-optimization-for-service-businesses-show-up-when-buyers-ask-ai-who-to-.png`,
+    `${GENERATED}/ai-search-optimization-for-service-businesses-show-up-when-buyers-ask-ai-who-to-.webp`,
   'the-home-services-lead-machine-how-contractors-book-more-jobs-without-buying-sha':
-    `${GENERATED}/the-home-services-lead-machine-how-contractors-book-more-jobs-without-buying-sha.png`,
+    `${GENERATED}/the-home-services-lead-machine-how-contractors-book-more-jobs-without-buying-sha.webp`,
   'off-the-shelf-won-t-cut-it-how-to-build-custom-ai-automations-around-your-actual':
-    `${GENERATED}/off-the-shelf-won-t-cut-it-how-to-build-custom-ai-automations-around-your-actual.png`,
+    `${GENERATED}/off-the-shelf-won-t-cut-it-how-to-build-custom-ai-automations-around-your-actual.webp`,
   'what-a-fractional-cmo-really-costs-in-2026-and-how-to-tell-if-you-re-overpaying':
-    `${GENERATED}/what-a-fractional-cmo-really-costs-in-2026-and-how-to-tell-if-you-re-overpaying.png`,
+    `${GENERATED}/what-a-fractional-cmo-really-costs-in-2026-and-how-to-tell-if-you-re-overpaying.webp`,
   'every-missed-call-is-a-missed-invoice-how-missed-call-text-back-wins-back-lost-j':
-    `${GENERATED}/every-missed-call-is-a-missed-invoice-how-missed-call-text-back-wins-back-lost-j.png`,
+    `${GENERATED}/every-missed-call-is-a-missed-invoice-how-missed-call-text-back-wins-back-lost-j.webp`,
   'kill-the-phone-tag-how-automated-booking-fills-your-calendar-while-you-work':
-    `${GENERATED}/kill-the-phone-tag-how-automated-booking-fills-your-calendar-while-you-work.png`,
+    `${GENERATED}/kill-the-phone-tag-how-automated-booking-fills-your-calendar-while-you-work.webp`,
   'how-ai-automation-can-transform-your-business-operations':
-    `${GENERATED}/business-brain-revolution.png`,
+    `${GENERATED}/business-brain-revolution.webp`,
   'how-to-automate-80-of-your-social-media-without-sounding-like-a-robot':
-    `${GENERATED}/brand-voice-personalization.png`,
+    `${GENERATED}/brand-voice-personalization.webp`,
   'your-crm-is-a-gold-mine-how-to-reactivate-dead-leads-for-almost-nothing':
-    `${GENERATED}/your-crm-is-a-gold-mine-how-to-reactivate-dead-leads-for-almost-nothing.png`,
+    `${GENERATED}/your-crm-is-a-gold-mine-how-to-reactivate-dead-leads-for-almost-nothing.webp`,
   'mastering-digital-marketing-essential-strategies-for-small-business-success':
-    `${GENERATED}/mastering-digital-marketing-essential-strategies-for-small-business-success.png`,
+    `${GENERATED}/mastering-digital-marketing-essential-strategies-for-small-business-success.webp`,
   'fractional-cmo-vs-full-time-vs-agency-which-one-your-business-actually-needs':
-    `${GENERATED}/fractional-cmo-vs-full-time-vs-agency-which-one-your-business-actually-needs.png`,
+    `${GENERATED}/fractional-cmo-vs-full-time-vs-agency-which-one-your-business-actually-needs.webp`,
   'automate-the-boring-80-a-no-bs-business-automation-playbook-for-service-owners':
-    `${GENERATED}/automate-the-boring-80-a-no-bs-business-automation-playbook-for-service-owners.png`,
+    `${GENERATED}/automate-the-boring-80-a-no-bs-business-automation-playbook-for-service-owners.webp`,
   'set-it-and-forget-it-building-a-follow-up-machine-that-books-jobs-while-you-slee':
-    `${GENERATED}/set-it-and-forget-it-building-a-follow-up-machine-that-books-jobs-while-you-slee.png`,
+    `${GENERATED}/set-it-and-forget-it-building-a-follow-up-machine-that-books-jobs-while-you-slee.webp`,
   'answer-engine-optimization-the-skill-that-decides-whether-ai-names-you-or-your-c':
-    `${GENERATED}/answer-engine-optimization-the-skill-that-decides-whether-ai-names-you-or-your-c.png`,
+    `${GENERATED}/answer-engine-optimization-the-skill-that-decides-whether-ai-names-you-or-your-c.webp`,
   'the-marketing-tasks-you-should-never-do-manually-again':
-    `${GENERATED}/the-marketing-tasks-you-should-never-do-manually-again.png`,
+    `${GENERATED}/the-marketing-tasks-you-should-never-do-manually-again.webp`,
   'why-post-more-content-won-t-fix-your-lead-problem-here-s-what-actually-does':
-    `${GENERATED}/why-post-more-content-won-t-fix-your-lead-problem-here-s-what-actually-does.png`,
+    `${GENERATED}/why-post-more-content-won-t-fix-your-lead-problem-here-s-what-actually-does.webp`,
   'the-5-minute-rule-why-slow-lead-response-is-quietly-killing-your-close-rate':
-    `${GENERATED}/the-5-minute-rule-why-slow-lead-response-is-quietly-killing-your-close-rate.png`,
+    `${GENERATED}/the-5-minute-rule-why-slow-lead-response-is-quietly-killing-your-close-rate.webp`,
   'what-is-the-difference-between-seo-aeo-and-geo':
-    `${GENERATED}/what-is-the-difference-between-seo-aeo-and-geo.png`,
+    `${GENERATED}/what-is-the-difference-between-seo-aeo-and-geo.webp`,
   'your-best-salesperson-answers-every-call-at-2-am-what-an-ai-receptionist-actuall':
-    `${GENERATED}/your-best-salesperson-answers-every-call-at-2-am-what-an-ai-receptionist-actuall.png`,
+    `${GENERATED}/your-best-salesperson-answers-every-call-at-2-am-what-an-ai-receptionist-actuall.webp`,
   'ai-agents-are-quietly-doing-your-marketing-team-s-busywork-here-s-what-that-actu':
-    `${GENERATED}/ai-agents-are-quietly-doing-your-marketing-team-s-busywork-here-s-what-that-actu.png`,
+    `${GENERATED}/ai-agents-are-quietly-doing-your-marketing-team-s-busywork-here-s-what-that-actu.webp`,
   'geo-vs-seo-why-ranking-1-on-google-won-t-save-you-in-the-ai-search-era':
-    `${GENERATED}/geo-vs-seo-why-ranking-1-on-google-won-t-save-you-in-the-ai-search-era.png`,
+    `${GENERATED}/geo-vs-seo-why-ranking-1-on-google-won-t-save-you-in-the-ai-search-era.webp`,
   'the-role-of-a-chief-ai-officer-what-every-business-owner-needs-to-know':
-    `${GENERATED}/the-role-of-a-chief-ai-officer-what-every-business-owner-needs-to-know.png`,
+    `${GENERATED}/the-role-of-a-chief-ai-officer-what-every-business-owner-needs-to-know.webp`,
   'what-ai-automation-really-is-and-the-busywork-it-kills-in-your-first-30-days':
-    `${GENERATED}/ai-marketing-system-30-days.png`,
+    `${GENERATED}/ai-marketing-system-30-days.webp`,
   'ai-marketing-automation-isn-t-hype-it-s-the-new-baseline-for-lean-teams':
-    `${GENERATED}/ai-usage-explosion-2025.png`,
+    `${GENERATED}/ai-usage-explosion-2025.webp`,
   'generative-engine-optimization-how-to-get-your-business-cited-by-chatgpt-not-jus':
-    `${GENERATED}/generative-engine-optimization-how-to-get-your-business-cited-by-chatgpt-not-jus.png`,
+    `${GENERATED}/generative-engine-optimization-how-to-get-your-business-cited-by-chatgpt-not-jus.webp`,
   'ai-agents-aren-t-chatbots-what-they-actually-do-and-why-your-competitors-are-alr':
-    `${GENERATED}/ai-agents-aren-t-chatbots-what-they-actually-do-and-why-your-competitors-are-alr.png`,
+    `${GENERATED}/ai-agents-aren-t-chatbots-what-they-actually-do-and-why-your-competitors-are-alr.webp`,
   'the-marketing-automation-tools-worth-paying-for-in-2026-and-the-ones-that-ll-was':
-    `${GENERATED}/the-marketing-automation-tools-worth-paying-for-in-2026-and-the-ones-that-ll-was.png`,
+    `${GENERATED}/the-marketing-automation-tools-worth-paying-for-in-2026-and-the-ones-that-ll-was.webp`,
   'how-to-rank-in-chatgpt-the-playbook-for-getting-recommended-by-ai-search':
-    `${GENERATED}/how-to-rank-in-chatgpt-the-playbook-for-getting-recommended-by-ai-search.png`,
+    `${GENERATED}/how-to-rank-in-chatgpt-the-playbook-for-getting-recommended-by-ai-search.webp`,
   'what-a-fractional-cmo-actually-does-and-why-founders-are-skipping-the-full-time-':
-    `${GENERATED}/what-a-fractional-cmo-actually-does-and-why-founders-are-skipping-the-full-time-.png`,
+    `${GENERATED}/what-a-fractional-cmo-actually-does-and-why-founders-are-skipping-the-full-time-.webp`,
   'the-6-ai-agents-every-service-business-should-deploy-before-the-end-of-the-quart':
-    `${GENERATED}/the-6-ai-agents-every-service-business-should-deploy-before-the-end-of-the-quart.png`,
+    `${GENERATED}/the-6-ai-agents-every-service-business-should-deploy-before-the-end-of-the-quart.webp`,
   'lead-generation-is-broken-for-service-businesses-here-s-the-system-that-actually':
-    `${GENERATED}/lead-generation-is-broken-for-service-businesses-here-s-the-system-that-actually.png`,
+    `${GENERATED}/lead-generation-is-broken-for-service-businesses-here-s-the-system-that-actually.webp`,
   'agentic-ai-is-eating-software-what-agentic-actually-means-in-plain-english':
-    `${GENERATED}/agentic-ai-is-eating-software-what-agentic-actually-means-in-plain-english.png`,
+    `${GENERATED}/agentic-ai-is-eating-software-what-agentic-actually-means-in-plain-english.webp`,
   'why-ai-automation-is-transforming-small-businesses-in-2026':
-    `${GENERATED}/why-ai-automation-is-transforming-small-businesses-in-2026.png`,
-  'ai-marketing-opportunity-workflows': `${GENERATED}/ai-marketing-opportunity-workflows.png`,
-  'claude-vs-chatgpt-marketing-2025': `${GENERATED}/claude-vs-chatgpt-marketing-2025.png`,
-  'ai-marketing-roi-2025': `${GENERATED}/ai-marketing-roi-2025.png`,
+    `${GENERATED}/why-ai-automation-is-transforming-small-businesses-in-2026.webp`,
+  'ai-marketing-opportunity-workflows': `${GENERATED}/ai-marketing-opportunity-workflows.webp`,
+  'claude-vs-chatgpt-marketing-2025': `${GENERATED}/claude-vs-chatgpt-marketing-2025.webp`,
+  'ai-marketing-roi-2025': `${GENERATED}/ai-marketing-roi-2025.webp`,
 };
 
 /** Diverse local pool used when a future post has no usable image. */
 export const BLOG_IMAGE_POOL = [
   ...new Set([
     ...Object.values(BLOG_SLUG_IMAGES),
-    `${GENERATED}/multi-tier-ai-systems.png`,
+    `${GENERATED}/multi-tier-ai-systems.webp`,
   ]),
 ];
 
@@ -173,6 +175,19 @@ export function resolveBlogImageAbsolute(src, slug) {
 
 /** Intrinsic pixel size for local covers. Used to reserve the hero box before load. */
 const BLOG_IMAGE_SIZES = {
+  '/blog-images/generated/ai-growth-audits-guide.webp': { width: 1536, height: 1024 },
+  '/blog-images/generated/ai-local-seo-service-business.webp': { width: 1536, height: 1024 },
+  '/blog-images/generated/ai-marketing-opportunity-workflows.webp': { width: 1536, height: 1024 },
+  '/blog-images/generated/ai-marketing-roi-2025.webp': { width: 1536, height: 1024 },
+  '/blog-images/generated/ai-marketing-system-30-days.webp': { width: 1536, height: 1024 },
+  '/blog-images/generated/ai-maturity-gap-explained.webp': { width: 1536, height: 1024 },
+  '/blog-images/generated/ai-powered-marketing-automation-2025-beyond-hype-real-roi.webp': { width: 1536, height: 1024 },
+  '/blog-images/generated/ai-social-media-content-calendar.webp': { width: 1536, height: 1024 },
+  '/blog-images/generated/ai-usage-explosion-2025.webp': { width: 1536, height: 1024 },
+  '/blog-images/generated/brand-voice-personalization.webp': { width: 1536, height: 1024 },
+  '/blog-images/generated/business-brain-revolution.webp': { width: 1536, height: 1024 },
+  '/blog-images/generated/claude-vs-chatgpt-marketing-2025.webp': { width: 1536, height: 1024 },
+  '/blog-images/generated/multi-tier-ai-systems.webp': { width: 1536, height: 1024 },
   '/blog-images/generated/ai-growth-audits-guide.png': { width: 1536, height: 1024 },
   '/blog-images/generated/ai-local-seo-service-business.png': { width: 1536, height: 1024 },
   '/blog-images/generated/ai-marketing-opportunity-workflows.png': { width: 1536, height: 1024 },

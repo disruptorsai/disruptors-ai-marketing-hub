@@ -16,26 +16,31 @@ import { useAdaptiveVideo } from '@/hooks/useConnectionQuality';
 import { useLazyLoad } from '@/hooks/useImageOptimization';
 import { getViewportOptimizedDimensions } from '@/utils/cloudinary-optimizer';
 import { useIsMobile } from '@/hooks/use-mobile';
+import { useDecorativeVideoEnabled } from '@/hooks/useDecorativeVideo';
+
+function PosterOnly({ poster, className, containerRef, priority = false }) {
+  return (
+    <div ref={containerRef} className={`relative ${className}`}>
+      {poster && (
+        <img
+          src={poster}
+          alt=""
+          aria-hidden="true"
+          width="1280"
+          height="720"
+          className="w-full h-full object-cover"
+          loading={priority ? 'eager' : 'lazy'}
+          decoding="async"
+          fetchpriority={priority ? 'high' : 'low'}
+        />
+      )}
+    </div>
+  );
+}
 
 /**
  * FastVideo Component
  * Drop-in replacement for <video> with automatic optimization
- *
- * @param {Object} props
- * @param {string} props.src - Video source URL
- * @param {string} props.poster - Poster image URL
- * @param {string} props.preset - Size preset (video, hero, fullscreen)
- * @param {boolean} props.autoplay - Autoplay video (muted required)
- * @param {boolean} props.muted - Mute video
- * @param {boolean} props.loop - Loop video
- * @param {boolean} props.controls - Show controls
- * @param {boolean} props.playsInline - Enable inline playback on mobile
- * @param {string} props.preload - Preload strategy: 'none', 'metadata', 'auto'
- * @param {string} props.fetchpriority - Fetch priority: 'high', 'low', 'auto'
- * @param {boolean} props.lazy - Enable lazy loading
- * @param {string} props.className - CSS classes
- * @param {Function} props.onLoad - Load callback
- * @param {Function} props.onPlay - Play callback
  */
 export default function FastVideo({
   src,
@@ -56,31 +61,30 @@ export default function FastVideo({
   ...props
 }) {
   const isMobile = useIsMobile();
+  const decorativeVideoEnabled = useDecorativeVideoEnabled();
   const videoRef = useRef(null);
   const [isLoaded, setIsLoaded] = useState(false);
   const [error, setError] = useState(false);
 
-  // Get optimized video configuration
   const videoDimensions = getViewportOptimizedDimensions(preset);
   const { url: optimizedVideoUrl, shouldLoad: shouldLoadVideo } = useAdaptiveVideo(
     src,
     { width: videoDimensions.width }
   );
 
-  // Lazy loading
   const { ref: containerRef, isVisible } = useLazyLoad({
     triggerOnce: true,
     threshold: 0.01
   });
 
   const shouldRender = !lazy || isVisible;
+  const decorativeAutoplay = autoplay && !controls;
+  const skipDecorativeVideo = decorativeAutoplay && (!decorativeVideoEnabled || disableOnMobile);
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || !shouldRender || !shouldLoadVideo) return;
+    if (!video || !shouldRender || !shouldLoadVideo || skipDecorativeVideo) return;
 
-    // iOS Safari only autoplays muted inline video. Set the properties directly
-    // and retry play() on canplay and the first touch, including Low Power Mode.
     video.muted = true;
     video.defaultMuted = true;
     video.playsInline = true;
@@ -100,25 +104,18 @@ export default function FastVideo({
     const onFirstTouch = () => tryPlay();
     window.addEventListener('touchstart', onFirstTouch, { once: true, passive: true });
 
-    // Enable range request support (allows seeking before full download)
     video.setAttribute('crossorigin', 'anonymous');
 
     const handleCanPlay = () => {
       setIsLoaded(true);
       onLoad?.();
-      console.log('✅ Video ready to play:', {
-        src: optimizedVideoUrl.split('/').pop(),
-        dimensions: videoDimensions,
-        buffered: video.buffered.length > 0 ? video.buffered.end(0) : 0
-      });
     };
 
     const handlePlay = () => {
       onPlay?.();
     };
 
-    const handleError = (e) => {
-      console.warn('⚠️ Video load error:', e);
+    const handleError = () => {
       setError(true);
     };
 
@@ -126,15 +123,11 @@ export default function FastVideo({
     video.addEventListener('play', handlePlay);
     video.addEventListener('error', handleError);
 
-    // Preload strategy optimization
     if (fetchpriority === 'high') {
-      // Keep the caller’s preload (usually metadata) so the hero file is not fetched twice.
-      video.preload = preload || 'metadata';
+      video.preload = preload || 'none';
     } else if (isVisible) {
-      // For visible videos, load metadata
-      video.preload = 'metadata';
+      video.preload = controls ? 'none' : 'metadata';
     } else {
-      // For off-screen videos, defer loading
       video.preload = 'none';
     }
 
@@ -145,39 +138,16 @@ export default function FastVideo({
       video.removeEventListener('error', handleError);
       window.removeEventListener('touchstart', onFirstTouch);
     };
-  }, [shouldRender, shouldLoadVideo, optimizedVideoUrl, videoDimensions, fetchpriority, isVisible, onLoad, onPlay, autoplay, preload]);
+  }, [shouldRender, shouldLoadVideo, optimizedVideoUrl, videoDimensions, fetchpriority, isVisible, onLoad, onPlay, autoplay, preload, skipDecorativeVideo, controls]);
 
-  // Skip heavy background videos on mobile (opt-in): saves bandwidth, shows poster or the
-  // parent section's background. Avoids pulling multi-MB videos on phones.
-  if (disableOnMobile && isMobile) {
+  if (skipDecorativeVideo || (disableOnMobile && isMobile) || !shouldLoadVideo) {
     return (
-      <div ref={containerRef} className={`relative ${className}`}>
-        {poster && (
-          <img
-            src={poster}
-            alt=""
-            aria-hidden="true"
-            className="w-full h-full object-cover"
-            loading="lazy"
-          />
-        )}
-      </div>
-    );
-  }
-
-  // Don't load video on poor connections
-  if (!shouldLoadVideo) {
-    return (
-      <div ref={containerRef} className={`relative ${className}`}>
-        {poster && (
-          <img
-            src={poster}
-            alt="Video thumbnail"
-            className="w-full h-full object-cover"
-            loading="lazy"
-          />
-        )}
-      </div>
+      <PosterOnly
+        poster={poster}
+        className={className}
+        containerRef={containerRef}
+        priority={!lazy}
+      />
     );
   }
 
@@ -185,10 +155,18 @@ export default function FastVideo({
     <div ref={containerRef} className={`relative ${className}`}>
       {shouldRender ? (
         <>
-          {/* Optimized video element */}
+          {poster && (
+            <img
+              src={poster}
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 w-full h-full object-cover"
+              decoding="async"
+            />
+          )}
           <video
             ref={videoRef}
-            className="w-full h-full object-cover"
+            className="relative w-full h-full object-cover"
             poster={poster}
             autoPlay={autoplay}
             muted={muted}
@@ -196,8 +174,7 @@ export default function FastVideo({
             controls={controls}
             playsInline={playsInline}
             webkit-playsinline="true"
-            preload={preload}
-            // @ts-ignore - fetchpriority is valid but TypeScript may not recognize it
+            preload={controls ? 'none' : (preload || 'none')}
             fetchpriority={fetchpriority}
             {...props}
           >
@@ -207,14 +184,6 @@ export default function FastVideo({
             )}
           </video>
 
-          {/* Loading indicator */}
-          {!isLoaded && !error && (
-            <div className="absolute inset-0 flex items-center justify-center bg-black/20">
-              <div className="w-12 h-12 border-4 border-white/30 border-t-white rounded-full animate-spin" />
-            </div>
-          )}
-
-          {/* Error state */}
           {error && poster && (
             <img
               src={poster}
@@ -224,8 +193,18 @@ export default function FastVideo({
           )}
         </>
       ) : (
-        // Placeholder while not visible
-        <div className="w-full h-full bg-gray-800/20 animate-pulse" />
+        poster ? (
+          <img
+            src={poster}
+            alt=""
+            aria-hidden="true"
+            className="w-full h-full object-cover"
+            loading="lazy"
+            decoding="async"
+          />
+        ) : (
+          <div className="w-full h-full bg-gray-800/20" />
+        )
       )}
     </div>
   );

@@ -7,6 +7,7 @@ import { TeamMember } from '@/api/entities';
 import FastVideo from '@/components/shared/FastVideo';
 import AlternatingLayout from '../components/shared/AlternatingLayout';
 import { optimizeSupabaseImage } from '@/utils/supabase-media-optimizer';
+import { SITE_PAPER_BG_FIXED } from '@/utils/site-background';
 import { usePageMeta, breadcrumb } from '@/hooks/usePageMeta';
 import { createPageUrl } from '@/utils';
 
@@ -274,12 +275,7 @@ export default function About() {
       {/* Meet the Team — sits below the Philosophy section */}
       <section
         className="relative overflow-hidden py-20 sm:py-28"
-        style={{
-          backgroundImage: `url(${optimizeSupabaseImage('https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-assets/images/disruptors-media/ui/backgrounds/main-bg.jpg', { width: 1600, height: 1600, quality: 70 })})`,
-          backgroundAttachment: 'fixed',
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-        }}
+        style={SITE_PAPER_BG_FIXED}
       >
         {/* Edge fades: eased, multi-stop gradients so the plaster emerges gradually. The long
             low-alpha tail (…0.3 → 0.08 → 0) removes the slope change that a plain linear

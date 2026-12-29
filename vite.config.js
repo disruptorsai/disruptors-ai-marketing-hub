@@ -68,7 +68,7 @@ export default defineConfig({
     chunkSizeWarningLimit: 1000,
     // Ensure proper cache busting with hash-based filenames
     assetsInlineLimit: 4096, // 4kb - inline small assets as base64
-    cssCodeSplit: false, // Disable CSS code splitting to reduce build complexity
+    cssCodeSplit: false, // Keep one stylesheet so first paint does not wait on route CSS.
     // Source maps are NOT emitted in production. They were 18.23MB across 136 files
     // (73% of /assets), publicly downloadable, and linked via //# sourceMappingURL -
     // which vulnerability scanners actively crawl for. Bandwidth fix, 2026-08-21.
@@ -97,15 +97,14 @@ export default defineConfig({
         chunkFileNames: 'assets/[name]-[hash].js',
         assetFileNames: 'assets/[name]-[hash].[ext]',
 
-        // AUTOMATIC CHUNKING: Let Vite handle it
-        // Manual chunking causes React initialization errors when React is split from dependencies
-        // Vite's automatic chunking respects dependency order and prevents "Cannot read properties of undefined" errors
-        // Trade-off: May result in slightly larger initial bundle, but site actually works
-        //
-        // Previous manual chunking caused: "Cannot read properties of undefined (reading 'useLayoutEffect')"
-        // This happened because vendor-misc tried to use React before vendor-react loaded
-        //
-        // No manualChunks = automatic chunking based on Vite's smart defaults
+        // Keep the blog title map in its own tiny chunk. Rollup otherwise merges it
+        // with the markdown renderer and names that 352 KB file after the title map.
+        // Do not force markdown into a named chunk: shared helpers then land there
+        // and every public route downloads the renderer.
+        manualChunks(id) {
+          if (id.includes('/src/data/blogTitleOverrides')) return 'blog-title-overrides';
+          return undefined;
+        },
       }
     }
   }

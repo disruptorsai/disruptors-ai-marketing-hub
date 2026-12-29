@@ -9,14 +9,9 @@ import FastVideo from '@/components/shared/FastVideo';
 import DecorativeHeroVideo from '@/components/shared/DecorativeHeroVideo';
 import { heroForService } from '@/data/serviceHeroVideos';
 import { optimizeCloudinaryVideo, getVideoThumbnail } from '@/utils/cloudinary-optimizer';
-import { optimizeSupabaseImage } from '@/utils/supabase-media-optimizer';
+import { SITE_PAPER_BG } from '@/utils/site-background';
 import { ArrowUpRight, Search, Crosshair, Cpu, Rocket, SlidersHorizontal } from 'lucide-react';
-const PAPER_BG = {
-  backgroundColor: '#efece5',
-  backgroundImage: `url(${optimizeSupabaseImage('https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-assets/images/disruptors-media/ui/backgrounds/main-bg.jpg', { width: 1600, height: 1600, quality: 70 })})`,
-  backgroundSize: 'cover',
-  backgroundPosition: 'center',
-};
+const PAPER_BG = SITE_PAPER_BG;
 
 
 // Five-step "Our Process" framework (ported from the billboard funnel).

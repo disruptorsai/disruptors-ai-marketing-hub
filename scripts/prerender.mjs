@@ -180,9 +180,11 @@ async function render(path) {
     const expected = `${SITE_URL}${path}`;
     await page.goto(`${ORIGIN}${encodeURI(path)}`, { waitUntil: 'domcontentloaded', timeout: PAGE_TIMEOUT_MS });
     // usePageMeta sets the canonical once the route (and, for posts, the post data) has loaded.
+    // The homepage shell already ships that canonical, and the toaster mounts before the
+    // lazy route, so also wait for a real heading instead of any #root child.
     await page.waitForFunction(
       (want) => document.querySelector('link[rel="canonical"]')?.getAttribute('href') === want
-        && document.getElementById('root')?.children.length > 0,
+        && Boolean(document.querySelector('#root h1, #root main')),
       expected,
       { timeout: PAGE_TIMEOUT_MS },
     );
@@ -236,10 +238,14 @@ function optimizePrerenderedHtml(html) {
   let out = html.replace(/<video\b([^>]*)>/gi, (_, attrs) => {
     const cleaned = attrs
       .replace(/\spreload="[^"]*"/gi, '')
-      .replace(/\sautoplay(="[^"]*")?/gi, '');
+      .replace(/\sautoplay(="[^"]*")?/gi, '')
+      .replace(/\ssrc="[^"]*"/gi, '');
     return `<video${cleaned} preload="none">`;
   });
   out = out.replace(/<source\b[^>]*>/gi, '');
+  // A booking iframe in the snapshot starts the calendar widget before React mounts.
+  // The live page adds the iframe again after load. Keep the fallback booking link.
+  out = out.replace(/<iframe\b[^>]*>[\s\S]*?<\/iframe>/gi, '');
   out = out.replace(/<img\b([^>]*?)>/gi, (full, attrs) => {
     if (/\bloading=/i.test(attrs) || /\bfetchpriority=["']high["']/i.test(attrs)) return full;
     return `<img${attrs} loading="lazy">`;

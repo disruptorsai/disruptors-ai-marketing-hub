@@ -1,8 +1,35 @@
 import { useEffect, useRef } from 'react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-gsap.registerPlugin(ScrollTrigger);
+let gsapBundle;
+function loadGsap() {
+  if (!gsapBundle) {
+    gsapBundle = Promise.all([
+      import('gsap'),
+      import('gsap/ScrollTrigger'),
+    ]).then(([gsapMod, triggerMod]) => {
+      const gsap = gsapMod.gsap || gsapMod.default;
+      const ScrollTrigger = triggerMod.ScrollTrigger || triggerMod.default;
+      gsap.registerPlugin(ScrollTrigger);
+      return { gsap, ScrollTrigger };
+    });
+  }
+  return gsapBundle;
+}
+
+function whenNearViewport(element, start) {
+  if (typeof IntersectionObserver === 'undefined') {
+    start();
+    return () => {};
+  }
+  const observer = new IntersectionObserver((entries) => {
+    if (entries.some((entry) => entry.isIntersecting)) {
+      observer.disconnect();
+      start();
+    }
+  }, { rootMargin: '200px 0px' });
+  observer.observe(element);
+  return () => observer.disconnect();
+}
 
 /**
  * Custom hook for creating parallax scroll effects
@@ -23,9 +50,8 @@ export function useParallax({
 
   useEffect(() => {
     const element = elementRef.current;
-    if (!element) return;
+    if (!element) return undefined;
 
-    // Calculate movement based on direction
     const getMovement = (value) => {
       switch (direction) {
         case 'up':
@@ -41,30 +67,40 @@ export function useParallax({
       }
     };
 
-    // Create parallax animation
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        element,
-        {
-          ...getMovement(0),
-          scale: scale,
-        },
-        {
-          ...getMovement(100 * speed),
-          scale: scale > 1 ? 1 : scale,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: element,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: scrub ? 1 : false,
-            invalidateOnRefresh: true,
-          },
-        }
-      );
-    }, element);
+    let cancelled = false;
+    let ctx;
+    const stopWatching = whenNearViewport(element, () => {
+      loadGsap().then(({ gsap }) => {
+        if (cancelled || !elementRef.current) return;
+        ctx = gsap.context(() => {
+          gsap.fromTo(
+            element,
+            {
+              ...getMovement(0),
+              scale: scale,
+            },
+            {
+              ...getMovement(100 * speed),
+              scale: scale > 1 ? 1 : scale,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: element,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: scrub ? 1 : false,
+                invalidateOnRefresh: true,
+              },
+            }
+          );
+        }, element);
+      });
+    });
 
-    return () => ctx.revert();
+    return () => {
+      cancelled = true;
+      stopWatching();
+      ctx?.revert();
+    };
   }, [speed, direction, scale, scrub]);
 
   return elementRef;
@@ -79,9 +115,11 @@ export function useLayeredParallax(layers = []) {
   const refsArray = useRef(layers.map(() => ({ current: null })));
 
   useEffect(() => {
-    const animations = refsArray.current.map((ref, index) => {
+    let cancelled = false;
+    const animations = [];
+    const stops = refsArray.current.map((ref, index) => {
       const element = ref.current;
-      if (!element) return null;
+      if (!element) return () => {};
 
       const { speed = 0.5, direction = 'up', scale = 1, scrub = true } = layers[index] || {};
 
@@ -100,28 +138,35 @@ export function useLayeredParallax(layers = []) {
         }
       };
 
-      return gsap.fromTo(
-        element,
-        {
-          ...getMovement(0),
-          scale: scale,
-        },
-        {
-          ...getMovement(100 * speed),
-          scale: scale > 1 ? 1 : scale,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: element,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: scrub ? 1 : false,
-            invalidateOnRefresh: true,
-          },
-        }
-      );
+      return whenNearViewport(element, () => {
+        loadGsap().then(({ gsap }) => {
+          if (cancelled || !ref.current) return;
+          animations[index] = gsap.fromTo(
+            element,
+            {
+              ...getMovement(0),
+              scale: scale,
+            },
+            {
+              ...getMovement(100 * speed),
+              scale: scale > 1 ? 1 : scale,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: element,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: scrub ? 1 : false,
+                invalidateOnRefresh: true,
+              },
+            }
+          );
+        });
+      });
     });
 
     return () => {
+      cancelled = true;
+      stops.forEach((stop) => stop());
       animations.forEach((anim) => {
         if (anim && anim.scrollTrigger) {
           anim.scrollTrigger.kill();
@@ -154,31 +199,42 @@ export function useImageParallax({
 
   useEffect(() => {
     const element = elementRef.current;
-    if (!element) return;
+    if (!element) return undefined;
 
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        element,
-        {
-          y: -50 * speed,
-          scale: scaleFrom,
-        },
-        {
-          y: 50 * speed,
-          scale: scaleTo,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: element.parentElement || element,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: 1,
-            invalidateOnRefresh: true,
-          },
-        }
-      );
-    }, element);
+    let cancelled = false;
+    let ctx;
+    const stopWatching = whenNearViewport(element, () => {
+      loadGsap().then(({ gsap }) => {
+        if (cancelled || !elementRef.current) return;
+        ctx = gsap.context(() => {
+          gsap.fromTo(
+            element,
+            {
+              y: -50 * speed,
+              scale: scaleFrom,
+            },
+            {
+              y: 50 * speed,
+              scale: scaleTo,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: element.parentElement || element,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 1,
+                invalidateOnRefresh: true,
+              },
+            }
+          );
+        }, element);
+      });
+    });
 
-    return () => ctx.revert();
+    return () => {
+      cancelled = true;
+      stopWatching();
+      ctx?.revert();
+    };
   }, [speed, scaleFrom, scaleTo]);
 
   return elementRef;

@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import DecorativeHeroVideo from '@/components/shared/DecorativeHeroVideo';
 import { optimizeSupabaseImage } from '@/utils/supabase-media-optimizer';
+import { SITE_PAPER_BG } from '@/utils/site-background';
 // Duotone glyphs, generated from Phosphor (MIT). See duotoneIcons.jsx for why this is a
 // local module rather than a direct @phosphor-icons/react import.
 import {
@@ -416,12 +417,7 @@ export default function ServicePagePro({ service }) {
         backgroundSize: '16px 16px',
     };
     // The site-wide white paint/plaster texture (same as Layout's main-bg) for the light sections.
-    const paperBg = {
-        backgroundColor: '#efece5',
-        backgroundImage: `url(${optimizeSupabaseImage('https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-assets/images/disruptors-media/ui/backgrounds/main-bg.jpg', { width: 1600, height: 1600, quality: 70 })})`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-    };
+    const paperBg = SITE_PAPER_BG;
 
     return (
         <div className="overflow-hidden font-sans text-[#fafafa]" style={{ backgroundColor: '#080a0d' }}>

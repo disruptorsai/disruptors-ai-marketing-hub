@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { usePageMeta, breadcrumb } from '@/hooks/usePageMeta';
-import { optimizeSupabaseImage } from '@/utils/supabase-media-optimizer';
+import { SITE_PAPER_BG } from '@/utils/site-background';
 import HeroBackground from '@/components/shared/HeroBackground';
 import DecorativeHeroVideo from '@/components/shared/DecorativeHeroVideo';
 import { heroForService } from '@/data/serviceHeroVideos';
@@ -31,12 +31,7 @@ function faqSchema(faqs) {
   };
 }
 
-const PAPER_BG = {
-  backgroundColor: '#efece5',
-  backgroundImage: `url(${optimizeSupabaseImage('https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-assets/images/disruptors-media/ui/backgrounds/main-bg.jpg', { width: 1600, height: 1600, quality: 70 })})`,
-  backgroundSize: 'cover',
-  backgroundPosition: 'center',
-};
+const PAPER_BG = SITE_PAPER_BG;
 
 /**
  * Shared marketing page using the same charcoal, gold, type, and CTA language
