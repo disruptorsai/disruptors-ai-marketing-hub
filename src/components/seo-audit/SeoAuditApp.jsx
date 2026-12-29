@@ -47,13 +47,16 @@ export default function SeoAuditApp({ path = '/marketing-audit' }) {
   });
 
   const [url, setUrl] = useState('');
-  const [phase, setPhase] = useState('hero'); // hero | scanning | teaser | report
+  const [phase, setPhase] = useState('hero'); // hero | scanning | report
   const [stepIndex, setStepIndex] = useState(0);
   const [error, setError] = useState('');
   const [report, setReport] = useState(null);
   const [email, setEmail] = useState('');
   const [name, setName] = useState('');
-  const [unlocking, setUnlocking] = useState(false);
+  const [phone, setPhone] = useState('');
+  const [website, setWebsite] = useState('');
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false);
   const [copied, setCopied] = useState(false);
 
   const runAudit = async (event) => {
@@ -80,8 +83,10 @@ export default function SeoAuditApp({ path = '/marketing-audit' }) {
         throw new Error(data.error || 'The audit could not be completed.');
       }
       setReport(data);
+      setWebsite(data.finalUrl || data.url || trimmed);
+      setSent(false);
       setStepIndex(4);
-      setPhase('teaser');
+      setPhase('report');
     } catch (err) {
       setError(err.message || 'The audit could not be completed.');
       setPhase('hero');
@@ -90,14 +95,18 @@ export default function SeoAuditApp({ path = '/marketing-audit' }) {
     }
   };
 
-  const unlockReport = async (event) => {
+  const sendLead = async (event) => {
     event.preventDefault();
     setError('');
-    if (!email.trim()) {
-      setError('Enter your email to unlock the full report.');
+    if (!name.trim()) {
+      setError('Enter your name.');
       return;
     }
-    setUnlocking(true);
+    if (!email.trim()) {
+      setError('Enter your email.');
+      return;
+    }
+    setSending(true);
     try {
       const response = await fetch('/api/seo-audit-lead', {
         method: 'POST',
@@ -105,20 +114,21 @@ export default function SeoAuditApp({ path = '/marketing-audit' }) {
         body: JSON.stringify({
           email: email.trim(),
           name: name.trim(),
-          website: report?.finalUrl || report?.url || url,
+          phone: phone.trim(),
+          website: website.trim() || report?.finalUrl || report?.url || url,
           overallScore: report?.overallScore,
         }),
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) {
-        throw new Error(data.error || 'Enter a valid email to unlock the report.');
+        throw new Error(data.error || 'Unable to send the request. Try again or book a strategy call.');
       }
-      trackLead({ source: 'seo_audit', formName: 'seo_audit_unlock' });
-      setPhase('report');
+      trackLead({ source: 'seo_audit', formName: 'seo_audit_inbox' });
+      setSent(true);
     } catch (err) {
-      setError(err.message || 'Enter a valid email to unlock the report.');
+      setError(err.message || 'Unable to send the request. Try again or book a strategy call.');
     } finally {
-      setUnlocking(false);
+      setSending(false);
     }
   };
 
@@ -162,24 +172,29 @@ export default function SeoAuditApp({ path = '/marketing-audit' }) {
           {phase === 'scanning' && (
             <ScanView key="scan" url={url} stepIndex={stepIndex} />
           )}
-          {(phase === 'teaser' || phase === 'report') && report && (
+          {phase === 'report' && report && (
             <ResultsView
               key="results"
               report={report}
-              unlocked={phase === 'report'}
               email={email}
               setEmail={setEmail}
               name={name}
               setName={setName}
+              phone={phone}
+              setPhone={setPhone}
+              website={website}
+              setWebsite={setWebsite}
               error={error}
-              unlocking={unlocking}
-              onUnlock={unlockReport}
+              sending={sending}
+              sent={sent}
+              onSend={sendLead}
               onCopy={copyReport}
               copied={copied}
               onReset={() => {
                 setPhase('hero');
                 setReport(null);
                 setError('');
+                setSent(false);
               }}
             />
           )}
@@ -286,14 +301,18 @@ function ScanView({ url, stepIndex }) {
 
 function ResultsView({
   report,
-  unlocked,
   email,
   setEmail,
   name,
   setName,
+  phone,
+  setPhone,
+  website,
+  setWebsite,
   error,
-  unlocking,
-  onUnlock,
+  sending,
+  sent,
+  onSend,
   onCopy,
   copied,
   onReset,
@@ -379,39 +398,60 @@ function ResultsView({
         </ul>
       </section>
 
-      {!unlocked && (
-        <section className="rounded-2xl border border-[#BF953F]/50 bg-[#0f0f14] p-6 sm:p-8">
-          <h2 className="text-2xl font-bold mb-2">Unlock Your Full Audit Report</h2>
-          <p className="text-white/65 mb-5">No spam. We&apos;ll unlock your complete fix list right here.</p>
-          <form onSubmit={onUnlock} className="grid sm:grid-cols-2 gap-3">
-            <input
-              type="text"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="Name (optional)"
-              className={FIELD}
-            />
-            <input
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="Work email"
-              className={FIELD}
-            />
-            <button
-              type="submit"
-              disabled={unlocking}
-              className="sm:col-span-2 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-[3px] bg-[#BF953F] text-[#0b0b0c] font-semibold hover:bg-[#AA771C] disabled:opacity-60"
-            >
-              {unlocking ? 'Unlocking…' : 'Unlock Full Report'}
-            </button>
-          </form>
+      <section className="rounded-2xl border border-[#BF953F]/50 bg-[#0f0f14] p-6 sm:p-8">
+          <h2 className="text-2xl font-bold mb-2">Want the full report and a free strategy call? Send it to my inbox.</h2>
+          <p className="text-white/65 mb-5">Optional. The report on this page stays visible either way.</p>
+          {sent ? (
+            <p className="text-[#BF953F]">Thanks. Your request is in. We will follow up at the email you entered.</p>
+          ) : (
+            <form onSubmit={onSend} className="grid sm:grid-cols-2 gap-3">
+              <input
+                type="text"
+                required
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Name"
+                autoComplete="name"
+                className={FIELD}
+              />
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Work email"
+                autoComplete="email"
+                className={FIELD}
+              />
+              <input
+                type="tel"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                placeholder="Phone (optional)"
+                autoComplete="tel"
+                className={FIELD}
+              />
+              <input
+                type="text"
+                inputMode="url"
+                value={website}
+                onChange={(e) => setWebsite(e.target.value)}
+                placeholder="Website"
+                autoComplete="url"
+                className={FIELD}
+              />
+              <button
+                type="submit"
+                disabled={sending}
+                className="sm:col-span-2 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-[3px] bg-[#BF953F] text-[#0b0b0c] font-semibold hover:bg-[#AA771C] disabled:opacity-60"
+              >
+                {sending ? 'Sending...' : 'Send it to my inbox'}
+              </button>
+            </form>
+          )}
           {error && <p className="mt-3 text-sm text-[#C96F4C]">{error}</p>}
         </section>
-      )}
 
-      {unlocked && (
         <>
           <section className="bg-[#0f0f14] border border-white/10 rounded-2xl p-6">
             <h2 className="text-2xl font-bold mb-4">Fix this first</h2>
@@ -492,7 +532,6 @@ function ResultsView({
             </div>
           </section>
         </>
-      )}
     </motion.div>
   );
 }

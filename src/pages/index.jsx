@@ -47,11 +47,7 @@ const AITools = lazyWithRetry(() => {
     console.log('🔄 [LAZY LOAD] Loading ai-tools.jsx...');
     return import('./ai-tools.jsx');
 });
-// ARCHIVED: contact.jsx moved to src/pages/archived/ (2026-03-02)
-// const Contact = lazyWithRetry(() => {
-//     console.log('🔄 [LAZY LOAD] Loading contact.jsx...');
-//     return import('./contact.jsx');
-// });
+const Contact = lazyWithRetry(() => import('./contact.jsx'));
 const Privacy = lazyWithRetry(() => {
     console.log('🔄 [LAZY LOAD] Loading privacy.jsx...');
     return import('./privacy.jsx');
@@ -76,12 +72,6 @@ const Tools = lazyWithRetry(() => import('./tools.jsx'));
 
 // Event check-in page - lazy loaded with retry
 const EventCheckin = lazyWithRetry(() => import('./event-checkin.jsx'));
-
-// SEO Audit Tool - lazy loaded with retry
-const ToolsSEOAudit = lazyWithRetry(() => {
-    console.log('🔄 [LAZY LOAD] Loading tools-seo-audit.jsx...');
-    return import('./tools-seo-audit.jsx');
-});
 
 // Auth system
 const AuthCallback = lazyWithRetry(() => import('./auth-callback.jsx'));
@@ -127,6 +117,7 @@ const Podcast = lazyWithRetry(() => import('./podcast.jsx'));
 const Faq = lazyWithRetry(() => import('./faq.jsx'));
 const ResourcesAiSuitcaseTermsDecoded = lazyWithRetry(() => import('./resources-ai-suitcase-terms-decoded.jsx'));
 const FreeResources = lazyWithRetry(() => import('./free-resources.jsx'));
+const FreeResourceDetail = lazyWithRetry(() => import('./free-resource-detail.jsx'));
 const IndustriesHub = lazyWithRetry(() => import('./industries.jsx'));
 const IndustryDetail = lazyWithRetry(() => import('./industry-detail.jsx'));
 const ReviewsPage = lazyWithRetry(() => import('./reviews.jsx'));
@@ -189,7 +180,7 @@ const PAGES = {
 
     "ai-tools": AITools,
 
-    // contact: Contact, // ARCHIVED
+    contact: Contact,
 
     privacy: Privacy,
 
@@ -208,8 +199,6 @@ const PAGES = {
     "keyword-research": KeywordResearch,
 
     "carousel-generator": CarouselGenerator,
-
-    "tools-seo-audit": ToolsSEOAudit,
 
     "event-checkin": EventCheckin,
 
@@ -331,7 +320,7 @@ function PagesContent() {
 
                             <Route path="/marketing-audit" element={<MarketingAudit />} />
 
-                            <Route path="/tools-seo-audit" element={<ToolsSEOAudit />} />
+                            <Route path="/tools-seo-audit" element={<Navigate to="/marketing-audit" replace />} />
 
                             <Route path="/404" element={<NotFound />} />
 
@@ -353,8 +342,12 @@ function PagesContent() {
 
                             {/* Free downloadable resources (lead magnets) */}
                             <Route path="/free-resources" element={<FreeResources />} />
+                            <Route path="/free-resources/home-services-local-seo-gbp" element={<FreeResourceDetail />} />
+                            <Route path="/free-resources/ai-search-aeo-readiness" element={<FreeResourceDetail />} />
+                            <Route path="/free-resources/contractor-website-conversion" element={<FreeResourceDetail />} />
+                            <Route path="/free-resources/marketing-reporting-checklist" element={<FreeResourceDetail />} />
 
-                            {/* <Route path="/contact" element={<Contact />} /> ARCHIVED */}
+                            <Route path="/contact" element={<Contact />} />
 
                             <Route path="/privacy" element={<Privacy />} />
                             <Route path="/privacy-policy" element={<Navigate to="/privacy" replace />} />

@@ -21,6 +21,13 @@
   </url>
 
   <url>
+    <loc>https://disruptorsmedia.com/contact</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
     <loc>https://disruptorsmedia.com/work</loc>
     <lastmod>2026-06-26</lastmod>
     <changefreq>weekly</changefreq>
@@ -159,12 +166,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://disruptorsmedia.com/tools-seo-audit</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://disruptorsmedia.com/tools</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -220,7 +221,31 @@
   </url>
   <url>
     <loc>https://disruptorsmedia.com/free-resources</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://disruptorsmedia.com/free-resources/home-services-local-seo-gbp</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://disruptorsmedia.com/free-resources/ai-search-aeo-readiness</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://disruptorsmedia.com/free-resources/contractor-website-conversion</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://disruptorsmedia.com/free-resources/marketing-reporting-checklist</loc>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>

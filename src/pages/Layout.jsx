@@ -198,6 +198,7 @@ export default function Layout({ children, currentPageName }) {
           name: "Company",
           children: [
             { name: "About Us", path: "about", desc: "Who we are and how we work with clients." },
+            { name: "Contact", path: "contact", desc: "Call, email, or visit the North Salt Lake office." },
             { name: "Careers", path: "careers", desc: "Join the Disruptors Media team." },
             { name: "Service Areas", path: "service-areas", desc: "Cities we serve across the U.S." },
             { name: "FAQ", path: "faq", desc: "Answers about services and process." },

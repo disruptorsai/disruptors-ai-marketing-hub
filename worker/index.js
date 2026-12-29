@@ -37,6 +37,7 @@ const CANONICAL_REDIRECTS = {
   '/pricing': '/free-proposal',
   '/home': '/',
   '/resources': '/ai-tools',
+  '/tools-seo-audit': '/marketing-audit',
   '/privacy-policy': '/privacy',
   '/work-granite-paving': '/work',
   '/work-timber-view-financial': '/work',
@@ -154,6 +155,12 @@ export default {
     const path = slashless(decoded);
     const lower = path.toLowerCase();
 
+    // Canonical 301s run before static files so a leftover prerendered HTML file
+    // cannot keep a retired URL indexable.
+    if (CANONICAL_REDIRECTS[lower]) {
+      return redirectTo(url, CANONICAL_REDIRECTS[lower]);
+    }
+
     // Serve the exact file first. Hashed JS/CSS names are mixed-case and must not
     // be treated as uppercase page URLs.
     const asset = await assetResponse(env, request, url, path);
@@ -169,15 +176,14 @@ export default {
     // Case variants of a real page go to the lowercase canonical. Unknown mixed-case
     // paths 404 instead of serving the homepage.
     if (path !== lower) {
+      if (CANONICAL_REDIRECTS[lower]) {
+        return redirectTo(url, CANONICAL_REDIRECTS[lower]);
+      }
       const lowerAsset = await assetResponse(env, request, url, lower);
-      if (lowerAsset.status !== 404 || isKnownRoute(lower) || CANONICAL_REDIRECTS[lower]) {
+      if (lowerAsset.status !== 404 || isKnownRoute(lower)) {
         return redirectTo(url, lower);
       }
       return notFound(env, request, url);
-    }
-
-    if (CANONICAL_REDIRECTS[lower]) {
-      return redirectTo(url, CANONICAL_REDIRECTS[lower]);
     }
 
     if (isInternalRoute(path)) {

@@ -53,6 +53,7 @@ const REDIRECT_ONLY = new Set([
   '/work-sound-corrections',
   '/work-the-wellness-way',
   '/work-tradeworx-usa',
+  '/tools-seo-audit',
 ]);
 
 for (const [, path] of src.matchAll(/<Route\s+path="([^"]+)"/g)) {
