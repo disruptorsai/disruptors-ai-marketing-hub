@@ -41,6 +41,8 @@ export const TERMS = [
   {
     slug: 'local-citations',
     term: 'Local citations',
+    seoTitle: 'Local Citations: Keep Your Business Details Consistent',
+    seoDescription: 'Make your business name, address and phone number consistent across the web. Learn where citations come from and which ones matter. Book a free strategy call.',
     definition:
       'Local citations are mentions of a business\'s name, address and phone number on other websites, such as Yelp, Bing Places, Apple Business Connect, the BBB, industry directories and the local chamber. They confirm the business is real and where it operates.',
     links: [],
@@ -62,6 +64,8 @@ export const TERMS = [
   {
     slug: 'local-services-ads',
     term: 'Local Services Ads',
+    seoTitle: 'What Are LSA Ads? Google Local Services Ads Explained',
+    seoDescription: 'See how Google Local Services Ads work, how Google screens advertisers and how these pay-per-lead ads differ from Google Ads. Book a free strategy call.',
     definition:
       'Local Services Ads (LSAs) are Google ads for service businesses that appear at the very top of some local searches. Advertisers go through Google\'s screening, can earn a "Google Guaranteed" or "Google Screened" badge, and pay per lead (a call, message or booking) rather than per click.',
     links: [{ label: 'Paid advertising', to: '/solutions-paid-advertising' }],
@@ -69,6 +73,8 @@ export const TERMS = [
   {
     slug: 'service-area-business',
     term: 'Service-area business',
+    seoTitle: 'Service Area Business: Google Profile and Local SEO Guide',
+    seoDescription: 'If you travel to customers, learn how to set up your Google Business Profile and show the cities you serve on your website. Book a free strategy call.',
     definition:
       'A service-area business is one that travels to its customers, such as a plumber, cleaner or mobile mechanic, rather than serving them at its own address. On Google Business Profile it can hide its street address and list the cities or areas it serves instead.',
     links: [],
@@ -76,6 +82,8 @@ export const TERMS = [
   {
     slug: 'near-me-searches',
     term: '"Near me" searches',
+    seoTitle: 'Near Me Searches: How Google Chooses Local Businesses',
+    seoDescription: 'Learn how Google answers local searches and why your business profile, location and reputation matter more than repeating phrases. Book a free strategy call.',
     definition:
       '"Near me" searches are local searches that include words like "near me" or "nearby", such as "roofers near me". Google uses the searcher\'s location to answer them, so the business\'s profile, proximity and prominence matter far more than having "near me" on the website.',
     links: [],

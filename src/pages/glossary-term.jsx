@@ -77,7 +77,7 @@ export default function GlossaryTerm() {
         t
             ? {
                 title: termTitle(t),
-                description: truncateDescription(t.definition),
+                description: t.seoDescription || truncateDescription(t.definition),
                 path,
                 type: 'article',
                 jsonLd: [

@@ -7,7 +7,7 @@ import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
 import usePageMeta, { truncateDescription } from '@/hooks/usePageMeta';
 import { useParams } from 'react-router-dom';
-import { resolveBlogImage, rewriteBlogContentLinks } from '@/lib/blog-public';
+import { resolveBlogImage, rewriteBlogContentLinks, BLOG_SEO_OVERRIDES } from '@/lib/blog-public';
 
 const ORG_ID = 'https://disruptorsmedia.com/#organization';
 
@@ -80,15 +80,17 @@ export default function BlogDetail() {
         .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
         .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
         .replace(/[#*_`>~]/g, '');
-    const metaDescription = post
-        ? truncateDescription(
-            [post.meta_description, post.seo_description, post.excerpt].find((s) => !isAutoDescription(s)) || bodyText
-          )
-        : '';
+    const seoOverride = post ? BLOG_SEO_OVERRIDES[post.slug] : null;
+    const metaDescription = seoOverride?.description
+        || (post
+            ? truncateDescription(
+                [post.meta_description, post.seo_description, post.excerpt].find((s) => !isAutoDescription(s)) || bodyText
+              )
+            : '');
     // Keep the <title> within 60 characters: drop the brand suffix when it would overflow.
     const baseTitle = post ? (post.seo_title || post.meta_title || post.title) : '';
     const brandedTitle = `${baseTitle} | Disruptors Media`;
-    const pageTitle = brandedTitle.length <= 60 ? brandedTitle : baseTitle;
+    const pageTitle = seoOverride?.title || (brandedTitle.length <= 60 ? brandedTitle : baseTitle);
     // custom-sdk renames created_at/updated_at to created_date/updated_date in returned records.
     const publishedAt = post ? (post.published_at || post.created_date || post.created_at) : undefined;
     const modifiedAt = post ? (post.updated_date || post.updated_at || publishedAt) : undefined;

@@ -184,7 +184,41 @@ export function cityInsights(c) {
     return out;
 }
 
+// Owner-approved title and meta description overrides (2026-12-28). Other cities keep the
+// generated defaults below. H1s and body copy are unchanged.
+const CITY_SEO = {
+    'huntsville-al': {
+        title: 'AI Marketing Huntsville, AL: Get Found and Follow Up',
+        description: 'Help your Huntsville service business get found on Google and in AI answers, with automated follow-up for new leads. Book a free strategy call.',
+    },
+    'baton-rouge-la': {
+        title: 'AI Search Agency Baton Rouge, LA | Disruptors Media',
+        description: 'Help Baton Rouge customers find your service business on Google and through AI assistants, and follow up with leads automatically. Book a free strategy call.',
+    },
+    'ogden-ut': {
+        title: 'Northern Utah AI Advertising for Ogden Service Businesses',
+        description: 'Connect with customers in Ogden and Northern Utah through AI marketing, local SEO and automated lead follow-up. See if it\'s a fit. Book a free strategy call.',
+    },
+    'paterson-nj': {
+        title: 'AI Marketing Agency NJ for Paterson Service Businesses',
+        description: 'Improve how customers find your New Jersey service business on Google and in AI search, and automate follow-up with new leads. Book a free strategy call.',
+    },
+    'boise-id': {
+        title: 'AI Marketing Agency Boise, ID for Service Businesses',
+        description: 'Connect with Boise customers on Google and in AI answers, and follow up with new leads automatically in your own accounts. Book a free strategy call.',
+    },
+    'st-louis-mo': {
+        title: 'AI Marketing Company St. Louis, MO | Disruptors Media',
+        description: 'Help St. Louis customers find your service business and make sure new inquiries get a response with local SEO and lead automation. Book a free strategy call.',
+    },
+    'toledo-oh': {
+        title: 'Marketing Automation Agency Toledo, OH: Better Follow-Up',
+        description: 'Respond to Toledo leads, book appointments and keep every inquiry in one place with automation built in your own accounts. Book a free strategy call.',
+    },
+};
+
 export function cityTitle(c) {
+    if (CITY_SEO[c.slug]?.title) return CITY_SEO[c.slug].title;
     const base = `AI Marketing Agency in ${c.name}, ${c.st}`;
     if (base.length + 19 <= 60) return `${base} | Disruptors Media`;
     if (base.length + 13 <= 60) return `${base} | Disruptors`;
@@ -192,7 +226,12 @@ export function cityTitle(c) {
 }
 
 export function cityDescription(c) {
+    if (CITY_SEO[c.slug]?.description) return CITY_SEO[c.slug].description;
     return `AI marketing for ${c.name}, ${c.st} businesses: local SEO, AI search visibility, lead follow-up and automation, built in your accounts. Book a call with Kyle.`;
+}
+
+export function cityHasCustomSeo(c) {
+    return Boolean(CITY_SEO[c.slug]);
 }
 
 /** Live cities grouped by state (states A–Z, cities largest first). */
