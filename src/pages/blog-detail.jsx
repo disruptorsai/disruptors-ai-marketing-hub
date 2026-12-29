@@ -93,7 +93,7 @@ export default function BlogDetail() {
     const baseTitle = post ? (post.seo_title || post.meta_title || post.title) : '';
     const brandedTitle = `${baseTitle} | Disruptors Media`;
     const pageTitle = (post && blogTitleOverride(post.slug)) || seoOverride?.title || (brandedTitle.length <= 60 ? brandedTitle : baseTitle);
-    const heroSize = post ? resolveBlogImageSize(post.featured_image, post.slug) : { width: 1600, height: 900 };
+    const heroSize = resolveBlogImageSize(post?.featured_image, post?.slug || routeSlug);
     // custom-sdk renames created_at/updated_at to created_date/updated_date in returned records.
     const publishedAt = post ? (post.published_at || post.created_date || post.created_at) : undefined;
     const modifiedAt = post ? (post.updated_date || post.updated_at || publishedAt) : undefined;
@@ -141,7 +141,10 @@ export default function BlogDetail() {
                     </div>
                 </div>
                 <div className="mx-auto -mt-20 max-w-5xl px-6">
-                    <div className="aspect-[3/2] rounded-2xl bg-black shadow-2xl" />
+                    <div
+                        className="rounded-2xl bg-black shadow-2xl"
+                        style={{ aspectRatio: `${heroSize.width} / ${heroSize.height}` }}
+                    />
                 </div>
                 <p className="sr-only">Loading article</p>
             </div>

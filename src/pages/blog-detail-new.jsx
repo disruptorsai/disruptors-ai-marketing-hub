@@ -68,7 +68,10 @@ export default function BlogDetailNew() {
                     </div>
                 </div>
                 <div className="mx-auto -mt-20 max-w-5xl px-6">
-                    <div className="aspect-[3/2] rounded-2xl bg-black shadow-2xl" />
+                    <div
+                        className="rounded-2xl bg-black shadow-2xl"
+                        style={{ aspectRatio: '3 / 2' }}
+                    />
                 </div>
                 <p className="sr-only">Loading article</p>
             </div>
