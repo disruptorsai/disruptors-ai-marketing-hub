@@ -285,7 +285,7 @@ function TestimonialCard({ item, index = 0, onOpen }) {
     >
       <img
         src={item.poster}
-        alt={`${item.company} — ${item.person}`}
+        alt={`${item.company}, ${item.person}`}
         loading="lazy"
         decoding="async"
         className="absolute inset-0 h-full w-full object-cover object-center"
@@ -495,9 +495,9 @@ function VideoTestimonialModal({ item, onClose }) {
 
 export default function Work() {
   usePageMeta({
-    title: 'Our Work — Client Case Studies | Disruptors Media',
+    title: 'Our Work: Client Case Studies | Disruptors Media',
     description:
-      'See how Disruptors Media drives results with AI-powered marketing — case studies across healthcare, finance, construction, tech, and more.',
+      'See how Disruptors Media drives results with AI-powered marketing. Case studies across healthcare, finance, construction, tech, and more.',
     path: '/work',
     jsonLd: breadcrumb('Work', '/work'),
   });
@@ -522,7 +522,7 @@ export default function Work() {
 
   return (
     <div className="bg-[#080a0d]">
-      <h1 className="sr-only">Our Work — Client Case Studies | Disruptors Media</h1>
+      <h1 className="sr-only">Our Work: Client Case Studies | Disruptors Media</h1>
 
       {/* ===== HERO ===== */}
       <section className="relative overflow-hidden bg-[#080a0d] pt-[clamp(96px,16vw,150px)] pb-[clamp(48px,8vw,80px)]">
@@ -546,7 +546,7 @@ export default function Work() {
               Real clients. <span className="text-gold-shine inline-block pr-[0.08em] -mr-[0.08em]">Real results</span>.
             </h2>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/65 sm:text-xl">
-              We don't just run campaigns — we install growth infrastructure. Here's the measurable impact of AI-powered systems built inside real businesses.
+              We install growth infrastructure, not just campaigns. Here's the measurable impact of AI-powered systems built inside real businesses.
             </p>
           </motion.div>
         </div>

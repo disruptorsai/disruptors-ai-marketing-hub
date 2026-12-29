@@ -27,7 +27,7 @@ export default function PullQuote({ children, author, position = 'center' }) {
                     </p>
                     {author && (
                         <footer className="text-sm text-indigo-200 font-semibold border-t border-white/20 pt-4">
-                            — {author}
+                            {author}
                         </footer>
                     )}
                 </blockquote>

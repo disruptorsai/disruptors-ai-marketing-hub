@@ -475,7 +475,7 @@ export default function BenefitsDrivenDemo() {
               },
               {
                 q: 'Do I need technical expertise?',
-                a: 'Not at all. Our team handles all technical setup and integration. We provide comprehensive training and ongoing support to ensure your team can leverage the platform effectively.'
+                a: 'Not at all. Our team handles all technical setup and integration. We provide comprehensive training and ongoing support to make sure your team can use the platform well.'
               },
               {
                 q: 'What if AI automation doesn\'t work for my industry?',
@@ -589,7 +589,7 @@ export default function BenefitsDrivenDemo() {
           <blockquote className="text-2xl sm:text-3xl font-medium text-gray-900 mb-6">
             "We went from spending 50 hours a week on marketing to just 10 hours,
             while <span className="text-yellow-600 font-bold">tripling our lead generation</span>.
-            This isn't just automation—it's transformation."
+            This is automation that changes how the work gets done."
           </blockquote>
           <div className="text-gray-600">
             <div className="font-bold text-lg">Sarah Johnson</div>

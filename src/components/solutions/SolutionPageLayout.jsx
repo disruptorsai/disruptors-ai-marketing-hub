@@ -174,7 +174,7 @@ export default function SolutionPageLayout({ service }) {
                             ) : heroImage ? (
                                 <img
                                     src={heroImage}
-                                    alt={`${title} — Disruptors Media`}
+                                    alt={`${title} | Disruptors Media`}
                                     className="w-full h-auto object-cover"
                                 />
                             ) : (

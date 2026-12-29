@@ -40,7 +40,7 @@ const FALLBACK_TEAM = [
     id: 'fallback-kyle',
     name: 'Kyle Painter',
     title: 'Chief Communications Officer',
-    bio: 'Kyle Painter is the Head of Communications at Disruptors Media, with extensive leadership experience guiding sales teams across the U.S. He has personally sold over $450,000 in revenue within nine months and trained teams that generated more than $1.5 million in just six months. With expertise in revenue strategy and AI-driven automation, Kyle designs and deploys AI employees that streamline every stage of the marketing and sales process.',
+    bio: 'Kyle Painter is the Head of Communications at Disruptors Media, with extensive leadership experience guiding sales teams across the U.S. He has personally sold over $450,000 in revenue within nine months and trained teams that generated more than $1.5 million in just six months. With expertise in revenue strategy and AI-driven automation, Kyle designs and deploys AI employees that handle each stage of the marketing and sales process.',
     headshot: '/images/team/kyle.jpg',
     is_active: true,
     display_order: 2,
@@ -59,7 +59,7 @@ const FALLBACK_TEAM = [
     name: 'Camilo Montejo',
     title: 'Client Strategist',
     // TODO: replace with real bio copy before this goes live.
-    bio: 'Camilo works directly with clients to translate their goals into clear, actionable strategy — keeping every engagement focused on the results that matter.',
+    bio: 'Camilo works directly with clients to translate their goals into clear, actionable strategy, keeping every engagement focused on the results that matter.',
     headshot: '/images/team/camilo-montejo.jpg',
     is_active: true,
     display_order: 4,
@@ -157,9 +157,9 @@ const TeamMemberModal = ({ member, onClose }) => {
 
 export default function About() {
   usePageMeta({
-    title: 'About Disruptors Media — Fractional CAIO & CMO Team',
+    title: 'About Disruptors Media: Fractional CAIO & CMO Team',
     description:
-      'Meet Disruptors Media — a fractional Chief AI Officer (CAIO) and CMO service that installs AI-powered marketing systems inside your business.',
+      'Meet Disruptors Media, a fractional Chief AI Officer (CAIO) and CMO service that installs AI-powered marketing systems inside your business.',
     path: '/about',
     jsonLd: [
       breadcrumb('About', '/about'),
@@ -215,7 +215,7 @@ export default function About() {
   return (
     <div>
       {/* Real page heading (kept for SEO/GEO; the visual hero headline is below) */}
-      <h1 className="sr-only">About Disruptors Media — Fractional CAIO &amp; CMO Team</h1>
+      <h1 className="sr-only">About Disruptors Media: Fractional CAIO and CMO Team</h1>
 
       {/* ===== HERO ===== */}
       <section className="relative flex min-h-[70vh] flex-col justify-center overflow-hidden bg-[#080a0d] pt-[clamp(96px,16vw,150px)] pb-[clamp(48px,8vw,80px)]">
@@ -572,7 +572,7 @@ export default function About() {
             >
               <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#BF953F]">What We Stand For</span>
               <p className="mt-4 text-2xl font-bold leading-tight tracking-tight text-[#fafafa] sm:text-3xl">
-                We believe the systems we build for you should belong to you — not live locked inside an agency's black box.
+                We believe the systems we build for you should belong to you, not live locked inside an agency's black box.
               </p>
             </motion.div>
 
@@ -585,7 +585,7 @@ export default function About() {
               <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#BF953F]">The Impact</span>
               <h3 className="mt-4 text-xl font-bold text-[#fafafa] sm:text-2xl">We're Making a Real Difference</h3>
               <p className="mt-4 leading-relaxed text-white/60">
-                From lead generation to content at scale, our AI systems take the busywork off your plate so you can spend your time on what only you can do — leading your company.
+                From lead generation to content at scale, our AI systems take the busywork off your plate so you can spend your time leading your company.
               </p>
             </motion.div>
 
@@ -600,7 +600,7 @@ export default function About() {
                 A Fractional CMO and AI team, without the enterprise price tag.
               </h3>
               <p className="mt-4 leading-relaxed text-white/60">
-                We install real marketing infrastructure — strategy, automation, and content — inside your business, built to outlast any single hire.
+                We install real marketing infrastructure (strategy, automation, and content) inside your business, built to outlast any single hire.
               </p>
             </motion.div>
 

@@ -206,7 +206,7 @@ export default function SocialProofDemo() {
                       "{study.quote}"
                     </blockquote>
                     <div className="text-[#C7C7C7]">
-                      — {study.author}
+                      {study.author}
                     </div>
                   </div>
 

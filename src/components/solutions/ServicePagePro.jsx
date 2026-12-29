@@ -641,7 +641,7 @@ export default function ServicePagePro({ service }) {
                                 &ldquo;{successStory.quote}&rdquo;
                             </blockquote>
                             <div className="mt-[22px] font-mono text-xs uppercase tracking-[0.1em] text-black/45">
-                                {successStory.name}{successStory.company ? ` — ${successStory.company}` : ''}
+                                {successStory.name}{successStory.company ? `, ${successStory.company}` : ''}
                             </div>
                         </motion.div>
                     </div>

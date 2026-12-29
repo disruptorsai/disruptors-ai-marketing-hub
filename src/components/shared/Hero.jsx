@@ -22,7 +22,7 @@ const FALLBACK_MEDIA = {
 
 export default function Hero({
   h1 = "AI-Powered Marketing Agency",
-  lead = "We combine deep marketing expertise with cutting-edge AI systems to create flexible growth strategies tailored to your business needs.",
+  lead = "We combine marketing experience with AI systems built around how your business actually gets work.",
 }) {
   const [media, setMedia] = useState(FALLBACK_MEDIA);
   const [isLoading, setIsLoading] = useState(true);
@@ -143,7 +143,7 @@ export default function Hero({
                   AI-Powered Marketing Agency
                 </h2>
                 <p className="text-sm sm:text-base md:text-lg lg:text-xl drop-shadow-md">
-                  We combine deep marketing expertise with cutting-edge AI systems to create flexible growth strategies tailored to your business needs.
+                  We combine marketing experience with AI systems built around how your business actually gets work.
                 </p>
               </div>
             </div>

@@ -15,7 +15,7 @@ export const FAQ_ITEMS = [
   {
     question: 'What is Disruptors Media?',
     answer:
-      "Disruptors Media is a fractional Chief AI Officer (CAIO) and Chief Marketing Officer service. We build AI-powered marketing and sales systems — content, SEO, lead generation, and follow-up — directly inside your business, so you own everything we install. It's the output of a full agency without the bloated retainer or the dependency.",
+      "Disruptors Media is a fractional Chief AI Officer (CAIO) and Chief Marketing Officer service. We build AI-powered marketing and sales systems (content, SEO, lead generation, and follow-up) directly inside your business, so you own everything we install. You get agency-level output without a bloated retainer or the dependency.",
   },
   {
     question: 'What is a fractional Chief AI Officer (CAIO)?',
@@ -35,12 +35,12 @@ export const FAQ_ITEMS = [
   {
     question: 'How does Disruptors Media work?',
     answer:
-      "Disruptors Media installs AI-powered marketing systems inside your business in four steps. 1) Audit — we map your current marketing, systems, and data to find the highest-impact opportunities. 2) Research competitors — we analyze your market and competitors to define how you win on search, content, and conversion. 3) Create AI systems — we build and install AI-powered systems for content, SEO, lead generation, and follow-up that you own. 4) Track and optimize — we measure performance with live dashboards and continuously improve what's working.",
+      "Disruptors Media installs AI-powered marketing systems inside your business in four steps. 1) Audit: we map your current marketing, systems, and data to find the highest-impact opportunities. 2) Research competitors: we analyze your market and competitors to define how you win on search, content, and conversion. 3) Create AI systems: we build and install AI-powered systems for content, SEO, lead generation, and follow-up that you own. 4) Track and optimize: we measure performance with live dashboards and keep improving what's working.",
   },
   {
     question: 'Who does Disruptors Media work with?',
     answer:
-      'Disruptors Media works with business owners and teams who want to generate more leads, streamline operations, and scale with AI-powered marketing systems — with full transparency and ownership of what gets built.',
+      'Disruptors Media works with business owners and teams who want more leads, cleaner operations, and AI-powered marketing systems they can see and own.',
   },
   {
     question: 'How do I get started with Disruptors Media?',

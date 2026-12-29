@@ -92,7 +92,7 @@ const PostCard = ({ post, isFeatured = false }) => {
 export default function Blog() {
   const [posts, setPosts] = useState([]);
   usePageMeta({
-    title: 'Blog — AI Marketing, SEO & Growth | Disruptors Media',
+    title: 'Blog: AI Marketing, SEO & Growth | Disruptors Media',
     description: 'Insights on AI-powered marketing, SEO and GEO, lead generation, and growth from the Disruptors Media team.',
     path: '/blog',
     jsonLd: [
@@ -243,7 +243,7 @@ export default function Blog() {
                 The Disruptors Blog
               </h1>
               <p className="text-xl sm:text-2xl leading-relaxed text-black">
-                Actionable insights, proven strategies, and a behind-the-scenes look at how we build AI-powered growth systems. Discover the latest trends, case studies, and expert advice to transform your business with AI.
+                Notes on the marketing and AI systems we build for service businesses. What works, what doesn't, and how to tell the difference.
               </p>
             </motion.div>
 

@@ -34,17 +34,17 @@ const service = {
     { value: 100, suffix: '%', label: 'Owned by you' },
   ],
   subhead:
-    'We\'re an AI agent development agency. We design, build, and deploy custom AI agents that reason, decide, and take multi-step action inside your real tools — qualifying leads, following up, updating your CRM, and escalating to a person only when one is actually needed.',
+    'We\'re an AI agent development agency. We design, build, and deploy custom AI agents that reason, decide, and take multi-step action inside your real tools: qualifying leads, following up, updating your CRM, and escalating to a person only when one is actually needed.',
 
   chips: ['Lead Qualification', 'Follow-Up', 'Scheduling', 'CRM Updates', 'Support Triage', 'Reporting'],
 
   platform: {
     label: 'The Agent Stack',
     title: 'Agents that act, not just chat.',
-    body: "Most \"AI chatbots\" just answer questions. Our agents are connected to your actual tools — CRM, calendar, inbox — so they can qualify a lead, book the call, and update the record end to end, without a human relaying information between systems.",
+    body: "Most \"AI chatbots\" just answer questions. Our agents are connected to your actual tools (CRM, calendar, inbox), so they can qualify a lead, book the call, and update the record end to end, without a person relaying information between systems.",
     features: [
-      { num: '01', title: 'Reasons through multi-step tasks', desc: 'Agents break a goal into steps, use tools to complete each one, and adapt when something changes — not a single-turn reply.', viz: 'terminal' },
-      { num: '02', title: 'Routes to the right system', desc: 'Every event — a new lead, a support ticket, a booking — gets picked up and routed to the right tool or person automatically.', viz: 'routing' },
+      { num: '01', title: 'Reasons through multi-step tasks', desc: 'Agents break a goal into steps, use tools to complete each one, and adapt when something changes. They do more than a single-turn reply.', viz: 'terminal' },
+      { num: '02', title: 'Routes to the right system', desc: 'Every event, whether a new lead, a support ticket, or a booking, gets picked up and routed to the right tool or person automatically.', viz: 'routing' },
     ],
     mini: [
       { icon: 'tools', title: 'Tool-Connected', desc: 'Acts inside your real stack.' },
@@ -57,15 +57,15 @@ const service = {
   outcomesEyebrow: '02 · Outcomes',
   outcomesTitle: 'What it changes.',
   outcomes: [
-    { icon: 'reliable', title: 'Nothing falls through', desc: 'An agent follows up on every lead and every task, every time — not just when someone remembers to.' },
+    { icon: 'reliable', title: 'Nothing falls through', desc: 'An agent follows up on every lead and every task, every time, including the ones a busy team would forget.' },
     { icon: 'team', title: 'Scale without hiring', desc: 'One agent can carry the repetitive parts of several roles at once, freeing your team for the judgment calls.' },
-    { icon: 'speed', title: 'Faster response, more revenue', desc: 'Agents respond in seconds instead of hours — consistently the single biggest lever on conversion.' },
+    { icon: 'speed', title: 'Faster response, more revenue', desc: 'Agents respond in seconds instead of hours. Speed is consistently the biggest lever on conversion.' },
   ],
 
   processEyebrow: '03 · Process',
   processTitle: 'How we install it.',
   process: [
-    { title: 'Map the workflow', description: 'We identify which real workflow — lead follow-up, intake, scheduling — is the best first agent to build.' },
+    { title: 'Map the workflow', description: 'We identify which real workflow (lead follow-up, intake, or scheduling) is the best first agent to build.' },
     { title: 'Design the agent', description: 'We define exactly what it can decide on its own, and where it hands off to a person.' },
     { title: 'Connect your tools', description: 'The agent is wired into your CRM, calendar, and inbox so it can actually take action, not just chat.' },
     { title: 'Launch & monitor', description: "It goes live, we monitor its decisions closely at first, and hand off full documentation once it's proven out." },
@@ -124,7 +124,7 @@ const service = {
   faqs: [
     {
       question: 'Which agent should we build first?',
-      answer: 'Usually the workflow that costs you the most leads or hours today — often lead follow-up, intake, or scheduling. We pick it with you on the first call.',
+      answer: 'Usually the workflow that costs you the most leads or hours today, often lead follow-up, intake, or scheduling. We pick it with you on the first call.',
     },
     {
       question: 'How long does it take to get an agent live?',
@@ -132,11 +132,11 @@ const service = {
     },
     {
       question: 'Which tools can an agent connect to?',
-      answer: 'The ones your team already works in — your CRM, calendar, and inbox — so the agent can look up a record, update it, or book a meeting itself instead of just chatting.',
+      answer: 'The ones your team already works in: your CRM, calendar, and inbox. The agent can look up a record, update it, or book a meeting itself instead of just chatting.',
     },
     {
       question: 'How is this different from hiring a marketing agency?',
-      answer: 'A traditional agency rents you services and keeps the systems. We act as your fractional Chief AI Officer and build the agent infrastructure inside your business — you own everything we install.',
+      answer: 'A traditional agency rents you services and keeps the systems. We act as your fractional Chief AI Officer and build the agent infrastructure inside your business. You own everything we install.',
     },
   ],
 

@@ -34,7 +34,7 @@ export const AncientTechHero = ({ concept = 'egyptian' }) => {
         <div className="text-center text-white">
           <h1 className="text-5xl font-bold mb-4">{selectedImage.title}</h1>
           <p className="text-xl max-w-2xl mx-auto">
-            Disruptors AI combines ancient wisdom with cutting-edge artificial intelligence
+            Disruptors AI pairs practical judgment with modern AI systems
             to deliver unprecedented business transformation.
           </p>
         </div>

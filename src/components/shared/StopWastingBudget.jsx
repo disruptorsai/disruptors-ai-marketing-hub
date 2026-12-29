@@ -64,7 +64,7 @@ export default function StopWastingBudget() {
                 <span className="font-bold text-[#C96F4C]">70%+ of marketing spend goes to waste</span>.
               </p>
               <p className="text-lg text-white/80 leading-relaxed">
-                We'll show you exactly where your budget is leaking—and how to plug the holes fast.
+                We'll show you exactly where your budget is leaking, and how to plug the holes fast.
               </p>
             </div>
 

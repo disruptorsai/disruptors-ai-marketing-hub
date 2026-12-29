@@ -22,7 +22,7 @@ Include exactly 5 FAQs using ### heading level for each question, driven by real
 
 End with a short CTA line (one sentence) after the FAQ section.
 
-Tone and brand voice: Disruptors & Co — bold, attention-grabbing, no fluff, occasionally contrarian, built to spark conversation for traditionally low-tech, skilled-trades and service businesses.
+Tone and brand voice: Disruptors & Co. Bold, attention-grabbing, no fluff, occasionally contrarian, built to spark conversation for traditionally low-tech, skilled-trades and service businesses.
 
 Audience: non-experts. Explanations must be step-by-step, practical, and free of undefined jargon.
 
@@ -90,7 +90,7 @@ Article Structure (use these beats; adapt headings to the topic)
 
 H1: {{TITLE}}
 
-H2: Answer Box — 3–5 sentence direct answer for {{PRIMARY_KEYWORD}}
+H2: Answer Box. 3–5 sentence direct answer for {{PRIMARY_KEYWORD}}
 
 Key Facts mini-table or brief list
 

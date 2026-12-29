@@ -220,7 +220,7 @@ Core Output Requirements:
 - Write at least 1,200 words in narrative style with H1/H2/H3 formatting
 - Optimize for {{PRIMARY_KEYWORD}} and support with {{SECONDARY_KEYWORD}}
 - Include 5 FAQs driven by real user search intent
-- Tone: Disruptors & Co — bold, attention-grabbing, no fluff, occasionally contrarian
+- Tone: Disruptors & Co. Bold, attention-grabbing, no fluff, occasionally contrarian
 - Audience: non-experts in skilled trades and service businesses
 
 Content Structure:
