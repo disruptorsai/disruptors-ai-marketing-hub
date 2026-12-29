@@ -7,7 +7,7 @@ import DualCTABlock from "@/components/shared/DualCTABlock";
 import FastVideo from "@/components/shared/FastVideo";
 import GeometricSeparator from "@/components/shared/WavySeparator";
 import { customClient } from '@/lib/custom-sdk';
-import { blogPostHref, resolveBlogImage } from '@/lib/blog-public';
+import { blogPostHref, resolveBlogImage, withoutEmDash } from '@/lib/blog-public';
 
 const PostCard = ({ post, isFeatured = false }) => {
   const formatDate = (dateString) => {
@@ -28,12 +28,12 @@ const PostCard = ({ post, isFeatured = false }) => {
       className={`group overflow-hidden rounded-3xl border border-white/10 bg-[#121212] shadow-lg ${isFeatured ? 'col-span-1 md:col-span-2 lg:col-span-3 grid lg:grid-cols-2 gap-0' : 'flex flex-col'}`}
       whileHover={{ y: -5 }}
       transition={{ type: 'spring', stiffness: 300 }}
-      aria-label={`Blog post: ${post.title}`}
+      aria-label={`Blog post: ${withoutEmDash(post.title)}`}
     >
       <div className={`relative overflow-hidden ${isFeatured ? 'aspect-[16/9] w-full self-stretch lg:self-center' : 'aspect-[16/9] w-full'}`}>
           <img
             src={resolveBlogImage(post.image || post.cover_image_url, post.slug)}
-            alt={post.title}
+            alt={withoutEmDash(post.title)}
             className="w-full h-full object-cover object-center"
             loading="lazy"
             width={isFeatured ? "1600" : "800"}
@@ -48,8 +48,8 @@ const PostCard = ({ post, isFeatured = false }) => {
                   {post.category}
                 </span>
               )}
-              <h2 className={`mb-4 font-bold text-[#fafafa] ${isFeatured ? 'text-3xl' : 'text-xl'}`}>{post.title}</h2>
-              <p className="mb-6 flex-grow leading-relaxed text-white/75">{post.excerpt}</p>
+              <h2 className={`mb-4 font-bold text-[#fafafa] ${isFeatured ? 'text-3xl' : 'text-xl'}`}>{withoutEmDash(post.title)}</h2>
+              <p className="mb-6 flex-grow leading-relaxed text-white/75">{withoutEmDash(post.excerpt)}</p>
               {post.tags && post.tags.length > 0 && (
                 <div className="flex flex-wrap gap-2 mb-4" aria-label="Post tags">
                   {post.tags.slice(0, 3).map((tag, i) => (
@@ -78,7 +78,7 @@ const PostCard = ({ post, isFeatured = false }) => {
               <Link
                 to={blogPostHref(post.slug)}
                 className="-ml-2 flex items-center rounded-lg px-2 py-1 font-semibold text-[#BF953F] hover:text-[#FCF6BA] focus:outline-none focus:ring-2 focus:ring-[#BF953F] focus:ring-offset-2 focus:ring-offset-[#121212]"
-                aria-label={`Read full article: ${post.title}`}
+                aria-label={`Read full article: ${withoutEmDash(post.title)}`}
               >
                   Read the full article <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
               </Link>
@@ -110,7 +110,7 @@ export default function Blog() {
                   '@type': 'ListItem',
                   position: index + 1,
                   url: `https://disruptorsmedia.com${blogPostHref(post.slug)}`,
-                  name: post.title,
+                  name: withoutEmDash(post.title),
                 })),
               },
             }

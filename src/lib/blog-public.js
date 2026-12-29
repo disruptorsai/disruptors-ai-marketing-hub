@@ -3,6 +3,15 @@
 export const SITE_URL = 'https://disruptorsmedia.com';
 export const BLOG_CARD_FALLBACK_IMAGE = '/blog-images/generated/ai-marketing-roi-2025.png';
 
+/** Blog index cards must not ship em dashes; post bodies are left as stored. */
+export function withoutEmDash(value) {
+  return String(value || '')
+    .replace(/\u2014/g, ', ')
+    .replace(/&mdash;/gi, ', ')
+    .replace(/&#8212;/g, ', ')
+    .replace(/&#x2014;/gi, ', ');
+}
+
 export function absoluteSiteUrl(pathOrUrl) {
   if (!pathOrUrl) return pathOrUrl;
   const value = String(pathOrUrl);
