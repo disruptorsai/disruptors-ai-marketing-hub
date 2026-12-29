@@ -24,6 +24,8 @@ const COMPANY = [
   { name: 'Industries', path: 'industries' },
   { name: 'Reviews', path: 'reviews' },
   { name: 'Blog', path: 'blog' },
+  { name: 'Videos', path: 'videos' },
+  { name: 'Podcast', path: 'podcast' },
   { name: 'Service Areas', path: 'service-areas' },
   { name: 'AI Tools', path: 'ai-tools' },
   { name: 'Free Resources', path: 'free-resources' },

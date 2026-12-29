@@ -841,6 +841,18 @@ export default function Podcast() {
         </div>
       </section>
 
+      <section className="relative bg-[#0b0b0c] py-12 text-center">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <p className="text-lg text-white/80">
+            Prefer a full walkthrough on camera? Watch the long-form videos on the{' '}
+            <Link to="/videos" className="font-semibold text-[#BF953F] underline underline-offset-4 hover:text-[#FCF6BA]">
+              videos page
+            </Link>
+            .
+          </p>
+        </div>
+      </section>
+
       {/* CTA Section - Premium Design */}
       <section className="relative py-24 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-black via-gray-900 to-black"></div>
