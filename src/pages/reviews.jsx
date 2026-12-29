@@ -75,7 +75,7 @@ export default function ReviewsPage() {
       path="/reviews"
       eyebrow="Reviews"
       headline="Client reviews and video testimonials."
-      subhead="These are the same client videos published on our work page and the Google reviews already shown on the homepage. We do not add invented quotes or unnamed results."
+      subhead="Watch client video testimonials and read our Google reviews."
       crumbs={[{ name: 'Home', path: '/' }, { name: 'Reviews', path: '/reviews' }]}
       heroVideo={HERO_VIDEOS.handshake.src}
       heroPoster={HERO_VIDEOS.handshake.poster}
@@ -85,7 +85,7 @@ export default function ReviewsPage() {
       ]}
     >
       <Section title="Video testimonials">
-        <p>Click a video to play it. These films are hosted on the same storage used by the work page.</p>
+        <p>Click a video to play it.</p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {CASE_STUDY_VIDEOS.map((item) => (
             <button

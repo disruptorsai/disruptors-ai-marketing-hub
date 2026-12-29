@@ -34,7 +34,7 @@ const PROOF = {
   reviews: {
     label: 'Client reviews',
     to: '/reviews',
-    body: 'Watch the existing client video testimonials and read the Google reviews already published on this site. We do not add invented quotes or unnamed results.',
+    body: 'See what clients say in our video testimonials and Google reviews.',
   },
 };
 
@@ -47,7 +47,7 @@ function faqsFor(trade, extras) {
     },
     {
       question: `Who is Disruptors Media not a fit for in ${trade}?`,
-      answer: `We are a poor fit if you want guaranteed rankings, invented reviews, or a vendor that keeps the website and ad accounts locked away from you. We also will not invent project results.`,
+      answer: `We are a poor fit if you want guaranteed rankings, purchased reviews, or a vendor that keeps the website and ad accounts locked away from you.`,
     },
   ];
 }
@@ -119,12 +119,12 @@ export const INDUSTRIES = [
     landscape: [
       'Construction buyers take longer than a burst-pipe emergency, but they still start with search. They look for a contractor who serves their area, shows relevant work, and answers timeline and licensing questions.',
       'A kitchen remodel search and a commercial GC search are different jobs. One homepage cannot rank or convert for both.',
-      'Proof has to be real. We use project photos, reviews, and case studies you already have. We do not invent results.',
+      'Proof has to be real. We use project photos, reviews, and case studies you already have.',
     ],
     proof: PROOF.paasch,
     faqs: faqsFor('construction', [
       { question: 'Do you market both residential and commercial construction?', answer: 'Yes. We separate the pages, keywords, and offers so residential remodel searches and commercial bid searches are not forced onto the same page.' },
-      { question: 'Can you use our existing project photos?', answer: 'Yes. We work with real project photos, licenses, and reviews you already have. We do not invent project results or client names.' },
+      { question: 'Can you use our existing project photos?', answer: 'Yes. We work with real project photos, licenses, and reviews you already have.' },
       { question: 'How do construction companies show up in AI search?', answer: 'Publish specific service pages, FAQs, service areas, and consistent business facts, then mark them up with schema.' },
       { question: 'Do you replace estimating software?', answer: 'No. Marketing and CRM follow-up sit in front of the tools you already use to bid and run jobs.' },
     ]),
@@ -309,7 +309,7 @@ export const INDUSTRIES = [
     ],
     landscape: [
       'A general contractor is selling a high-trust project. Buyers look at photos, reviews, process, and whether the company serves their city.',
-      'Budget and timeline questions show up before the first meeting. The site should answer them without inventing prices you do not publish.',
+      'Budget and timeline questions show up before the first meeting. The site should answer them with the prices you actually publish.',
       'Referral-led companies still need search and a stronger site to protect that traffic.',
     ],
     proof: PROOF.paasch,
@@ -409,7 +409,7 @@ export const INDUSTRIES = [
     subhead: 'Solar buyers research savings, equipment, and installer reputation before they book a consult. We help solar companies show up locally and convert that consultation.',
     pairs: [
       { problem: 'The consult is the conversion', solution: 'Pages and CTAs built to book a consultation, not a vague contact form.' },
-      { problem: 'Trust and claims are scrutinized', solution: 'Real reviews, real project photos, and no invented savings numbers.' },
+      { problem: 'Trust and claims are scrutinized', solution: 'Real reviews, real project photos, and savings figures you can stand behind.' },
       { problem: 'Local installers compete with national brands', solution: 'Local SEO, Maps, and service-area pages that show you actually work nearby.' },
       { problem: 'Follow-up decides who wins the consult', solution: 'Lead tracking and reminders so consult requests do not stall.' },
     ],
@@ -418,21 +418,21 @@ export const INDUSTRIES = [
       'Pages for residential solar, batteries if offered, and the consult process',
       'Service-area coverage for real install territories',
       'Consult CTAs on mobile',
-      'FAQs that avoid invented savings claims',
+      'FAQs that stick to savings claims you can substantiate',
       'CRM follow-up for consult requests',
       'AI-search structure for installer and location questions',
     ],
     landscape: [
       'Solar is a researched purchase. Buyers read, compare, and then book a consult.',
       'National advertisers can flood paid search. Local proof and a clear consult path still matter.',
-      'We do not publish invented production, savings, or ranking claims.',
+      'Production, savings, and ranking claims stay limited to figures the installer can substantiate.',
     ],
     proof: PROOF.reviews,
     faqs: faqsFor('solar', [
       { question: 'What should a solar installer website include?', answer: 'The consult process, service area, real project photos, reviews, and a clear way to book. Savings claims should only appear if you can substantiate them.' },
       { question: 'Does local SEO matter if we also run ads?', answer: 'Yes. Many buyers still check Maps, reviews, and the website after seeing an ad.' },
       { question: 'Can AI search recommend a local solar installer?', answer: 'It can, when the site clearly states services, geography, and how a consult works.' },
-      { question: 'Do you write solar savings guarantees?', answer: 'No. We do not invent production or savings figures.' },
+      { question: 'Do you write solar savings guarantees?', answer: 'No. Savings and production figures only appear when you can substantiate them.' },
     ]),
   },
   {
@@ -449,7 +449,7 @@ export const INDUSTRIES = [
       { problem: 'The portfolio sells the job', solution: 'Real project photos and pages for new decks, repairs, and outdoor living work.' },
       { problem: 'Seasonal demand is concentrated', solution: 'Search and profile work ready before peak building season.' },
       { problem: 'Estimate requests need a fast reply', solution: 'Follow-up so a weekend inquiry is not lost by Monday.' },
-      { problem: 'Material and permit questions stall buyers', solution: 'FAQs that answer process questions without inventing prices.' },
+      { problem: 'Material and permit questions stall buyers', solution: 'FAQs that answer process questions with the prices you actually publish.' },
     ],
     deliverables: [
       'Google Business Profile with project photos',
@@ -539,7 +539,7 @@ export const INDUSTRIES = [
     landscape: [
       'Flooring is a considered purchase. Buyers look at materials, photos, and whether the installer is local and reviewed.',
       'Retail showroom traffic and install-only companies need different pages.',
-      'We do not invent before-and-after results.',
+      'Before-and-after photos come from completed floors you have permission to publish.',
     ],
     proof: PROOF.reviews,
     faqs: faqsFor('flooring', [
@@ -577,7 +577,7 @@ export const INDUSTRIES = [
     landscape: [
       'Pool construction is a high-trust, high-consideration purchase. Buyers look at finished work, reviews, and whether the builder serves their area.',
       'New builds and remodels are different searches. Give them separate pages when you sell both.',
-      'We do not invent project costs or timelines.',
+      'Project pages use costs and timelines the builder can stand behind.',
     ],
     proof: PROOF.reviews,
     faqs: faqsFor('pool building', [
@@ -615,7 +615,7 @@ export const INDUSTRIES = [
     landscape: [
       'Pest control demand is local and often urgent. A homeowner or property manager wants a company nearby that can inspect, explain the treatment, and show up.',
       'Recurring plans and one-time jobs need different pages. Mixing them on one generic services list weakens both.',
-      'We do not invent treatment results, guarantees, or unnamed reviews.',
+      'Treatment pages use real reviews and guarantees the company actually offers.',
     ],
     proof: PROOF.reviews,
     faqs: faqsFor('pest control', [
@@ -639,7 +639,7 @@ export const INDUSTRIES = [
       { problem: 'The portfolio sells the estimate', solution: 'Real project photos and pages for interior, exterior, and commercial work you actually take.' },
       { problem: 'Seasonal demand is concentrated', solution: 'Search and profile work ready before peak painting season.' },
       { problem: 'Estimate requests need a fast reply', solution: 'Follow-up so a weekend inquiry is not lost by Monday.' },
-      { problem: 'Prep, product, and timeline questions stall buyers', solution: 'FAQs that answer process questions without inventing prices.' },
+      { problem: 'Prep, product, and timeline questions stall buyers', solution: 'FAQs that answer process questions with the prices you actually publish.' },
     ],
     deliverables: [
       'Google Business Profile with project photos and reviews',
@@ -653,7 +653,7 @@ export const INDUSTRIES = [
     landscape: [
       'Painting is visual and estimate-led. Buyers browse photos first, then ask about prep, products, timeline, and whether the crew serves their city.',
       'Interior and exterior searches are different. Give them separate pages when you sell both.',
-      'We do not invent before-and-after results or project prices.',
+      'Galleries use real finished work, and prices stay with the estimate.',
     ],
     proof: PROOF.reviews,
     faqs: faqsFor('painting', [
@@ -691,7 +691,7 @@ export const INDUSTRIES = [
     landscape: [
       'Concrete and masonry work is visual and local. Buyers look at finished jobs, reviews, and whether the contractor serves their area.',
       'A driveway replacement and a commercial masonry bid are different searches. One homepage cannot sell both well.',
-      'We do not invent project costs, timelines, or unnamed results.',
+      'Project pages use real photos, reviews, and costs the contractor can stand behind.',
     ],
     proof: PROOF.reviews,
     faqs: faqsFor('concrete and masonry', [
@@ -729,7 +729,7 @@ export const INDUSTRIES = [
     landscape: [
       'A garage door that will not open is a same-day decision. A full replacement is a comparison. Both need a local presence and a fast reply.',
       'Repair, opener, and new-door searches should not share one vague services list.',
-      'We do not invent response-time guarantees or unnamed reviews.',
+      'Hours, response times, and reviews on the site match how the company actually operates.',
     ],
     proof: PROOF.reviews,
     faqs: faqsFor('garage door', [

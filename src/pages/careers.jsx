@@ -12,16 +12,16 @@ export default function CareersPage() {
   return (
     <MarketingPage
       title="Careers | Disruptors Media"
-      description="Careers at Disruptors Media. No open requisitions are posted here. Email the team if you want to be considered for future marketing, AI, or operations work."
+      description="Careers at Disruptors Media in North Salt Lake, Utah. Email the team if you want to be considered for future marketing, AI, or operations work."
       path="/careers"
       eyebrow="Careers"
       headline="Work with Disruptors Media."
-      subhead="We are a marketing and AI team based in North Salt Lake, Utah. This page does not list fake job openings. If you want to be considered for future work, send a note through the same contact path we already publish."
+      subhead="We are a marketing and AI team based in North Salt Lake, Utah. We don't have open roles posted right now. If you'd like to be considered for future work, email us."
       crumbs={[{ name: 'Home', path: '/' }, { name: 'Careers', path: '/careers' }]}
       heroVideo={HERO_VIDEOS.romanArmy.src}
       heroPoster={HERO_VIDEOS.romanArmy.poster}
       faqs={[
-        { question: 'Are there open roles listed?', answer: 'Not on this page. We do not post placeholder requisitions. Email us if you want to introduce yourself for future openings.' },
+        { question: 'Are there open roles listed?', answer: "We don't have open roles posted right now. Email us if you'd like to be considered for future work." },
         { question: 'Where is the company located?', answer: 'Disruptors Media LLC, 650 N Main St, North Salt Lake, UT 84054.' },
         { question: 'How do I apply?', answer: 'Email support@disruptorsmedia.com with your name, the kind of work you do, and a portfolio or LinkedIn link.' },
       ]}

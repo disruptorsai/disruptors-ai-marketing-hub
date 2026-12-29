@@ -2,7 +2,6 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { ArrowRight, Mail, Phone, MapPin, Instagram, Linkedin } from 'lucide-react';
-import { optimizeSupabaseImage } from '@/utils/supabase-media-optimizer';
 
 const SERVICES = [
   { name: 'AI SEO & Local SEO', path: 'solutions-seo-geo' },
@@ -72,13 +71,10 @@ export default function Footer() {
           <div className="col-span-2 lg:col-span-3">
             <Link to={createPageUrl('')} className="inline-block">
               <img
-                src={optimizeSupabaseImage(
-                  'https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-images/disruptors-media/brand/logos/gold-logo-banner.png',
-                  { width: 360, quality: 80, resize: 'contain' }
-                )}
+                src="/images/gold-logo-banner.webp"
                 alt="Disruptors Media"
-                width="800"
-                height="160"
+                width="520"
+                height="297"
                 loading="lazy"
                 className="h-10 w-auto"
               />

@@ -451,6 +451,13 @@ svg.text-gold-shine {
   color: #fafafa;
 }
 
+/* Sticky mobile CTA: keep page content and the footer clear of the bar. */
+@media (max-width: 767px) {
+  body.has-mobile-cta {
+    padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
 /* Mobile performance optimizations */
 @media (max-width: 768px) {
   * {

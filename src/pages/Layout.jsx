@@ -14,6 +14,7 @@ import GsapScrambleText from "@/components/shared/GsapScrambleText";
 import UserProfileDropdown from "@/components/shared/UserProfileDropdown";
 import Footer from "@/components/shared/Footer";
 import TopAnnouncementBanner, { TOP_BANNER_HEIGHT_PX, TOP_BANNER_STORAGE_KEY } from "@/components/shared/TopAnnouncementBanner";
+import MobileCtaBar from "@/components/shared/MobileCtaBar";
 import { useSecretAccess } from "@/hooks/useSecretAccess";
 import { INDUSTRY_MENU } from "@/data/industries";
 import { useSmartPreloading } from "@/hooks/useSmartPreloading";
@@ -750,6 +751,7 @@ export default function Layout({ children, currentPageName }) {
           </div>
 
           <Footer />
+          <MobileCtaBar hidden={mobileMenuOpen} />
             </>
           )}
         </div>

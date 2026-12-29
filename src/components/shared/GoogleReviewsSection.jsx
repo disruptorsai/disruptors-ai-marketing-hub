@@ -1,7 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Star, ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
-import { optimizeSupabaseImage } from '@/utils/supabase-media-optimizer';
 import { GOOGLE_REVIEWS as reviews } from '@/data/googleReviews';
 
 export default function GoogleReviewsSection() {
@@ -154,13 +153,10 @@ export default function GoogleReviewsSection() {
               {/* Logo */}
               <div className="mb-6">
                 <img
-                  src={optimizeSupabaseImage(
-                    'https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-images/disruptors-media/brand/logos/gold-logo-banner.png',
-                    { width: 480, quality: 80, resize: 'contain' }
-                  )}
-                  alt="Disruptors AI"
-                  width="800"
-                  height="160"
+                  src="/images/gold-logo-banner.webp"
+                  alt="Disruptors Media"
+                  width="520"
+                  height="297"
                   loading="lazy"
                   className="h-12 object-contain"
                 />

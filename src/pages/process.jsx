@@ -11,7 +11,7 @@ export default function ProcessPage() {
       path="/process"
       eyebrow="Process"
       headline="How we work, and what we report."
-      subhead="Disruptors Media installs AI-powered marketing systems inside the business. The process is the same four-to-five step path already described on the site: audit, research, build, execute, and keep optimizing with live reporting."
+      subhead="Disruptors Media installs AI-powered marketing systems inside the business. We audit, research, build, execute, and keep optimizing with live reporting."
       crumbs={[{ name: 'Home', path: '/' }, { name: 'Process', path: '/process' }]}
       heroVideo={HERO_VIDEOS.gallery.src}
       heroPoster={HERO_VIDEOS.gallery.poster}
@@ -30,7 +30,7 @@ export default function ProcessPage() {
         <div className="space-y-4">
           {[
             { title: '1. Audit', deliver: 'We map current marketing, systems, and data to find the highest-impact opportunities and the leaks.', need: 'Access to the website, analytics, Google Business Profile, and a clear picture of current lead flow.' },
-            { title: '2. Research', deliver: 'We study competitors and the market to define how the business can win on search, content, and conversion.', need: 'Your service list, service area, and any offers or constraints we should not invent around.' },
+            { title: '2. Research', deliver: 'We study competitors and the market to define how the business can win on search, content, and conversion.', need: 'Your service list, service area, and any offers or constraints we should respect.' },
             { title: '3. Architect and create', deliver: 'We design and install AI-powered systems for content, SEO, lead generation, and follow-up.', need: 'Brand facts, real photos, logins for accounts you own, and timely feedback on drafts.' },
             { title: '4. Execute', deliver: 'We launch the systems across the channels that move the needle for that business.', need: 'Approval to publish, a person who can answer leads, and confirmation of hours and service area.' },
             { title: '5. Track and optimize', deliver: 'We measure performance with live dashboards and keep improving what is working.', need: 'Honest close or job outcomes when you track them, and a regular review of what to keep or stop.' },
@@ -54,12 +54,12 @@ export default function ProcessPage() {
           <li>Custom reporting, forecast modeling, and embedded marketing oversight when the engagement calls for it.</li>
         </ul>
         <p>
-          <Link to="/free-proposal" className="text-[#BF953F] underline underline-offset-4">Schedule a proposal call</Link> to map reporting to the business. We do not publish invented ranking counts or client scoreboards.
+          <Link to="/free-proposal" className="text-[#BF953F] underline underline-offset-4">Schedule a proposal call</Link> to map reporting to the business.
         </p>
       </Section>
       <Section title="What you keep">
         <p>
-          The FAQ on the homepage states the same point: systems are installed inside the business, with transparency, so the company stays in control of the growth work.
+          Systems are installed inside the business, with transparency, so the company stays in control of the growth work.
         </p>
       </Section>
     </MarketingPage>

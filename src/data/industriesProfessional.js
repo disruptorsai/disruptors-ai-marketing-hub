@@ -33,7 +33,7 @@ const PROOF = {
   reviews: {
     label: 'Client reviews',
     to: '/reviews',
-    body: 'Watch the existing client video testimonials and read the Google reviews already published on this site. We do not add invented quotes or unnamed results.',
+    body: 'See what clients say in our video testimonials and Google reviews.',
   },
 };
 
@@ -46,7 +46,7 @@ function professionalFaqs(label, extras) {
     },
     {
       question: `Who is Disruptors Media not a fit for in ${label}?`,
-      answer: `We are a poor fit if you want guaranteed rankings, invented reviews, or a vendor that keeps the website and ad accounts locked away from you. We also will not invent results.`,
+      answer: `We are a poor fit if you want guaranteed rankings, purchased reviews, or a vendor that keeps the website and ad accounts locked away from you.`,
     },
   ];
 }
@@ -80,14 +80,14 @@ export const PROFESSIONAL_INDUSTRIES = [
     ],
     landscape: [
       'Healthcare and wellness buyers look for credibility first: location, reviews, services, and whether someone can book them. A generic homepage rarely answers those questions.',
-      'Medspas, dental offices, and specialty clinics compete on trust and convenience. The marketing has to make the next step obvious without inventing outcomes.',
+      'Medspas, dental offices, and specialty clinics compete on trust and convenience. The marketing has to make the next step obvious and stay within outcomes the practice can support.',
       'The practices that keep more of the schedule own the search presence and the follow-up instead of renting every new patient from a marketplace.',
     ],
     proof: PROOF.wellness,
     faqs: professionalFaqs('healthcare and wellness', [
-      { question: 'Do you work with medical clinics, medspas, and dental offices?', answer: 'Yes. We help clinics, medspas, dental practices, and specialty care businesses with search, websites, reviews, and follow-up. We do not invent clinical results.' },
+      { question: 'Do you work with medical clinics, medspas, and dental offices?', answer: 'Yes. We help clinics, medspas, dental practices, and specialty care businesses with search, websites, reviews, and follow-up. Clinical claims stay within what the practice can support.' },
       { question: 'Can you work with our existing scheduling software?', answer: 'Yes. Marketing and follow-up sit in front of the tools the front desk already uses. We do not require a rip-and-replace on day one.' },
-      { question: 'How do reviews work for a healthcare practice?', answer: 'We help you ask real patients for honest feedback after a visit. We do not write fake reviews or publish unnamed results.' },
+      { question: 'How do reviews work for a healthcare practice?', answer: 'We help you ask real patients for honest feedback after a visit.' },
       { question: 'Does AI search matter for clinics?', answer: 'Yes, when patients ask an assistant who to see nearby. Clear service pages and consistent practice facts give those tools a source to cite.' },
     ]),
   },
@@ -106,7 +106,7 @@ export const PROFESSIONAL_INDUSTRIES = [
       { problem: 'Prospects cannot tell firms apart', solution: 'Positioning, service pages, and proof that explain who you help and how an engagement starts.' },
       { problem: 'Local and niche searches go to directories', solution: 'SEO, Google Business Profile, and pages mapped to the services and markets you actually serve.' },
       { problem: 'Consult requests stall', solution: 'CRM follow-up and reminders so a booked conversation does not depend on someone remembering to reply.' },
-      { problem: 'Compliance-sensitive copy gets invented', solution: 'Pages written from facts the firm can stand behind. We do not invent returns, savings, or client results.' },
+      { problem: 'Compliance-sensitive copy needs a careful hand', solution: 'Pages written from facts the firm can stand behind, including returns, savings, and client results.' },
     ],
     deliverables: [
       'Service pages for advising, benefits, tax, or accounting offers you sell',
@@ -125,7 +125,7 @@ export const PROFESSIONAL_INDUSTRIES = [
     proof: PROOF.coreBenefits,
     faqs: professionalFaqs('financial and insurance', [
       { question: 'Do you work with financial advisors and insurance agencies?', answer: 'Yes. We help financial advisors, employee benefits firms, tax practices, and accounting firms with search, websites, and follow-up.' },
-      { question: 'Will you publish performance claims?', answer: 'No. We do not invent returns, savings, or client results. Copy stays within facts the firm can support.' },
+      { question: 'Will you publish performance claims?', answer: 'No. Copy stays within facts the firm can support.' },
       { question: 'Can you work with our existing CRM?', answer: 'Yes. Lead capture and follow-up can sit in the CRM the firm already uses.' },
       { question: 'Do professional firms need local SEO?', answer: 'Often yes, when clients search for a nearby advisor, agent, or accountant. Google Business Profile and location pages help those searches.' },
     ]),
@@ -198,7 +198,7 @@ export const PROFESSIONAL_INDUSTRIES = [
     landscape: [
       'Real estate and property management demand is local and time-sensitive. People search a city, a property type, or a management company and contact whoever looks credible and answers.',
       'Brokerages and managers often depend on portals. Owned search, pages, and follow-up keep more of the relationship with the business.',
-      'We do not invent occupancy, sale prices, or days-on-market claims.',
+      'Occupancy, sale prices, and days-on-market claims stay limited to figures the business can support.',
     ],
     proof: PROOF.segpro,
     faqs: professionalFaqs('real estate and property management', [
@@ -237,7 +237,7 @@ export const PROFESSIONAL_INDUSTRIES = [
     landscape: [
       'Commercial and facility buyers often need a vendor who can show capability, coverage, and responsiveness. A thin brochure site rarely answers those questions.',
       'Abatement, cleaning, security, and facility companies sell to businesses and property teams, not only homeowners. The pages have to match that buyer.',
-      'We do not invent contract values or unnamed client results.',
+      'Case studies and proof use contract details and client results the company can publish.',
     ],
     proof: PROOF.reviews,
     faqs: professionalFaqs('commercial and facility services', [
@@ -276,7 +276,7 @@ export const PROFESSIONAL_INDUSTRIES = [
     landscape: [
       'Automotive and local appointment businesses win on proximity, reviews, photos, and speed. Customers rarely read a long brand story before they call.',
       'Shops that own the Maps presence and the follow-up keep more of the work instead of renting every lead.',
-      'We do not invent before-and-after results or unnamed reviews.',
+      'Shop pages use real photos and reviews the business can publish.',
     ],
     proof: PROOF.autotrim,
     faqs: professionalFaqs('automotive and local services', [
@@ -301,7 +301,7 @@ export const PROFESSIONAL_INDUSTRIES = [
       { problem: 'Program pages do not answer enrollment questions', solution: 'Clear pages for the programs, ages, or courses you offer, with a simple inquiry CTA.' },
       { problem: 'Local searches miss the school', solution: 'SEO, Google Business Profile, and location facts families can trust.' },
       { problem: 'Inquiries wait too long', solution: 'Follow-up so tour, application, or enrollment questions get a timely reply.' },
-      { problem: 'The site does not show real proof', solution: 'Published work, reviews, and facts the school can stand behind. No invented outcomes.' },
+      { problem: 'The site does not show real proof', solution: 'Published work, reviews, and facts the school can stand behind.' },
     ],
     deliverables: [
       'Program or course pages written for families and search',
@@ -314,7 +314,7 @@ export const PROFESSIONAL_INDUSTRIES = [
     ],
     landscape: [
       'Education buyers research over days or weeks. They look for program fit, location, credibility, and a clear next step.',
-      'Private schools and education companies need pages that answer those questions without inventing rankings or outcomes.',
+      'Private schools and education companies need pages that answer those questions with rankings and outcomes the school can support.',
       'Owned search, pages, and follow-up keep more enrollment conversations with the school.',
     ],
     proof: PROOF.neuro,
@@ -354,7 +354,7 @@ export const PROFESSIONAL_INDUSTRIES = [
     landscape: [
       'B2B and technology buyers take longer and involve more people. They search, ask peers, and increasingly ask an assistant for a shortlist.',
       'SaaS and technology companies need pages that explain the offer and a follow-up path sales can trust.',
-      'We do not invent customer counts, revenue, or unnamed results.',
+      'Proof on the site uses customer counts, revenue, and results the company can publish.',
     ],
     proof: PROOF.segpro,
     faqs: professionalFaqs('B2B, SaaS, and technology', [
@@ -392,7 +392,7 @@ export const PROFESSIONAL_INDUSTRIES = [
     landscape: [
       'Senior care decisions are high-trust and often urgent for the family. They look for location, care type, reviews, and a person who will call back.',
       'Home care and assisted living are different searches. Give them separate pages when you offer both.',
-      'We do not invent care outcomes, occupancy claims, or unnamed testimonials.',
+      'Care pages use real family feedback and occupancy facts the organization can support.',
     ],
     proof: PROOF.reviews,
     faqs: professionalFaqs('senior care', [
@@ -430,13 +430,13 @@ export const PROFESSIONAL_INDUSTRIES = [
     landscape: [
       'Veterinary buyers look for proximity, reviews, hours, and whether the clinic can see the pet. A generic homepage rarely answers those questions.',
       'Wellness visits and urgent care are different searches. The site should make both paths obvious.',
-      'We do not invent clinical results or unnamed patient stories.',
+      'Clinic pages use real reviews and patient stories the practice can publish.',
     ],
     proof: PROOF.reviews,
     faqs: professionalFaqs('veterinary clinics', [
       { question: 'Do you work with veterinary clinics?', answer: 'Yes. We help veterinary practices with local SEO, websites, reviews, and appointment follow-up.' },
       { question: 'Can you work with our existing scheduling software?', answer: 'Yes. Marketing and follow-up sit in front of the tools the front desk already uses.' },
-      { question: 'How do reviews work for a veterinary clinic?', answer: 'We help you ask real clients for honest feedback after a visit. We do not write fake reviews.' },
+      { question: 'How do reviews work for a veterinary clinic?', answer: 'We help you ask real clients for honest feedback after a visit.' },
       { question: 'Does AI search matter for veterinary clinics?', answer: 'Yes, when owners ask an assistant for a nearby clinic. Clear service pages and consistent facts give those tools a source to cite.' },
     ]),
   },
@@ -468,7 +468,7 @@ export const PROFESSIONAL_INDUSTRIES = [
     landscape: [
       'Cleaning demand is local and comparison-driven. Buyers look at reviews, the services listed, and how fast someone replies.',
       'A recurring janitorial contract and a one-time home clean are different sales. The pages should match that.',
-      'We do not invent client counts, contract values, or unnamed reviews.',
+      'Proof uses client counts, contract values, and reviews the company can publish.',
     ],
     proof: PROOF.reviews,
     faqs: professionalFaqs('cleaning and janitorial', [
@@ -506,7 +506,7 @@ export const PROFESSIONAL_INDUSTRIES = [
     landscape: [
       'Security buyers look for a local installer, a clear system offer, and a company that will show up for a consult. Reviews and response time decide the short list.',
       'Residential alarm searches and commercial access-control searches are different jobs. Give them separate pages when you sell both.',
-      'We do not invent monitoring results, crime statistics, or unnamed client outcomes.',
+      'Security pages use monitoring facts, local context, and client outcomes the company can support.',
     ],
     proof: {
       label: 'Alarm Security LLC',

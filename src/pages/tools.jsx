@@ -46,7 +46,7 @@ export default function Tools() {
         <p>
           The <Link to="/marketing-audit" className="text-[#BF953F] underline underline-offset-4">marketing audit</Link> and{' '}
           <Link to="/glossary/llms-txt" className="text-[#BF953F] underline underline-offset-4">llms.txt glossary entry</Link> sit next to these tools.
-          Signed-in apps such as the content writer stay behind login and are not part of this public hub.
+          Need a content writer or other signed-in apps? Those live in the client workspace after you log in.
         </p>
       </Section>
     </MarketingPage>
