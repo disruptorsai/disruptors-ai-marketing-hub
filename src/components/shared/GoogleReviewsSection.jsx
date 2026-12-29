@@ -136,20 +136,21 @@ export default function GoogleReviewsSection() {
   const averageRating = 5.0;
 
   return (
-    <section className="relative py-20">
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="relative overflow-hidden bg-[#080a0d] py-20 text-[#fafafa]" aria-labelledby="home-reviews-heading">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[0.22]" style={{ backgroundImage: 'radial-gradient(circle, rgba(255,255,255,.07) 1px, transparent 1px)', backgroundSize: '22px 22px' }} />
+      <div className="relative max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mb-12">
-          <h2 className="text-5xl font-bold">
-            <span className="text-gray-900">Google </span>
-            <span className="text-gray-900">Reviews</span>
+          <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-[#BF953F]">Client feedback</p>
+          <h2 id="home-reviews-heading" className="text-5xl font-bold text-[#fafafa]">
+            Google Reviews
           </h2>
         </div>
 
         <div className="flex flex-col lg:flex-row gap-6">
           {/* Left Summary Card */}
           <div className="flex-shrink-0 lg:w-[380px]">
-            <div className="bg-gradient-to-br from-gray-100 to-gray-50 rounded-2xl p-8 border border-gray-200 shadow-sm h-full">
+            <div className="h-full rounded-2xl border border-white/10 bg-white/[0.04] p-8">
               {/* Logo */}
               <div className="mb-6">
                 <img
@@ -167,18 +168,18 @@ export default function GoogleReviewsSection() {
 
               {/* Rating Label */}
               <div className="mb-4">
-                <span className="text-2xl font-bold text-gray-900">Excellent</span>
+                <span className="text-2xl font-bold text-[#fafafa]">Excellent</span>
               </div>
 
               {/* Business Name */}
               <div className="mb-6">
-                <h3 className="text-xl font-semibold text-gray-900">Disruptors Media</h3>
+                <h3 className="text-xl font-semibold text-[#fafafa]">Disruptors Media</h3>
               </div>
 
               {/* Star Rating */}
               <div className="mb-8">
                 <div className="flex items-center gap-2">
-                  <span className="text-4xl font-bold text-gray-900">{averageRating}</span>
+                  <span className="text-4xl font-bold text-[#fafafa]">{averageRating}</span>
                   <div className="flex gap-1">
                     {[...Array(5)].map((_, i) => (
                       <Star
@@ -196,17 +197,17 @@ export default function GoogleReviewsSection() {
                   href="https://share.google/D1q2PMgFUnQJrfgn8"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 w-full px-6 py-3 bg-[#8A6A1E] hover:bg-[#6f4f15] text-white font-semibold rounded-lg transition-colors duration-200"
+                  className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[3px] bg-[#BF953F] px-6 py-3 font-semibold text-[#0b0b0c] transition-colors duration-200 hover:bg-[#AA771C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FCF6BA]"
                 >
-                  <span>See all reviews</span>
+                  <span>See all Google reviews</span>
                 </a>
                 <a
                   href="https://share.google/D1q2PMgFUnQJrfgn8"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 w-full px-6 py-3 border-2 border-[#8A6A1E] text-[#8A6A1E] hover:bg-[#8A6A1E] hover:text-white font-semibold rounded-lg transition-colors duration-200"
+                  className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[3px] border-2 border-[#BF953F] px-6 py-3 font-semibold text-[#BF953F] transition-colors duration-200 hover:bg-[#BF953F] hover:text-[#0b0b0c] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FCF6BA]"
                 >
-                  <span>review us on</span>
+                  <span>Leave a Google review</span>
                   <svg className="w-4 h-4" viewBox="0 0 24 24">
                     <path fill="currentColor" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
                     <path fill="currentColor" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
@@ -224,10 +225,10 @@ export default function GoogleReviewsSection() {
             {canScrollLeft && (
               <button
                 onClick={() => scroll('left')}
-                className="absolute left-0 top-1/2 -translate-y-1/2 z-10 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-50 transition-colors border border-gray-200"
-                aria-label="Scroll left"
+                className="absolute left-0 top-1/2 z-10 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-[#BF953F]/40 bg-[#121212] text-[#BF953F] transition-colors hover:bg-[#BF953F]/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BF953F]"
+                aria-label="Scroll reviews left"
               >
-                <ChevronLeft className="w-6 h-6 text-gray-700" />
+                <ChevronLeft className="h-6 w-6" />
               </button>
             )}
 
@@ -235,10 +236,10 @@ export default function GoogleReviewsSection() {
             {canScrollRight && (
               <button
                 onClick={() => scroll('right')}
-                className="absolute right-0 top-1/2 -translate-y-1/2 z-10 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-50 transition-colors border border-gray-200"
-                aria-label="Scroll right"
+                className="absolute right-0 top-1/2 z-10 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-[#BF953F]/40 bg-[#121212] text-[#BF953F] transition-colors hover:bg-[#BF953F]/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BF953F]"
+                aria-label="Scroll reviews right"
               >
-                <ChevronRight className="w-6 h-6 text-gray-700" />
+                <ChevronRight className="h-6 w-6" />
               </button>
             )}
 
@@ -267,7 +268,7 @@ export default function GoogleReviewsSection() {
                     viewport={{ once: true }}
                     className="flex-shrink-0 w-[340px]"
                   >
-                    <blockquote className="h-full m-0 bg-gradient-to-br from-gray-100 to-gray-50 rounded-2xl p-6 border border-gray-200 shadow-sm hover:shadow-md transition-shadow duration-300 relative">
+                    <blockquote className="relative m-0 h-full rounded-2xl border border-white/10 bg-white/[0.04] p-6 transition-colors duration-300 hover:border-[#BF953F]/40">
                       {/* Google Logo */}
                       <div className="absolute top-4 right-4" aria-hidden="true">
                         <svg className="w-5 h-5" viewBox="0 0 24 24">
@@ -279,12 +280,12 @@ export default function GoogleReviewsSection() {
                       </div>
 
                       {/* Attribution */}
-                      <cite className="not-italic block text-lg font-bold text-gray-900 mb-1 pr-8">
+                      <cite className="not-italic mb-1 block pr-8 text-lg font-bold text-[#fafafa]">
                         {review.name}
                       </cite>
 
                       {/* Time */}
-                      <p className="text-sm text-gray-500 mb-3">
+                      <p className="mb-3 text-sm text-white/55">
                         {review.timeAgo}
                       </p>
 
@@ -300,7 +301,7 @@ export default function GoogleReviewsSection() {
                       </div>
 
                       {/* Quote */}
-                      <p className="text-sm text-gray-700 leading-relaxed">
+                      <p className="text-sm leading-relaxed text-white/75">
                         {review.quote}
                       </p>
                     </blockquote>
@@ -323,8 +324,8 @@ export default function GoogleReviewsSection() {
                   <span
                     className={`block h-2.5 rounded-full transition-all duration-300 ${
                       index === currentIndex
-                        ? 'bg-[#8A6A1E] w-8'
-                        : 'bg-gray-300 w-2.5 hover:bg-gray-400'
+                        ? 'bg-[#BF953F] w-8'
+                        : 'bg-white/25 w-2.5 hover:bg-white/45'
                     }`}
                   />
                 </button>

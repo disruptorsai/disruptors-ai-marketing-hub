@@ -402,6 +402,50 @@ svg.text-gold-shine {
   }
 }
 
+/* Legal pages: typography plugin is not installed, so prose classes do not style these. */
+.legal-doc {
+  color: rgba(250, 250, 250, 0.78);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+.legal-doc h2 {
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fafafa;
+  scroll-margin-top: 9rem;
+}
+.legal-doc h3 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #fafafa;
+}
+.legal-doc p,
+.legal-doc li {
+  margin: 0.75rem 0;
+}
+.legal-doc ul,
+.legal-doc ol {
+  padding-left: 1.25rem;
+}
+.legal-doc ul { list-style: disc; }
+.legal-doc ol { list-style: decimal; }
+.legal-doc a {
+  color: #bf953f;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.legal-doc a:hover,
+.legal-doc a:focus-visible {
+  color: #fcf6ba;
+}
+.legal-doc strong {
+  color: #fafafa;
+}
+
 /* Mobile performance optimizations */
 @media (max-width: 768px) {
   * {

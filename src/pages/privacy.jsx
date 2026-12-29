@@ -59,20 +59,20 @@ function DoNotShareControl() {
   };
 
   return (
-    <div className="not-prose my-6 rounded-2xl border border-gray-200 bg-gray-50 p-5 sm:p-6">
-      <p className="text-sm font-semibold text-gray-900 mb-2">Your privacy choices on this browser</p>
+    <div className="not-prose my-6 rounded-2xl border border-white/10 bg-white/[0.04] p-5 sm:p-6">
+      <p className="mb-2 text-sm font-semibold text-[#fafafa]">Your privacy choices on this browser</p>
       {status === 'saved' && (
-        <p className="text-sm text-gray-700 mb-4">
+        <p className="mb-4 text-sm text-white/75">
           Your opt-out is saved on this browser. The Meta Pixel and Google Analytics stay off when you visit this site here.
         </p>
       )}
       {status === 'gpc' && (
-        <p className="text-sm text-gray-700 mb-4">
+        <p className="mb-4 text-sm text-white/75">
           Your browser is sending a Global Privacy Control signal. We treat that as an opt-out of sale and sharing, so the Meta Pixel and Google Analytics stay off on this browser. You can also save an opt-out on this device in case that signal is turned off later.
         </p>
       )}
       {status === 'blocked' && (
-        <p className="text-sm text-gray-700 mb-4">
+        <p className="mb-4 text-sm text-white/75">
           This browser blocked site storage, so the on-page opt-out could not be saved. Email us and we will process the request, and you can use the Meta and industry opt-out tools below.
         </p>
       )}
@@ -80,17 +80,17 @@ function DoNotShareControl() {
         <button
           type="button"
           onClick={optOut}
-          className="inline-flex items-center justify-center rounded-full bg-gray-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-gray-800"
+          className="inline-flex min-h-[44px] items-center justify-center rounded-[3px] bg-[#BF953F] px-5 py-2.5 text-sm font-semibold text-[#0b0b0c] hover:bg-[#AA771C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FCF6BA]"
         >
           Opt out of sale or sharing
         </button>
       )}
       {status === 'saved' && (
-        <p className="text-sm font-semibold text-gray-900">Opt-out saved on this browser.</p>
+        <p className="text-sm font-semibold text-[#fafafa]">Opt-out saved on this browser.</p>
       )}
-      <p className="text-sm text-gray-600 mt-4">
+      <p className="mt-4 text-sm text-white/65">
         This control covers tags we load on disruptorsmedia.com. It does not delete information a provider already received, and it does not control cookies set inside an embedded booking calendar or video. For those, use the provider&apos;s own settings, or email{' '}
-        <a className="text-indigo-600 underline" href={OPT_OUT_MAIL}>{EMAIL}</a>.
+        <a className="text-[#BF953F] underline underline-offset-2 hover:text-[#FCF6BA]" href={OPT_OUT_MAIL}>{EMAIL}</a>.
       </p>
     </div>
   );
@@ -105,11 +105,11 @@ export default function Privacy() {
   });
 
   return (
-    <div className="py-20 sm:py-24">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white border border-[#111111]/10 rounded-3xl p-8 sm:p-12 shadow-lg">
-          <h1 className="text-4xl font-bold mb-8">Privacy Policy</h1>
-          <div className="prose prose-lg max-w-none text-gray-700 prose-headings:text-gray-900 prose-headings:scroll-mt-36 prose-a:text-indigo-600 hover:prose-a:text-indigo-800">
+    <div className="bg-[#080a0d] py-20 text-[#fafafa] sm:py-24">
+      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-8 sm:p-12">
+          <h1 className="mb-8 text-4xl font-bold text-[#fafafa]">Privacy Policy</h1>
+          <div className="legal-doc max-w-none">
             <p><strong>Effective date: January 1, 2027</strong></p>
             <p><strong>Last updated: 01/01/2027</strong></p>
 

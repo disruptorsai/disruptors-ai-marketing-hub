@@ -72,21 +72,34 @@ const TeamMemberCard = ({ member, delay, onSelect }) => (
     whileInView={{ opacity: 1, y: 0 }}
     transition={{ duration: 0.5, delay }}
     viewport={{ once: true }}
-    className="bg-white rounded-lg shadow-lg overflow-hidden cursor-pointer group"
+    className="group cursor-pointer overflow-hidden rounded-lg border border-white/10 bg-[#121212] shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BF953F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080a0d]"
+    role="button"
+    tabIndex={0}
+    aria-label={`Read bio for ${member.name}, ${member.title}`}
     onClick={() => onSelect(member)}
+    onKeyDown={(event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        onSelect(member);
+      }
+    }}
   >
     <div className="aspect-square w-full overflow-hidden bg-gray-100">
       <img
         src={optimizeSupabaseImage(member.headshot, { width: 500, height: 500, quality: 74 })}
         alt={member.name}
+        width="500"
+        height="500"
+        loading="lazy"
+        decoding="async"
         className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
       />
     </div>
     <div className="p-6">
-      <h3 className="text-xl font-bold text-gray-900 mb-1">{member.name}</h3>
-      <p className="text-purple-600 font-medium">{member.title}</p>
+      <h3 className="mb-1 text-xl font-bold text-[#fafafa]">{member.name}</h3>
+      <p className="font-medium text-[#BF953F]">{member.title}</p>
       {member.bio && (
-        <p className="text-gray-400 text-xs mt-2">Tap to read more</p>
+        <p className="mt-2 text-xs text-white/55">Tap to read more</p>
       )}
     </div>
   </motion.div>
@@ -108,13 +121,16 @@ const TeamMemberModal = ({ member, onClose }) => {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
           transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-          className="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden"
+          className="w-full max-w-lg overflow-hidden rounded-2xl border border-white/10 bg-[#121212] shadow-2xl"
           onClick={(e) => e.stopPropagation()}
         >
           <div className="relative">
             <img
               src={optimizeSupabaseImage(member.headshot, { width: 700, height: 700, quality: 76 })}
               alt={member.name}
+              width="700"
+              height="467"
+              decoding="async"
               className="w-full aspect-[3/2] object-cover object-top"
             />
             <button
@@ -126,10 +142,10 @@ const TeamMemberModal = ({ member, onClose }) => {
             </button>
           </div>
           <div className="p-6">
-            <h3 className="text-2xl font-bold text-gray-900 mb-1">{member.name}</h3>
-            <p className="text-purple-600 font-medium mb-4">{member.title}</p>
+            <h3 className="mb-1 text-2xl font-bold text-[#fafafa]">{member.name}</h3>
+            <p className="mb-4 font-medium text-[#BF953F]">{member.title}</p>
             {member.bio && (
-              <p className="text-gray-600 text-sm leading-relaxed">{member.bio}</p>
+              <p className="text-sm leading-relaxed text-white/75">{member.bio}</p>
             )}
           </div>
         </motion.div>
@@ -273,15 +289,15 @@ export default function About() {
 
         {/* Header with rounded card */}
         <div className="relative z-10 max-w-3xl mx-auto px-4 mb-12">
-          <div className="bg-white border border-[#111111]/10 rounded-2xl py-10 px-8 text-center shadow-lg">
+          <div className="rounded-2xl border border-white/10 bg-[#121212]/90 px-8 py-10 text-center shadow-lg">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
               viewport={{ once: true }}
             >
-              <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">Meet the Disruptors</h2>
-              <p className="text-lg text-gray-600">The disruptive personalities behind the creative genius of Disruptors Media.</p>
+              <h2 className="mb-4 text-4xl font-bold text-[#fafafa] sm:text-5xl">Meet the Disruptors</h2>
+              <p className="text-lg text-white/70">The disruptive personalities behind the creative genius of Disruptors Media.</p>
             </motion.div>
           </div>
         </div>
@@ -289,8 +305,8 @@ export default function About() {
         {/* Team Cards Grid */}
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {loading ? (
-            <div className="bg-white rounded-lg shadow-lg p-12 text-center max-w-md mx-auto">
-              <p className="text-gray-600">Loading team members...</p>
+            <div className="mx-auto max-w-md rounded-lg border border-white/10 bg-[#121212] p-12 text-center shadow-lg">
+              <p className="text-white/70">Loading team members...</p>
             </div>
           ) : team.length > 0 ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
@@ -318,8 +334,8 @@ export default function About() {
                 ))}
             </div>
           ) : (
-            <div className="bg-white rounded-lg shadow-lg p-12 text-center max-w-md mx-auto">
-              <p className="text-gray-600">No team members available at this time.</p>
+            <div className="mx-auto max-w-md rounded-lg border border-white/10 bg-[#121212] p-12 text-center shadow-lg">
+              <p className="text-white/70">No team members available at this time.</p>
             </div>
           )}
         </div>
