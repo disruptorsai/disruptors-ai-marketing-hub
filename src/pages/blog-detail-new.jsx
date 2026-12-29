@@ -6,22 +6,24 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { resolveBlogImage, resolveBlogImageSize, normalizeBlogHeadings, rewriteBlogContentLinks } from '@/lib/blog-public';
+import { blogTitleOverride } from '@/data/blogTitleOverrides';
 
 // Legacy route (`?slug=` query param). The real blog post page (`blog-detail.jsx`, mounted
 // at `/blog/:slug`) supersedes this — it supports both the clean path and this same query
 // param fallback, plus full per-post metadata. Kept only so old `/blog-new?slug=` links
 // don't 404; noindexed so it never competes with the canonical `/blog/:slug` URL.
 export default function BlogDetailNew() {
+    const [post, setPost] = useState(null);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
+
     usePageMeta({
-        title: 'Blog | Disruptors Media',
+        title: (post && blogTitleOverride(post.slug)) || 'Blog | Disruptors Media',
         description: 'Legacy blog article view. Current articles live at disruptorsmedia.com/blog.',
         path: '/blog-new',
         noindex: true,
     });
-
-    const [post, setPost] = useState(null);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
 
     useEffect(() => {
         const fetchPost = async () => {
@@ -70,6 +72,8 @@ export default function BlogDetailNew() {
             </div>
         );
     }
+
+    const heroSize = resolveBlogImageSize(post.featured_image, post.slug);
 
     return (
         <div className="min-h-screen bg-gray-50">
@@ -128,18 +132,26 @@ export default function BlogDetailNew() {
             {/* Featured Image */}
             {post.featured_image && (
                 <div className="max-w-5xl mx-auto -mt-20 px-6">
-                    <div className="rounded-2xl overflow-hidden shadow-2xl">
+                    <div
+                        className="rounded-2xl overflow-hidden shadow-2xl bg-black"
+                        style={{ aspectRatio: `${heroSize.width} / ${heroSize.height}` }}
+                    >
                         <img
-                            src={post.featured_image}
+                            src={resolveBlogImage(post.featured_image, post.slug)}
                             alt={post.title}
-                            className="w-full h-auto"
+                            width={heroSize.width}
+                            height={heroSize.height}
+                            loading="eager"
+                            fetchPriority="high"
+                            decoding="async"
+                            className="h-full w-full object-cover"
                         />
                     </div>
                 </div>
             )}
 
             {/* Article Content */}
-            <article className="max-w-3xl mx-auto px-6 py-20">
+            <article className="blog-article max-w-3xl mx-auto px-6 py-20">
                 <div className="prose prose-lg prose-gray max-w-none">
                     <style>{`
                         .prose {
@@ -305,7 +317,7 @@ export default function BlogDetailNew() {
                         }
 
                         .prose th {
-                            background: #f9fafb;
+                            background: #f3f4f6;
                             padding: 1rem;
                             text-align: left;
                             font-weight: 600;
@@ -315,6 +327,7 @@ export default function BlogDetailNew() {
 
                         .prose td {
                             padding: 1rem;
+                            color: #111827;
                             border-bottom: 1px solid #e5e7eb;
                         }
 
@@ -338,8 +351,9 @@ export default function BlogDetailNew() {
                     <ReactMarkdown
                         remarkPlugins={[remarkGfm]}
                         rehypePlugins={[rehypeRaw]}
+                        components={{ h1: 'h2' }}
                     >
-                        {post.content}
+                        {normalizeBlogHeadings(rewriteBlogContentLinks(String(post.content || '').replace(/^\s*#\s+[^\n]*(\n+|$)/, '')))}
                     </ReactMarkdown>
                 </div>
 
@@ -367,15 +381,15 @@ export default function BlogDetailNew() {
                             href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(`https://disruptorsmedia.com/blog/${post.slug}`)}&text=${encodeURIComponent(post.title)}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="px-6 py-3 bg-blue-500 text-white rounded-lg font-medium hover:bg-blue-600 transition-colors"
+                            className="rounded-lg bg-[#BF953F] px-6 py-3 font-medium text-[#0b0b0c] transition-colors hover:bg-[#d4ab55]"
                         >
-                            Share on Twitter
+                            Share on X
                         </a>
                         <a
                             href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`https://disruptorsmedia.com/blog/${post.slug}`)}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="px-6 py-3 bg-blue-700 text-white rounded-lg font-medium hover:bg-blue-800 transition-colors"
+                            className="rounded-lg bg-[#1e40af] px-6 py-3 font-medium text-white transition-colors hover:bg-[#1d4ed8]"
                         >
                             Share on LinkedIn
                         </a>

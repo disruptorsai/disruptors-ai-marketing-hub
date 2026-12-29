@@ -171,6 +171,53 @@ export function resolveBlogImageAbsolute(src, slug) {
   return absoluteSiteUrl(resolveBlogImage(src, slug));
 }
 
+/** Intrinsic pixel size for local covers. Used to reserve the hero box before load. */
+const BLOG_IMAGE_SIZES = {
+  '/blog-images/generated/ai-growth-audits-guide.png': { width: 1536, height: 1024 },
+  '/blog-images/generated/ai-local-seo-service-business.png': { width: 1536, height: 1024 },
+  '/blog-images/generated/ai-marketing-opportunity-workflows.png': { width: 1536, height: 1024 },
+  '/blog-images/generated/ai-marketing-roi-2025.png': { width: 1536, height: 1024 },
+  '/blog-images/generated/ai-marketing-system-30-days.png': { width: 1536, height: 1024 },
+  '/blog-images/generated/ai-maturity-gap-explained.png': { width: 1536, height: 1024 },
+  '/blog-images/generated/ai-powered-marketing-automation-2025-beyond-hype-real-roi.png': { width: 1536, height: 1024 },
+  '/blog-images/generated/ai-social-media-content-calendar.png': { width: 1536, height: 1024 },
+  '/blog-images/generated/ai-usage-explosion-2025.png': { width: 1536, height: 1024 },
+  '/blog-images/generated/brand-voice-personalization.png': { width: 1536, height: 1024 },
+  '/blog-images/generated/business-brain-revolution.png': { width: 1536, height: 1024 },
+  '/blog-images/generated/claude-vs-chatgpt-marketing-2025.png': { width: 1536, height: 1024 },
+  '/blog-images/generated/multi-tier-ai-systems.png': { width: 1536, height: 1024 },
+};
+
+export function resolveBlogImageSize(src, slug) {
+  const resolved = resolveBlogImage(src, slug);
+  return BLOG_IMAGE_SIZES[resolved] || { width: 1600, height: 900 };
+}
+
+/**
+ * Keep the page H1 as the post title. Remap body headings so the first level is h2
+ * and later levels stay sequential. Does not change stored Supabase content.
+ */
+export function normalizeBlogHeadings(content) {
+  const text = String(content || '');
+  const mdLevels = [...text.matchAll(/^ {0,3}(#{1,6})\s+/gm)].map((match) => match[1].length);
+  const htmlLevels = [...text.matchAll(/<h([1-6])\b/gi)].map((match) => Number(match[1]));
+  const levels = [...mdLevels, ...htmlLevels];
+  if (!levels.length) return text;
+
+  const minLevel = Math.min(...levels);
+  const shift = minLevel > 2 ? minLevel - 2 : 0;
+  const mapLevel = (level) => {
+    let next = level === 1 ? 2 : level;
+    if (shift) next = Math.max(2, next - shift);
+    return Math.min(6, next);
+  };
+
+  return text
+    .replace(/^ {0,3}(#{1,6})(\s+)/gm, (_, hashes, space) => `${'#'.repeat(mapLevel(hashes.length))}${space}`)
+    .replace(/<h([1-6])(\b[^>]*)>/gi, (_, level, rest) => `<h${mapLevel(Number(level))}${rest}>`)
+    .replace(/<\/h([1-6])>/gi, (_, level) => `</h${mapLevel(Number(level))}>`);
+}
+
 const RELATED_BLOG_SLUGS = Object.keys(BLOG_SLUG_IMAGES);
 
 export function relatedBlogPosts(slug, count = 3) {

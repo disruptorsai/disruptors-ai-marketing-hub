@@ -9,7 +9,7 @@ import { optimizeSupabaseImage } from '@/utils/supabase-media-optimizer';
 export const SITE_URL = 'https://disruptorsmedia.com';
 export const ORG_ID = `${SITE_URL}/#organization`;
 export const GOLD = '#BF953F';
-export const GOLD_DEEP = '#8a6a1f';
+export const GOLD_DEEP = '#6e5210';
 export const DARK_BG = '#080a0d';
 // Light sections: a plain warm off-white. The textured plaster image used elsewhere on the site
 // made the city lists and small text hard to read on these pages (Tyler, 3 Dec 2026).

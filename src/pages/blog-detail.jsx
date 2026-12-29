@@ -7,7 +7,8 @@ import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
 import usePageMeta, { truncateDescription } from '@/hooks/usePageMeta';
 import { useParams } from 'react-router-dom';
-import { resolveBlogImage, resolveBlogImageAbsolute, rewriteBlogContentLinks, relatedBlogPosts, BLOG_SEO_OVERRIDES } from '@/lib/blog-public';
+import { resolveBlogImage, resolveBlogImageAbsolute, resolveBlogImageSize, rewriteBlogContentLinks, relatedBlogPosts, BLOG_SEO_OVERRIDES, normalizeBlogHeadings } from '@/lib/blog-public';
+import { blogTitleOverride } from '@/data/blogTitleOverrides';
 import { Link } from 'react-router-dom';
 
 const ORG_ID = 'https://disruptorsmedia.com/#organization';
@@ -55,7 +56,7 @@ export default function BlogDetail() {
     // Many posts open with a markdown "# Title" line that repeats the page's H1. Drop it so the
     // page has a single H1 and the derived description doesn't start with the title.
     const content = post
-        ? rewriteBlogContentLinks(String(post.content || '').replace(/^\s*#\s+[^\n]*(\n+|$)/, ''))
+        ? normalizeBlogHeadings(rewriteBlogContentLinks(String(post.content || '').replace(/^\s*#\s+[^\n]*(\n+|$)/, '')))
         : '';
     // The blog pipeline fills seo_description/excerpt with the first ~160 characters of the post,
     // which usually repeat the title (38 of 50 posts on 2026-12-03) or start with a "By Disruptors
@@ -91,7 +92,8 @@ export default function BlogDetail() {
     // Keep the <title> within 60 characters: drop the brand suffix when it would overflow.
     const baseTitle = post ? (post.seo_title || post.meta_title || post.title) : '';
     const brandedTitle = `${baseTitle} | Disruptors Media`;
-    const pageTitle = seoOverride?.title || (brandedTitle.length <= 60 ? brandedTitle : baseTitle);
+    const pageTitle = (post && blogTitleOverride(post.slug)) || seoOverride?.title || (brandedTitle.length <= 60 ? brandedTitle : baseTitle);
+    const heroSize = post ? resolveBlogImageSize(post.featured_image, post.slug) : { width: 1600, height: 900 };
     // custom-sdk renames created_at/updated_at to created_date/updated_date in returned records.
     const publishedAt = post ? (post.published_at || post.created_date || post.created_at) : undefined;
     const modifiedAt = post ? (post.updated_date || post.updated_at || publishedAt) : undefined;
@@ -200,19 +202,25 @@ export default function BlogDetail() {
 
             {/* Featured Image */}
             <div className="max-w-5xl mx-auto -mt-20 px-6">
-                <div className="rounded-2xl overflow-hidden shadow-2xl">
+                <div
+                    className="rounded-2xl overflow-hidden shadow-2xl bg-black"
+                    style={{ aspectRatio: `${heroSize.width} / ${heroSize.height}` }}
+                >
                     <img
                         src={resolveBlogImage(post.featured_image, post.slug)}
                         alt={post.title}
-                        width="1600"
-                        height="900"
-                        className="w-full h-auto"
+                        width={heroSize.width}
+                        height={heroSize.height}
+                        loading="eager"
+                        fetchPriority="high"
+                        decoding="async"
+                        className="h-full w-full object-cover"
                     />
                 </div>
             </div>
 
             {/* Article Content */}
-            <article className="max-w-3xl mx-auto px-6 py-20">
+            <article className="blog-article-dark max-w-3xl mx-auto px-6 py-20">
                 <div className="prose prose-lg prose-invert max-w-none">
                     <style>{`
                         .prose {
@@ -378,7 +386,7 @@ export default function BlogDetail() {
                         }
 
                         .prose th {
-                            background: rgba(255,255,255,0.06);
+                            background: rgba(255,255,255,0.08);
                             padding: 1rem;
                             text-align: left;
                             font-weight: 600;
@@ -388,6 +396,7 @@ export default function BlogDetail() {
 
                         .prose td {
                             padding: 1rem;
+                            color: #fafafa;
                             border-bottom: 1px solid rgba(255,255,255,0.1);
                         }
 
@@ -408,7 +417,7 @@ export default function BlogDetail() {
                         }
                     `}</style>
 
-                    {/* H1s inside the post render as H2s: the page title above is the only H1. */}
+                    {/* Body headings are remapped so the page title stays the only H1 and the first body level is H2. */}
                     <ReactMarkdown
                         remarkPlugins={[remarkGfm]}
                         rehypePlugins={[rehypeRaw]}
@@ -457,15 +466,15 @@ export default function BlogDetail() {
                             href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(postUrl)}&text=${encodeURIComponent(post.title)}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="px-6 py-3 bg-blue-500 text-white rounded-lg font-medium hover:bg-blue-600 transition-colors"
+                            className="rounded-lg bg-[#BF953F] px-6 py-3 font-medium text-[#0b0b0c] transition-colors hover:bg-[#d4ab55]"
                         >
-                            Share on Twitter
+                            Share on X
                         </a>
                         <a
                             href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(postUrl)}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="px-6 py-3 bg-blue-700 text-white rounded-lg font-medium hover:bg-blue-800 transition-colors"
+                            className="rounded-lg bg-[#1e40af] px-6 py-3 font-medium text-white transition-colors hover:bg-[#1d4ed8]"
                         >
                             Share on LinkedIn
                         </a>

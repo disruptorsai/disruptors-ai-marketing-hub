@@ -192,7 +192,7 @@ export default function ServiceArea() {
                                     {nearby.map(({ city: n, mi }) => (
                                         <li key={n.slug}>
                                             <Link to={cityPath(n)} className="inline-flex items-baseline gap-2 rounded-full border border-black/15 bg-white px-4 py-2 text-[15px] font-semibold transition-colors hover:border-[#8a6a1f]">
-                                                {n.name}, {n.st} <span className="font-mono text-[11px] font-normal text-black/50">{mi} mi</span>
+                                                {n.name}, {n.st} <span className="font-mono text-[11px] font-normal text-black/65">{mi} mi</span>
                                             </Link>
                                         </li>
                                     ))}
