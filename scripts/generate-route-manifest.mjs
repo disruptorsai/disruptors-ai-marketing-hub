@@ -22,11 +22,14 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DATA_ROUTE_PATTERNS, dataPages } from './lib/data-pages.mjs';
 import { fetchPublishedPosts } from './lib/published-posts.mjs';
+import { redirectedPaths } from './lib/redirects.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const ROUTER = join(ROOT, 'src', 'pages', 'index.jsx');
 const SITEMAP = join(ROOT, 'public', 'sitemap.xml');
+const REDIRECTS = join(ROOT, 'public', '_redirects');
 const OUT = join(ROOT, 'worker', 'routes.json');
+const REDIRECTED = redirectedPaths(REDIRECTS);
 
 const src = readFileSync(ROUTER, 'utf8')
   // ignore commented-out routes, e.g. {/* <Route path="/contact" ... /> ARCHIVED */}
@@ -76,8 +79,8 @@ const publicPaths = new Set(['/']);
 try {
   const sitemap = readFileSync(SITEMAP, 'utf8');
   for (const [, loc] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
-    const path = loc.replace('https://disruptorsmedia.com', '') || '/';
-    publicPaths.add(path.toLowerCase());
+    const path = (loc.replace('https://disruptorsmedia.com', '') || '/').toLowerCase();
+    if (!REDIRECTED.has(path)) publicPaths.add(path);
   }
 } catch {
   // public/sitemap.xml is optional at generate time; data pages still fill the set.
@@ -86,6 +89,8 @@ for (const p of await dataPages()) publicPaths.add(p.path.toLowerCase());
 for (const post of await fetchPublishedPosts()) {
   if (post.slug) {
     const path = `/blog/${post.slug}`.toLowerCase();
+    // 301'd posts stay published in Supabase but are not public sitemap URLs.
+    if (REDIRECTED.has(path)) continue;
     exact.add(path);
     publicPaths.add(path);
   }

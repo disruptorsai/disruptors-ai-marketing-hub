@@ -75,6 +75,26 @@ function isKnownRoute(path) {
   return EXACT.has(path) || isInternalRoute(path) || isPublicRoute(path);
 }
 
+const SECURITY_HEADERS = {
+  'Strict-Transport-Security': 'max-age=31536000; includeSubDomains; preload',
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'SAMEORIGIN',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+};
+
+function withSecurityHeaders(response) {
+  const headers = new Headers(response.headers);
+  for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
+    headers.set(name, value);
+  }
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
+
 function redirectTo(url, pathname, status = 301) {
   const dest = new URL(url);
   dest.pathname = pathname;
@@ -133,69 +153,81 @@ export default {
 
   async fetch(request, env) {
     const url = new URL(request.url);
-    const decoded = decodePath(url.pathname);
-    if (decoded == null) return notFound(env, request, url);
-
-    // API routes must run in the Worker even when a static file would otherwise match.
-    if (decoded === '/api/seo-audit') {
-      return handleSeoAuditRequest(request, env);
+    // Cloudflare Always Use HTTPS already 301s public HTTP to HTTPS.
+    // If this Worker still sees http on the live host, upgrade it here too.
+    // Local Wrangler serves http on localhost, so leave that scheme alone.
+    const localHost = url.hostname === 'localhost' || url.hostname === '127.0.0.1' || url.hostname === '[::1]';
+    if (url.protocol === 'http:' && !localHost) {
+      url.protocol = 'https:';
+      return withSecurityHeaders(Response.redirect(url.toString(), 301));
     }
-    if (decoded === '/api/seo-audit-lead') {
-      return handleSeoAuditLeadRequest(request, env);
-    }
-    if (decoded.startsWith('/api/')) {
-      return jsonResponse({ error: 'Not found' }, 404);
-    }
+    return withSecurityHeaders(await handleRequest(request, env, url));
+  },
+};
 
-    // Permanent slashless URLs. Cloudflare's default html_handling issues a 307.
-    if (decoded.length > 1 && decoded.endsWith('/')) {
-      return redirectTo(url, slashless(decoded));
+async function handleRequest(request, env, url) {
+  const decoded = decodePath(url.pathname);
+  if (decoded == null) return notFound(env, request, url);
+
+  // API routes must run in the Worker even when a static file would otherwise match.
+  if (decoded === '/api/seo-audit') {
+    return handleSeoAuditRequest(request, env);
+  }
+  if (decoded === '/api/seo-audit-lead') {
+    return handleSeoAuditLeadRequest(request, env);
+  }
+  if (decoded.startsWith('/api/')) {
+    return jsonResponse({ error: 'Not found' }, 404);
+  }
+
+  // Permanent slashless URLs. Cloudflare's default html_handling issues a 307.
+  if (decoded.length > 1 && decoded.endsWith('/')) {
+    return redirectTo(url, slashless(decoded));
+  }
+
+  const path = slashless(decoded);
+  const lower = path.toLowerCase();
+
+  // Canonical 301s run before static files so a leftover prerendered HTML file
+  // cannot keep a retired URL indexable.
+  if (CANONICAL_REDIRECTS[lower]) {
+    return redirectTo(url, CANONICAL_REDIRECTS[lower]);
+  }
+
+  // Serve the exact file first. Hashed JS/CSS names are mixed-case and must not
+  // be treated as uppercase page URLs.
+  const asset = await assetResponse(env, request, url, path);
+  if (asset.status !== 404) {
+    if (isInternalRoute(lower)) {
+      const headers = new Headers(asset.headers);
+      headers.set('X-Robots-Tag', 'noindex, nofollow');
+      return new Response(request.method === 'HEAD' ? null : asset.body, { status: asset.status, headers });
     }
+    return asset;
+  }
 
-    const path = slashless(decoded);
-    const lower = path.toLowerCase();
-
-    // Canonical 301s run before static files so a leftover prerendered HTML file
-    // cannot keep a retired URL indexable.
+  // Case variants of a real page go to the lowercase canonical. Unknown mixed-case
+  // paths 404 instead of serving the homepage.
+  if (path !== lower) {
     if (CANONICAL_REDIRECTS[lower]) {
       return redirectTo(url, CANONICAL_REDIRECTS[lower]);
     }
-
-    // Serve the exact file first. Hashed JS/CSS names are mixed-case and must not
-    // be treated as uppercase page URLs.
-    const asset = await assetResponse(env, request, url, path);
-    if (asset.status !== 404) {
-      if (isInternalRoute(lower)) {
-        const headers = new Headers(asset.headers);
-        headers.set('X-Robots-Tag', 'noindex, nofollow');
-        return new Response(request.method === 'HEAD' ? null : asset.body, { status: asset.status, headers });
-      }
-      return asset;
+    const lowerAsset = await assetResponse(env, request, url, lower);
+    if (lowerAsset.status !== 404 || isKnownRoute(lower)) {
+      return redirectTo(url, lower);
     }
-
-    // Case variants of a real page go to the lowercase canonical. Unknown mixed-case
-    // paths 404 instead of serving the homepage.
-    if (path !== lower) {
-      if (CANONICAL_REDIRECTS[lower]) {
-        return redirectTo(url, CANONICAL_REDIRECTS[lower]);
-      }
-      const lowerAsset = await assetResponse(env, request, url, lower);
-      if (lowerAsset.status !== 404 || isKnownRoute(lower)) {
-        return redirectTo(url, lower);
-      }
-      return notFound(env, request, url);
-    }
-
-    if (isInternalRoute(path)) {
-      return spaShell(env, request, url, { noindex: true });
-    }
-
-    // Public marketing routes that failed prerender still need the SPA shell.
-    // Unknown /blog/<slug> values are not public routes, so they 404.
-    if (isPublicRoute(path)) {
-      return spaShell(env, request, url);
-    }
-
     return notFound(env, request, url);
-  },
-};
+  }
+
+  if (isInternalRoute(path)) {
+    return spaShell(env, request, url, { noindex: true });
+  }
+
+  // Public marketing routes that failed prerender still need the SPA shell.
+  // Unknown /blog/<slug> values are not public routes, so they 404.
+  if (isPublicRoute(path)) {
+    return spaShell(env, request, url);
+  }
+
+  return notFound(env, request, url);
+}

@@ -17,6 +17,10 @@ Allow: /
 Disallow: /admin/
 Disallow: /api/
 
+# Heavy media directories - no crawler needs to download these.
+Disallow: /site-videos/
+Disallow: /site-assets/videos/
+
 # Sitemap location
 Sitemap: https://disruptorsmedia.com/sitemap.xml
 
@@ -46,7 +50,6 @@ Disallow: /admin/
 Disallow: /api/
 Disallow: /site-videos/
 Disallow: /site-assets/videos/
-Disallow: /videos/
 
 # SEO tools used for our own keyword and site audits. Crawl-delay keeps them
 # gentle (both honour it).
@@ -58,7 +61,6 @@ Disallow: /admin/
 Disallow: /api/
 Disallow: /site-videos/
 Disallow: /site-assets/videos/
-Disallow: /videos/
 
 # ============================================================================
 # Bulk scrapers (blocked since 2026-08-21, bandwidth incident)
@@ -74,9 +76,3 @@ User-agent: SemrushBot
 User-agent: MJ12bot
 User-agent: DotBot
 Disallow: /
-
-# Heavy media directories - no crawler needs to download these.
-User-agent: *
-Disallow: /site-videos/
-Disallow: /site-assets/videos/
-Disallow: /videos/

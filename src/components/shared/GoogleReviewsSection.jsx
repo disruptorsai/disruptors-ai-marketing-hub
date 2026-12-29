@@ -190,7 +190,7 @@ export default function GoogleReviewsSection() {
               {/* CTA Buttons */}
               <div className="space-y-3">
                 <a
-                  href="https://share.google/D1q2PMgFUnQJrfgn8"
+                  href="https://www.google.com/maps/search/?api=1&query=Disruptors+Media+650+N+Main+St+North+Salt+Lake+UT+84054"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[3px] bg-[#BF953F] px-6 py-3 font-semibold text-[#0b0b0c] transition-colors duration-200 hover:bg-[#AA771C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FCF6BA]"
@@ -198,7 +198,7 @@ export default function GoogleReviewsSection() {
                   <span>See all Google reviews</span>
                 </a>
                 <a
-                  href="https://share.google/D1q2PMgFUnQJrfgn8"
+                  href="https://www.google.com/maps/search/?api=1&query=Disruptors+Media+650+N+Main+St+North+Salt+Lake+UT+84054"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[3px] border-2 border-[#BF953F] px-6 py-3 font-semibold text-[#BF953F] transition-colors duration-200 hover:bg-[#BF953F] hover:text-[#0b0b0c] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FCF6BA]"
