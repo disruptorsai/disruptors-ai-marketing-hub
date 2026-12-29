@@ -77,7 +77,7 @@ const TOOL_CATEGORIES = [
       },
       {
         title: 'Free SEO Audit',
-        description: 'Get a comprehensive 20,000-word SEO analysis with keyword rankings, competitor research, and AI-powered recommendations.',
+        description: 'Paste a website URL for a live SEO and AI-search audit with real crawl signals and a prioritized fix list.',
         category: 'Marketing',
         icon: Search,
         image: '/images/resource-icons/seo-optimizer.webp',        route: '/tools-seo-audit',
