@@ -163,6 +163,8 @@ export default function Home() {
         </div>
       </Link>
 
+      <HomeVideoTestimonials />
+
       {/* PARTNERSHIP Section */}
       <AlternatingLayout sections={alternatingData} />
 
@@ -412,12 +414,10 @@ export default function Home() {
 
       <HomeHowWeWork />
 
-      <HomeIndustries />
-
-      <HomeVideoTestimonials />
-
       {/* Google Reviews Section */}
       <GoogleReviewsSection />
+
+      <HomeIndustries />
 
       <HomeResourcesStrip />
 
