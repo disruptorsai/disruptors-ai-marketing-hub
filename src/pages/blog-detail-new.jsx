@@ -59,8 +59,18 @@ export default function BlogDetailNew() {
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-                <div className="text-lg text-gray-600">Loading...</div>
+            <div className="min-h-screen bg-gray-50" aria-busy="true" aria-live="polite">
+                <div className="bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white">
+                    <div className="mx-auto max-w-4xl px-6 py-20">
+                        <div className="mb-8 h-6 w-32 rounded bg-white/10" />
+                        <div className="mb-8 h-28 rounded bg-white/10 md:h-36" />
+                        <div className="h-6 w-64 rounded bg-white/10" />
+                    </div>
+                </div>
+                <div className="mx-auto -mt-20 max-w-5xl px-6">
+                    <div className="aspect-[3/2] rounded-2xl bg-black shadow-2xl" />
+                </div>
+                <p className="sr-only">Loading article</p>
             </div>
         );
     }
@@ -351,7 +361,14 @@ export default function BlogDetailNew() {
                     <ReactMarkdown
                         remarkPlugins={[remarkGfm]}
                         rehypePlugins={[rehypeRaw]}
-                        components={{ h1: 'h2' }}
+                        components={{
+                            h1: 'h2',
+                            table: ({ node, ...props }) => (
+                                <div className="my-8 overflow-x-auto">
+                                    <table {...props} />
+                                </div>
+                            ),
+                        }}
                     >
                         {normalizeBlogHeadings(rewriteBlogContentLinks(String(post.content || '').replace(/^\s*#\s+[^\n]*(\n+|$)/, '')))}
                     </ReactMarkdown>

@@ -455,6 +455,9 @@ svg.text-gold-shine {
   width: 100%;
   border-collapse: collapse;
 }
+.blog-article-dark .prose .overflow-x-auto {
+  max-width: 100%;
+}
 .blog-article-dark .prose th,
 .blog-article-dark .prose td {
   color: #fafafa;
