@@ -13,15 +13,14 @@ export default function BookWithKyle({ source, heading = 'Talk it through with K
     const ref = useRef(null);
     const [show, setShow] = useState(false);
 
-    // Load the calendar when the block comes within ~1.5 screens of view, or 2.5 s after the page
-    // opens, whichever is first, so it's ready by the time anyone scrolls (or jumps) to it.
+    // Load the calendar only when the block is near the viewport. A timer on page
+    // open pulled the booking widget onto first paint and raised mobile TBT.
     useEffect(() => {
         const el = ref.current;
         if (!el || show) return undefined;
-        const timer = setTimeout(() => setShow(true), 2500);
         if (!('IntersectionObserver' in window)) {
             setShow(true);
-            return () => clearTimeout(timer);
+            return undefined;
         }
         const io = new IntersectionObserver(
             (entries) => {
@@ -30,13 +29,10 @@ export default function BookWithKyle({ source, heading = 'Talk it through with K
                     io.disconnect();
                 }
             },
-            { rootMargin: '1500px 0px' },
+            { rootMargin: '400px 0px' },
         );
         io.observe(el);
-        return () => {
-            clearTimeout(timer);
-            io.disconnect();
-        };
+        return () => io.disconnect();
     }, [show]);
 
     return (
