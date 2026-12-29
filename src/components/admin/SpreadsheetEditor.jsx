@@ -48,7 +48,7 @@ const EditableCell = ({ value, onChange, type, options, isEditing, onStartEdit, 
   // Display mode
   if (!isEditing) {
     const displayValue = (() => {
-      if (value === null || value === undefined) return <span className="text-slate-400/60">—</span>;
+      if (value === null || value === undefined) return <span className="text-slate-400/60">n/a</span>;
 
       switch (type) {
         case 'boolean':
@@ -60,16 +60,16 @@ const EditableCell = ({ value, onChange, type, options, isEditing, onStartEdit, 
         case 'array':
           return Array.isArray(value) && value.length > 0
             ? <span className="text-xs text-slate-300">{value.join(', ')}</span>
-            : <span className="text-slate-400/60">—</span>;
+            : <span className="text-slate-400/60">n/a</span>;
         case 'date':
-          return value ? <span className="text-slate-300">{new Date(value).toLocaleDateString()}</span> : <span className="text-slate-400/60">—</span>;
+          return value ? <span className="text-slate-300">{new Date(value).toLocaleDateString()}</span> : <span className="text-slate-400/60">n/a</span>;
         case 'number':
-          return value !== null && value !== undefined ? <span className="text-slate-300">{value}</span> : <span className="text-slate-400/60">—</span>;
+          return value !== null && value !== undefined ? <span className="text-slate-300">{value}</span> : <span className="text-slate-400/60">n/a</span>;
         case 'textarea':
           const textValue = typeof value === 'string' ? value : String(value || '');
           return (
             <div className="line-clamp-2 text-xs text-slate-300">
-              {textValue.substring(0, 100) || <span className="text-slate-400/60">—</span>}
+              {textValue.substring(0, 100) || <span className="text-slate-400/60">n/a</span>}
             </div>
           );
         case 'image':
@@ -78,7 +78,7 @@ const EditableCell = ({ value, onChange, type, options, isEditing, onStartEdit, 
               <img src={value} alt="" className="w-8 h-8 object-cover rounded" />
               <span className="text-xs truncate max-w-[100px] text-slate-300">{value}</span>
             </div>
-          ) : <span className="text-slate-400/60">—</span>;
+          ) : <span className="text-slate-400/60">n/a</span>;
         default:
           const stringValue = typeof value === 'string' ? value : String(value || '');
           return <span className="truncate text-slate-300">{stringValue}</span>;

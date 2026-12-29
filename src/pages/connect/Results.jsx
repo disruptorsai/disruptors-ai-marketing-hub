@@ -54,10 +54,10 @@ const QUESTIONS = {
   q4_confidence: {
     title: 'How confident are you that you can learn and utilize AI tools yourself?',
     options: {
-      A: 'Not confident — I\'ll need some help',
-      B: 'Somewhat confident — I\'d need some guidance, but I\'m tech savvy',
-      C: 'Confident — I just need the right tools, I\'ve got this',
-      D: 'Very confident — I have already started using AI tools and I\'m good at it'
+      A: 'Not confident. I\'ll need some help',
+      B: 'Somewhat confident. I\'d need some guidance, but I\'m tech savvy',
+      C: 'Confident. I just need the right tools, I\'ve got this',
+      D: 'Very confident. I have already started using AI tools and I\'m good at it'
     }
   },
   q5_impact_area: {

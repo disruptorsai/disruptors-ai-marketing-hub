@@ -53,7 +53,7 @@ const ICON_MAP = {
 export default function FreeResources() {
   usePageMeta({
     title: 'Free Marketing Resources & Guides | Disruptors Media',
-    description: 'Free, downloadable marketing resources and guides from Disruptors Media — templates, playbooks, and tools to help you grow with AI-powered marketing.',
+    description: 'Free, downloadable marketing resources and guides from Disruptors Media: templates, playbooks, and tools to help you grow with AI-powered marketing.',
     path: '/free-resources',
     jsonLd: breadcrumb('Free Resources', '/free-resources'),
   })
@@ -170,7 +170,7 @@ export default function FreeResources() {
             </h1>
 
             <p className="text-xl text-white/70 max-w-2xl mx-auto mb-8">
-              Download proven templates, workflows, and guides to accelerate your marketing—no fluff, just results.
+              Download templates, workflows, and guides you can actually use.
             </p>
 
             {/* Search Bar */}

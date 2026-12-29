@@ -130,7 +130,7 @@ const ExpandedCaseStudyModal = ({ caseStudy, onClose }) => {
             <div className="bg-gradient-to-br from-gray-800 to-gray-900 rounded-2xl p-8 border border-yellow-400/20 text-center">
               <p className="text-2xl text-white italic mb-4">"{caseStudy.testimonial}"</p>
               {caseStudy.clientName && (
-                <p className="text-gray-400 font-semibold">— {caseStudy.clientName}</p>
+                <p className="text-gray-400 font-semibold">{caseStudy.clientName}</p>
               )}
             </div>
           )}

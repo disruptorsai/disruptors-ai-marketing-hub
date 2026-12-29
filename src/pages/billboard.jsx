@@ -90,11 +90,11 @@ const caseStudies = [
 
 // ─── Five-Step Framework Data ─────────────────────────────────────────
 const frameworkSteps = [
-  { icon: Search, num: '01', title: 'Audit', desc: 'Take an honest look at your business — what\'s working, what\'s bleeding money, and where the quick wins are.' },
+  { icon: Search, num: '01', title: 'Audit', desc: 'Take an honest look at your business: what\'s working, what\'s bleeding money, and where the quick wins are.' },
   { icon: Crosshair, num: '02', title: 'Analyze', desc: 'Look at top competitors and reverse-engineer what makes them dominate their market.' },
-  { icon: Cpu, num: '03', title: 'Architect', desc: 'Create AI systems to fill funnel gaps — lead generation, follow-up, content, and conversion.' },
+  { icon: Cpu, num: '03', title: 'Architect', desc: 'Create AI systems to fill funnel gaps in lead generation, follow-up, content, and conversion.' },
   { icon: Rocket, num: '04', title: 'Execute', desc: 'Launch the system and put it to work across every channel that moves the needle.' },
-  { icon: SlidersHorizontal, num: '05', title: 'Optimize', desc: 'Continuously tweak and improve using real performance data — not guesswork.' },
+  { icon: SlidersHorizontal, num: '05', title: 'Optimize', desc: 'Keep tweaking and improving with real performance data, not guesswork.' },
 ];
 
 // ─── Parallax background style ───────────────────────────────────────
@@ -107,9 +107,9 @@ const parallaxStyle = {
 
 export default function Billboard() {
   usePageMeta({
-    title: 'Your Marketing Sucks — Let Us Fix It | Disruptors Media',
+    title: 'Your Marketing Sucks. Let Us Fix It | Disruptors Media',
     description:
-      'Saw our billboard? See how Disruptors Media installs AI-powered marketing systems that generate leads and growth — and book a free strategy session.',
+      'Saw our billboard? See how Disruptors Media installs AI-powered marketing systems that generate leads and growth, and book a free strategy session.',
     path: '/billboard',
     jsonLd: breadcrumb('Billboard', '/billboard'),
   });
@@ -216,7 +216,7 @@ export default function Billboard() {
               <p className="text-gray-300 text-lg leading-relaxed">
                 It's not that businesses aren't trying. It's that they're competing
                 against competitors who've deployed AI systems that work 24/7 for
-                pennies — while they're burning the midnight oil trying to keep up.
+                pennies, while they're burning the midnight oil trying to keep up.
                 The gap is widening every single day.
               </p>
             </motion.div>
@@ -224,7 +224,7 @@ export default function Billboard() {
             {/* Right column — 4 problem cards */}
             <div className="space-y-4">
               {[
-                { icon: Cpu, title: 'AI employees that never sleep', desc: 'Your competitors have AI systems working around the clock — generating leads, answering questions, and closing deals while you sleep.' },
+                { icon: Cpu, title: 'AI employees that never sleep', desc: 'Your competitors have AI systems working around the clock, generating leads, answering questions, and closing deals while you sleep.' },
                 { icon: Globe, title: 'Dominating Google & AI search', desc: 'AI-powered search is replacing traditional SEO. If you\'re not optimized for AI answer engines, you\'re invisible.' },
                 { icon: Zap, title: 'Instant lead response, 24/7', desc: 'Speed to lead matters. Companies using AI respond in seconds, not hours. Every minute you wait costs you deals.' },
                 { icon: TrendingUp, title: '10× better margins through AI', desc: 'AI automation reduces marketing costs by 60-80% while increasing output 10x. Your competitors know this.' },

@@ -15,7 +15,7 @@ export const useTextScramble = (originalText, options = {}) => {
   const {
     hoverDelay = 2000,
     scrambleDuration = 400,
-    characters = '-–—___________',
+    characters = '-___________',
     revealSpeed = 30,
   } = options;
 

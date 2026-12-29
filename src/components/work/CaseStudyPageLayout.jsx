@@ -134,7 +134,7 @@ export default function CaseStudyPageLayout({
               <blockquote className="text-xl sm:text-2xl font-medium mb-6 leading-relaxed">
                 "{testimonial_quote}"
               </blockquote>
-              <cite className="text-indigo-200 font-semibold">— {testimonial_author}</cite>
+              <cite className="text-indigo-200 font-semibold">{testimonial_author}</cite>
             </motion.div>
           </div>
         </section>

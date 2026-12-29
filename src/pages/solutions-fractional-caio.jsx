@@ -29,16 +29,16 @@ const service = {
   heroPosition: '50% 50%',
   ogImage: 'https://disruptorsmedia.com/site-assets/images/dmsite/services/fractional-caio.jpg',
   subhead:
-    'A fractional Chief AI Officer (CAIO) is a senior AI and marketing operator who works inside your business part-time, month to month. Instead of a strategy deck, you get AI systems installed in your own stack — content and SEO, lead follow-up, booking, and CRM — and a leader who trains your team to run them.',
+    'A fractional Chief AI Officer (CAIO) is a senior AI and marketing operator who works inside your business part-time, month to month. Instead of a strategy deck, you get AI systems installed in your own stack (content and SEO, lead follow-up, booking, and CRM) and a leader who trains your team to run them.',
 
   chips: ['AI Strategy', 'Content & SEO', 'Speed to Lead', 'Lead Triage', 'Booking', 'Team Training'],
 
   platform: {
     label: 'The Operator',
     title: 'An executive who installs, not just advises.',
-    body: 'Most businesses already pay for tools they barely use. A fractional CAIO decides where AI will actually pay off, builds those systems inside your accounts, and stays on to run and improve them — one owner for AI across marketing, sales, and operations.',
+    body: 'Most businesses already pay for tools they barely use. A fractional CAIO decides where AI will actually pay off, builds those systems inside your accounts, and stays on to run and improve them. One owner for AI across marketing, sales, and operations.',
     features: [
-      { num: '01', title: 'An AI roadmap tied to revenue', desc: 'We find where leads, time, and revenue are leaking, then rank AI use cases by return — so the first thing we build is the one that pays back fastest.', viz: 'terminal' },
+      { num: '01', title: 'An AI roadmap tied to revenue', desc: 'We find where leads, time, and revenue are leaking, then rank AI use cases by return, so the first thing we build is the one that pays back fastest.', viz: 'terminal' },
       { num: '02', title: 'Systems in your own stack', desc: 'Every system is connected to your CRM, website, calendar, and inbox, in your accounts. If the engagement ends, it keeps running.', viz: 'routing' },
     ],
     mini: [
@@ -61,7 +61,7 @@ const service = {
   processTitle: 'How we lead it.',
   process: [
     { title: 'Audit', description: 'We map your lead flow, response times, tools, and the manual work eating your team\'s week to find where AI will pay off first.' },
-    { title: 'Roadmap', description: 'A prioritized AI plan tied to revenue goals — what we build first, what comes next, and how we will measure it.' },
+    { title: 'Roadmap', description: 'A prioritized AI plan tied to revenue goals: what we build first, what comes next, and how we will measure it.' },
     { title: 'Install', description: 'We build the systems inside your accounts and connect them to the tools you already use.' },
     { title: 'Train & Optimize', description: 'Your team learns to run each system, and we report monthly and refine what is working.' },
   ],
@@ -116,7 +116,7 @@ const service = {
       {
         heading: 'Why fractional works',
         body: [
-          'Work that used to take a team — content, lead qualification, booking, follow-up, reporting — can now run as systems, so one senior operator can deploy it. Read more: [meet the fractional Chief AI Officer](/blog/meet-the-fractional-chief-ai-officer-the-role-every-smb-will-wish-it-hired-first).',
+          'Work that used to take a team (content, lead qualification, booking, follow-up, reporting) can now run as systems, so one senior operator can deploy it. Read more: [meet the fractional Chief AI Officer](/blog/meet-the-fractional-chief-ai-officer-the-role-every-smb-will-wish-it-hired-first).',
         ],
       },
     ],
@@ -131,7 +131,7 @@ const service = {
     },
     {
       question: 'Do we own what you build?',
-      answer: 'Yes. Every system is built in your accounts — your CRM, your website, your tools — and stays yours whether or not you keep working with us.',
+      answer: 'Yes. Every system is built in your accounts (your CRM, your website, your tools) and stays yours whether or not you keep working with us.',
     },
     {
       question: 'How is a fractional CAIO priced?',

@@ -10,7 +10,7 @@ import GhlCalendarEmbed from '@/components/shared/GhlCalendarEmbed';
 const FAQS = [
   {
     question: 'What happens during the strategy session?',
-    answer: "We'll audit your current marketing, identify opportunities, and create a custom roadmap for growth—whether you work with us or not.",
+    answer: "We'll audit your current marketing, identify opportunities, and create a custom roadmap for growth. You keep the roadmap whether you work with us or not.",
   },
   {
     question: 'Is this really free?',

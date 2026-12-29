@@ -14,7 +14,7 @@ const SCHEDULE = [
     time: '6:15–6:30 PM',
     title: 'Welcome & Live Poll',
     speaker: 'Kyle',
-    description: '"Tonight isn\'t just about what AI can do — it\'s about what it can do for you." Walkthrough of poll results, quick reactions from the room, and overview of the evening.'
+    description: '"Tonight is about what AI can do for you." Walkthrough of poll results, quick reactions from the room, and overview of the evening.'
   },
   {
     time: '6:30–6:45 PM',
@@ -32,13 +32,13 @@ const SCHEDULE = [
     time: '6:55–7:10 PM',
     title: 'Keynote: Kyle Painter',
     speaker: 'Kyle Painter',
-    subtitle: 'The Future of Social Media — and How to Win',
+    subtitle: 'The Future of Social Media, and How to Win',
     description: 'How AI amplifies human creativity and brand authenticity, with real examples from the field.'
   },
   {
     time: '7:10–7:25 PM',
     title: 'Panel + Mini Workshop',
-    description: '7:10–7:15 Panel Q&A — All speakers on stage. Practical takeaways over technical deep-dives.\n\n7:15–7:25 Breakout Mini Workshop — Split into small groups (one per speaker):\n• Identify a real business challenge\n• Map how AI could solve it using ideas from tonight\n• (Optional) Choose one person to share a quick takeaway'
+    description: '7:10–7:15 Panel Q&A. All speakers on stage. Practical takeaways over technical deep-dives.\n\n7:15–7:25 Breakout Mini Workshop. Split into small groups (one per speaker):\n• Identify a real business challenge\n• Map how AI could solve it using ideas from tonight\n• (Optional) Choose one person to share a quick takeaway'
   },
   {
     time: '7:25–7:30 PM',

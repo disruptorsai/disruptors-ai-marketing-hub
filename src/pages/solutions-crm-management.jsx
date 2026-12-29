@@ -22,17 +22,17 @@ const service = {
     { value: 1, suffix: ' hub', label: 'Single source of truth' },
   ],
   subhead:
-    'CRM management is the work of setting up your CRM properly and keeping it clean — so every lead is captured, every follow-up happens on time, and your pipeline reflects reality. We tune the system, automate the busywork, and run it as your fractional Chief AI Officer, right here in Utah or wherever your team sits.',
+    'CRM management is the work of setting up your CRM properly and keeping it clean, so every lead is captured, every follow-up happens on time, and your pipeline reflects reality. We tune the system, automate the busywork, and run it as your fractional Chief AI Officer, right here in Utah or wherever your team sits.',
 
   chips: ['HubSpot', 'GoHighLevel', 'Salesforce', 'Pipeline Hygiene', 'Automation', 'Reporting'],
 
   platform: {
     label: 'The System',
     title: 'A CRM that keeps itself clean.',
-    body: 'Most CRMs rot because nobody has time to update them. We fix that — automating data entry, follow-ups, and pipeline hygiene so the system stays accurate on its own, and you keep everything we build.',
+    body: 'Most CRMs rot because nobody has time to update them. We fix that by automating data entry, follow-ups, and pipeline hygiene so the system stays accurate on its own, and you keep everything we build.',
     features: [
-      { num: '01', title: 'Set up right', desc: 'Pipelines, custom fields, and stages mapped to how you actually sell — configured and validated fast, not left to guesswork.', viz: 'terminal' },
-      { num: '02', title: 'Smart Lead Routing', desc: 'Every inbound lead lands with the right rep, tagged and prioritized by intent — with follow-up sequences that fire automatically. Nothing slips.', viz: 'routing' },
+      { num: '01', title: 'Set up right', desc: 'Pipelines, custom fields, and stages mapped to how you actually sell, configured and validated fast, not left to guesswork.', viz: 'terminal' },
+      { num: '02', title: 'Smart Lead Routing', desc: 'Every inbound lead lands with the right rep, tagged and prioritized by intent, with follow-up sequences that fire automatically. Nothing slips.', viz: 'routing' },
     ],
     mini: [
       { icon: 'autoentry', title: 'Auto Data Entry', desc: 'Contacts logged for you.' },
@@ -46,7 +46,7 @@ const service = {
   outcomesTitle: 'What it changes.',
   outcomes: [
     { icon: 'capture', title: 'Stop losing leads', desc: 'Every inquiry is captured and worked. Automated follow-ups mean deals stop falling through the cracks between busy weeks.' },
-    { icon: 'busywork', title: 'Kill the busywork', desc: 'Automate the logging, updating, and chasing that eats your reps’ day — reclaim 8–15 hours a week for actual selling.' },
+    { icon: 'busywork', title: 'Kill the busywork', desc: 'Automate the logging, updating, and chasing that eats your reps’ day, and reclaim 8–15 hours a week for actual selling.' },
     { icon: 'clarity', title: 'See the truth', desc: 'A clean pipeline gives you accurate forecasts and reporting, so you make decisions on real numbers instead of gut feel.' },
   ],
 
@@ -56,7 +56,7 @@ const service = {
     { title: 'Discovery & Audit', description: 'We map your sales process, current CRM, and where leads and time are leaking today.' },
     { title: 'Strategy & Architecture', description: 'We design pipelines, fields, and automations around the way your team actually works.' },
     { title: 'Build & Migration', description: 'We configure it, migrate and clean your data, and connect email, calendar, and marketing tools.' },
-    { title: 'Optimize & Hand Off', description: 'We train your team, tune it on real usage, and hand it over documented — it keeps running without us.' },
+    { title: 'Optimize & Hand Off', description: 'We train your team, tune it on real usage, and hand it over documented. It keeps running without us.' },
   ],
 
   successStory: {
@@ -75,7 +75,7 @@ const service = {
     },
     {
       question: 'Which CRM platform should we use?',
-      answer: 'It depends on how you sell. HubSpot suits marketing-driven teams, GoHighLevel fits agencies and service businesses, Salesforce covers complex enterprise needs, and Pipedrive works well for lean sales teams. We assess your size, workflow, and budget, then recommend and configure the platform that fits — or optimize the one you already have instead of forcing a migration.',
+      answer: 'It depends on how you sell. HubSpot suits marketing-driven teams, GoHighLevel fits agencies and service businesses, Salesforce covers complex enterprise needs, and Pipedrive works well for lean sales teams. We assess your size, workflow, and budget, then recommend and configure the platform that fits, or optimize the one you already have instead of forcing a migration.',
     },
     {
       question: 'Can you clean up and migrate our existing data?',
@@ -87,7 +87,7 @@ const service = {
     },
     {
       question: 'How is this different from a traditional agency?',
-      answer: 'A traditional agency rents you services and keeps the systems. We act as your fractional Chief AI Officer and build the CRM infrastructure inside your business — you own the platform, the data, and every automation we install. You get full-agency capability without the permanent retainer or the vendor lock-in.',
+      answer: 'A traditional agency rents you services and keeps the systems. We act as your fractional Chief AI Officer and build the CRM infrastructure inside your business. You own the platform, the data, and every automation we install. You get full-agency capability without the permanent retainer or the vendor lock-in.',
     },
   ],
 

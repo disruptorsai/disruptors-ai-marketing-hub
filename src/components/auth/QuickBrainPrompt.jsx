@@ -22,14 +22,14 @@ export default function QuickBrainPrompt({ isOpen, onSetupNow, onSkip, onClose }
       icon: Brain,
       title: "Meet Your Business Brain",
       description: "Your AI assistant that knows your brand inside and out",
-      details: "Instead of generic AI responses, get content that sounds exactly like you—using your brand voice, values, and style.",
+      details: "Instead of generic AI responses, get content that sounds exactly like you, using your brand voice, values, and style.",
       gradient: "from-blue-500 to-purple-600"
     },
     {
       icon: Target,
       title: "Powers All Your AI Tools",
       description: "One Brain, infinite possibilities",
-      details: "Once set up, your Brain powers every AI tool—Content Writer, Keyword Research, Growth Audits—all with your unique brand DNA baked in.",
+      details: "Once set up, your Brain powers every AI tool (Content Writer, Keyword Research, Growth Audits) with your brand voice baked in.",
       gradient: "from-purple-500 to-pink-600"
     },
     {

@@ -28,17 +28,17 @@ const service = {
   heroPosition: '40% 38%',
   ogImage: 'https://disruptorsmedia.com/site-assets/images/dmsite/services/geo.jpg',
   subhead:
-    'Generative engine optimization (GEO) gets your business named when people ask ChatGPT, Perplexity, Gemini, or Google\'s AI Overviews who to hire. Our GEO services — also called answer engine optimization — make your site readable to AI, structure your content as direct answers, and build the outside signals AI models trust.',
+    'Generative engine optimization (GEO) gets your business named when people ask ChatGPT, Perplexity, Gemini, or Google\'s AI Overviews who to hire. Our GEO services, also called answer engine optimization, make your site readable to AI, structure your content as direct answers, and build the outside signals AI models trust.',
 
   chips: ['ChatGPT', 'Perplexity', 'Gemini', 'AI Overviews', 'Schema & llms.txt', 'Citations'],
 
   platform: {
     label: 'The Engine',
     title: 'Written to be quoted.',
-    body: 'AI answer engines don\'t send a list of ten links — they write one answer and name a few sources. GEO is the work of becoming one of those sources: pages AI crawlers can reach and read, answers stated plainly, and a reputation that shows up beyond your own website.',
+    body: 'AI answer engines don\'t send a list of ten links. They write one answer and name a few sources. GEO is the work of becoming one of those sources: pages AI crawlers can reach and read, answers stated plainly, and a reputation that shows up beyond your own website.',
     features: [
       { num: '01', title: 'Readable by AI crawlers', desc: 'We check that AI crawlers can actually reach your pages and read them without running JavaScript, then add schema and an llms.txt so they understand who you are, what you do, and where.', viz: 'terminal' },
-      { num: '02', title: 'Answers mapped to questions', desc: 'Every question your buyers ask an AI maps to a page that answers it directly — the service, the location, the price question, the comparison.', viz: 'routing' },
+      { num: '02', title: 'Answers mapped to questions', desc: 'Every question your buyers ask an AI maps to a page that answers it directly: the service, the location, the price question, the comparison.', viz: 'routing' },
     ],
     mini: [
       { icon: 'rank', title: 'Cited by AI', desc: 'Named in the answer.' },
@@ -51,7 +51,7 @@ const service = {
   outcomesEyebrow: '02 · Outcomes',
   outcomesTitle: 'What it changes.',
   outcomes: [
-    { icon: 'visible', title: 'Named in AI answers', desc: 'When a buyer asks an AI assistant who to hire, your business is one of the names it gives — not just a link they might never click.' },
+    { icon: 'visible', title: 'Named in AI answers', desc: 'When a buyer asks an AI assistant who to hire, your business is one of the names it gives, not just a link they might never click.' },
     { icon: 'intent', title: 'Win before the click', desc: 'AI answers shortlist businesses before anyone visits a website. Being in that shortlist puts you ahead of competitors who are only optimizing for rankings.' },
     { icon: 'compound', title: 'Authority that compounds', desc: 'Every clear answer, review, and mention adds to the picture AI models have of your business, and that picture keeps working for you.' },
   ],
@@ -59,7 +59,7 @@ const service = {
   processEyebrow: '03 · Process',
   processTitle: 'How we install it.',
   process: [
-    { title: 'AI Visibility Audit', description: 'We ask ChatGPT, Perplexity, Gemini, and Google the questions your buyers ask, record who gets named, and find what AI models currently know — and get wrong — about you.' },
+    { title: 'AI Visibility Audit', description: 'We ask ChatGPT, Perplexity, Gemini, and Google the questions your buyers ask, record who gets named, and find what AI models currently know, and get wrong, about you.' },
     { title: 'Access & Structure', description: 'We make sure AI crawlers can reach and read your site, then add schema and an llms.txt so your services, locations, and contact details are unambiguous.' },
     { title: 'Answers & Authority', description: 'Answer-first service, location, and FAQ pages, plus the outside signals AI models weigh: Google Business Profile, directories, and reviews.' },
     { title: 'Track & Compound', description: 'We re-run the same buyer questions over time, track citations alongside rankings and leads, and double down on what moves.' },
@@ -106,7 +106,7 @@ const service = {
       {
         heading: 'GEO builds on SEO',
         body: [
-          'You still need a sound site, the right keywords and links — AI search tools lean heavily on web search results to decide what to cite. That\'s why GEO sits alongside our [AI SEO services](/solutions-seo-geo).',
+          'You still need a sound site, the right keywords and links. AI search tools lean heavily on web search results to decide what to cite. That\'s why GEO sits alongside our [AI SEO services](/solutions-seo-geo).',
           'Go deeper: [GEO explained](/blog/generative-engine-optimization-how-to-get-your-business-cited-by-chatgpt-not-jus), [answer engine optimization](/blog/answer-engine-optimization-the-skill-that-decides-whether-ai-names-you-or-your-c), and [SEO vs. AEO vs. GEO](/blog/what-is-the-difference-between-seo-aeo-and-geo).',
         ],
       },
@@ -120,11 +120,11 @@ const service = {
   faqs: [
     {
       question: 'Where do we start?',
-      answer: 'With an AI visibility audit. We ask ChatGPT, Perplexity, Gemini, and Google the questions your buyers ask, record who gets named today, and show you why — before we change anything.',
+      answer: 'With an AI visibility audit. We ask ChatGPT, Perplexity, Gemini, and Google the questions your buyers ask, record who gets named today, and show you why, before we change anything.',
     },
     {
       question: 'Can you guarantee ChatGPT will recommend my business?',
-      answer: 'No one can guarantee what an AI model will say, and you should be wary of anyone who does. What we can do is fix the things AI models depend on — crawler access, clear answers, structured data, and outside signals — and track whether you are being cited for the questions your buyers ask.',
+      answer: 'No one can guarantee what an AI model will say, and you should be wary of anyone who does. What we can do is fix the things AI models depend on (crawler access, clear answers, structured data, and outside signals) and track whether you are being cited for the questions your buyers ask.',
     },
     {
       question: 'How do you measure GEO results?',

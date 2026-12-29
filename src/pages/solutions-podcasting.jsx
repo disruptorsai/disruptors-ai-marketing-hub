@@ -22,17 +22,17 @@ const service = {
     { value: 100, suffix: '%', label: 'Owned by you' },
   ],
   subhead:
-    'Podcast production is how you build real authority on camera — one professional recording session in our Utah studio, engineered end to end, and then repurposed by AI into the clips, show notes, and posts that keep your brand visible all month. You host the conversation; we run everything else.',
+    'Podcast production is how you build real authority on camera. One professional recording session in our Utah studio, engineered end to end, then repurposed by AI into the clips, show notes, and posts that keep your brand visible all month. You host the conversation; we run everything else.',
 
   chips: ['Strategy', 'Studio Recording', 'Video + Audio', 'AI Clips', 'Show Notes', 'Distribution'],
 
   platform: {
     label: 'The Engine',
     title: 'One recording, a month of content.',
-    body: "A great episode is only the start. We capture broadcast-quality video and audio, then run every recording through an AI repurposing pipeline that spins out short-form clips, show notes, and social posts — so a single studio day feeds every channel you're on.",
+    body: "A great episode is only the start. We capture broadcast-quality video and audio, then run every recording through an AI repurposing pipeline that spins out short-form clips, show notes, and social posts, so a single studio day feeds every channel you're on.",
     features: [
-      { num: '01', title: 'AI Repurposing Pipeline', desc: 'Each episode is transcribed, cut, and captioned into dozens of vertical clips, quote graphics, and posts — the busywork that usually kills a podcast, handled automatically.', viz: 'terminal' },
-      { num: '02', title: 'Multi-Platform Distribution', desc: 'Long-form to YouTube and Spotify, clips to Reels, Shorts, and TikTok, show notes to your blog — every asset routed to the right place on schedule.', viz: 'routing' },
+      { num: '01', title: 'AI Repurposing Pipeline', desc: 'Each episode is transcribed, cut, and captioned into dozens of vertical clips, quote graphics, and posts. The busywork that usually kills a podcast is handled automatically.', viz: 'terminal' },
+      { num: '02', title: 'Multi-Platform Distribution', desc: 'Long-form to YouTube and Spotify, clips to Reels, Shorts, and TikTok, show notes to your blog. Every asset is routed to the right place on schedule.', viz: 'routing' },
     ],
     mini: [
       { icon: 'shownotes', title: 'Show Notes', desc: 'Transcripts + timestamps.' },
@@ -46,7 +46,7 @@ const service = {
   outcomesTitle: 'What it changes.',
   outcomes: [
     { icon: 'authority', title: 'Become the authority', desc: 'A consistent, well-produced show puts your expertise on record and makes you the name people already trust before the first sales call.' },
-    { icon: 'repurpose', title: 'One shoot, everywhere', desc: 'AI repurposing turns a single recording day into weeks of clips, posts, and articles — so you stay visible without living inside the content grind.' },
+    { icon: 'repurpose', title: 'One shoot, everywhere', desc: 'AI repurposing turns a single recording day into weeks of clips, posts, and articles, so you stay visible without living inside the content grind.' },
     { icon: 'consistent', title: 'Stay consistent, effortlessly', desc: 'We handle strategy, editing, and publishing so episodes actually ship on schedule instead of stalling after the first few.' },
   ],
 
@@ -54,7 +54,7 @@ const service = {
   processTitle: 'How we produce it.',
   process: [
     { title: 'Strategy & Positioning', description: 'We define your show concept, audience, and content pillars so every episode builds toward real authority.' },
-    { title: 'Studio Recording', description: 'Multi-camera video and broadcast-quality audio in our Utah studio — or a remote kit if you record from anywhere.' },
+    { title: 'Studio Recording', description: 'Multi-camera video and broadcast-quality audio in our Utah studio, or a remote kit if you record from anywhere.' },
     { title: 'Edit & AI Repurposing', description: 'Full post-production, then AI cuts each episode into clips, show notes, and social content built for every platform.' },
     { title: 'Distribution & Growth', description: 'We publish across podcast apps, YouTube, and social, then track what lands so the show keeps compounding.' },
   ],

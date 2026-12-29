@@ -22,17 +22,17 @@ const service = {
     { value: 100, suffix: '%', label: 'Owned by you' },
   ],
   subhead:
-    'AI-driven social content is a system that turns your expertise into a steady stream of video, carousels, and captions — then puts each piece where your buyers already scroll. We run the strategy, creation, and distribution for you, and hand you a machine you keep. Trusted by brands across Utah and beyond.',
+    'AI-driven social content is a system that turns your expertise into a steady stream of video, carousels, and captions, then puts each piece where your buyers already scroll. We run the strategy, creation, and distribution for you, and hand you a machine you keep. Trusted by brands across Utah and beyond.',
 
   chips: ['Short-Form Video', 'Long-Form Video', 'Carousels', 'Copywriting', 'Community', 'Reporting'],
 
   platform: {
     label: 'The Engine',
     title: 'One content engine, every platform.',
-    body: "Your voice, captured once and reshaped into dozens of native posts — Reels, Shorts, carousels, threads. AI handles the volume; our team guards the taste. You keep the system and the audience it builds.",
+    body: "Your voice, captured once and reshaped into dozens of native posts: Reels, Shorts, carousels, threads. AI handles the volume. Our team guards the taste. You keep the system and the audience it builds.",
     features: [
-      { num: '01', title: 'From idea to feed, fast', desc: 'A single filming day or voice note becomes weeks of platform-ready content — AI drafts, our editors polish, and it ships on schedule.', viz: 'terminal' },
-      { num: '02', title: 'Right post, right platform', desc: 'Every asset is cut, captioned, and formatted for where it lands — TikTok, Reels, LinkedIn, YouTube — so nothing gets posted flat or ignored.', viz: 'routing' },
+      { num: '01', title: 'From idea to feed, fast', desc: 'A single filming day or voice note becomes weeks of platform-ready content. AI drafts, our editors polish, and it ships on schedule.', viz: 'terminal' },
+      { num: '02', title: 'Right post, right platform', desc: 'Every asset is cut, captioned, and formatted for where it lands (TikTok, Reels, LinkedIn, YouTube), so nothing gets posted flat or ignored.', viz: 'routing' },
     ],
     mini: [
       { icon: 'production', title: 'AI-Assisted Production', desc: 'Scale output, keep the voice.' },
@@ -49,7 +49,7 @@ const service = {
     eyebrow: 'Watch',
     title: 'See the workflow in action.',
     body:
-      'Kyle walks through the exact AI content workflow behind this service — how one recording session becomes a month of platform-native posts, and what it took to grow past 10,000 followers in 90 days.',
+      'Kyle walks through the exact AI content workflow behind this service: how one recording session becomes a month of platform-native posts, and what it took to grow past 10,000 followers in 90 days.',
     videoId: 'WaF_4bUFT24',
     videoTitle: 'How I Grew 10K Followers in 90 Days (Full AI Workflow)',
     caption: 'Kyle Painter · AI for Business',
@@ -61,7 +61,7 @@ const service = {
   outcomesEyebrow: '02 · Outcomes',
   outcomesTitle: 'What it changes.',
   outcomes: [
-    { icon: 'broadcast', title: 'Never go quiet again', desc: 'A full calendar runs in the background, so your brand posts consistently even in your busiest weeks — no scrambling for content.' },
+    { icon: 'broadcast', title: 'Never go quiet again', desc: 'A full calendar runs in the background, so your brand posts consistently even in your busiest weeks, with no scrambling for content.' },
     { icon: 'compound', title: 'Attention that compounds', desc: 'Consistent, on-brand content grows reach and trust over time, turning passive scrollers into followers, leads, and customers.' },
     { icon: 'reach', title: 'More reach, no new hires', desc: 'AI-assisted production multiplies what one voice can create, so you cover every platform without building an in-house content team.' },
   ],
@@ -72,7 +72,7 @@ const service = {
     { title: 'Voice & Strategy', description: 'We define your positioning, content pillars, and the platforms where your buyers actually spend time.' },
     { title: 'Capture & Create', description: 'One efficient filming or recording session feeds an AI-assisted pipeline that produces video, graphics, and copy.' },
     { title: 'Distribute & Schedule', description: 'Every asset is formatted per platform and published on a calendar that keeps you consistently visible.' },
-    { title: 'Engage & Optimize', description: 'We manage the comments, read the data, and double down on what performs — then hand you the playbook.' },
+    { title: 'Engage & Optimize', description: 'We manage the comments, read the data, and double down on what performs, then hand you the playbook.' },
   ],
 
   successStory: {
@@ -87,7 +87,7 @@ const service = {
   faqs: [
     {
       question: 'What is AI-driven social content?',
-      answer: 'It is a content system that uses AI to turn your expertise into a high volume of platform-ready posts — short-form video, carousels, captions, and long-form clips — while a human team handles strategy, editing, and taste. The result is consistent, on-brand output across every channel without your team producing each piece by hand.',
+      answer: 'It is a content system that uses AI to turn your expertise into a high volume of platform-ready posts (short-form video, carousels, captions, and long-form clips) while a human team handles strategy, editing, and taste. The result is consistent, on-brand output across every channel without your team producing each piece by hand.',
     },
     {
       question: 'Do I need to be on camera or make content myself?',
@@ -99,11 +99,11 @@ const service = {
     },
     {
       question: 'How is this different from a traditional agency?',
-      answer: 'A traditional agency rents you deliverables and keeps the process. We act as your fractional Chief AI Officer and build the content engine inside your business — the systems, prompts, and workflows are yours to keep. You get full-agency output with AI-driven speed, and you are never locked into a retainer to keep the lights on.',
+      answer: 'A traditional agency rents you deliverables and keeps the process. We act as your fractional Chief AI Officer and build the content engine inside your business. The systems, prompts, and workflows are yours to keep. You get full-agency output with AI-driven speed, and you are never locked into a retainer to keep the lights on.',
     },
     {
       question: 'How soon will I see results?',
-      answer: 'You will see reach and engagement climb within 30 to 60 days as the calendar fills and the content library grows. Meaningful audience growth and steady lead flow typically take 3 to 6 months, because social compounds — every post keeps working long after it goes live.',
+      answer: 'You will see reach and engagement climb within 30 to 60 days as the calendar fills and the content library grows. Meaningful audience growth and steady lead flow typically take 3 to 6 months, because social compounds. Every post keeps working long after it goes live.',
     },
   ],
 

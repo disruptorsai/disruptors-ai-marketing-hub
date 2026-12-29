@@ -21,11 +21,11 @@ const PAPER_BG = {
 
 // Five-step "Our Process" framework (ported from the billboard funnel).
 const frameworkSteps = [
-  { icon: Search, num: '01', title: 'Audit', desc: "We take an honest look at your business — what's working, what's leaking, and where the quick wins are." },
+  { icon: Search, num: '01', title: 'Audit', desc: "We take an honest look at your business: what's working, what's leaking, and where the quick wins are." },
   { icon: Crosshair, num: '02', title: 'Analyze', desc: 'We study your top competitors and reverse-engineer what makes them dominate their market.' },
-  { icon: Cpu, num: '03', title: 'Architect', desc: 'We design AI systems to fill your funnel gaps — lead generation, follow-up, content, and conversion.' },
+  { icon: Cpu, num: '03', title: 'Architect', desc: 'We design AI systems to fill your funnel gaps in lead generation, follow-up, content, and conversion.' },
   { icon: Rocket, num: '04', title: 'Execute', desc: 'We launch the systems and put them to work across every channel that moves the needle.' },
-  { icon: SlidersHorizontal, num: '05', title: 'Optimize', desc: 'We continuously tune and improve using real performance data — not guesswork.' },
+  { icon: SlidersHorizontal, num: '05', title: 'Optimize', desc: 'We keep tuning and improving with real performance data, not guesswork.' },
 ];
 
 export default function Solutions() {
@@ -118,7 +118,7 @@ export default function Solutions() {
               One partner for the <span className="text-gold-shine inline-block pr-[0.08em] -mr-[0.08em]" style={{ fontStyle: 'italic' }}>whole funnel</span>.
             </h2>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/70 sm:text-xl">
-              From first click to closed deal, we build the AI systems that run your marketing, sales, and operations — installed inside your business, and owned by you.
+              From first click to closed deal, we build the AI systems that run your marketing, sales, and operations. They're installed inside your business, and you own them.
             </p>
             <div className="mt-9">
               <Link
@@ -211,7 +211,7 @@ export default function Solutions() {
                     </div>
                   </AccordionTrigger>
                   <AccordionContent className="pb-7 pl-11 text-base leading-relaxed text-black/70 sm:text-lg">
-                    We craft personalized, AI-driven strategies that bridge the gap between your goals and tangible results. We also captivate audiences with compelling content and design, fueled by the power of AI-assisted creativity.
+                    We build a plan around your goals, then make the content and design that carry it. AI helps us produce more of it. People still decide what ships.
                   </AccordionContent>
                 </AccordionItem>
 
@@ -225,7 +225,7 @@ export default function Solutions() {
                     </div>
                   </AccordionTrigger>
                   <AccordionContent className="pb-7 pl-11 text-base leading-relaxed text-black/70 sm:text-lg">
-                    Elevate your digital presence with our comprehensive strategies. We ensure your brand stands out, driving traffic and enhancing visibility. <Link to="/contact" className="text-[#8a6a1f] underline underline-offset-4 hover:text-[#AA771C]">Contact us</Link> to disrupt your industry.
+                    We help your brand show up where buyers look, and we send that traffic to pages that turn visits into calls. <Link to="/contact" className="text-[#8a6a1f] underline underline-offset-4 hover:text-[#AA771C]">Contact us</Link> to disrupt your industry.
                   </AccordionContent>
                 </AccordionItem>
 

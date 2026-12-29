@@ -28,7 +28,7 @@ export default function Home() {
     {
       kicker: "",
       headline: "More Than an Agency. Your Growth Partner.",
-      body: "We help companies generate leads, streamline operations, and scale using AI-powered systems—all with complete transparency so you stay in control of your growth journey.",
+      body: "We help companies generate leads, clean up operations, and scale with AI-powered systems. You can see the work, and you stay in control.",
       video: "https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-videos/web/home/handshake-landscape.mp4",
       imageAlt: "Growth Partnership Visualization",
       backgroundColor: "bg-transparent backdrop-blur-sm",
@@ -100,7 +100,7 @@ export default function Home() {
 
             <h1 className="font-sans text-4xl sm:text-6xl lg:text-8xl font-bold mb-6 tracking-tight">
               {/* Canonical page subject for SEO/GEO + screen readers (visual styling preserved below) */}
-              <span className="sr-only">Disruptors Media — AI Marketing Agency &amp; Fractional CAIO/CMO</span>
+              <span className="sr-only">Disruptors Media: AI Marketing Agency and Fractional CAIO/CMO</span>
               <span aria-hidden="true">
                 Digital Marketing
                 <br />

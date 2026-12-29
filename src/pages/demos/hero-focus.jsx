@@ -138,7 +138,7 @@ export default function HeroFocusDemo() {
               Two Services. One Mission: Your Growth.
             </h2>
             <p className="text-xl text-[#C7C7C7] max-w-3xl mx-auto">
-              We combine proven digital marketing with cutting-edge AI to transform how you attract, convert, and scale
+              We combine proven digital marketing with AI systems that help you attract, convert, and scale
             </p>
           </div>
 

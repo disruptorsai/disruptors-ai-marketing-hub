@@ -29,16 +29,16 @@ const service = {
     { value: 1, suffix: ' leader', label: 'Owns the whole plan' },
   ],
   subhead:
-    'A fractional CMO gives you seasoned, C-level marketing leadership on a part-time basis — the strategy, the team alignment, and the AI-forward direction of a full-time chief marketing officer, without the six-figure salary or equity. We plug into your leadership team, own the plan, and drive it to numbers.',
+    'A fractional CMO gives you seasoned, C-level marketing leadership on a part-time basis: the strategy, the team alignment, and the AI-forward direction of a full-time chief marketing officer, without the six-figure salary or equity. We plug into your leadership team, own the plan, and drive it to numbers.',
 
   chips: ['Strategy', 'Positioning', 'Team Alignment', 'AI Systems', 'Budget & ROI', 'Reporting'],
 
   platform: {
     label: 'The Operator',
     title: 'A CMO who ships, not just presents.',
-    body: "Most fractional CMOs hand you a deck and disappear. We bring the strategy and the systems that execute it — AI workflows, clear priorities, and a team that's finally pulling in one direction. You get leadership that lives in the numbers.",
+    body: "Most fractional CMOs hand you a deck and disappear. We bring the strategy and the systems that execute it: AI workflows, clear priorities, and a team that's finally pulling in one direction. You get leadership that lives in the numbers.",
     features: [
-      { num: '01', title: 'Roadmap in weeks', desc: 'We audit your marketing, competitors, and pipeline, then hand you a prioritized plan with real timelines — not a quarter-long discovery phase.', viz: 'terminal' },
+      { num: '01', title: 'Roadmap in weeks', desc: 'We audit your marketing, competitors, and pipeline, then hand you a prioritized plan with real timelines, not a quarter-long discovery phase.', viz: 'terminal' },
       { num: '02', title: 'One aligned team', desc: 'We route strategy, in-house staff, and outside vendors toward the same goals, so effort stops scattering and every initiative maps to revenue.', viz: 'routing' },
     ],
     mini: [
@@ -52,9 +52,9 @@ const service = {
   outcomesEyebrow: '02 · Outcomes',
   outcomesTitle: 'What it changes.',
   outcomes: [
-    { icon: 'tiedrevenue', title: 'Marketing that ties to revenue', desc: 'Senior leadership makes the calls that move pipeline — so spend, channels, and messaging finally connect to the numbers that matter.' },
+    { icon: 'tiedrevenue', title: 'Marketing that ties to revenue', desc: 'Senior leadership makes the calls that move pipeline, so spend, channels, and messaging finally connect to the numbers that matter.' },
     { icon: 'direction', title: 'A team pulling one direction', desc: 'Your people, agencies, and freelancers stop working in silos. One cohesive plan aligns every initiative behind shared goals.' },
-    { icon: 'engine', title: 'An AI-forward marketing engine', desc: 'You get a CMO who installs modern AI systems and automation into how you market — not a strategy deck that sits in a drawer.' },
+    { icon: 'engine', title: 'An AI-forward marketing engine', desc: 'You get a CMO who installs modern AI systems and automation into how you market, not a strategy deck that sits in a drawer.' },
   ],
 
   processEyebrow: '03 · Process',
@@ -62,7 +62,7 @@ const service = {
   process: [
     { title: 'Strategic Assessment', description: 'We audit your current marketing, competitive landscape, and growth opportunities to find the real levers.' },
     { title: 'Roadmap & Priorities', description: 'We build a clear marketing plan with priorities, timelines, and measurable objectives everyone can rally behind.' },
-    { title: 'Lead & Execute', description: 'We guide your team, vendors, and AI systems day to day — hands-on leadership, not just advice from the sidelines.' },
+    { title: 'Lead & Execute', description: 'We guide your team, vendors, and AI systems day to day. Hands-on leadership, not just advice from the sidelines.' },
     { title: 'Measure & Optimize', description: 'We report against objectives every month and refine the plan so results compound instead of resetting each quarter.' },
   ],
 
@@ -150,11 +150,11 @@ const service = {
   faqs: [
     {
       question: 'How is working with you different from hiring an agency?',
-      answer: 'An agency rents you services but keeps the strategy and systems, so you stay dependent on them. We sit inside your leadership team, own the plan, and build AI systems and processes you keep — executive-level leadership without the agency lock-in.',
+      answer: 'An agency rents you services but keeps the strategy and systems, so you stay dependent on them. We sit inside your leadership team, own the plan, and build AI systems and processes you keep. Executive-level leadership without the agency lock-in.',
     },
     {
       question: 'What makes your Fractional CMO service AI-forward?',
-      answer: 'We lead marketing the way a modern chief marketing officer should — pairing strategy with the AI systems and automation that actually execute it. That means intelligent lead routing, automated reporting, content pipelines, and workflows built into your stack. As part of our fractional Chief AI Officer positioning, you get a leader who installs technology into how you market, not just a strategist who hands over slides.',
+      answer: 'We lead marketing the way a modern chief marketing officer should, pairing strategy with the AI systems and automation that actually execute it. That means intelligent lead routing, automated reporting, content pipelines, and workflows built into your stack. As part of our fractional Chief AI Officer positioning, you get a leader who installs technology into how you market, not just a strategist who hands over slides.',
     },
     {
       question: 'How much time and commitment is involved?',

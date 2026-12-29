@@ -68,7 +68,7 @@ function parseNumber(raw) {
 }
 
 function formatMoney(n, digits = 0) {
-  if (!Number.isFinite(n)) return '—';
+  if (!Number.isFinite(n)) return 'n/a';
   return new Intl.NumberFormat('en-US', {
     style: 'currency',
     currency: 'USD',
@@ -78,7 +78,7 @@ function formatMoney(n, digits = 0) {
 }
 
 function formatCompactMoney(n) {
-  if (!Number.isFinite(n)) return '—';
+  if (!Number.isFinite(n)) return 'n/a';
   const abs = Math.abs(n);
   if (abs >= 1000) {
     const thousands = n / 1000;
@@ -89,13 +89,13 @@ function formatCompactMoney(n) {
 }
 
 function formatCount(n, digits = 1) {
-  if (!Number.isFinite(n)) return '—';
+  if (!Number.isFinite(n)) return 'n/a';
   if (digits === 0) return String(Math.round(n));
   return n.toFixed(digits);
 }
 
 function formatRoas(n) {
-  if (!Number.isFinite(n) || n <= 0) return '—';
+  if (!Number.isFinite(n) || n <= 0) return 'n/a';
   return `${n.toFixed(1)}x`;
 }
 
@@ -366,7 +366,7 @@ export default function RoasCalculator() {
                 ['Closes / mo', formatCount(result.closes, 1), 'roas-closes'],
                 [
                   'Cost per closed deal',
-                  result.costPerClose === null ? '—' : formatMoney(result.costPerClose, result.costPerClose >= 100 ? 0 : 2),
+                  result.costPerClose === null ? 'n/a' : formatMoney(result.costPerClose, result.costPerClose >= 100 ? 0 : 2),
                   'roas-cpa',
                 ],
               ].map(([label, value, testId]) => (

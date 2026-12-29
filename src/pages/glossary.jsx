@@ -78,7 +78,7 @@ export default function Glossary() {
                         AI marketing <em className="text-gold-shine italic font-normal inline-block pr-[0.08em] -mr-[0.08em]">glossary</em>.
                     </h1>
                     <p className="mt-[18px] max-w-[36rem] text-[clamp(16px,2.2vw,18px)] leading-relaxed text-white/70">
-                        Plain-English definitions of {GLOSSARY_TERM_COUNT} terms you&rsquo;ll hear in AI marketing — from generative engine optimization to AI agents, fractional leadership and CRM automation.
+                        Plain-English definitions of {GLOSSARY_TERM_COUNT} terms you&rsquo;ll hear in AI marketing, from generative engine optimization to AI agents, fractional leadership and CRM automation.
                     </p>
 
                     <div className="mt-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">

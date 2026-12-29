@@ -9,7 +9,7 @@ import { ArrowRight, ChevronDown } from 'lucide-react';
 const SERVICES = [
   {
     title: "AI Agents",
-    description: "Deploy AI agents that take real action inside your business — not just chat. We build agentic systems that qualify leads, follow up, update your CRM, and escalate to a human only when one is actually needed, connected to the tools you already use.",
+    description: "Deploy AI agents that take real action inside your business, not just chat. We build systems that qualify leads, follow up, update your CRM, and escalate to a person only when one is actually needed, connected to the tools you already use.",
     slug: "solutions-ai-agents",
     // Distinct from AI Automation (which keeps ai-automation.jpg) — uses the fractional-cmo
     // artwork, the one service image not otherwise shown in this carousel, so no duplicate.
@@ -19,7 +19,7 @@ const SERVICES = [
   },
   {
     title: "AI Automation",
-    description: "Transform your business operations with cutting-edge AI automation. We build intelligent systems that handle repetitive tasks, streamline workflows, and free your team to focus on high-value work. From chatbots to process automation, we deploy AI that works 24/7.",
+    description: "We build AI automation that handles repetitive tasks, so your team can spend time on the work that actually moves the business. From chatbots to process automation, the systems run in your accounts and you own them.",
     slug: "solutions-ai-automation",
     image: "https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-assets/videos/v1/dmsite/services/ai-automation.jpg"
   },
@@ -55,7 +55,7 @@ const SERVICES = [
   },
   {
     title: "Custom Apps",
-    description: "Get software built specifically for your business needs. Whether it's a customer portal, internal tool, or unique business application, we design and develop custom solutions that give you a competitive edge. Your business is unique—your software should be too.",
+    description: "Get software built specifically for your business needs. Whether it's a customer portal, internal tool, or unique business application, we design and develop custom solutions that give you a competitive edge. Your business is unique. Your software should be too.",
     slug: "solutions-custom-apps",
     image: "https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-assets/videos/v1/dmsite/services/custom-apps.jpg",
     // Portrait (1080x1482) — anchor the square crop near the top so the face isn't cut off.
@@ -98,7 +98,7 @@ function ServiceCard({ service, isDragging, compact }) {
       to={createPageUrl(service.slug)}
       onClick={handleClick}
       draggable={false}
-      aria-label={`${service.title} — learn more`}
+      aria-label={`${service.title}: learn more`}
       className={`relative block flex-shrink-0 rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-shadow duration-500 ${compact ? 'w-[210px] sm:w-[260px] lg:w-[320px] h-[210px] sm:h-[260px] lg:h-[320px] mx-2 sm:mx-3' : 'w-[300px] sm:w-[390px] lg:w-[480px] h-[300px] sm:h-[390px] lg:h-[480px] mx-3 sm:mx-4'}`}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}

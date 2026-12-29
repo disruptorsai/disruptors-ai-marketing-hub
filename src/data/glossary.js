@@ -49,28 +49,28 @@ const BASE = [
         slug: 'answer-engine-optimization',
         term: 'Answer engine optimization (AEO)',
         definition:
-          'Answer engine optimization (AEO) is structuring content so that search features and AI assistants use it as the direct answer to a question — in featured snippets, voice results and AI-generated answers. In practice it overlaps heavily with GEO, and the two names are often used interchangeably.',
+          'Answer engine optimization (AEO) is structuring content so that search features and AI assistants use it as the direct answer to a question, in featured snippets, voice results and AI-generated answers. In practice it overlaps heavily with GEO, and the two names are often used interchangeably.',
         links: [{ label: 'Answer engine optimization', to: B('answer-engine-optimization-the-skill-that-decides-whether-ai-names-you-or-your-c') }],
       },
       {
         slug: 'seo-vs-aeo-vs-geo',
         term: 'SEO vs. AEO vs. GEO',
         definition:
-          'SEO optimizes a page to rank in search results, AEO to be the direct answer to a question, and GEO to be cited by generative AI tools. They share the same foundations — a crawlable site, genuinely useful content and authority — so most businesses need all three rather than choosing one.',
+          'SEO optimizes a page to rank in search results, AEO to be the direct answer to a question, and GEO to be cited by generative AI tools. They share the same foundations: a crawlable site, genuinely useful content and authority. Most businesses need all three rather than choosing one.',
         links: [{ label: 'The difference between SEO, AEO and GEO', to: B('what-is-the-difference-between-seo-aeo-and-geo') }],
       },
       {
         slug: 'ai-seo',
         term: 'AI SEO',
         definition:
-          'AI SEO has two meanings: using AI tools to do SEO work — research, writing, technical audits — faster, and optimizing a site so AI search tools can find, understand and recommend it. A complete AI SEO program does both.',
+          'AI SEO has two meanings: using AI tools to do SEO work (research, writing, technical audits) faster, and optimizing a site so AI search tools can find, understand and recommend it. A complete AI SEO program does both.',
         links: [{ label: 'AI SEO services', to: '/solutions-seo-geo' }],
       },
       {
         slug: 'ai-search-optimization',
         term: 'AI search optimization',
         definition:
-          'AI search optimization is making a business visible in AI-powered search — ChatGPT search, Perplexity, Gemini and Google\'s AI features — so those tools surface and cite it when people ask for recommendations.',
+          'AI search optimization is making a business visible in AI-powered search, including ChatGPT search, Perplexity, Gemini and Google\'s AI features, so those tools surface and cite it when people ask for recommendations.',
         links: [{ label: 'AI search optimization for service businesses', to: B('ai-search-optimization-for-service-businesses-show-up-when-buyers-ask-ai-who-to-') }],
       },
       {
@@ -98,7 +98,7 @@ const BASE = [
         slug: 'schema-markup',
         term: 'Schema markup',
         definition:
-          'Schema markup is structured data — usually JSON-LD using the schema.org vocabulary — added to a page so machines can read facts about it: who the business is, what it offers, where it operates, its FAQs. It can make a page eligible for rich results in Google and makes content easier for AI tools to interpret.',
+          'Schema markup is structured data, usually JSON-LD using the schema.org vocabulary, added to a page so machines can read facts about it: who the business is, what it offers, where it operates, its FAQs. It can make a page eligible for rich results in Google and makes content easier for AI tools to interpret.',
         links: [{ label: 'AI SEO services', to: '/solutions-seo-geo' }],
       },
     ],
@@ -121,21 +121,21 @@ const BASE = [
         slug: 'agentic-ai',
         term: 'Agentic AI',
         definition:
-          'Agentic AI describes AI systems that act with some autonomy — planning and carrying out multi-step tasks — rather than only producing a response to a prompt.',
+          'Agentic AI describes AI systems that act with some autonomy, planning and carrying out multi-step tasks, rather than only producing a response to a prompt.',
         links: [{ label: 'What "agentic" actually means', to: B('agentic-ai-is-eating-software-what-agentic-actually-means-in-plain-english') }],
       },
       {
         slug: 'agentic-ai-vs-generative-ai',
         term: 'Agentic AI vs. generative AI',
         definition:
-          'Generative AI creates content — text, images, code — in response to a prompt. Agentic AI uses that ability to pursue a goal: deciding what to do next and taking actions in other software. Most AI agents are built on generative models.',
+          'Generative AI creates content such as text, images and code in response to a prompt. Agentic AI uses that ability to pursue a goal: deciding what to do next and taking actions in other software. Most AI agents are built on generative models.',
         links: [{ label: 'What "agentic" actually means', to: B('agentic-ai-is-eating-software-what-agentic-actually-means-in-plain-english') }],
       },
       {
         slug: 'ai-agent-vs-chatbot',
         term: 'AI agent vs. chatbot',
         definition:
-          'A chatbot answers messages inside a chat window. An AI agent is connected to your systems and can act — looking up and updating records, booking meetings, sending follow-ups — as part of completing a task.',
+          'A chatbot answers messages inside a chat window. An AI agent is connected to your systems and can act, looking up and updating records, booking meetings, sending follow-ups, as part of completing a task.',
         links: [{ label: 'AI agents aren\'t chatbots', to: B('ai-agents-aren-t-chatbots-what-they-actually-do-and-why-your-competitors-are-alr') }],
       },
       {
@@ -152,28 +152,28 @@ const BASE = [
         slug: 'ai-agents-vs-automation',
         term: 'AI agents vs. automation',
         definition:
-          'Automation runs the same steps every time a trigger fires, which makes it cheap and predictable. An AI agent decides its next step, which suits work that needs judgment — reading a reply, choosing what to ask next. Many businesses need automation first and agents for the parts that vary.',
+          'Automation runs the same steps every time a trigger fires, which makes it cheap and predictable. An AI agent decides its next step, which suits work that needs judgment, like reading a reply or choosing what to ask next. Many businesses need automation first and agents for the parts that vary.',
         links: [{ label: 'AI agents vs. automation', to: B('ai-agents-vs-automation-which-one-your-business-actually-needs-and-when-you-need') }],
       },
       {
         slug: 'workflow-automation',
         term: 'Workflow automation',
         definition:
-          'Workflow automation connects apps so that a sequence of tasks runs automatically when something happens — for example, a new form submission creates a CRM contact, sends a text and schedules a follow-up. Tools like Zapier, Make, n8n and GoHighLevel are commonly used to build them.',
+          'Workflow automation connects apps so that a sequence of tasks runs automatically when something happens. For example, a new form submission creates a CRM contact, sends a text and schedules a follow-up. Tools like Zapier, Make, n8n and GoHighLevel are commonly used to build them.',
         links: [{ label: 'Automate your small business', to: B('how-to-automate-your-small-business-without-hiring-a-single-developer') }],
       },
       {
         slug: 'business-process-automation',
         term: 'Business process automation (BPA)',
         definition:
-          'Business process automation is automating a repeatable business process end to end — approvals, onboarding, invoicing, reporting — to cut manual work and errors. It usually starts with mapping and auditing the process before anything is automated.',
+          'Business process automation is automating a repeatable business process end to end, covering approvals, onboarding, invoicing and reporting, to cut manual work and errors. It usually starts with mapping and auditing the process before anything is automated.',
         links: [{ label: 'How to audit your processes first', to: B('business-process-automation-audit-how-to-audit-your-business') }],
       },
       {
         slug: 'ai-receptionist',
         term: 'AI receptionist',
         definition:
-          'An AI receptionist is a voice or chat assistant that answers calls and messages, handles common questions, captures the caller\'s details and books appointments — at any hour.',
+          'An AI receptionist is a voice or chat assistant that answers calls and messages, handles common questions, captures the caller\'s details and books appointments, at any hour.',
         links: [{ label: 'What an AI receptionist actually does', to: B('your-best-salesperson-answers-every-call-at-2-am-what-an-ai-receptionist-actuall') }],
       },
       {
@@ -187,7 +187,7 @@ const BASE = [
         slug: 'rag',
         term: 'RAG (retrieval-augmented generation)',
         definition:
-          'Retrieval-augmented generation (RAG) is a technique in which an AI model first retrieves relevant information — from documents, a database or the web — and then uses it to write its answer. It grounds responses in specific, current sources rather than only what the model learned in training.',
+          'Retrieval-augmented generation (RAG) is a technique in which an AI model first retrieves relevant information from documents, a database or the web, and then uses it to write its answer. It grounds responses in specific, current sources rather than only what the model learned in training.',
         links: [],
       },
     ],
@@ -200,7 +200,7 @@ const BASE = [
         slug: 'fractional-cmo',
         term: 'Fractional CMO',
         definition:
-          'A fractional CMO (fractional chief marketing officer) is a senior marketing executive who leads a company\'s marketing part-time or on contract — owning the strategy, budget, team and results without the company making a full-time executive hire.',
+          'A fractional CMO (fractional chief marketing officer) is a senior marketing executive who leads a company\'s marketing part-time or on contract, owning the strategy, budget, team and results without the company making a full-time executive hire.',
         links: [{ label: 'Fractional CMO services', to: '/solutions-fractional-cmo' }],
       },
       {
@@ -224,21 +224,21 @@ const BASE = [
         slug: 'fractional-executive',
         term: 'Fractional executive',
         definition:
-          'A fractional executive is a senior leader — a CMO, CFO, COO or CTO, for example — who works for a company part-time, usually for a monthly fee, giving it executive experience without a full-time salary.',
+          'A fractional executive is a senior leader, such as a CMO, CFO, COO or CTO, who works for a company part-time, usually for a monthly fee, giving it executive experience without a full-time salary.',
         links: [],
       },
       {
         slug: 'fractional-marketing',
         term: 'Fractional marketing',
         definition:
-          'Fractional marketing is getting marketing leadership or a marketing function on a part-time basis — a fractional CMO, marketing director or small team — sized to the company\'s stage instead of hired full-time.',
+          'Fractional marketing is getting marketing leadership or a marketing function on a part-time basis, such as a fractional CMO, marketing director or small team, sized to the company\'s stage instead of hired full-time.',
         links: [{ label: 'Fractional CMO services', to: '/solutions-fractional-cmo' }],
       },
       {
         slug: 'outsourced-cmo',
         term: 'Outsourced CMO',
         definition:
-          'An outsourced CMO is a chief marketing officer from outside the company — usually working on a fractional or interim basis — rather than a full-time employee.',
+          'An outsourced CMO is a chief marketing officer from outside the company, usually working on a fractional or interim basis, rather than a full-time employee.',
         links: [{ label: 'Fractional CMO services', to: '/solutions-fractional-cmo' }],
       },
       {
@@ -268,14 +268,14 @@ const BASE = [
         slug: 'crm-automation',
         term: 'CRM automation',
         definition:
-          'CRM automation is using a CRM\'s workflows to handle routine work automatically — creating contacts, assigning leads, sending follow-ups and reminders, and moving deals between pipeline stages.',
+          'CRM automation is using a CRM\'s workflows to handle routine work automatically, including creating contacts, assigning leads, sending follow-ups and reminders, and moving deals between pipeline stages.',
         links: [{ label: 'CRM management', to: '/solutions-crm-management' }],
       },
       {
         slug: 'sales-pipeline',
         term: 'Sales pipeline',
         definition:
-          'A sales pipeline is the set of stages a deal moves through from first contact to closed sale — for example new lead, contacted, booked, quoted, won. Tracking it shows where deals stall and how much revenue is on the way.',
+          'A sales pipeline is the set of stages a deal moves through from first contact to closed sale. For example: new lead, contacted, booked, quoted, won. Tracking it shows where deals stall and how much revenue is on the way.',
         links: [],
       },
       {
@@ -296,14 +296,14 @@ const BASE = [
         slug: 'lead-nurturing',
         term: 'Lead nurturing',
         definition:
-          'Lead nurturing is staying in useful contact with leads who aren\'t ready to buy yet — through emails, texts and content — so that you\'re the one they choose when they are.',
+          'Lead nurturing is staying in useful contact with leads who aren\'t ready to buy yet, through emails, texts and content, so that you\'re the one they choose when they are.',
         links: [{ label: 'Email sequences that nurture', to: B('the-email-automation-sequences-that-actually-nurture-leads-not-annoy-them') }],
       },
       {
         slug: 'drip-campaign',
         term: 'Drip campaign',
         definition:
-          'A drip campaign is a series of messages sent automatically on a schedule or after a trigger — for example on day 1, day 3 and day 7 after someone signs up.',
+          'A drip campaign is a series of messages sent automatically on a schedule or after a trigger. For example, on day 1, day 3 and day 7 after someone signs up.',
         links: [{ label: 'Building a follow-up machine', to: B('set-it-and-forget-it-building-a-follow-up-machine-that-books-jobs-while-you-slee') }],
       },
       {
@@ -317,14 +317,14 @@ const BASE = [
         slug: 'mql-vs-sql',
         term: 'MQL vs. SQL',
         definition:
-          'A marketing qualified lead (MQL) has shown interest — downloaded something or filled in a form — but isn\'t ready to talk to sales. A sales qualified lead (SQL) has been vetted and is ready for a sales conversation.',
+          'A marketing qualified lead (MQL) has shown interest, such as downloading something or filling in a form, but isn\'t ready to talk to sales. A sales qualified lead (SQL) has been vetted and is ready for a sales conversation.',
         links: [],
       },
       {
         slug: 'lead-scoring',
         term: 'Lead scoring',
         definition:
-          'Lead scoring assigns points to leads based on who they are and what they do — budget, job type, pages visited, replies — so a team follows up with the most promising leads first.',
+          'Lead scoring assigns points to leads based on who they are and what they do, including budget, job type, pages visited and replies, so a team follows up with the most promising leads first.',
         links: [],
       },
       {
@@ -351,7 +351,7 @@ const BASE = [
         slug: 'content-strategy',
         term: 'Content strategy',
         definition:
-          'A content strategy is the plan for what a business publishes, for whom, on which channels and to what end — tied to business goals and judged by results rather than output.',
+          'A content strategy is the plan for what a business publishes, for whom, on which channels and to what end, tied to business goals and judged by results rather than output.',
         links: [],
       },
       {
@@ -372,21 +372,21 @@ const BASE = [
         slug: 'content-repurposing',
         term: 'Content repurposing',
         definition:
-          'Content repurposing is turning one piece of content into several formats — for example, a podcast episode into short clips, a blog post and social posts.',
+          'Content repurposing is turning one piece of content into several formats. For example, a podcast episode into short clips, a blog post and social posts.',
         links: [],
       },
       {
         slug: 'short-form-content',
         term: 'Short-form content',
         definition:
-          'Short-form content is content made to be consumed quickly — typically vertical videos of about a minute or less on TikTok, Instagram Reels and YouTube Shorts, plus short social posts.',
+          'Short-form content is content made to be consumed quickly, typically vertical videos of about a minute or less on TikTok, Instagram Reels and YouTube Shorts, plus short social posts.',
         links: [],
       },
       {
         slug: 'ugc',
         term: 'UGC (user-generated content)',
         definition:
-          'UGC is content about a brand made by its customers or by creators rather than by the brand itself — reviews, photos and videos. In marketing, "UGC" also refers to creators paid to make authentic-looking videos for a brand\'s own channels and ads.',
+          'UGC is content about a brand made by its customers or by creators rather than by the brand itself, such as reviews, photos and videos. In marketing, "UGC" also refers to creators paid to make authentic-looking videos for a brand\'s own channels and ads.',
         links: [],
       },
       {

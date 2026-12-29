@@ -21,17 +21,17 @@ const service = {
     { display: '1 – 2', suffix: ' wks', label: 'To a working prototype' },
   ],
   subhead:
-    'Custom app development, accelerated by AI — web apps, mobile apps, and internal tools built around the exact way your business works. We build it inside your business, and you own everything we ship.',
+    'Custom app development, accelerated by AI: web apps, mobile apps, and internal tools built around the exact way your business works. We build it inside your business, and you own everything we ship.',
 
   chips: ['Web Apps', 'Mobile Apps', 'AI Tools', 'Calculators', 'Integrations', 'Dashboards'],
 
   platform: {
     label: 'The Build',
     title: 'Software shaped to your business.',
-    body: "Off-the-shelf tools force you into someone else's workflow. We build the opposite — apps and internal tools designed around how you already operate, powered by AI, and handed to you to keep.",
+    body: "Off-the-shelf tools force you into someone else's workflow. We build the opposite: apps and internal tools designed around how you already operate, powered by AI, and handed to you to keep.",
     features: [
-      { num: '01', title: 'Working in weeks', desc: 'AI-accelerated development takes you from a concept to a live, working prototype in a fraction of the usual time — then we refine it with you in the loop.', viz: 'terminal' },
-      { num: '02', title: 'Connected to Everything', desc: 'Your new app talks to the tools you already use — CRM, payments, data feeds — through clean APIs. Everything stays in sync, nothing lives on an island.', viz: 'routing' },
+      { num: '01', title: 'Working in weeks', desc: 'AI-accelerated development takes you from a concept to a live, working prototype in a fraction of the usual time. Then we refine it with you in the loop.', viz: 'terminal' },
+      { num: '02', title: 'Connected to Everything', desc: 'Your new app talks to the tools you already use (CRM, payments, data feeds) through clean APIs. Everything stays in sync, nothing lives on an island.', viz: 'routing' },
     ],
     mini: [
       { icon: 'ai', title: 'AI Built In', desc: 'Intelligence in the workflow.' },
@@ -44,17 +44,17 @@ const service = {
   outcomesEyebrow: '02 · Outcomes',
   outcomesTitle: 'What it changes.',
   outcomes: [
-    { icon: 'ship', title: 'Ship in weeks, not quarters', desc: 'AI-accelerated development turns a 6-month build into a few weeks — so your idea is solving real problems while competitors are still scoping theirs.' },
-    { icon: 'fit', title: 'Software that fits exactly', desc: "Stop bending your process around generic tools. You get an app built for the way your team actually works — no workarounds, no compromises." },
-    { icon: 'edge', title: 'A real competitive edge', desc: 'Custom calculators, AI tools, and internal systems your competitors simply do not have — assets that capture leads, save hours, and compound over time.' },
+    { icon: 'ship', title: 'Ship in weeks, not quarters', desc: 'AI-accelerated development turns a 6-month build into a few weeks, so your idea is solving real problems while competitors are still scoping theirs.' },
+    { icon: 'fit', title: 'Software that fits exactly', desc: "Stop bending your process around generic tools. You get an app built for the way your team actually works, with no workarounds and no compromises." },
+    { icon: 'edge', title: 'A real competitive edge', desc: 'Custom calculators, AI tools, and internal systems your competitors simply do not have. Those assets capture leads, save hours, and compound over time.' },
   ],
 
   processEyebrow: '03 · Process',
   processTitle: 'How we build it.',
   process: [
-    { title: 'Discovery & Requirements', description: 'We map your process, pain points, and the outcome you want — then define the smallest app that delivers it.' },
+    { title: 'Discovery & Requirements', description: 'We map your process, pain points, and the outcome you want, then define the smallest app that delivers it.' },
     { title: 'Design & Prototype', description: 'Wireframes and an interactive prototype so you can see and shape it before we build the full thing.' },
-    { title: 'Build & Integrate', description: 'AI-accelerated development on a modern stack — connected to your existing tools and tested end to end.' },
+    { title: 'Build & Integrate', description: 'AI-accelerated development on a modern stack, connected to your existing tools and tested end to end.' },
     { title: 'Launch & Hand Off', description: 'Deployed, documented, and transferred. You own the code, and we support and extend it as you grow.' },
   ],
 
@@ -74,7 +74,7 @@ const service = {
     },
     {
       question: 'How is this different from hiring a dev shop?',
-      answer: 'A traditional dev shop rents you a team by the hour and often keeps you dependent on them. We act as your fractional Chief AI Officer and build custom software inside your business using AI-accelerated development — which means the same quality in a fraction of the time and cost. You own all the code, and you are never locked in.',
+      answer: 'A traditional dev shop rents you a team by the hour and often keeps you dependent on them. We act as your fractional Chief AI Officer and build custom software inside your business using AI-accelerated development, which means the same quality in a fraction of the time and cost. You own all the code, and you are never locked in.',
     },
     {
       question: 'How long does it take, and what does it cost?',
@@ -82,11 +82,11 @@ const service = {
     },
     {
       question: 'Can you integrate with our existing systems?',
-      answer: 'Yes. We connect your app to virtually any platform through APIs, webhooks, or custom connectors — CRMs like HubSpot and Salesforce, payment processors like Stripe, email systems, and your existing databases. Data flows automatically between your new app and the tools you already run, so nothing has to be re-entered by hand.',
+      answer: 'Yes. We connect your app to virtually any platform through APIs, webhooks, or custom connectors, including CRMs like HubSpot and Salesforce, payment processors like Stripe, email systems, and your existing databases. Data flows automatically between your new app and the tools you already run, so nothing has to be re-entered by hand.',
     },
     {
       question: 'Do you provide hosting, support, and updates after launch?',
-      answer: 'Yes. You own the code and can host it anywhere, but most clients choose our managed hosting and maintenance for peace of mind — that covers server management, security updates, bug fixes, and new features. Your app is meant to grow with your business, and we keep improving it long after launch day.',
+      answer: 'Yes. You own the code and can host it anywhere, but most clients choose our managed hosting and maintenance for peace of mind. That covers server management, security updates, bug fixes, and new features. Your app is meant to grow with your business, and we keep improving it long after launch day.',
     },
   ],
 

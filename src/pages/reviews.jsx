@@ -94,7 +94,7 @@ export default function ReviewsPage() {
               onClick={() => setActive(item)}
               className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] text-left hover:border-[#BF953F]/60"
             >
-              <img src={item.poster} alt={`${item.company} — ${item.person}`} className="aspect-video w-full object-cover" />
+              <img src={item.poster} alt={`${item.company}, ${item.person}`} className="aspect-video w-full object-cover" />
               <div className="p-4">
                 <h3 className="font-bold">{item.company}</h3>
                 <p className="text-sm text-white/75">{item.person} · {item.role}</p>
