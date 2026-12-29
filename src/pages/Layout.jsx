@@ -45,6 +45,12 @@ export default function Layout({ children, currentPageName }) {
   const handleBannerVisibility = React.useCallback((visible) => {
     setBannerVisible(visible);
   }, []);
+  React.useEffect(() => {
+    document.documentElement.style.setProperty(
+      '--top-banner-height',
+      bannerVisible ? `${TOP_BANNER_HEIGHT_PX}px` : '0px'
+    );
+  }, [bannerVisible]);
   const bannerOffset = bannerVisible ? TOP_BANNER_HEIGHT_PX : 0;
   const bannerOffsetRef = React.useRef(bannerOffset);
   bannerOffsetRef.current = bannerOffset;
@@ -428,15 +434,15 @@ export default function Layout({ children, currentPageName }) {
                 <Link to={createPageUrl('')} className="flex-shrink-0">
                   <div
                     onClick={handleLogoClick}
-                    className="relative cursor-pointer touch-manipulation"
+                    className="relative cursor-pointer touch-manipulation overflow-visible py-1"
                   >
                     <img
-                      src={optimizeSupabaseImage('https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-logos/logo-banner-white.webp', { width: 512, height: 119, quality: 85 })}
+                      src={optimizeSupabaseImage('https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-logos/logo-banner-white.webp', { width: 512, quality: 85, resize: 'contain' })}
                       alt="Disruptors Media Logo"
-                      width="800"
-                      height="160"
+                      width="198"
+                      height="46"
                       fetchpriority="high"
-                      className={`object-contain h-auto brightness-0 invert transition-all duration-500 ease-in-out ${
+                      className={`object-contain object-left h-auto brightness-0 invert transition-all duration-500 ease-in-out ${
                         scrolled ? 'w-24 sm:w-32' : 'w-40 sm:w-52 lg:w-40 xl:w-48 2xl:w-64'
                       }`}
                     />
