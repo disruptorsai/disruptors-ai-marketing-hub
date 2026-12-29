@@ -2,7 +2,7 @@ import React from 'react';
 import { useParams } from 'react-router-dom';
 import MarketingPage, { Section } from '@/components/marketing/MarketingPage';
 import { EXTRA_SERVICE_BY_SLUG } from '@/data/extraServices';
-import { HERO_VIDEOS } from '@/data/heroVideos';
+import { heroForService } from '@/data/serviceHeroVideos';
 import NotFound from './404.jsx';
 
 export default function ServiceDetail({ slug: slugProp }) {
@@ -11,7 +11,7 @@ export default function ServiceDetail({ slug: slugProp }) {
   const service = EXTRA_SERVICE_BY_SLUG[slug];
   if (!service) return <NotFound />;
 
-  const hero = HERO_VIDEOS[service.heroKey] || HERO_VIDEOS.seoGeo;
+  const hero = heroForService(service.path) || {};
 
   return (
     <MarketingPage

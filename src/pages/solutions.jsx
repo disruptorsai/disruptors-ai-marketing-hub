@@ -1,16 +1,16 @@
-import React, { useRef, useEffect } from 'react';
-import { motion, useMotionValue, useSpring } from 'framer-motion';
+import React from 'react';
+import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import ServicesScrollingRows from '../components/shared/ServicesScrollingRows';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { usePageMeta, breadcrumb } from '@/hooks/usePageMeta';
 import FastVideo from '@/components/shared/FastVideo';
+import DecorativeHeroVideo from '@/components/shared/DecorativeHeroVideo';
+import { heroForService } from '@/data/serviceHeroVideos';
 import { optimizeCloudinaryVideo, getVideoThumbnail } from '@/utils/cloudinary-optimizer';
 import { optimizeSupabaseImage } from '@/utils/supabase-media-optimizer';
 import { ArrowUpRight, Search, Crosshair, Cpu, Rocket, SlidersHorizontal } from 'lucide-react';
-
-const HAND_IMG = optimizeSupabaseImage('https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-images/disruptors-media/services/graphics/hand-robot_point_left.png', { width: 940, height: 309, quality: 78 });
 const PAPER_BG = {
   backgroundColor: '#efece5',
   backgroundImage: `url(${optimizeSupabaseImage('https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-assets/images/disruptors-media/ui/backgrounds/main-bg.jpg', { width: 1600, height: 1600, quality: 70 })})`,
@@ -39,42 +39,7 @@ export default function Solutions() {
     ],
   });
 
-  // Wrist-hinge rotation for the background hand (desktop; harmless on touch).
-  // Pivots from the image's right edge / vertical-center — where the forearm exits
-  // frame — and tracks the cursor angle, so the hand hinges at the wrist instead
-  // of sliding as a whole.
-  const heroRef = useRef(null);
-  const handRef = useRef(null);
-  // Cached in screen coords, measured while unrotated: rotating around the
-  // transform-origin doesn't move that point, but getBoundingClientRect() on an
-  // already-rotated element returns the rotated shape's axis-aligned box, not the
-  // original corner — so re-reading it every mousemove drifts the pivot estimate.
-  const pivotRef = useRef(null);
-  const rot = useMotionValue(0);
-  const srot = useSpring(rot, { stiffness: 60, damping: 18, mass: 0.8 });
-
-  useEffect(() => {
-    const measurePivot = () => {
-      const r = handRef.current?.getBoundingClientRect();
-      if (!r) return;
-      pivotRef.current = { x: r.right, y: r.top + r.height / 2 };
-    };
-    measurePivot();
-    window.addEventListener('resize', measurePivot);
-    return () => window.removeEventListener('resize', measurePivot);
-  }, []);
-
-  const handleHeroMouse = (e) => {
-    const p = pivotRef.current;
-    if (!p) return;
-    const angle = Math.atan2(e.clientY - p.y, e.clientX - p.x) * (180 / Math.PI);
-    let delta = angle - 180; // 0 == hand's drawn (resting) pose
-    if (delta < -180) delta += 360; // normalize: resting pose sits on the atan2 +/-180 branch cut
-    if (delta > 180) delta -= 360;
-    rot.set(Math.max(-28, Math.min(28, delta)));
-  };
-  const resetHero = () => rot.set(0);
-
+  const solutionsHero = heroForService('/solutions');
   return (
     <div className="bg-[#080a0d]">
       {/* Real page heading (kept out of view; the visual title lives in the hero) */}
@@ -82,20 +47,15 @@ export default function Solutions() {
 
       {/* ===== HERO ===== */}
       <section
-        ref={heroRef}
-        onMouseMove={handleHeroMouse}
-        onMouseLeave={resetHero}
         className="relative flex min-h-[86vh] items-center overflow-hidden bg-[#080a0d]"
       >
-        {/* Background hand — hinges at the wrist, follows the cursor */}
-        <motion.img
-          ref={handRef}
-          src={HAND_IMG}
-          alt=""
-          aria-hidden="true"
-          style={{ rotate: srot, y: '-50%', transformOrigin: '100% 50%' }}
-          className="pointer-events-none absolute right-[-12%] top-1/2 w-[80vw] min-w-[440px] max-w-[940px] opacity-80 grayscale-0 md:opacity-95"
-        />
+        <div aria-hidden="true" className="absolute inset-0 z-0">
+          <DecorativeHeroVideo
+            src={solutionsHero.src}
+            poster={solutionsHero.poster}
+            className="h-full w-full object-cover opacity-[0.78] grayscale-[.3] contrast-105"
+          />
+        </div>
         {/* Left-dark → right-transparent gradient for text legibility */}
         <div className="absolute inset-0" style={{ background: 'linear-gradient(90deg, #080a0d 0%, rgba(8,10,13,.72) 44%, rgba(8,10,13,.1) 100%)' }} />
         {/* Fade the bottom edge into the next section */}

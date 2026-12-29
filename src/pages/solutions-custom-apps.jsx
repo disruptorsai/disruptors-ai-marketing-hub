@@ -12,8 +12,9 @@ const service = {
   eyebrow: 'Fractional Chief AI Officer',
   headline: 'Turn your idea into software. Ship it in weeks.',
   headlineAccent: 'weeks',
-  heroImage: 'https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-assets/videos/v1/dmsite/services/custom-apps.jpg',
-  heroVideo: '/site-assets/videos/dmsite/services/custom-apps.mp4',
+  heroImage: '/site-assets/videos/dmsite/services/heroes-2026-12-28/solutions-custom-apps.webp',
+  heroVideo: '/site-assets/videos/dmsite/services/heroes-2026-12-28/solutions-custom-apps.mp4',
+  ogImage: 'https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-assets/videos/v1/dmsite/services/custom-apps.jpg',
   stats: [
     { display: '4 – 8', suffix: ' wks', label: 'Idea to launch' },
     { value: 10, suffix: '×', label: 'Faster than traditional dev' },

@@ -21,8 +21,9 @@ const service = {
   eyebrow: 'AI SEO Agency',
   headline: 'AI SEO services that get you found.',
   headlineAccent: 'found',
-  heroImage: 'https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-assets/videos/v1/dmsite/services/seo-geo.jpg',
-  heroVideo: '/site-assets/videos/dmsite/services/seo-geo.mp4',
+  heroImage: '/site-assets/videos/dmsite/services/heroes-2026-12-28/solutions-seo-geo.webp',
+  heroVideo: '/site-assets/videos/dmsite/services/heroes-2026-12-28/solutions-seo-geo.mp4',
+  ogImage: 'https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-assets/videos/v1/dmsite/services/seo-geo.jpg',
   stats: [
     { value: 3, suffix: '-4 mo', label: 'First traction' },
     { display: '6 – 12', suffix: ' mo', label: 'Compounding growth' },
