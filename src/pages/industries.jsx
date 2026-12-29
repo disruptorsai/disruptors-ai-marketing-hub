@@ -7,12 +7,12 @@ import { HERO_VIDEOS } from '@/data/heroVideos';
 export default function IndustriesHub() {
   return (
     <MarketingPage
-      title="Industries We Serve | Disruptors Media"
-      description="Disruptors Media helps all service-based businesses get found, followed up with, and booked, with dedicated playbooks for home services and construction."
+      title="Industry Ads & SEO for Leads | Disruptors Media"
+      description="Paid advertising and SEO for service businesses: Google Ads, Local Services Ads, Meta, local SEO, and follow-up that turns searches into booked calls."
       path="/industries"
       eyebrow="Industries"
       headline="Marketing for all service-based businesses."
-      subhead="We work with service businesses of every kind: home services, construction, professional services, clinics, and local or B2B service companies. Home services and construction have dedicated playbooks. The same search, website, lead generation, and follow-up systems apply across service industries."
+      subhead="We run paid advertising and SEO for service businesses of every kind: home services, construction, professional services, clinics, and local or B2B service companies. Home services and construction have dedicated playbooks. Ads, search, websites, and follow-up apply across service industries."
       crumbs={[{ name: 'Home', path: '/' }, { name: 'Industries', path: '/industries' }]}
       heroVideo={HERO_VIDEOS.handshake.src}
       heroPoster={HERO_VIDEOS.handshake.poster}
@@ -20,9 +20,11 @@ export default function IndustriesHub() {
         { question: 'Does Disruptors Media only work with contractors?', answer: 'No. We help all service-based businesses. Home services and construction have dedicated pages because those buyers search and book in a specific way. Clinics, professional practices, and other local or B2B service companies use the same core systems.' },
         { question: 'Which industries have dedicated pages?', answer: 'Home services, construction, roofing, HVAC, plumbing, electrical, general contractors, landscaping, pest control, windows and doors, solar, deck builders, handyman, flooring, pool builders, painting, concrete and masonry, garage doors, healthcare and wellness, financial and insurance, legal and professional services, real estate and property management, senior care, veterinary clinics, commercial services, automotive and local services, education and schools, B2B and technology, cleaning and janitorial, and security and alarm.' },
         { question: 'What if my business is not listed?', answer: 'Book a strategy call. If you sell a service and need to be found, convert inquiries, and follow up, we can map the work to your market even without a dedicated industry page.' },
-        { question: 'What services do industry clients usually need?', answer: 'Local SEO, Google Business Profile, AI search visibility, a converting website, lead generation, and follow-up. The mix depends on the business.' },
+        { question: 'What services do industry clients usually need?', answer: 'Paid advertising, SEO, Google Business Profile, AI search visibility, a converting website, lead generation, and follow-up. The mix depends on the business.' },
+        { question: 'Do you run paid ads as well as SEO?', answer: 'Yes. We run paid advertising and SEO so service businesses can get leads from Google, Maps, social, and AI search, then follow up fast enough to book the call.' },
       ]}
       related={[
+        { kind: 'Service', label: 'Paid advertising', to: '/solutions-paid-advertising', desc: 'Google, Meta, and other paid ads tied to booked leads.' },
         { kind: 'Service', label: 'AI SEO & local SEO', to: '/solutions-seo-geo', desc: 'Rank on Google and get named in AI search.' },
         { kind: 'Offer', label: 'Free proposal', to: '/free-proposal', desc: 'Schedule a call for your market.' },
         { kind: 'Company', label: 'Service areas', to: '/service-areas', desc: 'Cities with a Disruptors Media service-area page.' },
@@ -30,21 +32,30 @@ export default function IndustriesHub() {
     >
       <Section eyebrow="All service businesses" title="If you sell a service, we can help you get found and followed up with">
         <p>
-          Service buyers compare a short list, look for proof, and contact whoever is easy to reach. That pattern shows up for contractors, clinics, professional practices, and other local or B2B service companies. We install the search presence, website, lead generation, and follow-up those businesses need.
+          Service buyers compare a short list, look for proof, and contact whoever is easy to reach. That pattern shows up for contractors, clinics, professional practices, and other local or B2B service companies. We run paid advertising and SEO so those businesses show up, then we connect the clicks and calls to a website and follow-up path that books the work.
         </p>
         <CardGrid
           items={[
-            { title: 'Home services and construction', body: 'Dedicated pages for the trades we know best, from emergency calls to bids and replacements.' },
-            { title: 'Professional and local services', body: 'Clinics, practices, and other appointment-based businesses that depend on search, reviews, and fast follow-up.' },
-            { title: 'B2B service companies', body: 'Firms that win work through credibility, clear offers, and a sales path that does not leak inquiries.' },
-            { title: 'Systems you own', body: 'Accounts, pages, and tracking stay with the business, whatever service you sell.' },
+            { title: 'Home services and construction', body: 'Google Ads, Local Services Ads, Meta, and local SEO for the trades we know best, from emergency calls to bids and replacements.' },
+            { title: 'Professional and local services', body: 'Clinics, practices, and other appointment-based businesses that need ads, SEO, reviews, and fast follow-up, with tracking that respects the rules of the field.' },
+            { title: 'B2B service companies', body: 'Firms that win work through credibility, Google and LinkedIn ads, SEO, and a sales path that does not leak inquiries.' },
+            { title: 'Systems you own', body: 'Ad accounts, pages, and tracking stay with the business, whatever service you sell.' },
           ]}
         />
       </Section>
 
+      <Section eyebrow="How we get you leads" title="Paid ads and SEO that feed booked calls">
+        <p>
+          We run paid advertising and SEO for service businesses. Google Search, Local Services Ads, Performance Max, Meta and Instagram, retargeting, and LinkedIn where B2B buyers actually spend time. Local SEO, Google Business Profile, on-page work, content, technical SEO, and AI search visibility so the company can rank when someone is ready to hire.
+        </p>
+        <p>
+          Ads and SEO both send people to a page that can capture the lead. Calls, forms, and booked appointments go into follow-up the business can see, so a missed call does not become a lost job.
+        </p>
+      </Section>
+
       <Section eyebrow="Home services and trades" title="Home services and trades">
         <p>
-          Home service buyers search locally, compare a short list, and call whoever looks credible and answers. The pages below cover that buying pattern.
+          Home service buyers search locally, compare a short list, and call whoever looks credible and answers. Paid ads and SEO cover that buying pattern, then follow-up books the job.
         </p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {HOME_SERVICE_TRADE_INDUSTRIES.map((item) => (
@@ -91,10 +102,10 @@ export default function IndustriesHub() {
         <CardGrid
           paper
           items={[
-            { title: 'Search and AI visibility', body: 'Local SEO, Google Business Profile, and pages structured so Google and AI tools can understand the business.' },
+            { title: 'Paid advertising', body: 'Google Ads, Local Services Ads, Performance Max, Meta, retargeting, and LinkedIn where the buyer is a business.' },
+            { title: 'SEO and AI visibility', body: 'Local SEO, Google Business Profile, on-page work, and pages structured so Google and AI tools can understand the business.' },
             { title: 'Websites and conversion', body: 'Service pages, proof, and CTAs that turn visits into calls and forms.' },
             { title: 'Lead generation', body: 'Paid and organic demand connected to follow-up you can see.' },
-            { title: 'Systems you own', body: 'Accounts, pages, and tracking stay with the business.' },
           ]}
         />
         <p className="flex flex-wrap gap-4">
