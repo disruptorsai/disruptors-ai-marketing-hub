@@ -4,6 +4,8 @@ import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { Button } from '@/components/ui/button';
 import FastVideo from '@/components/shared/FastVideo';
+import DecorativeHeroVideo from '@/components/shared/DecorativeHeroVideo';
+import { heroForService } from '@/data/serviceHeroVideos';
 import { Play, Mic, Headphones, Video, ArrowRight, Radio, Users, Sparkles, Crown, Shield } from 'lucide-react';
 import PageTitle from '../components/shared/PageTitle';
 import { usePageMeta, breadcrumb } from '@/hooks/usePageMeta';
@@ -123,14 +125,12 @@ export default function Podcast() {
 
       {/* Full-Screen Hero with Full-Width Image */}
       <section className="relative h-screen overflow-hidden flex items-center bg-[#0E0E0E]">
-        {/* Full-Width Background Video (YouTube silent autoplay) */}
-        <div className="absolute inset-0 z-0 overflow-hidden">
-          <iframe
-            src="https://www.youtube.com/embed/UU4a5VOucJg?autoplay=1&mute=1&loop=1&playlist=UU4a5VOucJg&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1"
-            title="Podcast Highlight Background"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[180%] h-[180%] min-w-full min-h-full pointer-events-none"
-            style={{ border: 'none' }}
+        {/* Decorative hero loop. Left third stays dark for the headline overlay. */}
+        <div aria-hidden="true" className="absolute inset-0 z-0 overflow-hidden">
+          <DecorativeHeroVideo
+            src={heroForService('/podcast').src}
+            poster={heroForService('/podcast').poster}
+            className="absolute inset-0 h-full w-full object-cover"
           />
           {/* Gradient Overlay - Dark to transparent from left */}
           <div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent"></div>

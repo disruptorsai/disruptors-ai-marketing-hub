@@ -76,6 +76,8 @@ export const TERMS = [
   {
     slug: 'google-analytics-4',
     term: 'Google Analytics 4 (GA4)',
+    seoTitle: 'GA4 Explained: Track Your Website Traffic and Key Actions',
+    seoDescription: 'Google Analytics 4 shows where visitors come from and what they do on your site. Learn how to set it up and where it falls short. Book a free strategy call.',
     definition:
       'Google Analytics 4 (GA4) is Google\'s current web and app analytics platform. It measures visits, traffic sources and actions as events, and reports on conversions ("key events"). It replaced Universal Analytics, which stopped processing data in July 2023.',
     links: [],

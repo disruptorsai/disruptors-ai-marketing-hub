@@ -237,6 +237,8 @@ const BASE = [
       {
         slug: 'outsourced-cmo',
         term: 'Outsourced CMO',
+        seoTitle: 'Outsourced CMO: What the Role Does and How to Choose',
+        seoDescription: 'Understand how an outside marketing leader can guide your team. Compare fractional and interim roles and know the red flags. Book a free strategy call.',
         definition:
           'An outsourced CMO is a chief marketing officer from outside the company — usually working on a fractional or interim basis — rather than a full-time employee.',
         links: [{ label: 'Fractional CMO services', to: '/solutions-fractional-cmo' }],
@@ -309,6 +311,8 @@ const BASE = [
       {
         slug: 'database-reactivation',
         term: 'Database reactivation',
+        seoTitle: 'Database Reactivation: Win Back Old Leads and Customers',
+        seoDescription: 'Reconnect with old leads and past customers already in your CRM. Learn how to segment your contacts and plan a campaign. Book a free strategy call.',
         definition:
           'Database reactivation is re-engaging old leads and past customers already in your CRM with a targeted campaign, to win back business without paying for new leads.',
         links: [{ label: 'How to reactivate dead leads', to: B('your-crm-is-a-gold-mine-how-to-reactivate-dead-leads-for-almost-nothing') }],
@@ -406,6 +410,8 @@ const BASE = [
       {
         slug: 'organic-vs-paid-social',
         term: 'Organic vs. paid social',
+        seoTitle: 'Organic vs Paid Social Media: Which Should You Use?',
+        seoDescription: 'Compare unpaid posts and paid ads by effort, reach and speed, and learn how the two can work together for your business. Book a free strategy call.',
         definition:
           'Organic social is unpaid posting that reaches your followers and the platforms\' feeds. Paid social is advertising on those platforms to reach audiences you choose.',
         links: [{ label: 'Social media services', to: '/solutions-social-media' }],
@@ -477,6 +483,7 @@ export function termHeading(t) {
 }
 
 export function termTitle(t) {
+  if (t.seoTitle) return t.seoTitle;
   const q = termHeading(t);
   if (q.length + 19 <= 60) return `${q} | Disruptors Media`;
   if (q.length + 13 <= 60) return `${q} | Disruptors`;

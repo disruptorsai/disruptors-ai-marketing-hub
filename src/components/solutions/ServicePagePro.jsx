@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence, useInView, useMotionValue, useTransform, useReducedMotion, animate } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
-import FastVideo from '@/components/shared/FastVideo';
+import DecorativeHeroVideo from '@/components/shared/DecorativeHeroVideo';
 import { optimizeSupabaseImage } from '@/utils/supabase-media-optimizer';
 // Duotone glyphs, generated from Phosphor (MIT). See duotoneIcons.jsx for why this is a
 // local module rather than a direct @phosphor-icons/react import.
@@ -430,17 +430,10 @@ export default function ServicePagePro({ service }) {
                 {(heroVideo || heroImage) && (
                     <div aria-hidden="true" className="absolute inset-0 z-0">
                         {heroVideo ? (
-                            <FastVideo
+                            <DecorativeHeroVideo
                                 src={heroVideo}
-                                poster={optimizeSupabaseImage(heroImage, { width: 1200, height: 1200, quality: 70 })}
-                                preset="fullscreen"
-                                autoplay loop muted playsInline
-                                preload="metadata"
-                                lazy={false}
+                                poster={optimizeSupabaseImage(heroImage, { width: 1600, height: 900, quality: 70 })}
                                 className="h-full w-full object-cover opacity-[0.78] grayscale-[.3] contrast-105"
-                                // heroPosition = CSS object-position for the crop (e.g. '40% 60%'), so the
-                                // subject stays in frame on wide desktop and tall mobile heroes. Passed
-                                // through FastVideo's ...props to the <video> element.
                                 style={heroPosition ? { objectPosition: heroPosition } : undefined}
                             />
                         ) : (

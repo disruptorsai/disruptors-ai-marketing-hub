@@ -19,6 +19,8 @@ export const TERMS = [
   {
     slug: 'prompt-engineering',
     term: 'Prompt engineering',
+    seoTitle: 'Prompt Engineering: How to Get Better Output From AI',
+    seoDescription: 'Get more useful, consistent output from AI by giving it a clear task, context and format. See what a good prompt includes. Book a free strategy call.',
     definition:
       'Prompt engineering is writing and refining the instructions given to an AI model so it produces reliable, useful output: stating the task, context, format, examples and limits clearly. In business systems, prompts are tested and versioned like any other part of the software.',
     links: [],

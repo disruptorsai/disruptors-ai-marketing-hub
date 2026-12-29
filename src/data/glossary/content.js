@@ -19,6 +19,8 @@ export const TERMS = [
   {
     slug: 'ai-content',
     term: 'AI content',
+    seoTitle: 'AI Content: What It Is, Where It Helps and Where It Fails',
+    seoDescription: 'See where AI content saves time, where it falls short and how Google treats it, so you can publish useful work with care. Book a free strategy call.',
     definition:
       'AI content is text, images, audio or video created with generative AI tools, usually from a prompt or source material. Used well, AI speeds up drafting and repurposing; published without human editing and fact-checking, it tends to be generic and can contain errors.',
     links: [],
@@ -40,6 +42,8 @@ export const TERMS = [
   {
     slug: 'linkedin-marketing',
     term: 'LinkedIn marketing',
+    seoTitle: 'LinkedIn Marketing: Reach Buyers and Start Conversations',
+    seoDescription: 'Learn what to post on LinkedIn, when its ads make sense and how to reach out respectfully to start conversations with buyers. Book a free strategy call.',
     definition:
       'LinkedIn marketing is using LinkedIn to reach business buyers, partners and hires, through a company page, posts from founders and employees, direct outreach and LinkedIn Ads. It is most valuable for B2B businesses and professional services.',
     links: [],
@@ -47,6 +51,8 @@ export const TERMS = [
   {
     slug: 'social-proof',
     term: 'Social proof',
+    seoTitle: 'Social Proof: How Reviews and Testimonials Build Trust',
+    seoDescription: 'Help buyers feel confident choosing your business. See where reviews and testimonials work best and how to keep them honest. Book a free strategy call.',
     definition:
       'Social proof is evidence that other people trust and choose a business, such as reviews, ratings, testimonials, case studies, customer counts, logos and awards. Buyers lean on it to reduce risk when choosing between options they can\'t easily judge.',
     links: [],

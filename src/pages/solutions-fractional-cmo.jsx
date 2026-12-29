@@ -21,7 +21,9 @@ const service = {
   eyebrow: 'Fractional CMO',
   headline: 'Fractional CMO leadership, without the executive salary.',
   headlineAccent: 'without',
-  heroImage: 'https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-assets/images/v1/dmsite/services/fractional-cmo.jpg',
+  heroImage: '/site-assets/videos/dmsite/services/heroes-2026-12-28/solutions-fractional-cmo.webp',
+  heroVideo: '/site-assets/videos/dmsite/services/heroes-2026-12-28/solutions-fractional-cmo.mp4',
+  ogImage: 'https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-assets/images/v1/dmsite/services/fractional-cmo.jpg',
   stats: [
     { value: 200, prefix: '$', suffix: 'K+', label: 'Salary you skip' },
     { display: '10 – 20', suffix: ' hrs', label: 'Senior time / week' },

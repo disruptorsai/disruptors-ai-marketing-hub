@@ -13,8 +13,9 @@ const service = {
   eyebrow: 'Fractional Chief AI Officer',
   headline: 'Show up daily. Turn attention into pipeline.',
   headlineAccent: 'attention',
-  heroImage: 'https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-assets/videos/v1/dmsite/services/social-media-marketing.jpg',
-  // heroVideo omitted — no social-media-marketing.mp4 exists (404 on Supabase); uses the poster image.
+  heroImage: '/site-assets/videos/dmsite/services/heroes-2026-12-28/solutions-social-media.webp',
+  heroVideo: '/site-assets/videos/dmsite/services/heroes-2026-12-28/solutions-social-media.mp4',
+  ogImage: 'https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-assets/videos/v1/dmsite/services/social-media-marketing.jpg',
   stats: [
     { value: 4, suffix: 'x', label: 'More output, same team' },
     { display: '12 – 30', suffix: ' posts', label: 'Per platform / month' },

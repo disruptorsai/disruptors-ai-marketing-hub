@@ -7,7 +7,7 @@ import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
 import usePageMeta, { truncateDescription } from '@/hooks/usePageMeta';
 import { useParams } from 'react-router-dom';
-import { resolveBlogImage, resolveBlogImageAbsolute, rewriteBlogContentLinks, relatedBlogPosts } from '@/lib/blog-public';
+import { resolveBlogImage, resolveBlogImageAbsolute, rewriteBlogContentLinks, relatedBlogPosts, BLOG_SEO_OVERRIDES } from '@/lib/blog-public';
 import { Link } from 'react-router-dom';
 
 const ORG_ID = 'https://disruptorsmedia.com/#organization';
@@ -81,15 +81,17 @@ export default function BlogDetail() {
         .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
         .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
         .replace(/[#*_`>~]/g, '');
-    const metaDescription = post
-        ? truncateDescription(
-            [post.meta_description, post.seo_description, post.excerpt].find((s) => !isAutoDescription(s)) || bodyText
-          )
-        : '';
+    const seoOverride = post ? BLOG_SEO_OVERRIDES[post.slug] : null;
+    const metaDescription = seoOverride?.description
+        || (post
+            ? truncateDescription(
+                [post.meta_description, post.seo_description, post.excerpt].find((s) => !isAutoDescription(s)) || bodyText
+              )
+            : '');
     // Keep the <title> within 60 characters: drop the brand suffix when it would overflow.
     const baseTitle = post ? (post.seo_title || post.meta_title || post.title) : '';
     const brandedTitle = `${baseTitle} | Disruptors Media`;
-    const pageTitle = brandedTitle.length <= 60 ? brandedTitle : baseTitle;
+    const pageTitle = seoOverride?.title || (brandedTitle.length <= 60 ? brandedTitle : baseTitle);
     // custom-sdk renames created_at/updated_at to created_date/updated_date in returned records.
     const publishedAt = post ? (post.published_at || post.created_date || post.created_at) : undefined;
     const modifiedAt = post ? (post.updated_date || post.updated_at || publishedAt) : undefined;
@@ -433,12 +435,12 @@ export default function BlogDetail() {
                 )}
 
                 {relatedBlogPosts(post.slug).length > 0 && (
-                    <nav className="mt-16 pt-8 border-t border-gray-200" aria-label="Related articles">
-                        <h2 className="text-2xl font-bold text-gray-900 mb-4">Related articles</h2>
+                    <nav className="mt-16 border-t border-white/10 pt-8" aria-label="Related articles">
+                        <h2 className="mb-4 text-2xl font-bold text-[#fafafa]">Related articles</h2>
                         <ul className="space-y-3">
                             {relatedBlogPosts(post.slug).map((item) => (
                                 <li key={item.slug}>
-                                    <Link to={item.href} className="text-blue-700 hover:underline">
+                                    <Link to={item.href} className="text-[#BF953F] hover:underline">
                                         {item.label}
                                     </Link>
                                 </li>

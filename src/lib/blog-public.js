@@ -206,6 +206,17 @@ export function blogPostHref(slug) {
   return BLOG_CANONICAL_PATHS[slug] || `/blog/${slug}`;
 }
 
+// Owner-approved title and meta description overrides (2026-12-28). Post body, H1 and
+// slug still come from Supabase `posts`; these values replace the rendered <title>,
+// meta description, and matching Open Graph / Twitter tags for the listed slugs.
+export const BLOG_SEO_OVERRIDES = {
+  'business-process-automation-audit-how-to-audit-your-business': {
+    title: 'Automation Audit: Review Your Processes Before Automating',
+    description:
+      'Review repetitive tasks and rank them by impact so you know which business processes to automate before you choose any tools. Book a free strategy call.',
+  },
+};
+
 const CONTENT_LINK_REWRITES = [
   [
     /https?:\/\/(?:www\.)?disruptorsmedia\.com\/digital-marketing-automation-strategies\/?/gi,

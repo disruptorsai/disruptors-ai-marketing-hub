@@ -13,6 +13,8 @@ export const TERMS = [
   {
     slug: 'how-to-rank-in-chatgpt',
     term: 'How to rank in ChatGPT',
+    seoTitle: 'How to Rank in ChatGPT and Get Recommended to Buyers',
+    seoDescription: 'Learn how ChatGPT chooses which businesses to name and link to, what you can improve on your site and how to track it. Book a free strategy call.',
     definition:
       'Ranking in ChatGPT means getting ChatGPT to name and link to your business when people ask for recommendations in your category. When ChatGPT searches the web it reads live pages and search results, so the levers are pages its crawlers can access, direct answers to the questions buyers ask, and mentions of the business on other trusted sites.',
     links: [{ label: 'GEO services', to: '/solutions-geo' }],
@@ -118,6 +120,8 @@ export const TERMS = [
   {
     slug: 'javascript-seo',
     term: 'JavaScript SEO',
+    seoTitle: 'What Is JavaScript SEO? Make Your Pages Easy to Crawl',
+    seoDescription: 'Make sure search engines and AI crawlers can read your JavaScript pages. Learn how rendering affects visibility and how to fix it. Book a free strategy call.',
     definition:
       'JavaScript SEO is making sure pages built with JavaScript frameworks can be read by search engines and AI crawlers. If content only appears after scripts run in the browser, crawlers that don\'t run JavaScript see an empty page, so sites often prerender or server-render their HTML.',
     links: [],
@@ -153,6 +157,8 @@ export const TERMS = [
   {
     slug: 'internal-linking',
     term: 'Internal linking',
+    seoTitle: 'Internal Linking: Help Visitors and Google Find Pages',
+    seoDescription: 'Guide visitors and search engines to your most important pages with a simple link structure. Learn which common mistakes to avoid. Book a free strategy call.',
     definition:
       'Internal linking is linking from one page of your site to another. Internal links help visitors and crawlers find pages, show which pages matter most, and tell search engines what a page is about through the link text.',
     links: [],
@@ -174,6 +180,8 @@ export const TERMS = [
   {
     slug: 'keyword-difficulty',
     term: 'Keyword difficulty',
+    seoTitle: 'What Is Keyword Difficulty? How to Read SEO Scores',
+    seoDescription: 'Use keyword difficulty scores to choose searches your website can realistically rank for, and learn what those scores miss. Book a free strategy call.',
     definition:
       'Keyword difficulty is an SEO tool\'s estimate, usually on a 0–100 scale, of how hard it would be to reach the first page of Google for a keyword, based mostly on the backlinks of the pages already ranking. Each tool calculates it differently.',
     links: [],

@@ -4,6 +4,8 @@ import { motion } from 'framer-motion';
 import { usePageMeta, breadcrumb } from '@/hooks/usePageMeta';
 import { optimizeSupabaseImage } from '@/utils/supabase-media-optimizer';
 import HeroBackground from '@/components/shared/HeroBackground';
+import DecorativeHeroVideo from '@/components/shared/DecorativeHeroVideo';
+import { heroForService } from '@/data/serviceHeroVideos';
 
 const GOLD = '#BF953F';
 const GOLD_DEEP = '#8a6a1f';
@@ -75,11 +77,26 @@ export default function MarketingPage({
   ];
 
   usePageMeta({ title, description, path, jsonLd });
+  const serviceHero = heroForService(path);
 
   return (
     <div className="overflow-hidden bg-[#080a0d] font-sans text-[#fafafa]">
       <section className="relative overflow-hidden pt-[clamp(112px,14vw,152px)] pb-[clamp(40px,7vw,72px)]">
-        {(heroVideo || heroPoster) && <HeroBackground src={heroVideo} poster={heroPoster} />}
+        {serviceHero ? (
+          <div aria-hidden="true" className="absolute inset-0 z-0">
+            <DecorativeHeroVideo
+              src={serviceHero.src}
+              poster={serviceHero.poster}
+              className="h-full w-full object-cover opacity-[0.75] grayscale-[.3] contrast-105"
+            />
+            <div
+              className="absolute inset-0"
+              style={{ background: 'linear-gradient(180deg, rgba(8,10,13,.32) 0%, rgba(8,10,13,.68) 58%, #080a0d 100%)' }}
+            />
+          </div>
+        ) : (
+          (heroVideo || heroPoster) && <HeroBackground src={heroVideo} poster={heroPoster} />
+        )}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[0.35]" style={{ backgroundImage: 'radial-gradient(circle, rgba(255,255,255,.07) 1px, transparent 1px)', backgroundSize: '22px 22px' }} />
         <div aria-hidden="true" className="pointer-events-none absolute -left-16 top-10 h-80 w-80 rounded-full blur-3xl" style={{ background: 'radial-gradient(circle, rgba(191,149,63,.14) 0%, transparent 70%)' }} />
         <div className="relative z-10 mx-auto max-w-6xl px-[clamp(18px,5vw,24px)]">
