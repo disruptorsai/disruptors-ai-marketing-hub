@@ -128,22 +128,22 @@ export default function BlogDetail() {
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-                <div className="text-lg text-gray-600">Loading...</div>
+            <div className="flex min-h-screen items-center justify-center bg-[#080a0d]">
+                <div className="text-lg text-white/70">Loading...</div>
             </div>
         );
     }
 
     if (error || !post) {
         return (
-            <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-                <div className="text-lg text-red-600">{error || "Post not found"}</div>
+            <div className="flex min-h-screen items-center justify-center bg-[#080a0d]">
+                <div className="text-lg text-red-400">{error || "Post not found"}</div>
             </div>
         );
     }
 
     return (
-        <div className="min-h-screen bg-gray-50">
+        <div className="min-h-screen bg-[#080a0d] text-[#fafafa]">
             {/* Hero Section */}
             <div className="bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white">
                 <div className="max-w-4xl mx-auto px-6 py-20">
@@ -211,17 +211,17 @@ export default function BlogDetail() {
 
             {/* Article Content */}
             <article className="max-w-3xl mx-auto px-6 py-20">
-                <div className="prose prose-lg prose-gray max-w-none">
+                <div className="prose prose-lg prose-invert max-w-none">
                     <style>{`
                         .prose {
-                            color: #374151;
+                            color: rgba(250,250,250,0.78);
                         }
 
                         /* Headings */
                         .prose h1 {
                             font-size: 2.5rem;
                             font-weight: 800;
-                            color: #111827;
+                            color: #fafafa;
                             margin-top: 3rem;
                             margin-bottom: 1.5rem;
                             line-height: 1.2;
@@ -230,18 +230,18 @@ export default function BlogDetail() {
                         .prose h2 {
                             font-size: 2rem;
                             font-weight: 700;
-                            color: #111827;
+                            color: #fafafa;
                             margin-top: 4rem;
                             margin-bottom: 1.5rem;
                             line-height: 1.3;
                             padding-bottom: 0.5rem;
-                            border-bottom: 2px solid #e5e7eb;
+                            border-bottom: 2px solid rgba(191,149,63,0.35);
                         }
 
                         .prose h3 {
                             font-size: 1.5rem;
                             font-weight: 700;
-                            color: #1f2937;
+                            color: #fafafa;
                             margin-top: 3rem;
                             margin-bottom: 1rem;
                             line-height: 1.4;
@@ -250,7 +250,7 @@ export default function BlogDetail() {
                         .prose h4 {
                             font-size: 1.25rem;
                             font-weight: 600;
-                            color: #1f2937;
+                            color: #fafafa;
                             margin-top: 2rem;
                             margin-bottom: 1rem;
                         }
@@ -259,7 +259,7 @@ export default function BlogDetail() {
                         .prose p {
                             font-size: 1.125rem;
                             line-height: 1.9;
-                            color: #374151;
+                            color: rgba(250,250,250,0.78);
                             margin-bottom: 2rem;
                         }
 
@@ -270,7 +270,7 @@ export default function BlogDetail() {
 
                         /* Links */
                         .prose a {
-                            color: #2563eb;
+                            color: #BF953F;
                             text-decoration: none;
                             font-weight: 500;
                             border-bottom: 2px solid transparent;
@@ -278,7 +278,7 @@ export default function BlogDetail() {
                         }
 
                         .prose a:hover {
-                            border-bottom-color: #2563eb;
+                            border-bottom-color: #BF953F;
                         }
 
                         /* Lists */
@@ -292,7 +292,7 @@ export default function BlogDetail() {
                             font-size: 1.125rem;
                             line-height: 1.9;
                             margin: 1rem 0;
-                            color: #374151;
+                            color: rgba(250,250,250,0.78);
                         }
 
                         .prose ul li {
@@ -304,19 +304,19 @@ export default function BlogDetail() {
                         }
 
                         .prose li::marker {
-                            color: #2563eb;
+                            color: #BF953F;
                             font-weight: 600;
                         }
 
                         /* Blockquotes */
                         .prose blockquote {
-                            border-left: 4px solid #2563eb;
+                            border-left: 4px solid #BF953F;
                             padding: 1.5rem 2rem;
                             margin: 3rem 0;
-                            background: #f9fafb;
+                            background: rgba(255,255,255,0.04);
                             border-radius: 0 0.5rem 0.5rem 0;
                             font-style: italic;
-                            color: #4b5563;
+                            color: rgba(250,250,250,0.8);
                             font-size: 1.125rem;
                         }
 
@@ -356,13 +356,13 @@ export default function BlogDetail() {
 
                         /* Strong and Em */
                         .prose strong {
-                            color: #111827;
+                            color: #fafafa;
                             font-weight: 700;
                         }
 
                         .prose em {
                             font-style: italic;
-                            color: #4b5563;
+                            color: rgba(250,250,250,0.7);
                         }
 
                         /* Tables */
@@ -376,17 +376,17 @@ export default function BlogDetail() {
                         }
 
                         .prose th {
-                            background: #f9fafb;
+                            background: rgba(255,255,255,0.06);
                             padding: 1rem;
                             text-align: left;
                             font-weight: 600;
-                            color: #111827;
-                            border-bottom: 2px solid #e5e7eb;
+                            color: #fafafa;
+                            border-bottom: 2px solid rgba(191,149,63,0.35);
                         }
 
                         .prose td {
                             padding: 1rem;
-                            border-bottom: 1px solid #e5e7eb;
+                            border-bottom: 1px solid rgba(255,255,255,0.1);
                         }
 
                         .prose tr:last-child td {
@@ -394,7 +394,7 @@ export default function BlogDetail() {
                         }
 
                         .prose tr:hover {
-                            background: #f9fafb;
+                            background: rgba(255,255,255,0.04);
                         }
 
                         /* Horizontal Rule */
@@ -418,12 +418,12 @@ export default function BlogDetail() {
 
                 {/* Tags */}
                 {post.tags && post.tags.length > 0 && (
-                    <div className="mt-16 pt-8 border-t border-gray-200">
+                    <div className="mt-16 border-t border-white/10 pt-8">
                         <div className="flex flex-wrap gap-3">
                             {post.tags.map((tag, i) => (
                                 <span
                                     key={i}
-                                    className="px-4 py-2 bg-gray-100 text-gray-700 rounded-full text-sm font-medium hover:bg-gray-200 transition-colors"
+                                    className="rounded-full bg-white/10 px-4 py-2 text-sm font-medium text-white/75"
                                 >
                                     #{tag}
                                 </span>
@@ -448,8 +448,8 @@ export default function BlogDetail() {
                 )}
 
                 {/* Share Buttons */}
-                <div className="mt-12 pt-8 border-t border-gray-200">
-                    <h3 className="text-lg font-semibold text-gray-900 mb-4">Share this article</h3>
+                <div className="mt-12 border-t border-white/10 pt-8">
+                    <h3 className="mb-4 text-lg font-semibold text-[#fafafa]">Share this article</h3>
                     <div className="flex gap-4">
                         <a
                             href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(postUrl)}&text=${encodeURIComponent(post.title)}`}

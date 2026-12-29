@@ -44,7 +44,14 @@ export default function Home() {
   return (
     <div className="text-gray-800">
       {/* Full-Screen Hero with Video Background */}
-      <section className="relative h-screen overflow-hidden flex items-center justify-center bg-[#0E0E0E] text-white">
+      <section
+        className="relative h-[100svh] overflow-hidden flex items-center justify-center bg-[#0E0E0E] text-white
+                   pt-[calc(var(--top-banner-height,40px)+5rem+1.25rem)]
+                   sm:pt-[calc(var(--top-banner-height,40px)+6rem+1.25rem)]
+                   md:pt-[calc(var(--top-banner-height,40px)+7rem+1.25rem)]
+                   lg:pt-[calc(var(--top-banner-height,40px)+8rem+1.5rem)]
+                   pb-6 sm:pb-8"
+      >
         {/* Background Video */}
         {/* PERF TODO: website-demo-reel.mp4 is 7.4 MB (the mobile hero payload now that it plays
             on mobile). Re-encode to ~2-3 MB (H.264 CRF ~26 / two-pass, or add an H.265/AV1 source)
@@ -74,19 +81,22 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease: "easeOut" }}
           >
-            {/* Logo */}
-            <motion.img
-              src="https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-images/disruptors-media/brand/logos/gold-logo-banner.png"
-              alt="Disruptors AI"
-              width="800"
-              height="160"
-              fetchpriority="high"
-              decoding="async"
-              className="h-24 sm:h-32 lg:h-40 w-auto mx-auto mb-8 object-contain"
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1, delay: 0.2 }}
-            />
+            {/* Logo — PNG artwork sits flush on the canvas edges, so keep a padded,
+                overflow-visible frame and leave the section clip to the background video. */}
+            <div className="mx-auto mb-8 flex w-full max-w-[min(100%,22rem)] items-center justify-center overflow-visible px-3 py-2 sm:max-w-[26rem] sm:py-3">
+              <motion.img
+                src="https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-images/disruptors-media/brand/logos/gold-logo-banner.png"
+                alt="Disruptors AI"
+                width="652"
+                height="373"
+                fetchpriority="high"
+                decoding="async"
+                className="h-24 sm:h-32 lg:h-40 w-auto max-w-full object-contain object-center"
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 1, delay: 0.2 }}
+              />
+            </div>
 
             <h1 className="font-sans text-4xl sm:text-6xl lg:text-8xl font-bold mb-6 tracking-tight">
               {/* Canonical page subject for SEO/GEO + screen readers (visual styling preserved below) */}
@@ -101,6 +111,22 @@ export default function Home() {
             <p className="font-sans text-lg sm:text-xl text-[#C7C7C7] max-w-2xl mx-auto">
               Most businesses are stuck with outdated tactics and broken systems. We help you fix that by automating and improving your marketing with AI.
             </p>
+
+            {/* Crawlable hero CTAs: real anchors, reserved height to avoid CLS */}
+            <div className="mt-8 flex min-h-[56px] flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
+              <Link
+                to="/free-proposal"
+                className="inline-flex min-h-[52px] w-full max-w-sm items-center justify-center rounded-[3px] bg-[#BF953F] px-7 py-3.5 text-center text-base font-semibold text-[#0b0b0c] shadow-[0_0_18px_rgba(191,149,63,0.35)] transition-colors duration-200 hover:bg-[#AA771C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FCF6BA] focus-visible:ring-offset-2 focus-visible:ring-offset-black sm:w-auto"
+              >
+                Book a free strategy call
+              </Link>
+              <Link
+                to="/solutions"
+                className="inline-flex min-h-[52px] w-full max-w-sm items-center justify-center rounded-[3px] border border-white/30 bg-transparent px-7 py-3.5 text-center text-base font-semibold text-white transition-colors duration-200 hover:border-[#BF953F] hover:text-[#BF953F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BF953F] focus-visible:ring-offset-2 focus-visible:ring-offset-black sm:w-auto"
+              >
+                See AI marketing services
+              </Link>
+            </div>
           </motion.div>
         </div>
       </section>
@@ -393,19 +419,22 @@ export default function Home() {
       {/* Google Reviews Section */}
       <GoogleReviewsSection />
 
-      {/* Frequently Asked Questions (GEO: FAQ + FAQPage schema in index.html) */}
-      <section aria-labelledby="home-faq-heading" className="bg-white py-16 sm:py-20">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 id="home-faq-heading" className="text-3xl sm:text-4xl font-bold text-gray-900 mb-8 text-center">
+      {/* Frequently Asked Questions (GEO: crawlable details/summary + FAQPage JSON-LD) */}
+      <section aria-labelledby="home-faq-heading" className="relative overflow-hidden bg-[#080a0d] py-16 text-[#fafafa] sm:py-20">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[0.28]" style={{ backgroundImage: 'radial-gradient(circle, rgba(255,255,255,.07) 1px, transparent 1px)', backgroundSize: '22px 22px' }} />
+        <div aria-hidden="true" className="pointer-events-none absolute -right-16 top-8 h-72 w-72 rounded-full blur-3xl" style={{ background: 'radial-gradient(circle, rgba(191,149,63,.16) 0%, transparent 70%)' }} />
+        <div className="relative mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <p className="mb-3 text-center font-mono text-xs uppercase tracking-[0.2em] text-[#BF953F]">Questions</p>
+          <h2 id="home-faq-heading" className="mb-8 text-center text-3xl font-bold tracking-tight text-[#fafafa] sm:text-4xl">
             Frequently Asked Questions
           </h2>
           <FAQAccordion />
           <div className="mt-10 text-center">
             <Link
               to="/faq"
-              className="inline-flex items-center justify-center min-h-[44px] px-6 py-3 rounded-full bg-gray-900 text-white font-semibold hover:bg-gray-800 transition-colors"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-[3px] bg-[#BF953F] px-6 py-3 font-semibold text-[#0b0b0c] transition-colors hover:bg-[#AA771C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FCF6BA] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080a0d]"
             >
-              See all FAQs
+              See all Disruptors Media FAQs
             </Link>
           </div>
         </div>

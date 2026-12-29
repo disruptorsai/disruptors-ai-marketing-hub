@@ -25,7 +25,7 @@ const PostCard = ({ post, isFeatured = false }) => {
 
   return (
     <motion.article
-      className={`bg-white rounded-3xl overflow-hidden border border-[#111111]/10 shadow-lg group ${isFeatured ? 'col-span-1 md:col-span-2 lg:col-span-3 grid lg:grid-cols-2 gap-0' : 'flex flex-col'}`}
+      className={`group overflow-hidden rounded-3xl border border-white/10 bg-[#121212] shadow-lg ${isFeatured ? 'col-span-1 md:col-span-2 lg:col-span-3 grid lg:grid-cols-2 gap-0' : 'flex flex-col'}`}
       whileHover={{ y: -5 }}
       transition={{ type: 'spring', stiffness: 300 }}
       aria-label={`Blog post: ${post.title}`}
@@ -48,12 +48,12 @@ const PostCard = ({ post, isFeatured = false }) => {
                   {post.category}
                 </span>
               )}
-              <h2 className={`font-bold text-black mb-4 ${isFeatured ? 'text-3xl' : 'text-xl'}`}>{post.title}</h2>
-              <p className="text-black leading-relaxed mb-6 flex-grow">{post.excerpt}</p>
+              <h2 className={`mb-4 font-bold text-[#fafafa] ${isFeatured ? 'text-3xl' : 'text-xl'}`}>{post.title}</h2>
+              <p className="mb-6 flex-grow leading-relaxed text-white/75">{post.excerpt}</p>
               {post.tags && post.tags.length > 0 && (
                 <div className="flex flex-wrap gap-2 mb-4" aria-label="Post tags">
                   {post.tags.slice(0, 3).map((tag, i) => (
-                    <span key={i} className="inline-flex items-center gap-1 px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded-full">
+                    <span key={i} className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2 py-1 text-xs text-white/70">
                       <Tag className="w-3 h-3" aria-hidden="true" />
                       {tag}
                     </span>
@@ -62,7 +62,7 @@ const PostCard = ({ post, isFeatured = false }) => {
               )}
           </div>
           <div>
-              <div className="flex items-center text-xs text-black mb-6">
+              <div className="mb-6 flex items-center text-xs text-white/60">
                   <div className="flex items-center mr-4">
                     <User className="w-3 h-3 mr-1.5" aria-hidden="true"/>
                     <span className="sr-only">Author: </span>
@@ -77,10 +77,10 @@ const PostCard = ({ post, isFeatured = false }) => {
               </div>
               <Link
                 to={blogPostHref(post.slug)}
-                className="font-semibold text-black flex items-center hover:text-gray-700 focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:ring-offset-2 rounded-lg px-2 py-1 -ml-2"
+                className="-ml-2 flex items-center rounded-lg px-2 py-1 font-semibold text-[#BF953F] hover:text-[#FCF6BA] focus:outline-none focus:ring-2 focus:ring-[#BF953F] focus:ring-offset-2 focus:ring-offset-[#121212]"
                 aria-label={`Read full article: ${post.title}`}
               >
-                  Read More <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                  Read the full article <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
               </Link>
           </div>
       </div>
@@ -275,20 +275,20 @@ export default function Blog() {
       </header>
 
       {/* Search and Filter Section */}
-      <section className="py-8 bg-white border-y border-[#111111]/10" aria-label="Blog search and filters">
+      <section className="border-y border-white/10 bg-[#080a0d] py-8 text-[#fafafa]" aria-label="Blog search and filters">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Search Bar */}
           <div className="mb-6">
             <label htmlFor="blog-search" className="sr-only">Search blog posts</label>
             <div className="relative">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" aria-hidden="true" />
+              <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-white/45" aria-hidden="true" />
               <input
                 id="blog-search"
                 type="search"
                 placeholder="Search articles..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-12 pr-4 py-3 rounded-xl border-2 border-gray-200 focus:border-yellow-400 focus:ring-2 focus:ring-yellow-400/20 outline-none transition-all text-gray-900 placeholder-gray-500"
+                className="w-full rounded-xl border-2 border-white/15 bg-white/[0.04] py-3 pl-12 pr-4 text-[#fafafa] outline-none transition-all placeholder:text-white/45 focus:border-[#BF953F] focus:ring-2 focus:ring-[#BF953F]/20"
                 aria-label="Search blog posts by title or content"
               />
             </div>
@@ -297,8 +297,8 @@ export default function Blog() {
           {/* Filters */}
           <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
             <div className="flex flex-wrap gap-3 items-center">
-              <Filter className="w-5 h-5 text-gray-600" aria-hidden="true" />
-              <span className="text-sm font-semibold text-gray-700">Filter by:</span>
+              <Filter className="h-5 w-5 text-white/60" aria-hidden="true" />
+              <span className="text-sm font-semibold text-white/75">Filter by:</span>
 
               {/* Category Filter */}
               <div>
@@ -307,7 +307,7 @@ export default function Blog() {
                   id="category-filter"
                   value={selectedCategory}
                   onChange={(e) => setSelectedCategory(e.target.value)}
-                  className="px-4 py-2 rounded-lg border-2 border-gray-200 focus:border-yellow-400 focus:ring-2 focus:ring-yellow-400/20 outline-none text-sm font-medium text-gray-700 cursor-pointer hover:bg-gray-50 transition-colors"
+                  className="cursor-pointer rounded-lg border-2 border-white/15 bg-[#121212] px-4 py-2 text-sm font-medium text-white/80 outline-none transition-colors hover:border-[#BF953F]/50 focus:border-[#BF953F] focus:ring-2 focus:ring-[#BF953F]/20"
                   aria-label="Filter posts by category"
                 >
                   {categories.map(cat => (
@@ -325,7 +325,7 @@ export default function Blog() {
                   id="tag-filter"
                   value={selectedTag}
                   onChange={(e) => setSelectedTag(e.target.value)}
-                  className="px-4 py-2 rounded-lg border-2 border-gray-200 focus:border-yellow-400 focus:ring-2 focus:ring-yellow-400/20 outline-none text-sm font-medium text-gray-700 cursor-pointer hover:bg-gray-50 transition-colors"
+                  className="cursor-pointer rounded-lg border-2 border-white/15 bg-[#121212] px-4 py-2 text-sm font-medium text-white/80 outline-none transition-colors hover:border-[#BF953F]/50 focus:border-[#BF953F] focus:ring-2 focus:ring-[#BF953F]/20"
                   aria-label="Filter posts by tag"
                 >
                   {tags.map(tag => (
@@ -343,7 +343,7 @@ export default function Blog() {
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 onClick={clearFilters}
-                className="flex items-center gap-2 px-4 py-2 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-lg font-medium text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-yellow-400"
+                className="flex items-center gap-2 rounded-lg bg-white/10 px-4 py-2 text-sm font-medium text-white/80 transition-colors hover:bg-white/15 focus:outline-none focus:ring-2 focus:ring-[#BF953F]"
                 aria-label="Clear all filters"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
@@ -353,27 +353,27 @@ export default function Blog() {
           </div>
 
           {/* Results Count */}
-          <div className="mt-4 text-sm text-gray-600" role="status" aria-live="polite">
-            Showing <span className="font-bold text-gray-900">{filteredPosts.length}</span> of <span className="font-bold text-gray-900">{posts.length}</span> articles
+          <div className="mt-4 text-sm text-white/65" role="status" aria-live="polite">
+            Showing <span className="font-bold text-[#fafafa]">{filteredPosts.length}</span> of <span className="font-bold text-[#fafafa]">{posts.length}</span> articles
           </div>
         </div>
       </section>
 
       {/* Blog Grid */}
-      <section className="pb-24 sm:pb-32" aria-label="Blog posts">
+      <section className="bg-[#080a0d] pb-24 sm:pb-32" aria-label="Blog posts">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             {loading ? (
               <div className="flex justify-center items-center py-20" role="status" aria-live="polite">
-                <Loader2 className="w-8 h-8 animate-spin text-indigo-600" aria-hidden="true" />
-                <span className="ml-3 text-gray-600">Loading blog posts...</span>
+                <Loader2 className="h-8 w-8 animate-spin text-[#BF953F]" aria-hidden="true" />
+                <span className="ml-3 text-white/70">Loading blog posts...</span>
               </div>
             ) : error ? (
               <div className="text-center py-20" role="alert">
-                <p className="text-red-600 mb-4">{error}</p>
+                <p className="mb-4 text-red-400">{error}</p>
               </div>
             ) : filteredPosts.length === 0 ? (
               <div className="text-center py-20">
-                <p className="text-gray-600 text-lg">
+                <p className="text-lg text-white/70">
                   {posts.length === 0
                     ? 'No blog posts available yet. Check back soon!'
                     : 'No posts match your search criteria. Try adjusting your filters.'}
@@ -381,7 +381,7 @@ export default function Blog() {
                 {posts.length > 0 && (
                   <button
                     onClick={clearFilters}
-                    className="mt-4 px-6 py-2 bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-semibold rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:ring-offset-2"
+                    className="mt-4 rounded-[3px] bg-[#BF953F] px-6 py-2 font-semibold text-[#0b0b0c] transition-colors hover:bg-[#AA771C] focus:outline-none focus:ring-2 focus:ring-[#BF953F] focus:ring-offset-2 focus:ring-offset-[#080a0d]"
                   >
                     Clear Filters
                   </button>

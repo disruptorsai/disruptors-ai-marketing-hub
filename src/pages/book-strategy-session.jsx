@@ -34,50 +34,50 @@ export default function BookStrategySession() {
   });
 
   return (
-    <div className="py-16 sm:py-24">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="bg-[#080a0d] py-16 text-[#fafafa] sm:py-24">
+      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
-          <div className="text-center mb-12 bg-white border border-[#111111]/10 rounded-3xl p-8 shadow-lg">
-            <h1 className="text-4xl sm:text-5xl font-bold text-[#111111] tracking-tight mb-6">
+          <div className="mb-12 rounded-3xl border border-white/10 bg-white/[0.04] p-8 text-center">
+            <h1 className="mb-6 text-4xl font-bold tracking-tight text-[#fafafa] sm:text-5xl">
               Book a Free Strategy Session
             </h1>
-            <p className="text-lg text-[#3f3f3f] max-w-2xl mx-auto">
+            <p className="mx-auto max-w-2xl text-lg text-white/75">
               Pick a time below and we&apos;ll dig into your marketing together.
               This 30-minute session will give you actionable insights whether we work together or not.
             </p>
           </div>
 
           {/* Booking calendar — visitors enter their details once, inside the calendar */}
-          <div className="bg-white border border-[#111111]/10 rounded-3xl p-4 sm:p-8 shadow-lg">
+          <div className="overflow-hidden rounded-3xl border border-white/10 bg-white p-2 sm:p-4">
             <GhlCalendarEmbed source="book_strategy_session" />
           </div>
 
           {/* Secondary CTA */}
-          <div className="text-center mt-12">
-            <p className="text-[#3f3f3f] mb-4">Looking for something else?</p>
+          <div className="mt-12 text-center">
+            <p className="mb-4 text-white/75">Looking for something else?</p>
             <Button
               asChild
               variant="outline"
-              className="border-2 border-[#111111] bg-white text-[#111111] hover:bg-[#111111] hover:text-white"
+              className="border-2 border-[#BF953F] bg-transparent text-[#BF953F] hover:bg-[#BF953F] hover:text-[#0b0b0c]"
             >
-              <Link to={createPageUrl('marketing-audit')}>Get a Free Marketing Assessment Instead</Link>
+              <Link to={createPageUrl('marketing-audit')}>Get a free marketing assessment instead</Link>
             </Button>
           </div>
 
-          {/* FAQ Section */}
-          <section className="mt-16 max-w-2xl mx-auto" aria-labelledby="strategy-faq-heading">
-            <h2 id="strategy-faq-heading" className="text-2xl font-bold text-center mb-8 text-[#111111]">
+          {/* FAQ Section — answers stay visible in HTML for crawlers */}
+          <section className="mx-auto mt-16 max-w-2xl" aria-labelledby="strategy-faq-heading">
+            <h2 id="strategy-faq-heading" className="mb-8 text-center text-2xl font-bold text-[#fafafa]">
               Frequently Asked Questions
             </h2>
             <div className="space-y-6">
               {FAQS.map((faq) => (
-                <div key={faq.question} className="bg-white border border-[#111111]/10 rounded-2xl p-6 shadow-sm">
-                  <h3 className="font-semibold mb-2 text-[#111111]">{faq.question}</h3>
-                  <p className="text-[#3f3f3f] text-sm leading-relaxed">{faq.answer}</p>
+                <div key={faq.question} className="rounded-2xl border border-white/10 bg-white/[0.04] p-6">
+                  <h3 className="mb-2 font-semibold text-[#fafafa]">{faq.question}</h3>
+                  <p className="text-sm leading-relaxed text-white/75">{faq.answer}</p>
                 </div>
               ))}
             </div>

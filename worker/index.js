@@ -21,6 +21,8 @@
  * scripts/indexnow.mjs does the same by hand (e.g. --all after a big launch).
  */
 import ROUTES from './routes.json';
+import { handleSeoAuditRequest, jsonResponse } from './seo-audit.js';
+import { handleSeoAuditLeadRequest } from './seo-audit-lead.js';
 
 const EXACT = new Set(ROUTES.exact);
 const PUBLIC = new Set(ROUTES.public || ROUTES.exact);
@@ -132,6 +134,17 @@ export default {
     const url = new URL(request.url);
     const decoded = decodePath(url.pathname);
     if (decoded == null) return notFound(env, request, url);
+
+    // API routes must run in the Worker even when a static file would otherwise match.
+    if (decoded === '/api/seo-audit') {
+      return handleSeoAuditRequest(request, env);
+    }
+    if (decoded === '/api/seo-audit-lead') {
+      return handleSeoAuditLeadRequest(request, env);
+    }
+    if (decoded.startsWith('/api/')) {
+      return jsonResponse({ error: 'Not found' }, 404);
+    }
 
     // Permanent slashless URLs. Cloudflare's default html_handling issues a 307.
     if (decoded.length > 1 && decoded.endsWith('/')) {

@@ -331,6 +331,8 @@ function PagesContent() {
 
                             <Route path="/marketing-audit" element={<MarketingAudit />} />
 
+                            <Route path="/tools-seo-audit" element={<ToolsSEOAudit />} />
+
                             <Route path="/404" element={<NotFound />} />
 
                             <Route path="/resources-ai-suitcase-terms-decoded" element={<ResourcesAiSuitcaseTermsDecoded />} />

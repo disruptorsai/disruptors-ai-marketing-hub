@@ -22,7 +22,7 @@ export default function FreeProposal() {
       ]}
       related={[
         { kind: 'Offer', label: 'Book a strategy session', to: '/book-strategy-session', desc: 'Pick a time on the live calendar.' },
-        { kind: 'Offer', label: 'Marketing audit', to: '/marketing-audit', desc: 'A guided questionnaire if you want recommendations first.' },
+        { kind: 'Offer', label: 'Marketing audit', to: '/marketing-audit', desc: 'Paste a URL for a live SEO and AI-search audit.' },
       ]}
       ctaTitle="Ready to talk through your market?"
       ctaBody="Book a free strategy session on the calendar above, or start with a marketing audit."
