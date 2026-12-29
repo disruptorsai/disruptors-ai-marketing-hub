@@ -240,6 +240,7 @@ export default function Layout({ children, currentPageName }) {
             { name: "Glossary", path: "glossary", desc: "AI marketing terms, explained." },
             { name: "Blog", path: "blog", desc: "Guides and insights." },
             { name: "Videos", path: "videos", desc: "Long-form AI marketing videos." },
+            { name: "Shorts", path: "videos#shorts", desc: "Short clips from the same channel." },
             { name: "Podcast", path: "podcast", desc: "Conversations on AI and marketing." },
           ],
         },
