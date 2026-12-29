@@ -40,7 +40,7 @@ const FALLBACK_SERVICES = [
   },
   {
     title: "Podcasting",
-    hook: "Establish thought leadership and build deep audience connections through strategic podcast production and promotion. We handle everything from concept development to editing, distribution, and amplification—turning your voice into a powerful brand asset that drives authority and trust.",
+    hook: "Establish thought leadership and build deep audience connections through strategic podcast production and promotion. We handle everything from concept development to editing, distribution, and promotion. The show becomes a lasting asset that builds authority and trust.",
     slug: "solutions-podcasting",
     image: "https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-assets/videos/v1/dmsite/services/podcasting.jpg"
   },
@@ -58,7 +58,7 @@ const FALLBACK_SERVICES = [
   },
   {
     title: "Fractional CMO",
-    hook: "Access C-suite marketing leadership without the full-time executive cost. Our fractional CMOs bring decades of experience developing growth strategies, building high-performing teams, and driving measurable results—giving you the strategic guidance needed to scale.",
+    hook: "Access C-suite marketing leadership without the full-time executive cost. Our fractional CMOs bring decades of experience developing growth strategies, building teams, and driving measurable results. You get the guidance to scale without a full-time executive hire.",
     slug: "solutions-fractional-cmo",
     image: "https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-assets/images/v1/dmsite/services/fractional-cmo.jpg"
   }

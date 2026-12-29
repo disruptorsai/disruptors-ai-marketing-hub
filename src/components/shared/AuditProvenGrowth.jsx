@@ -70,7 +70,7 @@ export default function AuditProvenGrowth() {
             className="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-8 lg:p-10"
           >
             <h3 className="text-3xl font-bold text-white mb-6">
-              Your Growth Isn't a Gamble—It's Science
+              Your growth should be measured, not guessed
             </h3>
 
             <div className="space-y-6 text-white/90 text-lg leading-relaxed">
@@ -79,7 +79,7 @@ export default function AuditProvenGrowth() {
               </p>
 
               <p>
-                Whether you work with us or not, you'll leave with a clear roadmap to profitable growth—backed by real data, not hunches.
+                You'll leave with a clear roadmap to profitable growth, backed by real data. That holds whether you work with us or not.
               </p>
 
               {/* Key Points */}

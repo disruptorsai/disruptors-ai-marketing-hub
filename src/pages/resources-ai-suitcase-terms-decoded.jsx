@@ -6,8 +6,8 @@ import { usePageMeta, breadcrumb } from '@/hooks/usePageMeta';
 
 export default function ResourcesAiSuitcaseTermsDecoded() {
   usePageMeta({
-    title: 'AI Suitcase Terms, Decoded — Agent, RAG, Autonomy | Disruptors Media',
-    description: 'Agent, RAG, autonomy — terms that carry too many meanings. Here’s what leaders actually need to know about each one to make decisions.',
+    title: 'AI Suitcase Terms, Decoded: Agent, RAG, Autonomy | Disruptors Media',
+    description: 'Agent, RAG, and autonomy are terms that carry too many meanings. Here’s what leaders actually need to know about each one to make decisions.',
     path: '/resources-ai-suitcase-terms-decoded',
     jsonLd: [
       breadcrumb('AI Suitcase Terms, Decoded', '/resources-ai-suitcase-terms-decoded'),
@@ -15,7 +15,7 @@ export default function ResourcesAiSuitcaseTermsDecoded() {
         '@context': 'https://schema.org',
         '@type': 'Article',
         headline: 'AI suitcase terms, decoded',
-        description: 'Agent, RAG, autonomy — terms that carry too many meanings. Here’s what leaders actually need to know to make decisions.',
+        description: 'Agent, RAG, and autonomy are terms that carry too many meanings. Here’s what leaders actually need to know to make decisions.',
         author: { '@type': 'Organization', name: 'Disruptors Media' },
         publisher: { '@type': 'Organization', name: 'Disruptors Media' },
       },
@@ -28,7 +28,7 @@ export default function ResourcesAiSuitcaseTermsDecoded() {
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <p className="text-sm font-semibold text-gold-shine mb-2">AI Guides • 5 min read</p>
           <h1 className="text-4xl sm:text-5xl font-bold text-white tracking-tight">AI suitcase terms, decoded</h1>
-          <p className="mt-6 text-lg sm:text-xl text-[#C7C7C7]">Agent, RAG, autonomy—terms that carry too many meanings. Here’s what leaders actually need to know to make decisions.</p>
+          <p className="mt-6 text-lg sm:text-xl text-[#C7C7C7]">Agent, RAG, and autonomy are terms that carry too many meanings. Here’s what leaders actually need to know to make decisions.</p>
         </div>
       </div>
 
@@ -60,7 +60,7 @@ export default function ResourcesAiSuitcaseTermsDecoded() {
           </div>
 
           <h3>Autonomy: Risks & Approvals</h3>
-          <p>True autonomy is the final, most sensitive frontier. It implies a system can operate without human intervention. This requires robust governance.</p>
+          <p>True autonomy is the final, most sensitive frontier. It implies a system can operate without human intervention. This needs clear rules and a person who can stop it.</p>
           <blockquote>
             Checklist: When to say 'no' to full autonomy. Is the task high-risk? Does it involve PII? Can failure cause significant financial or reputational damage? If yes, a human-in-the-loop is non-negotiable.
           </blockquote>

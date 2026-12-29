@@ -49,7 +49,7 @@ const FAQS = [
   },
   {
     question: 'Do you only work with Utah-based businesses?',
-    answer: "No — most of our work is remote and we serve clients nationwide. Being based in Utah just means local businesses can meet with us in person, visit our podcast studio, or work with a team that's actually down the street.",
+    answer: "No. Most of our work is remote and we serve clients nationwide. Being based in Utah just means local businesses can meet with us in person, visit our podcast studio, or work with a team that's actually down the street.",
   },
   {
     question: 'What is a fractional CMO, and do I need one?',
@@ -57,7 +57,7 @@ const FAQS = [
   },
   {
     question: 'What is a fractional Chief AI Officer (CAIO), and how is it different from an agency?',
-    answer: 'A fractional Chief AI Officer is a part-time, executive-level leader who decides where AI belongs in your business and builds it in — marketing, automation, SEO, and lead generation systems installed inside your business and owned by you. Unlike an agency you rent month to month, a CAIO leaves you owning everything we install. Being Utah-based just means faster in-person collaboration when you want it.',
+    answer: 'A fractional Chief AI Officer is a part-time, executive-level leader who decides where AI belongs in your business and builds it in: marketing, automation, SEO, and lead generation systems installed inside your business and owned by you. Unlike an agency you rent month to month, a CAIO leaves you owning everything we install. Being Utah-based just means faster in-person collaboration when you want it.',
   },
 ];
 
@@ -65,7 +65,7 @@ export default function Utah() {
   usePageMeta({
     title: 'Utah Fractional CAIO & CMO | Disruptors Media',
     description:
-      'Utah-based fractional Chief AI Officer & CMO serving Salt Lake City and nationwide — AI marketing, SEO, and lead-gen systems built inside your business.',
+      'Utah-based fractional Chief AI Officer & CMO serving Salt Lake City and nationwide. AI marketing, SEO, and lead-gen systems built inside your business.',
     path: '/utah',
     jsonLd: [
       breadcrumb('Utah', '/utah'),
@@ -120,7 +120,7 @@ export default function Utah() {
               Your fractional <span className="text-gold-shine inline-block pr-[0.08em] -mr-[0.08em]">Chief AI Officer</span> & CMO in Utah
             </h2>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/65 sm:text-xl">
-              We install a fractional Chief AI Officer inside your business — the AI-powered marketing, automation, and lead-generation systems a modern company needs, built for Salt Lake City businesses and clients nationwide, and owned by you.
+              We install a fractional Chief AI Officer inside your business. That means the AI-powered marketing, automation, and lead-generation systems a modern company needs, built for Salt Lake City businesses and clients nationwide, and owned by you.
             </p>
             <div className="mt-9">
               <Link

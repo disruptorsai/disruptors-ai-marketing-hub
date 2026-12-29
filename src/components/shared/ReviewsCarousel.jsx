@@ -7,7 +7,7 @@ const placeholderReviews = [
     name: "Jason Painter",
     role: "Local Guide",
     company: "Healthcare Practice",
-    quote: "I have been so impressed — they've gotten me millions of views on my social media, and I've seen a large uptick in new patients in my office. The strategy and support they've given is significantly better than the 5 or so other marketing companies I've worked with.",
+    quote: "I have been so impressed. They've gotten me millions of views on my social media, and I've seen a large uptick in new patients in my office. The strategy and support they've given is significantly better than the 5 or so other marketing companies I've worked with.",
     rating: 5,
     source: "Google"
   },

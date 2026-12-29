@@ -31,8 +31,8 @@ const corporateStudioImages = [
 
 export default function Podcast() {
   usePageMeta({
-    title: 'Podcast — AI, Marketing & Business Growth | Disruptors Media',
-    description: 'The Disruptors Media podcast — conversations on AI, marketing, and building businesses that win in the new search era.',
+    title: 'Podcast: AI, Marketing & Business Growth | Disruptors Media',
+    description: 'The Disruptors Media podcast: conversations on AI, marketing, and building businesses that win in the new search era.',
     path: '/podcast',
     jsonLd: breadcrumb('Podcast', '/podcast'),
   });
@@ -226,7 +226,7 @@ export default function Podcast() {
               Podcast Like a Pro From Day One
             </h2>
             <p className="text-lg sm:text-xl text-gray-400 max-w-3xl mx-auto leading-relaxed">
-              Studio-Ready Audio, Cinematic Video, Worldwide Distribution — All Included.
+              Studio-Ready Audio, Cinematic Video, Worldwide Distribution. All Included.
             </p>
           </motion.div>
         </div>
@@ -272,7 +272,7 @@ export default function Podcast() {
                         Multi-Camera Setup
                       </h3>
                       <p className="text-gray-400 text-base leading-relaxed">
-                        Dynamic angles with seamless switching for engaging visual storytelling that keeps viewers watching
+                        Multi-camera angles that keep viewers watching
                       </p>
                     </div>
                   </div>

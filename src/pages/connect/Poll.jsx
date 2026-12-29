@@ -42,10 +42,10 @@ const POLL_QUESTIONS = [
     id: 'q4_confidence',
     question: 'How confident are you that you can learn and utilize AI tools yourself?',
     options: [
-      { value: 'A', label: 'Not confident — I\'ll need some help' },
-      { value: 'B', label: 'Somewhat confident — I\'d need some guidance, but I\'m tech savvy' },
-      { value: 'C', label: 'Confident — I just need the right tools, I\'ve got this' },
-      { value: 'D', label: 'Very confident — I have already started using AI tools and I\'m good at it' }
+      { value: 'A', label: 'Not confident. I\'ll need some help' },
+      { value: 'B', label: 'Somewhat confident. I\'d need some guidance, but I\'m tech savvy' },
+      { value: 'C', label: 'Confident. I just need the right tools, I\'ve got this' },
+      { value: 'D', label: 'Very confident. I have already started using AI tools and I\'m good at it' }
     ]
   },
   {

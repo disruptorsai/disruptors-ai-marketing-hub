@@ -30,7 +30,7 @@ gsap.registerPlugin(ScrollTrigger);
 const SplineViewer = ({
   splineUrl = "https://prod.spline.design/lylivpxHMsRXq3dw/scene.splinecode",
   title = "AI Innovation in 3D",
-  description = "Experience our cutting-edge AI solutions through interactive 3D visualization",
+  description = "See our AI systems through an interactive 3D view",
   className = "",
   scrollTriggerOptions = {},
   fallbackImage = "https://res.cloudinary.com/dvcvxhzmt/image/upload/f_auto,q_auto/v1/disruptors-media/3d-fallback.jpg"

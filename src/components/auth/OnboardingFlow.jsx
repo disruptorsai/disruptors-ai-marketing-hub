@@ -43,14 +43,14 @@ const ONBOARDING_STEPS = [
     id: 'brain-intro',
     title: 'Meet Your Business Brain',
     subtitle: 'AI That Knows Your Business Like You Do',
-    description: 'Every company is unique. That\'s why we built Business Brain—an AI system that learns everything about YOUR business, industry, customers, and goals.',
+    description: 'Every company is unique. That\'s why we built Business Brain, an AI system that learns everything about YOUR business, industry, customers, and goals.',
     icon: Brain,
     gradient: 'from-neutral-900 via-neutral-800 to-neutral-900',
     isInteractive: true
   },
   {
     id: 'unique-value',
-    title: 'The Game-Changing Difference',
+    title: 'What Makes This Different',
     subtitle: 'No One Else Is Doing This',
     description: 'Generic AI gives generic results. Business Brain delivers content, strategies, and insights specifically tailored to YOUR company. It\'s like having an AI team member who knows your business inside and out.',
     icon: Zap,
@@ -60,7 +60,7 @@ const ONBOARDING_STEPS = [
     id: 'how-it-works',
     title: 'How It Powers Your Apps',
     subtitle: 'One Brain, All Your Marketing Tools',
-    description: 'Your Business Brain automatically feeds context to every AI tool you use—blog writer, social posts, ad copy, and more. No more re-entering your business info. No more generic AI content.',
+    description: 'Your Business Brain automatically feeds context to every AI tool you use: blog writer, social posts, ad copy, and more. No more re-entering your business info. No more generic AI content.',
     icon: Target,
     gradient: 'from-black via-neutral-900 to-black',
     isInteractive: true
@@ -745,7 +745,7 @@ export default function OnboardingFlow({ isOpen, onClose, user }) {
                           You're All Set! 🎉
                         </h2>
                         <p className="text-xl text-white/80">
-                          Your Business Brain is ready to revolutionize your marketing
+                          Your Business Brain is ready to run your marketing
                         </p>
                       </motion.div>
                     )}

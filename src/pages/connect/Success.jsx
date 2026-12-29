@@ -145,7 +145,7 @@ export default function ConnectSuccess() {
             className="mt-12 bg-cyan-400/10 border border-cyan-400/30 rounded-xl p-8 text-center max-w-3xl mx-auto"
           >
             <p className="text-white text-lg leading-relaxed">
-              Grab food, say hi to some new people, and make connections —
+              Grab food, say hi to some new people, and make connections.
               <br />
               <span className="text-cyan-400 font-semibold text-xl">
                 your best idea is one conversation away.

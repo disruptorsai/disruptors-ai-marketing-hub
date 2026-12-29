@@ -75,6 +75,6 @@ export function checklistText(checklist) {
     '',
     ...checklist.items.map((item, i) => `${i + 1}. ${item}`),
     '',
-    'From Disruptors Media — https://disruptorsmedia.com/free-resources',
+    'From Disruptors Media: https://disruptorsmedia.com/free-resources',
   ].join('\n');
 }
