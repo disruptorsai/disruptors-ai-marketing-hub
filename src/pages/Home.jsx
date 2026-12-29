@@ -131,8 +131,8 @@ export default function Home() {
 
       {/* Billboard Banner (below client logos) */}
       <Link to="/billboard" className="group relative block overflow-hidden bg-black">
-        <div className="relative max-w-5xl mx-auto px-4 py-6 sm:py-8 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-4 sm:gap-6">
+        <div className="relative max-w-5xl mx-auto px-4 py-6 sm:py-8 flex items-center justify-between gap-3 sm:gap-4">
+          <div className="flex min-w-0 items-center gap-3 sm:gap-6">
             <img
               src="/billboard.webp"
               alt="Your marketing sucks billboard"
@@ -140,10 +140,11 @@ export default function Home() {
               height="225"
               loading="lazy"
               decoding="async"
-              className="h-14 sm:h-20 w-auto rounded-lg border border-[#BF953F]/30
+              className="h-12 w-auto max-w-[42%] shrink-0 rounded-lg border border-[#BF953F]/30
+                         object-contain sm:h-14 sm:max-w-none md:h-20
                          group-hover:border-[#BF953F]/60 transition-all duration-300"
             />
-            <div>
+            <div className="min-w-0">
               <p className="text-gold-shine text-xs font-bold tracking-wider uppercase mb-1">
                 Saw Our Billboard?
               </p>

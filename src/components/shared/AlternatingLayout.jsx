@@ -76,9 +76,17 @@ function ParallaxSection({ section, textOnLeft }) {
         )}
       </div>
 
-      {/* Gradient overlay - directional based on text position */}
+      {/* Mobile: even dark wash so centered copy stays readable on the photo.
+          Desktop: directional fade that keeps the existing left/right layout. */}
       <div
-        className="absolute inset-0 w-full h-full"
+        className="absolute inset-0 h-full w-full md:hidden"
+        style={{
+          background:
+            'linear-gradient(to bottom, rgba(0, 0, 0, 0.58) 0%, rgba(0, 0, 0, 0.78) 42%, rgba(0, 0, 0, 0.90) 100%)',
+        }}
+      />
+      <div
+        className="absolute inset-0 hidden h-full w-full md:block"
         style={{
           background: textOnLeft
             ? 'linear-gradient(to right, rgba(0, 0, 0, 0.98) 0%, rgba(0, 0, 0, 0.90) 25%, rgba(0, 0, 0, 0.50) 50%)'
@@ -87,8 +95,8 @@ function ParallaxSection({ section, textOnLeft }) {
       />
 
       {/* Content container */}
-      <div className="relative z-10 w-full max-w-[1600px] mx-auto px-3 sm:px-4 md:px-6 lg:px-8 xl:px-12 py-12 md:py-16 lg:py-20">
-        <div className={`max-w-2xl ${textOnLeft ? '' : 'ml-auto'}`}>
+      <div className="relative z-10 w-full max-w-[1600px] mx-auto px-4 sm:px-5 md:px-6 lg:px-8 xl:px-12 py-12 md:py-16 lg:py-20">
+        <div className={`mx-auto max-w-2xl text-center md:mx-0 md:text-left ${textOnLeft ? '' : 'md:ml-auto'}`}>
           {/* Text Content */}
           <motion.div
             className="space-y-3 sm:space-y-4 md:space-y-6"
@@ -111,7 +119,7 @@ function ParallaxSection({ section, textOnLeft }) {
 
             {section.headline && (
               <motion.h2
-                className={`font-sans ${section.headlineSize || 'text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl'} font-black leading-tight tracking-tight mb-4 sm:mb-6 md:mb-8 text-white drop-shadow-lg`}
+                className={`font-sans ${section.headlineSize || 'text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl'} font-black leading-tight tracking-tight mb-4 sm:mb-6 md:mb-8 text-white drop-shadow-lg max-md:[text-shadow:0_2px_16px_rgba(0,0,0,0.85)]`}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3, duration: 0.8 }}
@@ -123,7 +131,7 @@ function ParallaxSection({ section, textOnLeft }) {
 
             {section.body && (
               <motion.div
-                className="font-sans text-base sm:text-lg md:text-xl lg:text-xl xl:text-2xl leading-relaxed font-light mb-6 sm:mb-8 text-gray-100"
+                className="font-sans text-base sm:text-lg md:text-xl lg:text-xl xl:text-2xl leading-relaxed font-normal md:font-light mb-6 sm:mb-8 text-white md:text-gray-100 max-md:[text-shadow:0_1px_10px_rgba(0,0,0,0.9)]"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4, duration: 0.8 }}
@@ -135,6 +143,7 @@ function ParallaxSection({ section, textOnLeft }) {
 
             {section.cta && (
               <motion.div
+                className="flex justify-center md:justify-start"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.5, duration: 0.8 }}
@@ -143,10 +152,10 @@ function ParallaxSection({ section, textOnLeft }) {
                 <Button
                   asChild
                   size="lg"
-                  className={`font-sans text-base sm:text-lg px-6 sm:px-8 py-3 sm:py-4 h-auto font-semibold touch-manipulation w-full sm:w-auto transition-all duration-300 ${
+                  className={`font-sans text-base sm:text-lg px-8 py-3 sm:py-4 h-auto font-semibold touch-manipulation w-auto max-w-xs transition-all duration-300 ${
                     section.cta.variant === 'solid'
                       ? 'bg-gradient-to-r from-[#BF953F] via-[#FCF6BA] to-[#B38728] text-black hover:shadow-[0_0_25px_rgba(191,149,63,0.5)]'
-                      : 'bg-transparent border-2 border-[#BF953F] text-gold-shine hover:bg-[#BF953F]/10 hover:shadow-[0_0_20px_rgba(191,149,63,0.4)]'
+                      : 'bg-transparent border-2 border-[#BF953F] text-gold-shine hover:bg-[#BF953F]/10 hover:shadow-[0_0_20px_rgba(191,149,63,0.4)] partner-cta-mobile'
                   }`}
                 >
                   <Link to={createPageUrl(section.cta.link)}>

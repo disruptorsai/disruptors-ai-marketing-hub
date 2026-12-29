@@ -356,6 +356,18 @@ svg.text-gold-shine {
   color: #FFD700;
 }
 
+/* Mobile outlined CTAs sit on busy photos. Solid cream-gold fill beats the
+   shimmer clip, which can drop contrast as the gradient animates. */
+@media (max-width: 767px) {
+  .partner-cta-mobile.text-gold-shine {
+    background-color: rgba(0, 0, 0, 0.8);
+    background-image: none;
+    animation: none;
+    color: #FCF6BA;
+    -webkit-text-fill-color: #FCF6BA;
+  }
+}
+
 /* Gold Shimmer Icon Effect — animated glowing SVG icons */
 @keyframes icon-gold-shimmer {
   0%, 100% { color: #BF953F; filter: drop-shadow(0 0 6px rgba(191, 149, 63, 0.4)); }
