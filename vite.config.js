@@ -97,9 +97,14 @@ export default defineConfig({
         chunkFileNames: 'assets/[name]-[hash].js',
         assetFileNames: 'assets/[name]-[hash].[ext]',
 
-        // Automatic chunking. Manual vendor splits made every public route parse
-        // React, motion, GSAP, Radix, and Supabase as separate first-paint scripts.
-        // Route-level lazy imports still keep page code out of the entry bundle.
+        // Keep the blog title map in its own tiny chunk. Rollup otherwise merges it
+        // with the markdown renderer and names that 352 KB file after the title map.
+        // Do not force markdown into a named chunk: shared helpers then land there
+        // and every public route downloads the renderer.
+        manualChunks(id) {
+          if (id.includes('/src/data/blogTitleOverrides')) return 'blog-title-overrides';
+          return undefined;
+        },
       }
     }
   }
