@@ -1,41 +1,40 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import MarqueeModule from 'react-fast-marquee';
-import { optimizeSupabaseImage } from '@/utils/supabase-media-optimizer';
 
 // Vite/CJS interop: the package default export can land on `.default`.
 const Marquee = MarqueeModule?.default ?? MarqueeModule;
 
 const clientLogos = [
-  { src: '/images/clients/carousel/maeser-prep.png', alt: 'Maeser Prep', href: '/work' },
-  { src: '/images/clients/carousel/greene-design-build.png', alt: 'Greene Design & Build', href: '/work' },
-  { src: '/images/clients/carousel/badass-labs.png', alt: 'BadAss Labs', href: '/work' },
-  { src: '/images/clients/carousel/tittle-financial.png', alt: 'Tittle Financial', href: '/work' },
-  { src: '/images/clients/carousel/segpro.png', alt: 'SegPro Solutions', href: '/work-segpro' },
-  { src: '/images/clients/carousel/d-express-lock.png', alt: 'D Express Lock', href: '/work' },
-  { src: '/images/clients/carousel/core-benefits.png', alt: 'Core Benefits', href: '/work' },
-  { src: '/images/clients/carousel/md-diet.png', alt: 'MD Diet & SlimmerU', href: '/work' },
-  { src: '/images/clients/carousel/hyper-equity.png', alt: 'Hyper Equity', href: '/work' },
-  { src: '/images/clients/carousel/alarm-security.png', alt: 'Alarm Security LLC', href: '/work' },
-  { src: '/images/clients/carousel/fernwood.png', alt: 'Fernwood', href: '/work' },
-  { src: '/images/clients/carousel/mass-eng.png', alt: 'Mass ENG', href: '/work' },
-  { src: '/images/clients/carousel/strada-wealth-management.png', alt: 'Strada Wealth Management', href: '/work' },
-  { src: '/images/clients/carousel/foundation-financial.png', alt: 'Foundation Financial', href: '/work' },
-  { src: '/images/clients/carousel/j-rod-electrical.png', alt: 'J Rod Electrical', href: '/work' },
-  { src: '/images/clients/carousel/venado-partners.png', alt: 'Venado Partners', href: '/work' },
-  { src: '/images/clients/carousel/dream-coast-builders.png', alt: 'Dream Coast Builders', href: '/work' },
-  { src: '/images/clients/carousel/west-crow-contracting.png', alt: 'West Crow Contracting', href: '/work' },
-  { src: '/images/clients/carousel/dedicated-care-living.png', alt: 'Dedicated Care Living', href: '/work' },
-  { src: '/images/clients/carousel/mike-schindler.png', alt: 'Mike Schindler', href: '/work' },
-  { src: '/images/clients/carousel/aisound.png', alt: 'AuClair by AiSound', href: '/work' },
-  { src: '/images/clients/carousel/we-eat-clay.png', alt: 'We Eat Clay', href: '/work' },
-  { src: '/images/clients/carousel/bolt-lighting.png', alt: 'Bolt Lighting', href: '/work' },
-  { src: '/images/clients/carousel/hull-knarr.png', alt: 'Hull & Knarr LLP', href: '/work' },
-  { src: '/images/clients/carousel/nanopass.png', alt: 'NanoPass', href: '/work' },
-  { src: '/images/clients/carousel/wyoming-building-supply.png', alt: 'Wyoming Building Supply', href: '/work' },
-  { src: '/images/clients/carousel/gh-electric-services.png', alt: 'GH Electric Services', href: '/work' },
-  { src: '/images/clients/carousel/jimco-electric.png', alt: 'Jimco Electric', href: '/work' },
-  { src: '/images/clients/carousel/e-district.png', alt: 'E-District', href: '/work' },
+  { src: '/images/clients/carousel/maeser-prep.webp', alt: 'Maeser Prep logo', href: '/work', width: 245, height: 224 },
+  { src: '/images/clients/carousel/greene-design-build.webp', alt: 'Greene Design & Build logo', href: '/work', width: 438, height: 120 },
+  { src: '/images/clients/carousel/badass-labs.webp', alt: 'BadAss Labs logo', href: '/work', width: 396, height: 108 },
+  { src: '/images/clients/carousel/tittle-financial.webp', alt: 'Tittle Financial logo', href: '/work', width: 439, height: 125 },
+  { src: '/images/clients/carousel/segpro.webp', alt: 'SegPro Solutions logo', href: '/work-segpro', width: 440, height: 100 },
+  { src: '/images/clients/carousel/d-express-lock.webp', alt: 'D Express Lock logo', href: '/work', width: 439, height: 117 },
+  { src: '/images/clients/carousel/core-benefits.webp', alt: 'Core Benefits logo', href: '/work', width: 439, height: 92 },
+  { src: '/images/clients/carousel/md-diet.webp', alt: 'MD Diet & SlimmerU logo', href: '/work', width: 440, height: 108 },
+  { src: '/images/clients/carousel/hyper-equity.webp', alt: 'Hyper Equity logo', href: '/work', width: 440, height: 55 },
+  { src: '/images/clients/carousel/alarm-security.webp', alt: 'Alarm Security LLC logo', href: '/work', width: 439, height: 134 },
+  { src: '/images/clients/carousel/fernwood.webp', alt: 'Fernwood logo', href: '/work', width: 438, height: 93 },
+  { src: '/images/clients/carousel/mass-eng.webp', alt: 'Mass ENG logo', href: '/work', width: 440, height: 84 },
+  { src: '/images/clients/carousel/strada-wealth-management.webp', alt: 'Strada Wealth Management logo', href: '/work', width: 438, height: 74 },
+  { src: '/images/clients/carousel/foundation-financial.webp', alt: 'Foundation Financial logo', href: '/work', width: 440, height: 147 },
+  { src: '/images/clients/carousel/j-rod-electrical.webp', alt: 'J Rod Electrical logo', href: '/work', width: 440, height: 172 },
+  { src: '/images/clients/carousel/venado-partners.webp', alt: 'Venado Partners logo', href: '/work', width: 439, height: 162 },
+  { src: '/images/clients/carousel/dream-coast-builders.webp', alt: 'Dream Coast Builders logo', href: '/work', width: 399, height: 78 },
+  { src: '/images/clients/carousel/west-crow-contracting.webp', alt: 'West Crow Contracting logo', href: '/work', width: 439, height: 152 },
+  { src: '/images/clients/carousel/dedicated-care-living.webp', alt: 'Dedicated Care Living logo', href: '/work', width: 440, height: 127 },
+  { src: '/images/clients/carousel/mike-schindler.webp', alt: 'Mike Schindler logo', href: '/work', width: 420, height: 84 },
+  { src: '/images/clients/carousel/aisound.webp', alt: 'AuClair by AiSound logo', href: '/work', width: 440, height: 132 },
+  { src: '/images/clients/carousel/we-eat-clay.webp', alt: 'We Eat Clay logo', href: '/work', width: 438, height: 80 },
+  { src: '/images/clients/carousel/bolt-lighting.webp', alt: 'Bolt Lighting logo', href: '/work', width: 439, height: 134 },
+  { src: '/images/clients/carousel/hull-knarr.webp', alt: 'Hull & Knarr LLP logo', href: '/work', width: 440, height: 93 },
+  { src: '/images/clients/carousel/nanopass.webp', alt: 'NanoPass logo', href: '/work', width: 440, height: 104 },
+  { src: '/images/clients/carousel/wyoming-building-supply.webp', alt: 'Wyoming Building Supply logo', href: '/work', width: 439, height: 148 },
+  { src: '/images/clients/carousel/gh-electric-services.webp', alt: 'GH Electric Services logo', href: '/work', width: 439, height: 210 },
+  { src: '/images/clients/carousel/jimco-electric.webp', alt: 'Jimco Electric logo', href: '/work', width: 393, height: 224 },
+  { src: '/images/clients/carousel/e-district.webp', alt: 'E-District logo', href: '/work', width: 440, height: 55 },
 ];
 
 export default function ClientLogoMarquee({
@@ -64,11 +63,11 @@ export default function ClientLogoMarquee({
         {logos.map((logo) => {
           const image = (
             <img
-              src={optimizeSupabaseImage(logo.src, { width: 280, quality: 80, resize: 'contain' })}
+              src={logo.src}
               alt={logo.alt}
-              width="280"
-              height="112"
-              loading="eager"
+              width={logo.width}
+              height={logo.height}
+              loading="lazy"
               decoding="async"
               className="h-auto max-h-[88px] w-auto max-w-[168px] object-contain opacity-90 transition-opacity duration-300 hover:opacity-100 md:max-h-[112px] md:max-w-[220px]"
               draggable="false"
@@ -81,7 +80,7 @@ export default function ClientLogoMarquee({
                 {logo.href ? (
                   <Link
                     to={logo.href}
-                    aria-label={logo.href === '/work-segpro' ? `View the ${logo.alt} case study` : `View ${logo.alt} on Our Work`}
+                    aria-label={logo.href === '/work-segpro' ? `View the ${logo.alt.replace(' logo', '')} case study` : `View ${logo.alt.replace(' logo', '')} on Our Work`}
                     className="flex h-full w-full items-center justify-center"
                   >
                     {image}

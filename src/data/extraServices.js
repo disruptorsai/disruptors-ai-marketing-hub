@@ -99,7 +99,7 @@ export const EXTRA_SERVICES = [
       {
         title: 'What we install',
         body: [
-          'We document positioning and messaging the team can reuse, then apply it to the pages and campaigns that already need to convert. We do not invent awards or market claims.',
+          'We document positioning and messaging the team can reuse, then apply it to the pages and campaigns that already need to convert. Awards and market claims stay limited to facts the business can support.',
         ],
       },
     ],
@@ -197,7 +197,7 @@ export const EXTRA_SERVICES = [
     seoDescription: 'Reputation and review management for service businesses: real review requests, response process, and proof the company can publish.',
     eyebrow: 'Reputation',
     headline: 'Reputation and review management built on real feedback.',
-    subhead: 'Service buyers read reviews before they call. We set up a request process, a response habit, and proof the business can publish. We do not write fake reviews or invent ratings.',
+    subhead: 'Service buyers read reviews before they call. We set up a request process, a response habit, and proof the business can publish.',
     heroKey: 'handshake',
     sections: [
       {

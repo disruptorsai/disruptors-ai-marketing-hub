@@ -7,6 +7,11 @@ import GoogleReviewsSection from '../components/shared/GoogleReviewsSection';
 import ServicesScrollingRows from '../components/shared/ServicesScrollingRows';
 import FastVideo from '../components/shared/FastVideo';
 import FAQAccordion from '../components/shared/FAQAccordion';
+import HomeHeroMedia from '../components/shared/HomeHeroMedia';
+import HomeHowWeWork from '../components/shared/HomeHowWeWork';
+import HomeIndustries from '../components/shared/HomeIndustries';
+import HomeVideoTestimonials from '../components/shared/HomeVideoTestimonials';
+import HomeResourcesStrip from '../components/shared/HomeResourcesStrip';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { faqPageSchema } from '@/data/faqContent';
 
@@ -56,25 +61,9 @@ export default function Home() {
                    [@media(max-height:820px)]:pt-[calc(var(--top-banner-height,40px)+4.5rem+0.75rem)]
                    [@media(max-height:820px)]:pb-12"
       >
-        {/* Background Video */}
-        {/* PERF TODO: website-demo-reel.mp4 is 7.4 MB (the mobile hero payload now that it plays
-            on mobile). Re-encode to ~2-3 MB (H.264 CRF ~26 / two-pass, or add an H.265/AV1 source)
-            for a faster mobile LCP. gallery-bg.mp4 (2.4 MB, ~uncompressed) is also worth a pass. */}
+        {/* Poster is the mobile LCP image. Desktop keeps the original 1080p reel. */}
         <div className="absolute inset-0 z-0 overflow-hidden">
-          <FastVideo
-            src="https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-videos/web/home/website-demo-reel.mp4"
-            poster="/site-videos/dmsite/home/website-demo-reel-poster.webp"
-            preset="fullscreen"
-            autoplay={true}
-            loop={true}
-            muted={true}
-            playsInline={true}
-            preload="metadata"
-            fetchpriority="high"
-            lazy={false}
-            className="w-full h-full object-cover"
-            aria-label="Disruptors AI hero background video"
-          />
+          <HomeHeroMedia />
           <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black"></div>
         </div>
 
@@ -420,8 +409,16 @@ export default function Home() {
         </div>
       </section>
 
+      <HomeHowWeWork />
+
+      <HomeIndustries />
+
+      <HomeVideoTestimonials />
+
       {/* Google Reviews Section */}
       <GoogleReviewsSection />
+
+      <HomeResourcesStrip />
 
       {/* Frequently Asked Questions (GEO: crawlable details/summary + FAQPage JSON-LD) */}
       <section aria-labelledby="home-faq-heading" className="relative overflow-hidden bg-[#080a0d] py-16 text-[#fafafa] sm:py-20">

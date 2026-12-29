@@ -11,7 +11,7 @@ export const FREE_CHECKLISTS = [
       'Set the primary Google Business Profile category and accurate secondary categories.',
       'List the real services you sell, not a generic catch-all.',
       'Add recent job photos you have permission to publish.',
-      'Ask for reviews after completed jobs. Do not invent or gate reviews.',
+      'Ask for reviews after completed jobs. Use real feedback only, and do not gate who gets asked.',
       'Publish service pages for the jobs you want more of.',
       'Make the phone number tap-to-call on mobile.',
       'Track calls and form leads separately from raw traffic.',
