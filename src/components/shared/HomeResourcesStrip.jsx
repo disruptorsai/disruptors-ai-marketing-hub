@@ -5,6 +5,7 @@ const LINKS = [
   { to: '/blog', label: 'Blog', desc: 'Marketing and AI articles from the team.' },
   { to: '/tools', label: 'Free tools', desc: 'SEO and AI search tools with no signup.' },
   { to: '/podcast', label: 'Podcast', desc: 'Conversations on AI, marketing, and building businesses that win in search.' },
+  { to: '/videos', label: 'Videos', desc: 'Long-form videos on AI marketing, leads, and content systems.' },
   { to: '/reviews', label: 'Reviews', desc: 'Client video testimonials and Google reviews.' },
 ];
 
@@ -18,7 +19,7 @@ export default function HomeResourcesStrip() {
         <h2 id="home-resources-heading" className="text-center text-2xl font-bold tracking-tight sm:text-3xl">
           Resources
         </h2>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {LINKS.map((item) => (
             <Link
               key={item.to}

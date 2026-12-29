@@ -51,5 +51,6 @@
 ## Resources
 - [Blog](https://disruptorsmedia.com/blog): Articles on AI marketing, SEO, and growth
 - [Podcast](https://disruptorsmedia.com/podcast): Episodes and interviews
+- [Videos](https://disruptorsmedia.com/videos): Long-form AI marketing videos from Kyle Painter
 - [Free Resources](https://disruptorsmedia.com/free-resources): Free downloadable marketing guides and templates
 - [Billboard](https://disruptorsmedia.com/billboard): Landing page for the Disruptors Media physical billboard campaign

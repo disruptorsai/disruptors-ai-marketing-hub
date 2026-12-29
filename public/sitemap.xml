@@ -55,6 +55,13 @@
     <priority>0.8</priority>
   </url>
 
+  <url>
+    <loc>https://disruptorsmedia.com/videos</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
   <!-- Service Pages -->
   <url>
     <loc>https://disruptorsmedia.com/solutions-ai-automation</loc>

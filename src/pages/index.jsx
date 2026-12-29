@@ -114,6 +114,7 @@ const Billboard = lazyWithRetry(() => import('./billboard.jsx'));
 // Additional pages - lazy loaded with retry
 const BookStrategySession = lazyWithRetry(() => import('./book-strategy-session.jsx'));
 const Podcast = lazyWithRetry(() => import('./podcast.jsx'));
+const Videos = lazyWithRetry(() => import('./videos.jsx'));
 const Faq = lazyWithRetry(() => import('./faq.jsx'));
 const ResourcesAiSuitcaseTermsDecoded = lazyWithRetry(() => import('./resources-ai-suitcase-terms-decoded.jsx'));
 const FreeResources = lazyWithRetry(() => import('./free-resources.jsx'));
@@ -238,6 +239,8 @@ const PAGES = {
     "utah": Utah,
 
     podcast: Podcast,
+
+    videos: Videos,
         
     faq: Faq,
 
@@ -472,6 +475,8 @@ function PagesContent() {
                             <Route path="/utah" element={<Utah />} />
 
                             <Route path="/podcast" element={<Podcast />} />
+
+                            <Route path="/videos" element={<Videos />} />
 
                             <Route path="/faq" element={<Faq />} />
 
