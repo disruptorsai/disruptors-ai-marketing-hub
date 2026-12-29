@@ -41,11 +41,11 @@ export default function Terms() {
   });
 
   return (
-    <div className="py-20 sm:py-24">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white border border-[#111111]/10 rounded-3xl p-8 sm:p-12 shadow-lg">
-          <h1 className="text-4xl font-bold mb-8">Terms and Conditions</h1>
-          <div className="prose prose-lg max-w-none text-gray-700 prose-headings:text-gray-900 prose-headings:scroll-mt-36 prose-a:text-indigo-600 hover:prose-a:text-indigo-800">
+    <div className="bg-[#080a0d] py-20 text-[#fafafa] sm:py-24">
+      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-8 sm:p-12">
+          <h1 className="mb-8 text-4xl font-bold text-[#fafafa]">Terms and Conditions</h1>
+          <div className="legal-doc max-w-none">
             <p><strong>Effective date: January 1, 2027</strong></p>
             <p><strong>Last updated: 01/01/2027</strong></p>
 
