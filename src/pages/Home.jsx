@@ -12,7 +12,6 @@ import HomeHowWeWork from '../components/shared/HomeHowWeWork';
 import HomeIndustries from '../components/shared/HomeIndustries';
 import HomeVideoTestimonials from '../components/shared/HomeVideoTestimonials';
 import HomeResourcesStrip from '../components/shared/HomeResourcesStrip';
-import HomeNumbersStrip from '../components/shared/HomeNumbersStrip';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { faqPageSchema } from '@/data/faqContent';
 
@@ -124,8 +123,6 @@ export default function Home() {
           </motion.div>
         </div>
       </section>
-
-      <HomeNumbersStrip />
 
       {/* Client Logos Marquee */}
       <div className="relative bg-gray-900 overflow-hidden">
