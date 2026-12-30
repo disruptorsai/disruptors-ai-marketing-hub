@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence, useInView, useMotionValue, useTransform, useReducedMotion, animate } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { proposalHrefForPath } from '@/data/helpTopics';
 import { createPageUrl } from '@/utils';
 import DecorativeHeroVideo from '@/components/shared/DecorativeHeroVideo';
 import { optimizeSupabaseImage } from '@/utils/supabase-media-optimizer';
@@ -361,6 +362,8 @@ function VideoEmbed({ videoId, title, start }) {
 
 export default function ServicePagePro({ service }) {
     const [openFaq, setOpenFaq] = useState(null);
+    const { pathname } = useLocation();
+    const proposalTo = proposalHrefForPath(pathname);
 
     const metaPath = typeof window !== 'undefined' ? window.location.pathname : '/';
     const metaDescription = service ? truncateDescription(service.seoDescription || service.subhead || '') : '';
@@ -465,7 +468,7 @@ export default function ServicePagePro({ service }) {
                             initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.4 }}
                             className="flex w-full flex-shrink-0 flex-col gap-3 sm:flex-row sm:items-center md:w-auto"
                         >
-                            <Link to={createPageUrl(cta_link)} className="rounded-[3px] bg-[#BF953F] px-7 py-3.5 text-center font-medium text-[#0b0b0c] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#AA771C]">
+                            <Link to={cta_link === 'free-proposal' || cta_link === '/free-proposal' ? proposalTo : createPageUrl(cta_link)} className="rounded-[3px] bg-[#BF953F] px-7 py-3.5 text-center font-medium text-[#0b0b0c] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#AA771C]">
                                 {cta_label}
                             </Link>
                         </motion.div>

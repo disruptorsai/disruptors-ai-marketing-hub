@@ -1,7 +1,8 @@
 
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
+import { proposalHrefForPath } from '@/data/helpTopics';
 import { Button } from '@/components/ui/button';
 import { motion } from 'framer-motion';
 import { optimizeSupabaseImage } from '@/utils/supabase-media-optimizer';
@@ -15,6 +16,10 @@ export default function DualCTABlock({
   backgroundImage = optimizeSupabaseImage("https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-images/ui/backgrounds/renaissance-fresco-pyramids.png", { width: 1280, height: 1280, quality: 70 }),
   className = ""
 }) {
+  const { pathname } = useLocation();
+  const proposalTo = (cta1_link === 'free-proposal' || cta1_link === '/free-proposal')
+    ? proposalHrefForPath(pathname)
+    : createPageUrl(cta1_link);
   return (
     <div className={`relative text-white overflow-hidden ${className}`}>
       {/* Background Image */}
@@ -53,7 +58,7 @@ export default function DualCTABlock({
               transition={{ duration: 0.2 }}
             >
               <Button asChild size="lg" className="text-base sm:text-lg px-8 sm:px-10 py-4 sm:py-5 h-auto bg-yellow-600 text-gray-900 hover:bg-yellow-500 font-bold uppercase tracking-wide shadow-2xl hover:shadow-yellow-600/50 transition-all duration-300 w-full sm:w-auto">
-                <Link to={createPageUrl(cta1_link)}>{cta1_text}</Link>
+                <Link to={proposalTo}>{cta1_text}</Link>
               </Button>
             </motion.div>
             {cta2_text && (

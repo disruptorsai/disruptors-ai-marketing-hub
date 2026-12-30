@@ -1,5 +1,6 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { proposalHrefForLink } from '@/data/helpTopics';
 import {
   ArrowUpRight,
   BookOpen,
@@ -138,6 +139,7 @@ export default function RelatedLinksGrid({
   contained = true,
   bare = false,
 }) {
+  const { pathname } = useLocation();
   if (!items.length) return null;
 
   const headingId = id ? `${id}-heading` : undefined;
@@ -150,7 +152,7 @@ export default function RelatedLinksGrid({
         return (
           <li key={`${href}-${item.label}`}>
             <Link
-              to={href}
+              to={proposalHrefForLink(href, pathname)}
               className="group flex h-full flex-col rounded-[16px] border border-[#BF953F]/25 bg-[#12100c]/90 p-5 shadow-[0_0_0_1px_rgba(191,149,63,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-[#BF953F] hover:shadow-[0_0_28px_rgba(191,149,63,0.32)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FCF6BA] sm:p-6"
             >
               <span className="flex items-start justify-between gap-3">
