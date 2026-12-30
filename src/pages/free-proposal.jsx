@@ -2,7 +2,6 @@ import React from 'react';
 import MarketingPage, { Section } from '@/components/marketing/MarketingPage';
 import GhlCalendarEmbed from '@/components/shared/GhlCalendarEmbed';
 import BookingProof from '@/components/shared/BookingProof';
-import HomeNumbersStrip from '@/components/shared/HomeNumbersStrip';
 import WhatYouGetList from '@/components/shared/WhatYouGetList';
 import { HERO_VIDEOS } from '@/data/heroVideos';
 
@@ -38,8 +37,6 @@ export default function FreeProposal() {
       ctaTitle="Ready to talk through your market?"
       ctaBody="Book a free strategy call on the calendar above, or start with a marketing audit."
     >
-      <HomeNumbersStrip />
-
       <Section title="What you get">
         <WhatYouGetList items={WHAT_YOU_GET} />
       </Section>
