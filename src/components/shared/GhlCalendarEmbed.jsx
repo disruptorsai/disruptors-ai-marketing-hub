@@ -4,7 +4,7 @@ import { trackBookingView } from '@/lib/analytics';
 /**
  * GoHighLevel calendar embed.
  *
- * Single source of truth for the booking calendar used on /book-strategy-session and
+ * Single source of truth for the booking calendar used on /free-proposal and
  * /billboard. To point the site at a different calendar, change CALENDAR_ID below.
  *
  * Visitors book directly here: there is no separate lead form in front of it, so GHL
@@ -45,7 +45,7 @@ export default function GhlCalendarEmbed({ source, className = '', minHeight = 7
           style={{ width: '100%', border: 'none', overflow: 'hidden', minHeight: `${minHeight}px` }}
           scrolling="no"
           id={`ghl-calendar-${source}`}
-          title="Book a strategy session"
+          title="Free strategy call"
         />
       </div>
       <p className="text-xs text-gray-500 mt-4 text-center">

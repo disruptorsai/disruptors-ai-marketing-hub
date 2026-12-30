@@ -35,6 +35,7 @@ const INTERNAL_PREFIXES = ROUTES.internalPrefixes || ['/admin/', '/app/', '/demo
 
 const CANONICAL_REDIRECTS = {
   '/pricing': '/free-proposal',
+  '/book-strategy-session': '/free-proposal',
   '/home': '/',
   '/resources': '/ai-tools',
   '/tools-seo-audit': '/marketing-audit',
@@ -180,18 +181,19 @@ async function handleRequest(request, env, url) {
     return jsonResponse({ error: 'Not found' }, 404);
   }
 
-  // Permanent slashless URLs. Cloudflare's default html_handling issues a 307.
-  if (decoded.length > 1 && decoded.endsWith('/')) {
-    return redirectTo(url, slashless(decoded));
-  }
-
   const path = slashless(decoded);
   const lower = path.toLowerCase();
 
   // Canonical 301s run before static files so a leftover prerendered HTML file
-  // cannot keep a retired URL indexable.
+  // cannot keep a retired URL indexable. Trailing-slash variants of redirected
+  // paths go straight to the destination in one hop.
   if (CANONICAL_REDIRECTS[lower]) {
     return redirectTo(url, CANONICAL_REDIRECTS[lower]);
+  }
+
+  // Permanent slashless URLs. Cloudflare's default html_handling issues a 307.
+  if (decoded.length > 1 && decoded.endsWith('/')) {
+    return redirectTo(url, path);
   }
 
   // Serve the exact file first. Hashed JS/CSS names are mixed-case and must not

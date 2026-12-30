@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { createPortal } from 'react-dom';
+import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { X, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { TeamMember } from '@/api/entities';
 import FastVideo from '@/components/shared/FastVideo';
 import AlternatingLayout from '../components/shared/AlternatingLayout';
@@ -67,23 +66,13 @@ const FALLBACK_TEAM = [
   },
 ];
 
-const TeamMemberCard = ({ member, delay, onSelect }) => (
+const TeamMemberCard = ({ member, delay }) => (
   <motion.div
     initial={{ opacity: 0, y: 20 }}
     whileInView={{ opacity: 1, y: 0 }}
     transition={{ duration: 0.5, delay }}
     viewport={{ once: true }}
-    className="group cursor-pointer overflow-hidden rounded-lg border border-white/10 bg-[#121212] shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BF953F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080a0d]"
-    role="button"
-    tabIndex={0}
-    aria-label={`Read bio for ${member.name}, ${member.title}`}
-    onClick={() => onSelect(member)}
-    onKeyDown={(event) => {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        onSelect(member);
-      }
-    }}
+    className="group overflow-hidden rounded-lg border border-white/10 bg-[#121212] shadow-lg"
   >
     <div className="aspect-square w-full overflow-hidden bg-gray-100">
       <img
@@ -100,61 +89,11 @@ const TeamMemberCard = ({ member, delay, onSelect }) => (
       <h3 className="mb-1 text-xl font-bold text-[#fafafa]">{member.name}</h3>
       <p className="font-medium text-[#BF953F]">{member.title}</p>
       {member.bio && (
-        <p className="mt-2 text-xs text-white/55">Tap to read more</p>
+        <p className="mt-3 text-sm leading-relaxed text-white/70 line-clamp-3 md:line-clamp-none">{member.bio}</p>
       )}
     </div>
   </motion.div>
 );
-
-const TeamMemberModal = ({ member, onClose }) => {
-  if (!member) return null;
-  return createPortal(
-    <AnimatePresence>
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] flex items-center justify-center p-4"
-        onClick={onClose}
-      >
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95, y: 20 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.95, y: 20 }}
-          transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-          className="w-full max-w-lg overflow-hidden rounded-2xl border border-white/10 bg-[#121212] shadow-2xl"
-          onClick={(e) => e.stopPropagation()}
-        >
-          <div className="relative">
-            <img
-              src={optimizeSupabaseImage(member.headshot, { width: 700, height: 700, quality: 76 })}
-              alt={member.name}
-              width="700"
-              height="467"
-              decoding="async"
-              className="w-full aspect-[3/2] object-cover object-top"
-            />
-            <button
-              onClick={onClose}
-              aria-label="Close"
-              className="absolute top-3 right-3 p-2 rounded-full bg-black/50 hover:bg-black/70 text-white transition-colors"
-            >
-              <X className="w-5 h-5" />
-            </button>
-          </div>
-          <div className="p-6">
-            <h3 className="mb-1 text-2xl font-bold text-[#fafafa]">{member.name}</h3>
-            <p className="mb-4 font-medium text-[#BF953F]">{member.title}</p>
-            {member.bio && (
-              <p className="text-sm leading-relaxed text-white/75">{member.bio}</p>
-            )}
-          </div>
-        </motion.div>
-      </motion.div>
-    </AnimatePresence>,
-    document.body
-  );
-};
 
 export default function About() {
   usePageMeta({
@@ -175,9 +114,8 @@ export default function About() {
     ],
   });
 
-  const [team, setTeam] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [selectedMember, setSelectedMember] = useState(null);
+  const [team, setTeam] = useState(() => visibleTeamMembers(FALLBACK_TEAM));
+  const [loading, setLoading] = useState(false);
 
   const partnershipData = [
     {
@@ -198,7 +136,6 @@ export default function About() {
   useEffect(() => {
     const fetchTeam = async () => {
       try {
-        setLoading(true);
         // Fetch team members sorted by display_order
         const members = await TeamMember.list('display_order');
         const activeMembers = visibleTeamMembers(members);
@@ -263,7 +200,7 @@ export default function About() {
               Disruptors Media is a team of strategists, creatives, and technologists helping business owners embrace the future without losing their human touch. We're not just another marketing agency. We're a Fractional CMO and AI Infrastructure team built for business owners who want clarity, not complexity.
             </p>
             <Link
-              to={createPageUrl('book-strategy-session')}
+              to={createPageUrl('free-proposal')}
               className="mt-8 inline-flex items-center gap-1.5 font-medium text-gold-shine transition-all duration-300 hover:gap-2.5"
             >
               Get Started Today <ArrowUpRight className="h-4 w-4" />
@@ -325,7 +262,6 @@ export default function About() {
                     key={member.id}
                     member={member}
                     delay={index * 0.1}
-                    onSelect={setSelectedMember}
                   />
                 ))}
             </div>
@@ -629,11 +565,6 @@ export default function About() {
 
       {/* Partnership Section */}
       <AlternatingLayout sections={partnershipData} />
-
-      {/* Team Member Modal */}
-      {selectedMember && (
-        <TeamMemberModal member={selectedMember} onClose={() => setSelectedMember(null)} />
-      )}
     </div>
   );
 }

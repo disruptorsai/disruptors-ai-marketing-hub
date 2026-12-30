@@ -10,7 +10,7 @@ import ServicePagePro from '../components/solutions/ServicePagePro';
 const service = {
   title: 'Paid Advertising Automations',
   seoTitle: 'Paid Ads Management with AI Automation | Disruptors Media',
-  eyebrow: 'Fractional Chief AI Officer',
+  eyebrow: 'Paid Advertising',
   headline: 'Turn ad spend into predictable pipeline.',
   headlineAccent: 'predictable',
   heroImage: '/site-assets/videos/dmsite/services/heroes-2026-12-28/solutions-paid-advertising.webp',
@@ -92,8 +92,8 @@ const service = {
     },
   ],
 
-  cta_label: 'Book a Strategy Session',
-  cta_link: 'book-strategy-session',
+  cta_label: 'Book a free strategy call',
+  cta_link: 'free-proposal',
 };
 
 export default function PaidAdvertising() {

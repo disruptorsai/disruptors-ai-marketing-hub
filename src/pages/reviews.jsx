@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { Star, X } from 'lucide-react';
 import MarketingPage, { Section } from '@/components/marketing/MarketingPage';
-import { GOOGLE_REVIEWS } from '@/data/googleReviews';
+import { GOOGLE_REVIEWS, GOOGLE_REVIEW_COUNT, GOOGLE_RATING, GOOGLE_REVIEWS_URL } from '@/data/googleReviews';
 import { CASE_STUDY_VIDEOS } from '@/data/videoTestimonials';
 import { HERO_VIDEOS } from '@/data/heroVideos';
 
@@ -81,7 +81,7 @@ export default function ReviewsPage() {
       heroPoster={HERO_VIDEOS.handshake.poster}
       related={[
         { kind: 'Work', label: 'Case studies', to: '/work', desc: 'Project write-ups and the original video section.' },
-        { kind: 'Offer', label: 'Book a strategy session', to: '/book-strategy-session', desc: 'Talk through your marketing with the team.' },
+        { kind: 'Offer', label: 'Book a free strategy call', to: '/free-proposal', desc: 'Talk through your marketing with the team.' },
       ]}
     >
       <Section title="Video testimonials">
@@ -105,6 +105,11 @@ export default function ReviewsPage() {
       </Section>
 
       <Section title="Google reviews">
+        <p>
+          <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer" className="text-[#BF953F] underline underline-offset-4">
+            {GOOGLE_RATING} based on {GOOGLE_REVIEW_COUNT} Google reviews
+          </a>
+        </p>
         <div className="grid gap-4">
           {GOOGLE_REVIEWS.map((review) => (
             <blockquote key={review.name} className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">

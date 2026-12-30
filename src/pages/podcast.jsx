@@ -164,7 +164,7 @@ export default function Podcast() {
 
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link
-                  to={createPageUrl('book-strategy-session')}
+                  to={createPageUrl('free-proposal')}
                   className="group relative inline-flex items-center justify-center h-16 px-10 text-lg font-bold text-black uppercase bg-gradient-to-r from-[#BF953F] via-[#FCF6BA] to-[#B38728] hover:shadow-[0_0_25px_rgba(191,149,63,0.5)] transition-all duration-300"
                   style={{
                     clipPath: 'polygon(0 0, 100% 0, 100% 70%, 90% 100%, 0 100%)',
@@ -904,14 +904,14 @@ export default function Podcast() {
 
             <div className="flex flex-col sm:flex-row justify-center gap-4">
               <Link
-                to={createPageUrl('book-strategy-session')}
+                to={createPageUrl('free-proposal')}
                 className="group relative inline-flex items-center justify-center h-16 px-10 text-lg font-bold text-black uppercase bg-gradient-to-r from-[#BF953F] via-[#FCF6BA] to-[#B38728] hover:shadow-[0_0_25px_rgba(191,149,63,0.5)] transition-all duration-300"
                 style={{
                   clipPath: 'polygon(0 0, 100% 0, 100% 70%, 90% 100%, 0 100%)',
                   boxShadow: '0 0 20px rgba(191, 149, 63, 0.4)'
                 }}
               >
-                <span>Book a Strategy Session</span>
+                <span>Book a free strategy call</span>
                 <ArrowRight className="w-6 h-6 ml-3 transition-transform group-hover:translate-x-1" />
               </Link>
 

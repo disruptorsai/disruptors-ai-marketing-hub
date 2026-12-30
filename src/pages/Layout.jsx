@@ -114,7 +114,7 @@ export default function Layout({ children, currentPageName }) {
         text: "Every service is installed in accounts you own, built around search, websites, automation, and follow-up.",
         links: [
           { name: "View All Services", path: "solutions" },
-          { name: "Book a Strategy Call", path: "book-strategy-session" },
+          { name: "Book a free strategy call", path: "free-proposal" },
         ],
       },
     },
@@ -182,7 +182,7 @@ export default function Layout({ children, currentPageName }) {
         text: "We help all service-based businesses, including clinics, professional services, and local or B2B service companies.",
         links: [
           { name: "All industries", path: "industries" },
-          { name: "Book a strategy call", path: "free-proposal" },
+          { name: "Book a free strategy call", path: "free-proposal" },
         ],
       },
     },
@@ -213,8 +213,7 @@ export default function Layout({ children, currentPageName }) {
       note: {
         text: "Ready to talk growth?",
         links: [
-          { name: "Get a free proposal", path: "free-proposal" },
-          { name: "Book a strategy call", path: "book-strategy-session" },
+          { name: "Book a free strategy call", path: "free-proposal" },
         ],
       },
     },
@@ -610,7 +609,7 @@ export default function Layout({ children, currentPageName }) {
 
                    {/* CTA Button */}
                    <Link
-                     to={createPageUrl('book-strategy-session')}
+                     to={createPageUrl('free-proposal')}
                      className="font-supply group relative inline-flex shrink-0 items-center justify-center h-12 px-3 xl:px-5 2xl:px-8 text-sm xl:text-base font-bold text-gold-shine uppercase bg-transparent border-2 border-[#BF953F] hover:bg-[#BF953F]/10 touch-manipulation transition-all duration-300 whitespace-nowrap"
                      style={{
                        clipPath: 'polygon(0 0, 100% 0, 100% 70%, 90% 100%, 0 100%)',
@@ -737,7 +736,7 @@ export default function Layout({ children, currentPageName }) {
                        </span>
                      </a>
                      <Button asChild className="mt-3 h-12 w-full bg-white text-base text-black hover:bg-gray-200 touch-manipulation">
-                        <Link to={createPageUrl('book-strategy-session')} onClick={() => setMobileMenuOpen(false)} className="whitespace-nowrap">
+                        <Link to={createPageUrl('free-proposal')} onClick={() => setMobileMenuOpen(false)} className="whitespace-nowrap">
                           Let's Talk
                         </Link>
                      </Button>

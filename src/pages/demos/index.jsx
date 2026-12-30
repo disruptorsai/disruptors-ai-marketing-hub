@@ -183,7 +183,7 @@ export default function DemosIndex() {
                 We can build a custom landing page tailored to your exact needs
               </p>
               <Link
-                to="/book-strategy-session"
+                to="/free-proposal"
                 className="inline-flex items-center gap-2 bg-[#FFD700] hover:bg-[#E0B200] text-black px-8 py-4 rounded-full font-bold transition-all hover:scale-105"
               >
                 Schedule a Consultation

@@ -408,7 +408,7 @@ export default function ServicePagePro({ service }) {
         processEyebrow = '03 · Process', processTitle = 'How we install it.', process = [],
         video, successStory, faqsEyebrow = '04 · Questions', faqsTitle = 'Frequently asked.', faqs = [],
         explainer, related,
-        cta_label = 'Book a Strategy Session', cta_link = 'book-strategy-session',
+        cta_label = 'Book a free strategy call', cta_link = 'free-proposal',
     } = service;
 
     const toggleFaq = (i) => setOpenFaq(openFaq === i ? null : i);

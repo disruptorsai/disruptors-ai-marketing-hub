@@ -24,7 +24,7 @@ export default function HeroNew() {
         </h1>
         <div className="mt-8">
           <Button asChild size="lg">
-            <Link to={createPageUrl('book-strategy-session')}>Book a Free Strategy Session</Link>
+            <Link to={createPageUrl('free-proposal')}>Book a free strategy call</Link>
           </Button>
         </div>
       </div>

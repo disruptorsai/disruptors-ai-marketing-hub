@@ -144,8 +144,8 @@ const service = {
     ],
   },
 
-  cta_label: 'Book a Strategy Session',
-  cta_link: 'book-strategy-session',
+  cta_label: 'Book a free strategy call',
+  cta_link: 'free-proposal',
 };
 
 export default function SolutionsGeo() {

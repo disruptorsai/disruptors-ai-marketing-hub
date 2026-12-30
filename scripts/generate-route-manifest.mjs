@@ -44,6 +44,7 @@ const internalPrefixes = ['/admin/', '/app/', '/demos/', '/connectqr1/', '/auth/
 // before the SPA shell is served. /pricing now goes to /free-proposal.
 const REDIRECT_ONLY = new Set([
   '/pricing',
+  '/book-strategy-session',
   '/home',
   '/resources',
   '/privacy-policy',

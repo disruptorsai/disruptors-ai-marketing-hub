@@ -10,7 +10,7 @@ import ServicePagePro from '../components/solutions/ServicePagePro';
 const service = {
   title: 'CRM Management',
   seoTitle: 'CRM Setup & Management Services | Disruptors Media',
-  eyebrow: 'Fractional Chief AI Officer',
+  eyebrow: 'CRM Management',
   headline: 'Your pipeline, finally running itself.',
   headlineAccent: 'itself',
   heroImage: '/site-assets/videos/dmsite/services/heroes-2026-12-28/solutions-crm-management.webp',
@@ -92,8 +92,8 @@ const service = {
     },
   ],
 
-  cta_label: 'Book a Strategy Session',
-  cta_link: 'book-strategy-session',
+  cta_label: 'Book a free strategy call',
+  cta_link: 'free-proposal',
 };
 
 export default function CrmManagement() {

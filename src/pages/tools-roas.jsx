@@ -393,7 +393,7 @@ export default function RoasCalculator() {
                 to="/free-proposal"
                 className="mt-4 inline-flex rounded-[3px] bg-[#BF953F] px-6 py-3 font-medium text-[#0b0b0c] hover:bg-[#AA771C]"
               >
-                Book a Strategy Call
+                Book a free strategy call
               </Link>
             </div>
           </aside>

@@ -21,8 +21,7 @@ export default function ProcessPage() {
         { question: 'How is the work scoped?', answer: 'We scope the work on a strategy session or proposal call, based on the market, the current marketing, and the systems the business needs. Book a call and we will map it with you.' },
       ]}
       related={[
-        { kind: 'Offer', label: 'Free proposal', to: '/free-proposal', desc: 'Schedule a call to map the work.' },
-        { kind: 'Offer', label: 'Book a strategy session', to: '/book-strategy-session', desc: 'Pick a time on the live calendar.' },
+        { kind: 'Offer', label: 'Book a free strategy call', to: '/free-proposal', desc: 'Pick a time on the live calendar.' },
         { kind: 'Service', label: 'All services', to: '/solutions', desc: 'SEO, GEO, ads, automation, and more.' },
       ]}
     >

@@ -157,7 +157,7 @@ export default function Footer() {
               to={createPageUrl('free-proposal')}
               className="mt-4 inline-flex items-center gap-2 rounded-sm bg-gradient-to-r from-[#BF953F] via-[#FCF6BA] to-[#B38728] px-3.5 py-2 font-montreal text-[13px] font-semibold text-black transition-shadow hover:shadow-[0_0_18px_rgba(191,149,63,0.45)]"
             >
-              Free Proposal
+              Book a free strategy call
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>

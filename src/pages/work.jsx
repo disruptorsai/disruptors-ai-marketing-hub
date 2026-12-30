@@ -642,13 +642,13 @@ export default function Work() {
             Ready to be the next <span className="text-gold-shine">success story</span>?
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-white/60">
-            Book a strategy session and we'll map the highest-impact systems to install in your business first.
+            Book a free strategy call and we'll map the highest-impact systems to install in your business first.
           </p>
           <Link
-            to={createPageUrl('book-strategy-session')}
+            to={createPageUrl('free-proposal')}
             className="mt-9 inline-flex rounded-[3px] bg-[#BF953F] px-7 py-3.5 text-center font-medium text-[#0b0b0c] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#AA771C]"
           >
-            Book a Strategy Session
+            Book a free strategy call
           </Link>
         </div>
       </section>

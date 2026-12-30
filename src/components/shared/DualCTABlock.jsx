@@ -8,8 +8,8 @@ import { optimizeSupabaseImage } from '@/utils/supabase-media-optimizer';
 
 export default function DualCTABlock({
   title = "Ready to grow?",
-  cta1_text = "Book a Free Strategy Session",
-  cta1_link = "book-strategy-session",
+  cta1_text = "Book a free strategy call",
+  cta1_link = "free-proposal",
   cta2_text = "Get a Free AI Audit",
   cta2_link = "https://audit.disruptorsmedia.com/",
   backgroundImage = optimizeSupabaseImage("https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-images/ui/backgrounds/renaissance-fresco-pyramids.png", { width: 1280, height: 1280, quality: 70 }),

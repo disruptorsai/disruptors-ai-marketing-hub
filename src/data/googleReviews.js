@@ -1,4 +1,9 @@
 /** Existing Google reviews already shown on the homepage. Do not add fabricated reviews. */
+export const GOOGLE_REVIEW_COUNT = 40;
+export const GOOGLE_RATING = '5.0';
+export const GOOGLE_REVIEWS_URL =
+  'https://www.google.com/maps/search/?api=1&query=Disruptors+Media+650+N+Main+St+North+Salt+Lake+UT+84054';
+
 export const GOOGLE_REVIEWS = [
   {
     name: 'Cleo Li',

@@ -127,7 +127,7 @@ const service = {
   faqs: [
     {
       question: 'How do we get started?',
-      answer: "Book a strategy session. We look at your lead flow, your tools, and the manual work eating your team's week, and tell you what we would build first.",
+      answer: "Book a free strategy call. We look at your lead flow, your tools, and the manual work eating your team's week, and tell you what we would build first.",
     },
     {
       question: 'Do we own what you build?',
@@ -151,8 +151,8 @@ const service = {
     ],
   },
 
-  cta_label: 'Book a Strategy Session',
-  cta_link: 'book-strategy-session',
+  cta_label: 'Book a free strategy call',
+  cta_link: 'free-proposal',
 };
 
 export default function SolutionsFractionalCaio() {

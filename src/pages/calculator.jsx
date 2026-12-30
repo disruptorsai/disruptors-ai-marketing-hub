@@ -78,7 +78,7 @@ export default function ROICalculator() {
                   <h3 className="text-xl font-bold text-white mb-4">Review Your Model</h3>
                   <p className="text-[#C7C7C7] mb-6">Let's build a detailed plan based on your numbers.</p>
                   <Button asChild size="lg" className="bg-white text-[#0E0E0E] font-semibold hover:bg-[#EAEAEA] rounded-xl">
-                      <Link to={createPageUrl("book-strategy-session")}>Talk to an expert</Link>
+                      <Link to={createPageUrl("free-proposal")}>Talk to an expert</Link>
                   </Button>
               </div>
             </div>
