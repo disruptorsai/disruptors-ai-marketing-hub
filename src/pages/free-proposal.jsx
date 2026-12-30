@@ -1,9 +1,13 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import MarketingPage, { Section } from '@/components/marketing/MarketingPage';
 import GhlCalendarEmbed from '@/components/shared/GhlCalendarEmbed';
 import BookingProof from '@/components/shared/BookingProof';
 import WhatYouGetList from '@/components/shared/WhatYouGetList';
+import HelpNeedPicker from '@/components/shared/HelpNeedPicker';
 import { HERO_VIDEOS } from '@/data/heroVideos';
+import { parseHelpParam, serializeHelp } from '@/data/helpTopics';
+import { trackHelpNeedSelect } from '@/lib/analytics';
 
 const WHAT_YOU_GET = [
   'A proposal mapped to your goals, market, and current marketing.',
@@ -13,6 +17,51 @@ const WHAT_YOU_GET = [
 ];
 
 export default function FreeProposal() {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const calendarRef = useRef(null);
+  const [selected, setSelected] = useState(() => parseHelpParam(searchParams.get('help')));
+  const [skipped, setSkipped] = useState(false);
+  const helpValue = serializeHelp(selected);
+  const calendarReady = selected.length > 0 || skipped;
+
+  useEffect(() => {
+    const next = new URLSearchParams(searchParams);
+    if (helpValue) next.set('help', helpValue);
+    else next.delete('help');
+    if (next.toString() !== searchParams.toString()) {
+      setSearchParams(next, { replace: true });
+    }
+  }, [helpValue, searchParams, setSearchParams]);
+
+  const highlightCalendar = () => {
+    calendarRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const handleToggle = (slug) => {
+    setSkipped(false);
+    setSelected((current) => {
+      if (slug === 'not-sure') {
+        return current.includes('not-sure') ? [] : ['not-sure'];
+      }
+      const withoutUnsure = current.filter((item) => item !== 'not-sure');
+      return withoutUnsure.includes(slug)
+        ? withoutUnsure.filter((item) => item !== slug)
+        : [...withoutUnsure, slug];
+    });
+    window.setTimeout(highlightCalendar, 50);
+  };
+
+  useEffect(() => {
+    if (!selected.length && !skipped) return;
+    trackHelpNeedSelect(skipped && !selected.length ? 'skipped' : serializeHelp(selected));
+  }, [selected, skipped]);
+
+  const handleSkip = () => {
+    setSelected([]);
+    setSkipped(true);
+    highlightCalendar();
+  };
+
   return (
     <MarketingPage
       title="Free Marketing Proposal and Strategy Call | Disruptors Media"
@@ -42,13 +91,28 @@ export default function FreeProposal() {
       </Section>
 
       <Section title="Free strategy call">
-        <p>Choose a time that works. You enter your details once, inside the calendar.</p>
-        <div className="mt-6 grid items-start gap-6 lg:grid-cols-12">
+        <HelpNeedPicker selected={selected} onToggle={handleToggle} onSkip={handleSkip} />
+
+        <div className="mt-8">
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#BF953F]">Step 2</p>
+          <h2 className="mt-2 text-[clamp(22px,3vw,30px)] font-bold tracking-tight text-[#fafafa]">
+            Pick a time
+          </h2>
+          <p className="mt-2">Choose a time that works. You enter your details once, inside the calendar.</p>
+        </div>
+
+        <div
+          ref={calendarRef}
+          id="booking-calendar"
+          className={`mt-6 grid items-start gap-6 rounded-2xl lg:grid-cols-12 ${
+            calendarReady ? 'ring-2 ring-[#BF953F] ring-offset-4 ring-offset-[#080a0d]' : ''
+          }`}
+        >
           <div className="lg:col-span-5">
             <BookingProof />
           </div>
           <div className="overflow-hidden rounded-2xl border border-white/10 bg-white p-2 lg:col-span-7">
-            <GhlCalendarEmbed source="free_proposal" />
+            <GhlCalendarEmbed source="free_proposal" help={helpValue} />
           </div>
         </div>
       </Section>

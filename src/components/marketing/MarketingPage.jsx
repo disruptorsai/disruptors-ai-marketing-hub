@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { proposalHrefForPath } from '@/data/helpTopics';
 import { motion } from 'framer-motion';
 import { usePageMeta, breadcrumb } from '@/hooks/usePageMeta';
 import { SITE_PAPER_BG } from '@/utils/site-background';
@@ -57,6 +58,8 @@ export default function MarketingPage({
   hideHeroCtas = false,
 }) {
   const [openFaq, setOpenFaq] = useState(null);
+  const { pathname } = useLocation();
+  const proposalTo = proposalHrefForPath(pathname);
   const jsonLd = [
     breadcrumb(crumbs?.[crumbs.length - 1]?.name || title, path),
     ...(serviceName
@@ -120,7 +123,7 @@ export default function MarketingPage({
             {!hideHeroCtas && (
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
-                to="/free-proposal"
+                to={proposalTo}
                 className="rounded-[3px] bg-[#BF953F] px-7 py-3.5 text-center font-medium text-[#0b0b0c] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#AA771C]"
               >
                 Book a free strategy call
@@ -183,7 +186,7 @@ export default function MarketingPage({
           <h2 className="text-[clamp(28px,4.4vw,44px)] font-bold tracking-tight">{ctaTitle}</h2>
           <p className="mt-4 text-black/65">{ctaBody}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link to="/free-proposal" className="rounded-[3px] bg-[#BF953F] px-7 py-3.5 font-medium text-[#0b0b0c] hover:bg-[#AA771C]">
+            <Link to={proposalTo} className="rounded-[3px] bg-[#BF953F] px-7 py-3.5 font-medium text-[#0b0b0c] hover:bg-[#AA771C]">
               Book a free strategy call
             </Link>
             <Link to="/marketing-audit" className="rounded-[3px] border border-black/20 px-7 py-3.5 font-medium text-[#0b0b0c] hover:border-[#8a6a1f]" style={{ color: GOLD_DEEP }}>

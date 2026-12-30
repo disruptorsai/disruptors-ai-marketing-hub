@@ -107,7 +107,7 @@ export default function IndustryDetail({ slug: slugProp }) {
         <p>
           <Link to="/industries" className="text-[#BF953F] underline underline-offset-4">See all industries</Link>
           {' · '}
-          <Link to="/free-proposal" className="text-[#BF953F] underline underline-offset-4">Book a free strategy call</Link>
+          <Link to="/free-proposal?help=seo-local" className="text-[#BF953F] underline underline-offset-4">Book a free strategy call</Link>
         </p>
       </Section>
     </MarketingPage>

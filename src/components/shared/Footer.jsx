@@ -1,7 +1,8 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
-import { ArrowRight, Mail, Phone, MapPin, Instagram, Linkedin } from 'lucide-react';
+import { ArrowRight, Mail, Phone, MapPin, Instagram, Linkedin, Shield } from 'lucide-react';
+import { proposalHrefForPath } from '@/data/helpTopics';
 
 const SERVICES = [
   { name: 'AI SEO & Local SEO', path: 'solutions-seo-geo' },
@@ -65,6 +66,8 @@ function ColumnHeading({ children }) {
 }
 
 export default function Footer() {
+  const { pathname } = useLocation();
+  const proposalTo = proposalHrefForPath(pathname);
   return (
     <footer className="relative overflow-hidden bg-[#0A0A0A]">
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#BF953F] to-transparent" />
@@ -136,6 +139,10 @@ export default function Footer() {
                   650 N Main St, North Salt Lake, UT 84054
                 </Link>
               </li>
+              <li className="flex items-center gap-2 font-montreal text-[13px] leading-5 text-[#C7C7C7]">
+                <Shield className="h-3.5 w-3.5 flex-shrink-0 text-[#BF953F]" aria-hidden="true" />
+                Disruptors Media LLC is an insured business
+              </li>
             </ul>
 
             <div className="mt-3 flex items-center gap-2">
@@ -154,7 +161,7 @@ export default function Footer() {
             </div>
 
             <Link
-              to={createPageUrl('free-proposal')}
+              to={proposalTo}
               className="mt-4 inline-flex items-center gap-2 rounded-sm bg-gradient-to-r from-[#BF953F] via-[#FCF6BA] to-[#B38728] px-3.5 py-2 font-montreal text-[13px] font-semibold text-black transition-shadow hover:shadow-[0_0_18px_rgba(191,149,63,0.45)]"
             >
               Book a free strategy call
@@ -164,9 +171,15 @@ export default function Footer() {
         </div>
 
         <div className="mt-7 flex flex-col items-start justify-between gap-2 border-t border-white/10 pt-4 sm:mt-8 sm:flex-row sm:items-center">
-          <p className="font-montreal text-xs text-[#A3A3A3]">
-            © 2027 Disruptors Media LLC
-          </p>
+          <div className="flex flex-col gap-1">
+            <p className="font-montreal text-xs text-[#A3A3A3]">
+              © 2027 Disruptors Media LLC
+            </p>
+            <p className="inline-flex items-center gap-1.5 font-montreal text-xs text-[#A3A3A3]">
+              <Shield className="h-3 w-3 flex-shrink-0 text-[#BF953F]" aria-hidden="true" />
+              Insured business
+            </p>
+          </div>
           <div className="flex items-center gap-4">
             <Link
               to={createPageUrl('privacy')}
