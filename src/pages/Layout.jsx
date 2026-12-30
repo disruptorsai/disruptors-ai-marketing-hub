@@ -26,7 +26,7 @@ const CALL_PHONE_ARIA = "Call Disruptors Media at (435) 264-8667";
 
 // Admin panel is loaded only when an admin logs in, keeping it out of the public bundle.
 const DisruptorsAdmin = lazyWithRetry(() => import("@/components/admin/DisruptorsAdmin"));
-const MatrixLogin = lazyWithRetry(() => import("@/components/admin/MatrixLogin"));
+const AdminLogin = lazyWithRetry(() => import("@/admin/auth/AdminLogin"));
 
 export default function Layout({ children, currentPageName }) {
   const location = useLocation();
@@ -61,7 +61,6 @@ export default function Layout({ children, currentPageName }) {
     handleLogoClick,
     handleLoginSuccess,
     handleLogout,
-    handleCloseMatrix
   } = useSecretAccess();
 
   const navItems = [
@@ -417,10 +416,10 @@ export default function Layout({ children, currentPageName }) {
             </React.Suspense>
           )}
 
-          {/* Matrix Login Modal */}
-          {showMatrixLogin && (
+          {/* Admin sign-in. Requires a real Supabase admin session. */}
+          {showMatrixLogin && !isAdminAuthenticated && (
             <React.Suspense fallback={null}>
-              <MatrixLogin onLogin={handleLoginSuccess} onClose={handleCloseMatrix} />
+              <AdminLogin onSuccess={() => handleLoginSuccess()} />
             </React.Suspense>
           )}
 

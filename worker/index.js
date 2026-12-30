@@ -84,10 +84,36 @@ const SECURITY_HEADERS = {
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
 };
 
+// Report-only while we confirm third-party hosts. Applied to HTML responses only.
+const CSP_REPORT_ONLY = [
+  "default-src 'self'",
+  "base-uri 'self'",
+  "object-src 'none'",
+  "frame-ancestors 'self'",
+  "form-action 'self' https://api.leadconnectorhq.com https://*.leadconnectorhq.com",
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://link.msgsndr.com https://*.msgsndr.com https://www.youtube.com https://www.youtube-nocookie.com https://s.ytimg.com",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src 'self' data: https://fonts.gstatic.com",
+  "img-src 'self' data: blob: https://ulfnzcniivkjtfaoxfmi.supabase.co https://*.supabase.co https://i.ytimg.com https://img.youtube.com https://*.ytimg.com https://res.cloudinary.com https://images.unsplash.com https://www.facebook.com https://www.google-analytics.com https://www.googletagmanager.com https://*.google.com https://*.g.doubleclick.net https://*.leadconnectorhq.com https://*.msgsndr.com",
+  "media-src 'self' blob: https://ulfnzcniivkjtfaoxfmi.supabase.co https://*.supabase.co https://res.cloudinary.com",
+  "connect-src 'self' https://ulfnzcniivkjtfaoxfmi.supabase.co wss://ulfnzcniivkjtfaoxfmi.supabase.co https://*.supabase.co https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://connect.facebook.net https://www.facebook.com https://*.facebook.com https://api.leadconnectorhq.com https://*.leadconnectorhq.com https://*.msgsndr.com https://*.google.com",
+  "frame-src 'self' https://api.leadconnectorhq.com https://*.leadconnectorhq.com https://*.msgsndr.com https://www.youtube.com https://www.youtube-nocookie.com https://www.googletagmanager.com https://www.facebook.com",
+  "worker-src 'self' blob:",
+  "child-src 'self' blob: https://api.leadconnectorhq.com https://*.leadconnectorhq.com https://www.youtube.com https://www.youtube-nocookie.com",
+].join('; ');
+
+function isHtmlResponse(response) {
+  const type = (response.headers.get('content-type') || '').toLowerCase();
+  return type.includes('text/html');
+}
+
 function withSecurityHeaders(response) {
   const headers = new Headers(response.headers);
   for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
     headers.set(name, value);
+  }
+  if (isHtmlResponse(response)) {
+    headers.set('Content-Security-Policy-Report-Only', CSP_REPORT_ONLY);
   }
   return new Response(response.body, {
     status: response.status,
@@ -169,6 +195,11 @@ export default {
 async function handleRequest(request, env, url) {
   const decoded = decodePath(url.pathname);
   if (decoded == null) return notFound(env, request, url);
+
+  // Protocol-relative paths such as //example.com must 404, not redirect.
+  if (url.pathname.startsWith('//') || decoded.startsWith('//')) {
+    return notFound(env, request, url);
+  }
 
   // API routes must run in the Worker even when a static file would otherwise match.
   if (decoded === '/api/seo-audit') {

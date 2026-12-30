@@ -1,5 +1,8 @@
 import { createClient } from '@supabase/supabase-js'
 
+// Only the anon key may ever be used client-side. The service role key bypasses RLS
+// and must never be compiled into the browser bundle or read from VITE_* env vars.
+
 // Read env vars by static name only. Dynamic access (import.meta.env[key]) makes Vite
 // inline the entire env object into the bundle, shipping every VITE_* variable
 // (including secrets) to the browser.

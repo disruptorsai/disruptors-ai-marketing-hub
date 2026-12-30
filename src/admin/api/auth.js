@@ -1,50 +1,36 @@
 /**
- * Admin Nexus Auth - Uses centralized Supabase client
+ * Admin Nexus Auth. Uses the centralized Supabase anon client.
+ * Access requires a real Supabase session whose app_metadata.role is admin.
  */
 
 import { supabase } from '../../lib/supabase-client.js'
+import {
+  getAdminSession,
+  getAdminUser,
+  isAdmin,
+  onAuthStateChange,
+  logoutAdmin,
+  userHasAdminRole,
+} from '../../lib/admin-auth.js'
 
-// Re-export supabase for backward compatibility
 export { supabase }
+export { isAdmin, onAuthStateChange, logoutAdmin }
 
-// Session management utilities
-export const getSession = async () => {
-  const { data: { session } } = await supabase.auth.getSession()
-  return session
-}
+export const getSession = getAdminSession
 
 export const checkAuth = async () => {
-  const session = await getSession()
-  return {
-    authenticated: !!session,
-    user: session?.user || null,
-    isAdmin: session?.user?.user_metadata?.role === 'admin'
-  }
-}
-
-export const isAdmin = async () => {
-  // Check session storage first
-  if (typeof window !== 'undefined') {
-    const nexusAuth = sessionStorage.getItem('admin-nexus-authenticated')
-    if (nexusAuth === 'true') return true
-  }
-
-  // Fallback to Supabase check
-  const session = await getSession()
-  return session?.user?.user_metadata?.role === 'admin'
-}
-
-export const onAuthStateChange = (callback) => {
-  return supabase.auth.onAuthStateChange(callback)
-}
-
-export const logoutAdmin = async () => {
-  const { error } = await supabase.auth.signOut()
-  if (error) throw error
-
-  // Clear all admin session storage
-  if (typeof window !== 'undefined') {
-    sessionStorage.removeItem('admin-session')
-    sessionStorage.removeItem('admin-nexus-authenticated')
+  try {
+    const user = await getAdminUser()
+    return {
+      authenticated: !!user,
+      user: user || null,
+      isAdmin: userHasAdminRole(user)
+    }
+  } catch {
+    return {
+      authenticated: false,
+      user: null,
+      isAdmin: false
+    }
   }
 }
