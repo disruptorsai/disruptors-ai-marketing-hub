@@ -114,8 +114,8 @@ export default function IndustriesHub() {
           ]}
         />
         <p className="flex flex-wrap gap-4">
-          <Link to="/free-proposal" className="font-medium underline decoration-[#8a6a1f]/50 underline-offset-[3px] hover:text-[#8a6a1f]">Book a free strategy call</Link>
-          <Link to="/solutions" className="font-medium underline decoration-[#8a6a1f]/50 underline-offset-[3px] hover:text-[#8a6a1f]">See all services</Link>
+          <Link to="/free-proposal" className="font-medium underline decoration-[#7d611c]/50 underline-offset-[3px] hover:text-[#7d611c]">Book a free strategy call</Link>
+          <Link to="/solutions" className="font-medium underline decoration-[#7d611c]/50 underline-offset-[3px] hover:text-[#7d611c]">See all services</Link>
         </p>
       </Section>
     </MarketingPage>

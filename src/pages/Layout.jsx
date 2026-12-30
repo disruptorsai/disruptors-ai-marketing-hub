@@ -19,10 +19,11 @@ import { useSecretAccess } from "@/hooks/useSecretAccess";
 import { INDUSTRY_MENU } from "@/data/industries";
 import { useSmartPreloading } from "@/hooks/useSmartPreloading";
 import { initResourcePriority } from "@/lib/resource-priority-manager";
+import { useFocusTrap } from "@/hooks/useFocusTrap";
 
 const CALL_PHONE_DISPLAY = "(435) 264-8667";
 const CALL_PHONE_HREF = "tel:+14352648667";
-const CALL_PHONE_ARIA = "Call Disruptors Media at (435) 264-8667";
+const CALL_PHONE_ARIA = "Call Us (435) 264-8667";
 
 // Admin panel is loaded only when an admin logs in, keeping it out of the public bundle.
 const DisruptorsAdmin = lazyWithRetry(() => import("@/components/admin/DisruptorsAdmin"));
@@ -248,6 +249,20 @@ export default function Layout({ children, currentPageName }) {
   const [dropdownTop, setDropdownTop] = React.useState(96);
   const [headerBottom, setHeaderBottom] = React.useState(96);
   const headerBarRef = React.useRef(null);
+  const headerRef = React.useRef(null);
+  const mobileMenuButtonRef = React.useRef(null);
+  const dropdownPanelRef = React.useRef(null);
+  const closeMobileMenu = React.useCallback(() => setMobileMenuOpen(false), []);
+  const closeDesktopMenu = React.useCallback(() => setOpenMenu(null), []);
+  useFocusTrap(mobileMenuOpen, headerRef, {
+    onEscape: closeMobileMenu,
+    returnFocusRef: mobileMenuButtonRef,
+    autoFocus: false,
+  });
+  useFocusTrap(Boolean(openMenu), dropdownPanelRef, {
+    onEscape: closeDesktopMenu,
+    autoFocus: false,
+  });
   const menuCloseTimer = React.useRef(null);
   // After picking an item the menu closes and stays closed until the pointer leaves it, so it
   // doesn't pop straight back open under a cursor that hasn't moved.
@@ -276,16 +291,13 @@ export default function Layout({ children, currentPageName }) {
     return false;
   };
 
-  // Close the dropdown on route change, Escape, or a click outside it.
+  // Close the dropdown on route change or a click outside it. Escape is handled by the focus trap.
   React.useEffect(() => setOpenMenu(null), [location.pathname]);
   React.useEffect(() => {
     if (!openMenu) return undefined;
-    const onKey = (e) => e.key === "Escape" && setOpenMenu(null);
     const onDown = (e) => !e.target.closest?.("[data-nav-dropdown]") && setOpenMenu(null);
-    document.addEventListener("keydown", onKey);
     document.addEventListener("pointerdown", onDown);
     return () => {
-      document.removeEventListener("keydown", onKey);
       document.removeEventListener("pointerdown", onDown);
     };
   }, [openMenu]);
@@ -405,6 +417,7 @@ export default function Layout({ children, currentPageName }) {
 
   return (
     <div className="min-h-screen relative">
+        <a href="#main-content" className="skip-link">Skip to content</a>
         {/* Full-Screen Background Image: solid paper first, then responsive AVIF/WebP. */}
         <SiteBackground />
         
@@ -427,7 +440,7 @@ export default function Layout({ children, currentPageName }) {
           {/* Only show normal site content if not in admin mode */}
           {!isAdminAuthenticated && (
             <>
-              <header className="fixed top-0 left-0 right-0 z-50">
+              <header ref={headerRef} className="fixed top-0 left-0 right-0 z-50">
             <TopAnnouncementBanner onVisibilityChange={handleBannerVisibility} />
             <div className={`w-full text-white transition-all duration-500 ease-in-out ${
               scrolled ? 'bg-black/70 backdrop-blur-md' : isHomePage ? 'bg-black/30 backdrop-blur-sm' : 'bg-black/70 backdrop-blur-md'
@@ -456,7 +469,7 @@ export default function Layout({ children, currentPageName }) {
                   </div>
                 </Link>
 
-                <nav className="desktop-primary-nav hidden lg:flex items-center space-x-2 xl:space-x-4 2xl:space-x-8">
+                <nav className="desktop-primary-nav hidden lg:flex items-center space-x-2 xl:space-x-4 2xl:space-x-8" aria-label="Primary">
                   {navItems.map((item) => (item.children || item.groups) ? (
                     <div
                       key={item.name}
@@ -478,6 +491,7 @@ export default function Layout({ children, currentPageName }) {
                           if (openMenu === item.name && Date.now() - hoverOpenedAt.current < 600) return;
                           setOpenMenu(openMenu === item.name ? null : item.name);
                         }}
+                        aria-controls={`nav-dropdown-${item.name.toLowerCase()}`}
                         className={`font-supply inline-flex items-center gap-1 xl:gap-1.5 text-sm xl:text-base font-normal uppercase tracking-wider xl:tracking-widest transition-colors hover:text-gray-300 py-2 whitespace-nowrap ${menuIsActive(item) ? 'text-[#BF953F]' : ''}`}
                       >
                         <GsapScrambleText text={item.name} />
@@ -486,6 +500,8 @@ export default function Layout({ children, currentPageName }) {
                       <AnimatePresence>
                         {openMenu === item.name && (
                           <motion.div
+                            ref={dropdownPanelRef}
+                            id={`nav-dropdown-${item.name.toLowerCase()}`}
                             initial={{ opacity: 0, y: -6, x: '-50%' }}
                             animate={{ opacity: 1, y: 0, x: '-50%' }}
                             exit={{ opacity: 0, y: -6, x: '-50%' }}
@@ -567,24 +583,24 @@ export default function Layout({ children, currentPageName }) {
 
                 {/* Crawlable copies of the dropdown destinations. Visually hidden so the
                     header looks the same; present in prerendered HTML for search engines. */}
-                <nav className="sr-only" aria-label="All services, industries, and company pages">
+                <nav className="sr-only" aria-label="All services, industries, and company pages" aria-hidden="true">
                   {navItems.flatMap((item) => {
                     const children = (item.groups || []).flatMap((group) => group.children || []);
                     const extras = item.note?.links || [];
                     const top = item.path ? [{ name: item.name, path: item.path }] : [];
                     return [...top, ...children, ...extras].map((link) => (
-                      <a key={`${item.name}-${link.path}-${link.name}`} href={createPageUrl(link.path)}>
+                      <a key={`${item.name}-${link.path}-${link.name}`} href={createPageUrl(link.path)} tabIndex={-1}>
                         {link.name}
                       </a>
                     ));
                   })}
-                  <a href="/service-areas">Service areas</a>
-                  <a href="/careers">Careers</a>
-                  <a href="/ai-tools">AI tools</a>
-                  <a href="/marketing-agency-not-delivering">Marketing agency not delivering</a>
-                  <a href="/services/brand-strategy">Brand strategy</a>
-                  <a href="/services/email-automation">Email automation</a>
-                  <a href="/services/video-production">Video production</a>
+                  <a href="/service-areas" tabIndex={-1}>Service areas</a>
+                  <a href="/careers" tabIndex={-1}>Careers</a>
+                  <a href="/ai-tools" tabIndex={-1}>AI tools</a>
+                  <a href="/marketing-agency-not-delivering" tabIndex={-1}>Marketing agency not delivering</a>
+                  <a href="/services/brand-strategy" tabIndex={-1}>Brand strategy</a>
+                  <a href="/services/email-automation" tabIndex={-1}>Email automation</a>
+                  <a href="/services/video-production" tabIndex={-1}>Video production</a>
                 </nav>
 
                 <div className="hidden lg:flex items-center gap-2 xl:gap-4">
@@ -644,10 +660,13 @@ export default function Layout({ children, currentPageName }) {
 
                   {/* Mobile Menu Button */}
                   <button
-                    className="p-3 -m-1 text-white touch-manipulation"
+                    ref={mobileMenuButtonRef}
+                    type="button"
+                    className="inline-flex h-11 w-11 items-center justify-center p-3 text-white touch-manipulation"
                     onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                     aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
                     aria-expanded={mobileMenuOpen}
+                    aria-controls="mobile-primary-menu"
                   >
                     {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
                   </button>
@@ -658,6 +677,7 @@ export default function Layout({ children, currentPageName }) {
             <AnimatePresence>
               {mobileMenuOpen && (
                 <motion.div
+                  id="mobile-primary-menu"
                   initial={{ opacity: 0, height: 0 }}
                   animate={{ opacity: 1, height: "auto" }}
                   exit={{ opacity: 0, height: 0 }}
@@ -751,6 +771,8 @@ export default function Layout({ children, currentPageName }) {
           <div className={`${!isHomePage && (bannerVisible ? 'pt-[7.5rem] sm:pt-[9rem] lg:pt-[10.5rem]' : 'pt-20 sm:pt-26')}`}>
             <AnimatePresence mode="wait">
               <motion.main
+                id="main-content"
+                tabIndex={-1}
                 key={location.pathname}
                 className="flex-1"
                 style={{ minHeight: '50vh' }}

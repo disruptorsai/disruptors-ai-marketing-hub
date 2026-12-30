@@ -10,7 +10,7 @@ import { heroForService } from '@/data/serviceHeroVideos';
 import RelatedLinksGrid from '@/components/shared/RelatedLinksGrid';
 
 const GOLD = '#BF953F';
-const GOLD_DEEP = '#8a6a1f';
+const GOLD_DEEP = '#7d611c';
 
 function Eyebrow({ children }) {
   return (
@@ -108,7 +108,7 @@ export default function MarketingPage({
                   {i === crumbs.length - 1 ? (
                     <span className="text-white/70">{c.name}</span>
                   ) : (
-                    <Link to={c.path} className="hover:text-[#BF953F]">{c.name}</Link>
+                    <Link to={c.path} className="inline-flex min-h-[24px] items-center hover:text-[#BF953F]">{c.name}</Link>
                   )}
                 </span>
               ))}
@@ -189,7 +189,7 @@ export default function MarketingPage({
             <Link to={proposalTo} className="rounded-[3px] bg-[#BF953F] px-7 py-3.5 font-medium text-[#0b0b0c] hover:bg-[#AA771C]">
               Book a free strategy call
             </Link>
-            <Link to="/marketing-audit" className="rounded-[3px] border border-black/20 px-7 py-3.5 font-medium text-[#0b0b0c] hover:border-[#8a6a1f]" style={{ color: GOLD_DEEP }}>
+            <Link to="/marketing-audit" className="rounded-[3px] border border-black/20 px-7 py-3.5 font-medium text-[#0b0b0c] hover:border-[#7d611c]" style={{ color: GOLD_DEEP }}>
               Free marketing audit
             </Link>
           </div>

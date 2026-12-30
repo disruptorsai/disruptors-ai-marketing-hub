@@ -1,30 +1,29 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { Play, X } from 'lucide-react';
 import { CASE_STUDY_VIDEOS } from '@/data/videoTestimonials';
+import { useFocusTrap } from '@/hooks/useFocusTrap';
 
 const FEATURED = CASE_STUDY_VIDEOS.slice(0, 3);
 
 function VideoModal({ item, onClose }) {
+  const dialogRef = useRef(null);
+  useFocusTrap(Boolean(item), dialogRef, { onEscape: onClose });
   useEffect(() => {
     if (!item) return undefined;
-    const onKey = (e) => {
-      if (e.key === 'Escape') onClose();
-    };
-    document.addEventListener('keydown', onKey);
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => {
-      document.removeEventListener('keydown', onKey);
       document.body.style.overflow = previousOverflow;
     };
-  }, [item, onClose]);
+  }, [item]);
 
   if (!item) return null;
 
   return createPortal(
     <div
+      ref={dialogRef}
       className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
       onClick={onClose}
       role="dialog"
@@ -39,7 +38,7 @@ function VideoModal({ item, onClose }) {
           type="button"
           onClick={onClose}
           aria-label="Close video"
-          className="absolute right-3 top-3 z-10 rounded-full bg-black/60 p-2 text-white transition-colors hover:bg-black/80"
+          className="absolute right-3 top-3 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full bg-black/60 p-2 text-white transition-colors hover:bg-black/80"
         >
           <X className="h-5 w-5" />
         </button>
@@ -101,8 +100,8 @@ export default function HomeVideoTestimonials() {
               type="button"
               onClick={() => setActive(item)}
               className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] text-left transition-colors hover:border-[#BF953F]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BF953F]"
-              aria-label={`Play ${item.company} testimonial with ${item.person}`}
             >
+              <span className="sr-only">Play video: </span>
               <span className="relative block">
                 <img
                   src={item.poster}

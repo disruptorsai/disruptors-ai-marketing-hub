@@ -94,9 +94,9 @@ export default function GhlCalendarEmbed({
           title="Free strategy call"
         />
       </div>
-      <p className="text-xs text-gray-500 mt-4 text-center">
+      <p className="text-xs text-[#3f3f46] mt-4 text-center">
         Can&apos;t see the calendar?{' '}
-        <a href={calendarUrl} target="_blank" rel="noopener noreferrer" className="underline">
+        <a href={calendarUrl} target="_blank" rel="noopener noreferrer" className="underline text-[#3f3f46]">
           Open it in a new window
         </a>
       </p>

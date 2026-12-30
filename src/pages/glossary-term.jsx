@@ -20,9 +20,9 @@ function RichText({ text }) {
         const [, label, to] = m;
         out.push(
             to.startsWith('/') ? (
-                <Link key={m.index} to={to} className="font-semibold underline decoration-[#8a6a1f]/50 underline-offset-4 hover:text-[#8a6a1f]">{label}</Link>
+                <Link key={m.index} to={to} className="font-semibold underline decoration-[#7d611c]/50 underline-offset-4 hover:text-[#7d611c]">{label}</Link>
             ) : (
-                <a key={m.index} href={to} target="_blank" rel="noopener noreferrer" className="font-semibold underline decoration-[#8a6a1f]/50 underline-offset-4 hover:text-[#8a6a1f]">{label}</a>
+                <a key={m.index} href={to} target="_blank" rel="noopener noreferrer" className="font-semibold underline decoration-[#7d611c]/50 underline-offset-4 hover:text-[#7d611c]">{label}</a>
             ),
         );
         last = m.index + m[0].length;
@@ -55,7 +55,7 @@ function Body({ text }) {
                         const m = item.match(/^([^:[\]()]{2,40}):\s(.+)$/);
                         return (
                             <li key={l} className="flex gap-3">
-                                <span aria-hidden="true" className="mt-[0.6em] h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#8a6a1f]" />
+                                <span aria-hidden="true" className="mt-[0.6em] h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#7d611c]" />
                                 <span>{m ? <><strong className="font-semibold text-[#0b0b0c]">{m[1]}:</strong> <RichText text={m[2]} /></> : <RichText text={item} />}</span>
                             </li>
                         );

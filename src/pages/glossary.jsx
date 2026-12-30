@@ -13,7 +13,7 @@ import { GLOSSARY, GLOSSARY_TERM_COUNT, termPath } from '@/data/glossary';
 
 const SITE_URL = 'https://disruptorsmedia.com';
 const GOLD = '#BF953F';
-const GOLD_DEEP = '#8a6a1f';
+const GOLD_DEEP = '#7d611c';
 // Terms section background: none of its own, so the site's fixed plaster background from Layout
 // shows through, sized to the viewport and sharp, exactly like /blog (Camilo, 7 Dec 2026: "go look
 // at our blog page, that's what it should look like"). It used to paint the same 1600px texture
@@ -122,10 +122,10 @@ export default function Glossary() {
                                             key={t.slug}
                                             id={t.slug}
                                             hidden={!g.shown.includes(t)}
-                                            className="scroll-mt-32 rounded-3xl border border-[#111111]/10 bg-white p-[clamp(20px,3.5vw,32px)] shadow-lg target:border-[#8a6a1f]/60"
+                                            className="scroll-mt-32 rounded-3xl border border-[#111111]/10 bg-white p-[clamp(20px,3.5vw,32px)] shadow-lg target:border-[#7d611c]/60"
                                         >
                                             <h3 className="text-[19px] font-bold tracking-tight">
-                                                <Link to={termPath(t)} className="underline decoration-black/20 underline-offset-4 hover:text-[#8a6a1f] hover:decoration-[#8a6a1f]">{t.term}</Link>
+                                                <Link to={termPath(t)} className="underline decoration-black/20 underline-offset-4 hover:text-[#7d611c] hover:decoration-[#7d611c]">{t.term}</Link>
                                             </h3>
                                             <p className="mt-2.5 text-[15px] leading-relaxed text-black/80">{t.definition}</p>
                                             {t.links.length > 0 && (

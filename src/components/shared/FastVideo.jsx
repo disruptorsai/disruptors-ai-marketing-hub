@@ -180,7 +180,7 @@ export default function FastVideo({
           >
             <source src={optimizedVideoUrl} type="video/mp4" />
             {poster && (
-              <img src={poster} alt="Video fallback" />
+              <img src={poster} alt="" />
             )}
           </video>
 

@@ -27,8 +27,9 @@ export default function AboutValuesMarquee() {
     let scrollPosition = 0;
     const scrollSpeed = 0.5; // pixels per frame (slower = smoother)
 
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const animate = () => {
-      if (!isPaused && !isDragging) {
+      if (!reduceMotion && !isPaused && !isDragging) {
         scrollPosition += scrollSpeed;
         slider.scrollLeft = scrollPosition;
 
@@ -162,6 +163,9 @@ export default function AboutValuesMarquee() {
         <div
           ref={scrollContainerRef}
           className="overflow-x-auto scrollbar-hide cursor-grab active:cursor-grabbing select-none"
+          tabIndex={0}
+          role="region"
+          aria-label="Company values"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >

@@ -25,7 +25,7 @@ import RelatedLinksGrid from '@/components/shared/RelatedLinksGrid';
  */
 
 const GOLD = '#BF953F';
-const GOLD_DEEP = '#8a6a1f'; // higher-contrast gold for the white/paper sections
+const GOLD_DEEP = '#7d611c'; // higher-contrast gold for the white/paper sections
 /**
  * Icon vocabulary — one glyph per *meaning*, not per shape.
  *
@@ -184,8 +184,8 @@ function Terminal() {
         let cancelled = false;
         const lines = [
             { p: '~', c: GOLD, text: 'deploy_workflow.sh', tc: 'rgba(255,255,255,.7)' },
-            { p: '>', c: '#64748b', text: 'Connecting tools...', tc: '#64748b' },
-            { p: '>', c: '#64748b', text: 'Live (0.3s)', tc: '#64748b', done: true },
+            { p: '>', c: '#94a3b8', text: 'Connecting tools...', tc: '#94a3b8' },
+            { p: '>', c: '#94a3b8', text: 'Live (0.3s)', tc: '#94a3b8', done: true },
         ];
         const wait = (ms) => new Promise((r) => setTimeout(r, ms));
         async function run() {
@@ -212,7 +212,7 @@ function Terminal() {
                         await wait(30 + Math.random() * 40);
                     }
                     cur.remove();
-                    if (line.done) row.innerHTML = '<span style="color:#64748b;margin-right:8px">&gt;</span><span style="color:#BF953F">Live</span> <span style="color:#64748b">(0.3s)</span>';
+                    if (line.done) row.innerHTML = '<span style="color:#94a3b8;margin-right:8px">&gt;</span><span style="color:#BF953F">Live</span> <span style="color:#94a3b8">(0.3s)</span>';
                     await wait(400);
                 }
                 await wait(2500);
@@ -228,7 +228,7 @@ function Terminal() {
                 <span className="h-2 w-2 rounded-full bg-yellow-500/50" />
                 <span className="h-2 w-2 rounded-full bg-green-500/50" />
             </div>
-            <div ref={ref} className="min-h-[56px] font-mono text-[10px] leading-relaxed text-slate-500" />
+            <div ref={ref} className="min-h-[56px] font-mono text-[10px] leading-relaxed text-slate-400" />
             <div className="absolute -bottom-4 -right-4 h-24 w-24 rounded-full bg-[#BF953F]/10 blur-[40px]" />
         </div>
     );
@@ -585,10 +585,10 @@ export default function ServicePagePro({ service }) {
                                     <motion.div
                                         key={i} {...reveal} transition={{ ...reveal.transition, delay: i * 0.08 }}
                                         whileHover={{ y: -6 }}
-                                        className="group rounded-[20px] border border-black/10 bg-white/45 p-[clamp(22px,4vw,28px)] backdrop-blur-sm transition-colors hover:border-[#8a6a1f]/40 hover:bg-white/60"
+                                        className="group rounded-[20px] border border-black/10 bg-white/45 p-[clamp(22px,4vw,28px)] backdrop-blur-sm transition-colors hover:border-[#7d611c]/40 hover:bg-white/60"
                                     >
                                         <div className="mb-5 flex items-start justify-between">
-                                            <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#8a6a1f]/30 bg-[#8a6a1f]/[0.1] transition-transform duration-500 group-hover:scale-110">
+                                            <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#7d611c]/30 bg-[#7d611c]/[0.1] transition-transform duration-500 group-hover:scale-110">
                                                 <Icon className="h-[22px] w-[22px]" style={{ color: GOLD_DEEP }} weight="duotone" />
                                             </div>
                                             <span className="rounded-full border border-black/15 px-2.5 py-1 font-mono text-xs text-black/50">0{i + 1}</span>
@@ -710,8 +710,8 @@ function RichText({ text }) {
         if (m.index > last) parts.push(text.slice(last, m.index));
         const [, label, href] = m;
         parts.push(href.startsWith('/')
-            ? <Link key={m.index} to={href} className="font-medium underline decoration-[#8a6a1f]/50 underline-offset-[3px] hover:text-[#8a6a1f]">{label}</Link>
-            : <a key={m.index} href={href} className="font-medium underline decoration-[#8a6a1f]/50 underline-offset-[3px] hover:text-[#8a6a1f]">{label}</a>);
+            ? <Link key={m.index} to={href} className="font-medium underline decoration-[#7d611c]/50 underline-offset-[3px] hover:text-[#7d611c]">{label}</Link>
+            : <a key={m.index} href={href} className="font-medium underline decoration-[#7d611c]/50 underline-offset-[3px] hover:text-[#7d611c]">{label}</a>);
         last = m.index + m[0].length;
     }
     if (last < text.length) parts.push(text.slice(last));
@@ -847,7 +847,7 @@ function Explainer({ explainer, paperBg }) {
                                     tabIndex={isActive ? 0 : -1}
                                     onClick={() => setActive(i)}
                                     onKeyDown={(e) => onTabKey(e, i)}
-                                    className={`group flex flex-shrink-0 items-baseline gap-3 rounded-[12px] border px-4 py-3 text-left transition-colors md:py-3.5 ${isActive ? 'border-[#8a6a1f]/40 bg-white/70' : 'border-black/10 bg-white/25 hover:bg-white/50 md:border-transparent md:bg-transparent'}`}
+                                    className={`group flex flex-shrink-0 items-baseline gap-3 rounded-[12px] border px-4 py-3 text-left transition-colors md:py-3.5 ${isActive ? 'border-[#7d611c]/40 bg-white/70' : 'border-black/10 bg-white/25 hover:bg-white/50 md:border-transparent md:bg-transparent'}`}
                                 >
                                     <span className="font-mono text-[11px]" style={{ color: GOLD_DEEP }}>{String(i + 1).padStart(2, '0')}</span>
                                     <span className={`whitespace-nowrap text-[15px] font-semibold tracking-tight md:whitespace-normal ${isActive ? 'text-[#0b0b0c]' : 'text-black/60 group-hover:text-[#0b0b0c]'}`}>{s.heading}</span>
