@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Phone } from 'lucide-react';
+import { proposalHrefForPath } from '@/data/helpTopics';
 
 const HIDDEN_PATHS = new Set(['/free-proposal', '/book-strategy-session']);
 const CALL_HREF = 'tel:+14352648667';
@@ -10,6 +11,7 @@ export default function MobileCtaBar({ hidden = false }) {
   const { pathname } = useLocation();
   const hideOnRoute = HIDDEN_PATHS.has(pathname);
   const visible = !hidden && !hideOnRoute;
+  const proposalTo = proposalHrefForPath(pathname);
 
   useEffect(() => {
     const media = window.matchMedia('(max-width: 767px)');
@@ -44,7 +46,7 @@ export default function MobileCtaBar({ hidden = false }) {
           Call
         </a>
         <Link
-          to="/free-proposal"
+          to={proposalTo}
           aria-label="Book a free call"
           className="inline-flex min-h-[48px] flex-[1.4] items-center justify-center rounded-[3px] bg-[#BF953F] px-3 text-sm font-semibold text-[#0b0b0c] shadow-[0_0_18px_rgba(191,149,63,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FCF6BA]"
         >

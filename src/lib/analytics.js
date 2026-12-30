@@ -57,6 +57,14 @@ export const initAnalytics = () => {
   document.head.appendChild(script);
 };
 
+// Help-topic chip on /free-proposal. Records the choice; it is not a lead event.
+export const trackHelpNeedSelect = (helpNeed) => {
+  trackEvent('help_need_select', {
+    help_need: helpNeed,
+    page_path: typeof window !== 'undefined' ? window.location.pathname : '/free-proposal',
+  });
+};
+
 // Booking calendar reached. The calendar is a GHL iframe, so the site cannot see the
 // booking itself: this records intent only. Real bookings need the Meta Pixel configured
 // inside the GHL calendar.
@@ -375,6 +383,7 @@ export default {
   trackError,
   trackConversion,
   trackStrategySessionBook,
+  trackHelpNeedSelect,
   trackEngagement,
   initializeAnalytics,
   createTimeTracker,

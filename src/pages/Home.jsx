@@ -2,6 +2,7 @@ import React, { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState } f
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import HomeHeroMedia from '../components/shared/HomeHeroMedia';
+import HelpNeedEntry from '../components/shared/HelpNeedEntry';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { faqPageSchema } from '@/data/faqContent';
 
@@ -160,6 +161,8 @@ export default function Home() {
           </motion.div>
         </div>
       </section>
+
+      <HelpNeedEntry />
 
       <DeferredHomeBelowFold />
     </div>

@@ -2,7 +2,8 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { proposalHrefForPath } from '@/data/helpTopics';
 import { createPageUrl } from '@/utils';
 import FastVideo from '@/components/shared/FastVideo';
 import PlaceholderAnimation from '../shared/PlaceholderAnimation';
@@ -55,6 +56,8 @@ function GoldDivider() {
 
 export default function SolutionPageLayout({ service }) {
     const [openFaqIndex, setOpenFaqIndex] = useState(null);
+    const { pathname } = useLocation();
+    const proposalTo = proposalHrefForPath(pathname);
 
     // Per-route SEO/GEO metadata + Service schema, derived from the service config.
     const metaPath = typeof window !== 'undefined' ? window.location.pathname : '/';
@@ -143,7 +146,7 @@ export default function SolutionPageLayout({ service }) {
                             {h2 && <p className="text-2xl text-gray-300 leading-relaxed">{h2}</p>}
                             <div className="mt-8">
                                 <Button asChild size="lg" className="bg-[#BF953F] text-black hover:bg-[#AA771C] font-semibold">
-                                    <Link to={createPageUrl(cta_link)}>
+                                    <Link to={cta_link === 'free-proposal' || cta_link === '/free-proposal' ? proposalTo : createPageUrl(cta_link)}>
                                         {cta_label}
                                         <ArrowRight className="w-5 h-5 ml-2" />
                                     </Link>
@@ -204,7 +207,7 @@ export default function SolutionPageLayout({ service }) {
                         <h2 className="text-3xl sm:text-4xl font-bold mb-6 text-white">What is {title}?</h2>
                         <p className="text-lg text-gray-300 leading-relaxed mb-8">{overview}</p>
                         <Button asChild size="lg" className="bg-[#BF953F] text-black hover:bg-[#AA771C] font-semibold">
-                            <Link to={createPageUrl(cta_link)}>{cta_label}</Link>
+                            <Link to={cta_link === 'free-proposal' || cta_link === '/free-proposal' ? proposalTo : createPageUrl(cta_link)}>{cta_label}</Link>
                         </Button>
                     </motion.div>
                 </div>

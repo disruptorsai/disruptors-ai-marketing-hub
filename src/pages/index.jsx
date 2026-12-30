@@ -118,6 +118,8 @@ const Faq = lazyWithRetry(() => import('./faq.jsx'));
 const ResourcesAiSuitcaseTermsDecoded = lazyWithRetry(() => import('./resources-ai-suitcase-terms-decoded.jsx'));
 const FreeResources = lazyWithRetry(() => import('./free-resources.jsx'));
 const FreeResourceDetail = lazyWithRetry(() => import('./free-resource-detail.jsx'));
+const ResearchHub = lazyWithRetry(() => import('./research.jsx'));
+const ResearchReport = lazyWithRetry(() => import('./research-report.jsx'));
 const IndustriesHub = lazyWithRetry(() => import('./industries.jsx'));
 const IndustryDetail = lazyWithRetry(() => import('./industry-detail.jsx'));
 const ReviewsPage = lazyWithRetry(() => import('./reviews.jsx'));
@@ -348,6 +350,9 @@ function PagesContent() {
                             <Route path="/free-resources/ai-search-aeo-readiness" element={<FreeResourceDetail />} />
                             <Route path="/free-resources/contractor-website-conversion" element={<FreeResourceDetail />} />
                             <Route path="/free-resources/marketing-reporting-checklist" element={<FreeResourceDetail />} />
+
+                            <Route path="/research" element={<ResearchHub />} />
+                            <Route path="/research/ai-search-and-local-marketing-statistics-2027" element={<ResearchReport />} />
 
                             <Route path="/contact" element={<Contact />} />
 
