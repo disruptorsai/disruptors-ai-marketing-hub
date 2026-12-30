@@ -30,6 +30,7 @@ const COMPANY = [
   { name: 'Service Areas', path: 'service-areas' },
   { name: 'AI Tools', path: 'ai-tools' },
   { name: 'Free Resources', path: 'free-resources' },
+  { name: 'Research', path: 'research' },
   { name: 'Agency not delivering?', path: 'marketing-agency-not-delivering' },
 ];
 
