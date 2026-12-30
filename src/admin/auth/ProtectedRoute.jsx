@@ -5,7 +5,7 @@
 
 import React, { useEffect, useState } from 'react'
 import { Navigate } from 'react-router-dom'
-import { isAdmin, getSession, onAuthStateChange } from '../../api/auth'
+import { isAdmin, getSession, onAuthStateChange, logoutAdmin } from '../api/auth'
 import AdminLogin from './AdminLogin'
 
 export default function ProtectedRoute({ children }) {
@@ -16,7 +16,6 @@ export default function ProtectedRoute({ children }) {
   useEffect(() => {
     checkAuth()
 
-    // Listen for auth changes
     const { data: { subscription } } = onAuthStateChange((_event, session) => {
       if (session) {
         checkAuth()
@@ -33,16 +32,6 @@ export default function ProtectedRoute({ children }) {
 
   const checkAuth = async () => {
     try {
-      // Check if user authenticated via MatrixLogin with "nexus" password
-      const nexusAuth = sessionStorage.getItem('admin-nexus-authenticated')
-      if (nexusAuth === 'true') {
-        setIsAuthenticated(true)
-        setShowLogin(false)
-        setLoading(false)
-        return
-      }
-
-      // Fallback to Supabase session check
       const session = await getSession()
       if (!session) {
         setIsAuthenticated(false)
@@ -51,8 +40,15 @@ export default function ProtectedRoute({ children }) {
       }
 
       const adminStatus = await isAdmin()
-      setIsAuthenticated(adminStatus)
-      setShowLogin(!adminStatus)
+      if (!adminStatus) {
+        await logoutAdmin()
+        setIsAuthenticated(false)
+        setShowLogin(true)
+        return
+      }
+
+      setIsAuthenticated(true)
+      setShowLogin(false)
     } catch (error) {
       console.error('Auth check failed:', error)
       setIsAuthenticated(false)
@@ -63,8 +59,7 @@ export default function ProtectedRoute({ children }) {
   }
 
   const handleLoginSuccess = () => {
-    setIsAuthenticated(true)
-    setShowLogin(false)
+    checkAuth()
   }
 
   if (loading) {

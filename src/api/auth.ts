@@ -95,6 +95,7 @@ export async function getUser() {
 export async function isAdmin(): Promise<boolean> {
   try {
     const user = await getUser()
+    // Trust app_metadata only. user_metadata can be edited by the signed-in user.
     return user?.app_metadata?.role === 'admin'
   } catch {
     return false

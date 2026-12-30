@@ -41,6 +41,7 @@ export default function AdminRoutes() {
         }
       >
         <Routes>
+          <Route path="/admin" element={<Navigate to="/admin/secret" replace />} />
           <Route path="/admin/secret" element={<AdminShell />}>
             <Route index element={<Navigate to="/admin/secret/overview" replace />} />
             <Route path="overview" element={<DashboardOverview />} />

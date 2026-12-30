@@ -1,9 +1,14 @@
-import { useEffect } from 'react'
+import { useEffect, lazy, Suspense } from 'react'
 import './App.css'
 import Pages from "@/pages/index.jsx"
 import { Toaster } from "@/components/ui/toaster"
-import AdminPortal from './admin-portal'
 import { startVersionCheck } from '@/utils/versionCheck'
+
+const AdminPortal = lazy(() => import('./admin-portal'))
+
+function isAdminPath(pathname) {
+  return pathname === '/admin' || pathname.startsWith('/admin/')
+}
 
 function App() {
   // Start version checking on mount
@@ -14,8 +19,16 @@ function App() {
 
   // Check for admin route BEFORE any other routing
   // This ensures admin panel is completely isolated from public site
-  if (window.location.pathname.startsWith('/admin/secret')) {
-    return <AdminPortal />
+  if (isAdminPath(window.location.pathname)) {
+    return (
+      <Suspense fallback={
+        <div className="min-h-screen bg-black flex items-center justify-center">
+          <div className="text-green-500 font-mono animate-pulse">LOADING_ADMIN_SYSTEM...</div>
+        </div>
+      }>
+        <AdminPortal />
+      </Suspense>
+    )
   }
 
   return (
@@ -26,4 +39,4 @@ function App() {
   )
 }
 
-export default App 
+export default App
