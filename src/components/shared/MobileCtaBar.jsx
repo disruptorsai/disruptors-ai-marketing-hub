@@ -39,7 +39,7 @@ export default function MobileCtaBar({ hidden = false }) {
       <div className="mx-auto flex max-w-lg items-stretch gap-2">
         <a
           href={CALL_HREF}
-          aria-label={CALL_ARIA}
+          aria-label="Call (435) 264-8667"
           className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-[3px] border border-white/20 bg-white/[0.04] px-3 text-sm font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BF953F]"
         >
           <Phone className="h-4 w-4 text-[#BF953F]" aria-hidden="true" />
@@ -47,7 +47,6 @@ export default function MobileCtaBar({ hidden = false }) {
         </a>
         <Link
           to={proposalTo}
-          aria-label="Book a free call"
           className="inline-flex min-h-[48px] flex-[1.4] items-center justify-center rounded-[3px] bg-[#BF953F] px-3 text-sm font-semibold text-[#0b0b0c] shadow-[0_0_18px_rgba(191,149,63,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FCF6BA]"
         >
           Book a free strategy call

@@ -558,7 +558,7 @@ export default function About() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <p className="text-white/70">
             Want to work with us? See open roles on the{' '}
-            <Link to="/careers" className="text-[#BF953F] hover:underline">Careers</Link> page.
+            <Link to="/careers" className="text-[#BF953F] underline underline-offset-4 hover:text-[#FCF6BA]">Careers</Link> page.
           </p>
         </div>
       </section>

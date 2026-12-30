@@ -259,6 +259,9 @@ export default function GoogleReviewsSection() {
               onTouchEnd={handleTouchEnd}
               className="overflow-x-auto scrollbar-hide scroll-smooth pb-4 cursor-grab active:cursor-grabbing"
               style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+              tabIndex={0}
+              role="region"
+              aria-label="Google reviews"
             >
               <div className="flex gap-4" style={{ width: 'max-content' }}>
                 {reviews.map((review, index) => (

@@ -51,7 +51,7 @@ function FooterLink({ to, children }) {
   return (
     <Link
       to={createPageUrl(to)}
-      className="font-montreal text-[13px] leading-5 text-[#C7C7C7] hover:text-[#FFD700] transition-colors"
+      className="inline-flex min-h-[24px] items-center font-montreal text-[13px] leading-5 text-[#C7C7C7] hover:text-[#FFD700] transition-colors"
     >
       {children}
     </Link>
@@ -119,24 +119,24 @@ export default function Footer() {
               <li>
                 <a
                   href="tel:+14352648667"
-                  className="inline-flex items-center gap-2 font-montreal text-[13px] leading-5 text-[#C7C7C7] hover:text-[#FFD700] transition-colors"
+                  className="inline-flex min-h-[24px] items-center gap-2 font-montreal text-[13px] leading-5 text-[#C7C7C7] hover:text-[#FFD700] transition-colors"
                 >
-                  <Phone className="h-3.5 w-3.5 flex-shrink-0 text-[#BF953F]" />
+                  <Phone className="h-3.5 w-3.5 flex-shrink-0 text-[#BF953F]" aria-hidden="true" />
                   (435) 264-8667
                 </a>
               </li>
               <li>
                 <a
                   href="mailto:support@disruptorsmedia.com"
-                  className="inline-flex items-center gap-2 font-montreal text-[13px] leading-5 text-[#C7C7C7] hover:text-[#FFD700] transition-colors"
+                  className="inline-flex min-h-[24px] items-center gap-2 font-montreal text-[13px] leading-5 text-[#C7C7C7] hover:text-[#FFD700] transition-colors"
                 >
-                  <Mail className="h-3.5 w-3.5 flex-shrink-0 text-[#BF953F]" />
+                  <Mail className="h-3.5 w-3.5 flex-shrink-0 text-[#BF953F]" aria-hidden="true" />
                   support@disruptorsmedia.com
                 </a>
               </li>
               <li className="flex items-start gap-2 font-montreal text-[13px] leading-5 text-[#C7C7C7]">
-                <MapPin className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-[#BF953F]" />
-                <Link to={createPageUrl('contact')} className="hover:text-[#FFD700] transition-colors">
+                <MapPin className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-[#BF953F]" aria-hidden="true" />
+                <Link to={createPageUrl('contact')} className="inline-flex min-h-[24px] items-center hover:text-[#FFD700] transition-colors">
                   650 N Main St, North Salt Lake, UT 84054
                 </Link>
               </li>
@@ -154,7 +154,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={name}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded border border-white/10 bg-white/5 text-white/80 transition-colors hover:border-[#BF953F] hover:text-[#FFD700]"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded border border-white/10 bg-white/5 text-white/80 transition-colors hover:border-[#BF953F] hover:text-[#FFD700]"
                 >
                   <Icon className="h-3.5 w-3.5" />
                 </a>
@@ -163,7 +163,7 @@ export default function Footer() {
 
             <Link
               to={proposalTo}
-              className="mt-4 inline-flex items-center gap-2 rounded-sm bg-gradient-to-r from-[#BF953F] via-[#FCF6BA] to-[#B38728] px-3.5 py-2 font-montreal text-[13px] font-semibold text-black transition-shadow hover:shadow-[0_0_18px_rgba(191,149,63,0.45)]"
+              className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-sm bg-gradient-to-r from-[#BF953F] via-[#FCF6BA] to-[#B38728] px-3.5 py-2 font-montreal text-[13px] font-semibold text-black transition-shadow hover:shadow-[0_0_18px_rgba(191,149,63,0.45)]"
             >
               Book a free strategy call
               <ArrowRight className="h-3.5 w-3.5" />
@@ -184,13 +184,13 @@ export default function Footer() {
           <div className="flex items-center gap-4">
             <Link
               to={createPageUrl('privacy')}
-              className="font-montreal text-xs text-[#A3A3A3] hover:text-[#FFD700] transition-colors"
+              className="inline-flex min-h-[24px] items-center font-montreal text-xs text-[#A3A3A3] hover:text-[#FFD700] transition-colors"
             >
               Privacy
             </Link>
             <Link
               to={createPageUrl('terms')}
-              className="font-montreal text-xs text-[#A3A3A3] hover:text-[#FFD700] transition-colors"
+              className="inline-flex min-h-[24px] items-center font-montreal text-xs text-[#A3A3A3] hover:text-[#FFD700] transition-colors"
             >
               Terms
             </Link>

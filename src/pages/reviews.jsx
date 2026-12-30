@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { Star, X } from 'lucide-react';
@@ -6,26 +6,25 @@ import MarketingPage, { Section } from '@/components/marketing/MarketingPage';
 import { GOOGLE_REVIEWS, GOOGLE_REVIEW_COUNT, GOOGLE_RATING, GOOGLE_REVIEWS_URL } from '@/data/googleReviews';
 import { CASE_STUDY_VIDEOS } from '@/data/videoTestimonials';
 import { HERO_VIDEOS } from '@/data/heroVideos';
+import { useFocusTrap } from '@/hooks/useFocusTrap';
 
 function VideoTestimonialModal({ item, onClose }) {
+  const dialogRef = useRef(null);
+  useFocusTrap(Boolean(item), dialogRef, { onEscape: onClose });
   useEffect(() => {
     if (!item) return undefined;
-    const onKey = (e) => {
-      if (e.key === 'Escape') onClose();
-    };
-    document.addEventListener('keydown', onKey);
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => {
-      document.removeEventListener('keydown', onKey);
       document.body.style.overflow = previousOverflow;
     };
-  }, [item, onClose]);
+  }, [item]);
 
   if (!item) return null;
 
   return createPortal(
     <div
+      ref={dialogRef}
       className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
       onClick={onClose}
       role="dialog"
@@ -40,7 +39,7 @@ function VideoTestimonialModal({ item, onClose }) {
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="absolute right-3 top-3 z-10 rounded-full bg-black/60 p-2 text-white transition-colors hover:bg-black/80"
+          className="absolute right-3 top-3 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full bg-black/60 p-2 text-white transition-colors hover:bg-black/80"
         >
           <X className="h-5 w-5" />
         </button>
@@ -113,7 +112,7 @@ export default function ReviewsPage() {
         <div className="grid gap-4">
           {GOOGLE_REVIEWS.map((review) => (
             <blockquote key={review.name} className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-              <div className="mb-2 flex items-center gap-1 text-[#BF953F]" aria-label={`${review.rating} stars`}>
+              <div className="mb-2 flex items-center gap-1 text-[#BF953F]" role="img" aria-label={`${review.rating} stars`}>
                 {Array.from({ length: review.rating }).map((_, i) => (
                   <Star key={i} className="h-4 w-4 fill-current" />
                 ))}

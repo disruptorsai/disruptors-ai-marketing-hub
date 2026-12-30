@@ -59,7 +59,7 @@ function ChecklistPage({ checklist }) {
           <span>{checklist.title}</span>
         </nav>
 
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-gold-shine print:text-[#8a6a1f]">Free checklist</p>
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-gold-shine print:text-[#7d611c]">Free checklist</p>
         <h1 className="mt-4 text-[clamp(30px,5vw,48px)] font-bold leading-[1.08] tracking-tight">{checklist.title}</h1>
         <p className="mt-5 text-lg leading-relaxed text-white/80 print:text-black/80">{checklist.description}</p>
         <p className="mt-4 text-base leading-relaxed text-white/70 print:text-black/70">{checklist.intro}</p>

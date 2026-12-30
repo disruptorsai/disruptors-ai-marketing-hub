@@ -128,7 +128,7 @@ export default function Solutions() {
               viewport={{ once: true }}
               className="lg:sticky lg:top-28"
             >
-              <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#8a6a1f]">Our approach</span>
+              <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#7d611c]">Our approach</span>
               <h2 className="mt-4 text-5xl font-bold uppercase leading-[0.95] tracking-tight sm:text-6xl">
                 What we do
               </h2>
@@ -158,8 +158,8 @@ export default function Solutions() {
                 <AccordionItem value="item-1" className="border-b border-black/15">
                   <AccordionTrigger className="group py-7 text-left hover:no-underline">
                     <div className="flex w-full items-start gap-5 pr-4">
-                      <span className="mt-1 font-mono text-sm text-[#8a6a1f]">01</span>
-                      <h3 className="text-2xl font-bold uppercase tracking-tight transition-colors group-hover:text-[#8a6a1f] sm:text-3xl">
+                      <span className="mt-1 font-mono text-sm text-[#7d611c]">01</span>
+                      <h3 className="text-2xl font-bold uppercase tracking-tight transition-colors group-hover:text-[#7d611c] sm:text-3xl">
                         Creative &amp; Strategy
                       </h3>
                     </div>
@@ -172,28 +172,28 @@ export default function Solutions() {
                 <AccordionItem value="item-2" className="border-b border-black/15">
                   <AccordionTrigger className="group py-7 text-left hover:no-underline">
                     <div className="flex w-full items-start gap-5 pr-4">
-                      <span className="mt-1 font-mono text-sm text-[#8a6a1f]">02</span>
-                      <h3 className="text-2xl font-bold uppercase tracking-tight transition-colors group-hover:text-[#8a6a1f] sm:text-3xl">
+                      <span className="mt-1 font-mono text-sm text-[#7d611c]">02</span>
+                      <h3 className="text-2xl font-bold uppercase tracking-tight transition-colors group-hover:text-[#7d611c] sm:text-3xl">
                         Digital Marketing &amp; Presence
                       </h3>
                     </div>
                   </AccordionTrigger>
                   <AccordionContent className="pb-7 pl-11 text-base leading-relaxed text-black/70 sm:text-lg">
-                    We help your brand show up where buyers look, and we send that traffic to pages that turn visits into calls. <Link to="/contact" className="text-[#8a6a1f] underline underline-offset-4 hover:text-[#AA771C]">Contact us</Link> to disrupt your industry.
+                    We help your brand show up where buyers look, and we send that traffic to pages that turn visits into calls. <Link to="/contact" className="text-[#7d611c] underline underline-offset-4 hover:text-[#AA771C]">Contact us</Link> to disrupt your industry.
                   </AccordionContent>
                 </AccordionItem>
 
                 <AccordionItem value="item-3" className="border-b border-black/15">
                   <AccordionTrigger className="group py-7 text-left hover:no-underline">
                     <div className="flex w-full items-start gap-5 pr-4">
-                      <span className="mt-1 font-mono text-sm text-[#8a6a1f]">03</span>
-                      <h3 className="text-2xl font-bold uppercase tracking-tight transition-colors group-hover:text-[#8a6a1f] sm:text-3xl">
+                      <span className="mt-1 font-mono text-sm text-[#7d611c]">03</span>
+                      <h3 className="text-2xl font-bold uppercase tracking-tight transition-colors group-hover:text-[#7d611c] sm:text-3xl">
                         Optimization &amp; Analytics
                       </h3>
                     </div>
                   </AccordionTrigger>
                   <AccordionContent className="pb-7 pl-11 text-base leading-relaxed text-black/70 sm:text-lg">
-                    Refine your strategy with our AI-powered tools and data insights for peak performance. We turn data into actionable intelligence. <Link to="/contact" className="text-[#8a6a1f] underline underline-offset-4 hover:text-[#AA771C]">Contact us</Link> to optimize your marketing efforts.
+                    Refine your strategy with our AI-powered tools and data insights for peak performance. We turn data into actionable intelligence. <Link to="/contact" className="text-[#7d611c] underline underline-offset-4 hover:text-[#AA771C]">Contact us</Link> to optimize your marketing efforts.
                   </AccordionContent>
                 </AccordionItem>
               </Accordion>

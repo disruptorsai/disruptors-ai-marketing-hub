@@ -31,7 +31,7 @@ const STEPS = [
 ];
 
 const FIELD =
-  'w-full px-4 py-3.5 rounded-lg border border-white/15 bg-black/40 text-white placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-[#BF953F] focus:border-[#BF953F]';
+  'w-full px-4 py-3.5 rounded-lg border border-white/15 bg-black/40 text-white placeholder:text-white/60 focus:outline-none focus:ring-2 focus:ring-[#BF953F] focus:border-[#BF953F]';
 
 function scoreTone(score) {
   if (score >= 80) return '#BF953F';
@@ -418,7 +418,9 @@ function ResultsView({
             <p className="text-[#BF953F]">Thanks. Your request is in. We will follow up at the email you entered.</p>
           ) : (
             <form onSubmit={onSend} className="grid sm:grid-cols-2 gap-3">
+              <label className="sr-only" htmlFor="seo-audit-lead-name">Name</label>
               <input
+                id="seo-audit-lead-name"
                 type="text"
                 required
                 value={name}
@@ -427,7 +429,9 @@ function ResultsView({
                 autoComplete="name"
                 className={FIELD}
               />
+              <label className="sr-only" htmlFor="seo-audit-lead-email">Work email</label>
               <input
+                id="seo-audit-lead-email"
                 type="email"
                 required
                 value={email}
@@ -436,7 +440,9 @@ function ResultsView({
                 autoComplete="email"
                 className={FIELD}
               />
+              <label className="sr-only" htmlFor="seo-audit-lead-phone">Phone (optional)</label>
               <input
+                id="seo-audit-lead-phone"
                 type="tel"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
@@ -444,7 +450,9 @@ function ResultsView({
                 autoComplete="tel"
                 className={FIELD}
               />
+              <label className="sr-only" htmlFor="seo-audit-lead-website">Website</label>
               <input
+                id="seo-audit-lead-website"
                 type="text"
                 inputMode="url"
                 value={website}

@@ -221,6 +221,34 @@ html.site-bg-ready {
     @apply bg-transparent text-black;
   }
 
+  /* Visible keyboard focus across the public site. Mouse users keep the quieter look. */
+  :focus-visible {
+    outline: 2px solid #FCF6BA;
+    outline-offset: 3px;
+  }
+
+  .skip-link {
+    position: fixed;
+    left: 16px;
+    top: 0;
+    z-index: 200;
+    transform: translateY(-120%);
+    border-radius: 3px;
+    background: #BF953F;
+    color: #0b0b0c;
+    padding: 10px 16px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .skip-link:focus,
+  .skip-link:focus-visible {
+    transform: translateY(16px);
+    outline: 2px solid #FCF6BA;
+    outline-offset: 3px;
+  }
+
   /* Gold text selection highlight */
   ::selection {
     background-color: rgba(212, 175, 55, 0.99); /* Gold */
@@ -484,13 +512,18 @@ svg.text-gold-shine {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
+}
 
-  /* Optimize animations for mobile */
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .text-gold-shine,
+  .icon-gold-shine {
+    animation: none !important;
   }
 }

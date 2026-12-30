@@ -168,7 +168,7 @@ export default function TopAnnouncementBanner({ onVisibilityChange }) {
           </div>
           <Link
             to={slide.href}
-            className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#BF953F]/60 px-2.5 py-0.5 text-[10px] font-semibold text-[#F5E1A4] transition-colors hover:bg-[#BF953F]/15 sm:px-3 sm:text-xs"
+            className="inline-flex min-h-[24px] min-w-[24px] shrink-0 items-center gap-1 rounded-full border border-[#BF953F]/60 px-2.5 py-1 text-[10px] font-semibold text-[#F5E1A4] transition-colors hover:bg-[#BF953F]/15 sm:px-3 sm:text-xs"
           >
             {slide.cta}
             <span aria-hidden="true">→</span>
@@ -177,7 +177,7 @@ export default function TopAnnouncementBanner({ onVisibilityChange }) {
         <button
           type="button"
           onClick={dismiss}
-          className="absolute right-1.5 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-white/70 transition-colors hover:bg-white/10 hover:text-white sm:right-2"
+          className="absolute right-1.5 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-white/70 transition-colors hover:bg-white/10 hover:text-white sm:right-2"
           aria-label="Dismiss announcement"
         >
           <X className="h-3.5 w-3.5" />

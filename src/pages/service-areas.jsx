@@ -78,7 +78,7 @@ export default function ServiceAreas() {
                             <h2 className="mt-3.5 text-[clamp(28px,4.4vw,48px)] font-bold tracking-tight">Service areas by state.</h2>
                             <p className="mt-4 text-[16px] leading-relaxed text-black/80">
                                 Don&rsquo;t see your city? We work with businesses anywhere in the U.S.; these are the cities we&rsquo;ve published pages for so far.{' '}
-                                <Link to="/utah" className="font-semibold underline decoration-[#8a6a1f]/60 underline-offset-4 hover:text-[#8a6a1f]">More about Disruptors in Utah</Link>.
+                                <Link to="/utah" className="font-semibold underline decoration-[#7d611c]/60 underline-offset-4 hover:text-[#7d611c]">More about Disruptors in Utah</Link>.
                             </p>
                         </div>
                         <label className="block w-full md:max-w-xs">
@@ -88,7 +88,7 @@ export default function ServiceAreas() {
                                 value={q}
                                 onChange={(e) => setQ(e.target.value)}
                                 placeholder="Search a city or state…"
-                                className="w-full rounded-xl border border-black/20 bg-white px-4 py-3 text-[15px] text-[#0b0b0c] placeholder:text-black/45 focus:border-[#8a6a1f] focus:outline-none"
+                                className="w-full rounded-xl border border-black/20 bg-white px-4 py-3 text-[15px] text-[#0b0b0c] placeholder:text-black/60 focus:border-[#7d611c] focus:outline-none focus:ring-2 focus:ring-[#7d611c]/30"
                             />
                         </label>
                     </div>
@@ -116,7 +116,7 @@ export default function ServiceAreas() {
                                         <li key={c.slug} hidden={!g.match.includes(c)}>
                                             <Link
                                                 to={cityPath(c)}
-                                                className="inline-flex rounded-full border border-black/15 bg-[#f6f4ef] px-3 py-1.5 text-[14.5px] font-medium text-[#1a1a1c] transition-colors hover:border-[#8a6a1f] hover:bg-white hover:text-[#8a6a1f]"
+                                                className="inline-flex rounded-full border border-black/15 bg-[#f6f4ef] px-3 py-1.5 text-[14.5px] font-medium text-[#1a1a1c] transition-colors hover:border-[#7d611c] hover:bg-white hover:text-[#7d611c]"
                                             >
                                                 {c.name}
                                             </Link>

@@ -9,6 +9,7 @@ import { healthcareSuccessStories } from '@/data/healthcareSuccessStories';
 import FastVideo from '@/components/shared/FastVideo';
 import { usePageMeta, breadcrumb } from '@/hooks/usePageMeta';
 import { CASE_STUDY_VIDEOS } from '@/data/videoTestimonials';
+import { useFocusTrap } from '@/hooks/useFocusTrap';
 
 /**
  * Work / Case Studies page — rebuilt in the charcoal + gold design system.
@@ -76,7 +77,6 @@ function CardLink({ study, className, children }) {
     <Link
       to={createPageUrl(study.path)}
       className={className}
-      aria-label={`View the ${study.client} case study`}
     >
       {children}
     </Link>
@@ -123,15 +123,21 @@ function StoryCard({ story, index, onSelect }) {
 }
 
 function SuccessStoryModal({ story, onClose }) {
+  const dialogRef = useRef(null);
+  useFocusTrap(Boolean(story), dialogRef, { onEscape: onClose });
   if (!story) return null;
   return createPortal(
     <AnimatePresence>
       <motion.div
+        ref={dialogRef}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
         onClick={onClose}
+        role="dialog"
+        aria-modal="true"
+        aria-label={story.title}
       >
         <motion.div
           initial={{ opacity: 0, scale: 0.95, y: 20 }}
@@ -145,7 +151,7 @@ function SuccessStoryModal({ story, onClose }) {
             <button
               onClick={onClose}
               aria-label="Close"
-              className="absolute right-5 top-5 rounded-full bg-white/10 p-2 text-white transition-colors hover:bg-white/20"
+              className="absolute right-5 top-5 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 p-2 text-white transition-colors hover:bg-white/20"
             >
               <X className="h-5 w-5" />
             </button>
@@ -271,7 +277,6 @@ function TestimonialCard({ item, index = 0, onOpen }) {
       onMouseLeave={stop}
       onFocus={start}
       onBlur={stop}
-      aria-label={`Play ${item.company} testimonial with ${item.person}`}
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
@@ -283,6 +288,7 @@ function TestimonialCard({ item, index = 0, onOpen }) {
           : 'border-white/10 shadow-[0_10px_30px_-14px_rgba(0,0,0,.7)]'
       }`}
     >
+      <span className="sr-only">Play video: </span>
       <img
         src={item.poster}
         alt={`${item.company}, ${item.person}`}
@@ -437,6 +443,9 @@ function VideoCarousel({ items, onOpen }) {
         <div
           ref={ref}
           className="flex gap-4 overflow-x-auto px-1 py-10 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          tabIndex={0}
+          role="region"
+          aria-label="Video testimonials"
         >
           {items.map((v, i) => (
             <TestimonialCard key={v.key} item={v} index={i} onOpen={onOpen} />
@@ -451,13 +460,19 @@ function VideoCarousel({ items, onOpen }) {
 }
 
 function VideoTestimonialModal({ item, onClose }) {
+  const dialogRef = useRef(null);
+  useFocusTrap(Boolean(item), dialogRef, { onEscape: onClose });
   if (!item) return null;
   return createPortal(
     <AnimatePresence>
       <motion.div
+        ref={dialogRef}
         initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
         className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
         onClick={onClose}
+        role="dialog"
+        aria-modal="true"
+        aria-label={`${item.company} testimonial`}
       >
         <motion.div
           initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }}
@@ -465,7 +480,7 @@ function VideoTestimonialModal({ item, onClose }) {
           className="relative w-full max-w-4xl overflow-hidden rounded-2xl border border-white/10 bg-[#0f0f14]"
           onClick={(e) => e.stopPropagation()}
         >
-          <button onClick={onClose} aria-label="Close" className="absolute right-3 top-3 z-10 rounded-full bg-black/60 p-2 text-white transition-colors hover:bg-black/80">
+          <button onClick={onClose} aria-label="Close" className="absolute right-3 top-3 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full bg-black/60 p-2 text-white transition-colors hover:bg-black/80">
             <X className="h-5 w-5" />
           </button>
           <div className="relative aspect-video bg-black">

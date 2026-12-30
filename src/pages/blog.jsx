@@ -51,9 +51,9 @@ const PostCard = ({ post, isFeatured = false }) => {
               <h2 className={`mb-4 font-bold text-[#fafafa] ${isFeatured ? 'text-3xl' : 'text-xl'}`}>{formatBlogListingTitle(post.title)}</h2>
               <p className="mb-6 flex-grow leading-relaxed text-white/75">{formatBlogListingExcerpt(post.title, post.excerpt)}</p>
               {post.tags && post.tags.length > 0 && (
-                <div className="flex flex-wrap gap-2 mb-4" aria-label="Post tags">
+                <div className="flex flex-wrap gap-2 mb-4" role="list" aria-label="Post tags">
                   {post.tags.slice(0, 3).map((tag, i) => (
-                    <span key={i} className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2 py-1 text-xs text-white/70">
+                    <span key={i} role="listitem" className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2 py-1 text-xs text-white/70">
                       <Tag className="w-3 h-3" aria-hidden="true" />
                       {tag}
                     </span>
@@ -78,7 +78,7 @@ const PostCard = ({ post, isFeatured = false }) => {
               <Link
                 to={blogPostHref(post.slug)}
                 className="-ml-2 flex items-center rounded-lg px-2 py-1 font-semibold text-[#BF953F] hover:text-[#FCF6BA] focus:outline-none focus:ring-2 focus:ring-[#BF953F] focus:ring-offset-2 focus:ring-offset-[#121212]"
-                aria-label={`Read full article: ${formatBlogListingTitle(post.title)}`}
+                aria-label={`Read the full article: ${formatBlogListingTitle(post.title)}`}
               >
                   Read the full article <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
               </Link>
