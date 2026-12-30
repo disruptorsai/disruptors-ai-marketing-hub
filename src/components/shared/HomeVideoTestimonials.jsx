@@ -89,18 +89,18 @@ export default function HomeVideoTestimonials() {
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <p className="mb-3 text-center font-mono text-xs uppercase tracking-[0.2em] text-[#BF953F]">Client stories</p>
         <h2 id="home-video-testimonials-heading" className="text-center text-3xl font-bold tracking-tight sm:text-4xl">
-          Video testimonials
+          See why clients work with Disruptors Media
         </h2>
         <p className="mx-auto mt-4 max-w-2xl text-center text-base text-white/70">
-          Watch clients talk about working with Disruptors Media. Click a thumbnail to play.
+          Hear from business owners about working with our team.
         </p>
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 sm:grid sm:grid-cols-2 sm:overflow-visible sm:pb-0 lg:grid-cols-3">
           {FEATURED.map((item) => (
             <button
               key={item.key}
               type="button"
               onClick={() => setActive(item)}
-              className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] text-left transition-colors hover:border-[#BF953F]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BF953F]"
+              className="w-[82%] shrink-0 snap-start overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] text-left transition-colors hover:border-[#BF953F]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BF953F] sm:w-auto sm:shrink"
               aria-label={`Play ${item.company} testimonial with ${item.person}`}
             >
               <span className="relative block">
@@ -128,6 +128,9 @@ export default function HomeVideoTestimonials() {
             </button>
           ))}
         </div>
+        <p className="mt-3 text-center text-sm text-white/60 sm:hidden">
+          Swipe to see more client stories
+        </p>
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Link
             to="/reviews"

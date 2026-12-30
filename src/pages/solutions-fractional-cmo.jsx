@@ -31,7 +31,7 @@ const service = {
     { value: 1, suffix: ' leader', label: 'Owns the whole plan' },
   ],
   subhead:
-    'A fractional CMO gives you seasoned, C-level marketing leadership on a part-time basis: the strategy, the team alignment, and the AI-forward direction of a full-time chief marketing officer, without the six-figure salary or equity. We plug into your leadership team, own the plan, and drive it to numbers.',
+    'We give service businesses a part-time marketing leader who sets your strategy, manages the work, and tracks results with your team, without the cost of a full-time executive.',
 
   chips: ['Strategy', 'Positioning', 'Team Alignment', 'AI Systems', 'Budget & ROI', 'Reporting'],
 

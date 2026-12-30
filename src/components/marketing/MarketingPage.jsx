@@ -56,6 +56,8 @@ export default function MarketingPage({
   heroVideo,
   heroPoster,
   hideHeroCtas = false,
+  heroExtra = null,
+  ctaPrimaryHref,
 }) {
   const [openFaq, setOpenFaq] = useState(null);
   const { pathname } = useLocation();
@@ -120,6 +122,7 @@ export default function MarketingPage({
               {headline}
             </h1>
             {subhead && <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/80 sm:text-xl">{subhead}</p>}
+            {heroExtra}
             {!hideHeroCtas && (
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
@@ -186,9 +189,15 @@ export default function MarketingPage({
           <h2 className="text-[clamp(28px,4.4vw,44px)] font-bold tracking-tight">{ctaTitle}</h2>
           <p className="mt-4 text-black/65">{ctaBody}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link to={proposalTo} className="rounded-[3px] bg-[#BF953F] px-7 py-3.5 font-medium text-[#0b0b0c] hover:bg-[#AA771C]">
-              Book a free strategy call
-            </Link>
+            {ctaPrimaryHref ? (
+              <a href={ctaPrimaryHref} className="rounded-[3px] bg-[#BF953F] px-7 py-3.5 font-medium text-[#0b0b0c] hover:bg-[#AA771C]">
+                Book a free strategy call
+              </a>
+            ) : (
+              <Link to={proposalTo} className="rounded-[3px] bg-[#BF953F] px-7 py-3.5 font-medium text-[#0b0b0c] hover:bg-[#AA771C]">
+                Book a free strategy call
+              </Link>
+            )}
             <Link to="/marketing-audit" className="rounded-[3px] border border-black/20 px-7 py-3.5 font-medium text-[#0b0b0c] hover:border-[#8a6a1f]" style={{ color: GOLD_DEEP }}>
               Free marketing audit
             </Link>

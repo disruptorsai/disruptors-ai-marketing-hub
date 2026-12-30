@@ -64,10 +64,10 @@ export default function Contact() {
         <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-gold-shine">Contact</p>
           <h1 className="mt-5 max-w-3xl text-[clamp(34px,6vw,64px)] font-bold leading-[1.02] tracking-tight">
-            Talk with Disruptors Media
+            Tell us how we can help your business
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/80 sm:text-xl">
-            Call, email, or visit the North Salt Lake office. If you want a plan for search, ads, or follow-up, book a free strategy call.
+            Book a free 30-minute strategy call, or reach our team directly by phone or email.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
@@ -129,6 +129,16 @@ export default function Contact() {
             <p className="mt-8 text-sm leading-relaxed text-white/70">
               Office hours are Monday through Friday, 9:00 a.m. to 5:00 p.m. Mountain Time. For a new project, the strategy call calendar is the fastest way to pick a time.
             </p>
+            <div className="mt-8 border-t border-white/10 pt-6">
+              <h3 className="text-lg font-semibold tracking-tight">Prefer to write to us?</h3>
+              <p className="mt-2 text-sm leading-relaxed text-white/70">
+                Email{' '}
+                <a href={`mailto:${EMAIL}`} className="text-[#BF953F] underline underline-offset-4 hover:text-[#FCF6BA]">
+                  {EMAIL}
+                </a>
+                {' '}with your business name, website, and what you&apos;d like help with.
+              </p>
+            </div>
           </div>
 
           <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0f0f14]">

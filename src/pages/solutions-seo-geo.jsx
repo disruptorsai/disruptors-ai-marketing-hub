@@ -19,7 +19,7 @@ const service = {
   seoDescription:
     'AI SEO services that rank your business on Google and get it named in AI search: technical fixes, keyword-mapped pages, answer-first content, schema.',
   eyebrow: 'AI SEO Agency',
-  headline: 'AI SEO services that get you found.',
+  headline: 'Get found on Google and in AI search.',
   headlineAccent: 'found',
   heroImage: '/site-assets/videos/dmsite/services/heroes-2026-12-28/solutions-seo-geo.webp',
   heroVideo: '/site-assets/videos/dmsite/services/heroes-2026-12-28/solutions-seo-geo.mp4',

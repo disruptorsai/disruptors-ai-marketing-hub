@@ -18,8 +18,7 @@ const service = {
   seoDescription:
     'Disruptors Media is an AI automation agency: we find the repetitive work in your business, automate it, and install it in your own accounts so you own it.',
   eyebrow: 'AI Automation Agency',
-  headline: 'An AI automation agency that builds systems you own.',
-  headlineAccent: 'own',
+  headline: 'Take repetitive work off your team\'s plate.',
   heroImage: '/site-assets/videos/dmsite/services/heroes-2026-12-28/solutions-ai-automation.webp',
   heroVideo: '/site-assets/videos/dmsite/services/heroes-2026-12-28/solutions-ai-automation.mp4',
   ogImage: 'https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-assets/videos/v1/dmsite/services/ai-automation.jpg',

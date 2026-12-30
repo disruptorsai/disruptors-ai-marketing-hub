@@ -619,7 +619,7 @@ export default function Layout({ children, currentPageName }) {
                      }}
                    >
                       <GsapScrambleText
-                        text="Let's Talk"
+                        text="Book a free strategy call"
                         as="span"
                         className="whitespace-nowrap"
                       />
@@ -738,7 +738,7 @@ export default function Layout({ children, currentPageName }) {
                      </a>
                      <Button asChild className="mt-3 h-12 w-full bg-white text-base text-black hover:bg-gray-200 touch-manipulation">
                         <Link to={createPageUrl('free-proposal')} onClick={() => setMobileMenuOpen(false)} className="whitespace-nowrap">
-                          Let's Talk
+                          Book a free strategy call
                         </Link>
                      </Button>
                   </div>
