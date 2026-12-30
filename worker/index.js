@@ -1,13 +1,16 @@
 /**
- * Cloudflare Worker for disruptorsmedia.com: real 404s for the static site.
+ * Cloudflare Worker for disruptorsmedia.com: API routes, SPA fallback, real 404s.
  *
- * run_worker_first is on so this Worker can 301 trailing slashes and uppercase
- * paths before Cloudflare's default 307 slash redirect, then hand real files
- * back to the static-asset binding.
+ * Static files are served by Workers Static Assets without invoking this script
+ * (wrangler.jsonc assets.run_worker_first is limited to /api and /api/*).
+ * public/_headers carries the security headers for those asset responses, and
+ * public/_redirects carries the 301s, including trailing-slash canonicals.
  *
- *   - trailing slash → 301 to the slashless URL
+ * The Worker still runs when no static file matches:
+ *   - /api/* handlers
+ *   - trailing slash → 301 to the slashless URL (fallback if _redirects misses)
  *   - uppercase path → 301 to the lowercase canonical when that page exists
- *   - prerendered / static file → serve as-is
+ *   - leftover canonical redirects that still reach the Worker
  *   - internal/demo/app route with no file → SPA shell, 200, X-Robots-Tag: noindex
  *   - public route with no file (SPA fallback) → shell, 200
  *   - anything else, including unknown /blog/<slug> → 404.html with a real 404
@@ -191,7 +194,8 @@ async function handleRequest(request, env, url) {
     return redirectTo(url, CANONICAL_REDIRECTS[lower]);
   }
 
-  // Permanent slashless URLs. Cloudflare's default html_handling issues a 307.
+  // Permanent slashless URLs if a trailing-slash request still reaches the Worker.
+  // Matching _redirects rules 301 these without invoking the Worker.
   if (decoded.length > 1 && decoded.endsWith('/')) {
     return redirectTo(url, path);
   }
