@@ -75,6 +75,7 @@ function writeDismissed() {
 export default function TopAnnouncementBanner({ onVisibilityChange }) {
   const [dismissed, setDismissed] = React.useState(() => (typeof window === 'undefined' ? false : readDismissed()));
   const [index, setIndex] = React.useState(0);
+  const [slideVisible, setSlideVisible] = React.useState(true);
   const [paused, setPaused] = React.useState(false);
   const [reducedMotion, setReducedMotion] = React.useState(false);
   // Ignore hover-pause until the pointer actually moves. A cursor left sitting on the
@@ -102,12 +103,21 @@ export default function TopAnnouncementBanner({ onVisibilityChange }) {
   }, [dismissed, onVisibilityChange]);
 
   React.useEffect(() => {
-    if (dismissed || paused || reducedMotion) return undefined;
+    if (dismissed || paused || reducedMotion || !slideVisible) return undefined;
     const timer = window.setTimeout(() => {
-      setIndex((current) => (current + 1) % TOP_BANNER_SLIDES.length);
+      setSlideVisible(false);
     }, TOP_BANNER_ROTATE_MS);
     return () => window.clearTimeout(timer);
-  }, [dismissed, paused, reducedMotion, index]);
+  }, [dismissed, paused, reducedMotion, index, slideVisible]);
+
+  React.useEffect(() => {
+    if (dismissed || slideVisible) return undefined;
+    const timer = window.setTimeout(() => {
+      setIndex((current) => (current + 1) % TOP_BANNER_SLIDES.length);
+      setSlideVisible(true);
+    }, reducedMotion ? 0 : TOP_BANNER_TRANSITION_MS);
+    return () => window.clearTimeout(timer);
+  }, [dismissed, slideVisible, reducedMotion]);
 
   const pauseIfArmed = () => {
     if (hoverArmed.current) setPaused(true);
@@ -147,23 +157,14 @@ export default function TopAnnouncementBanner({ onVisibilityChange }) {
         <div className="relative mx-auto flex h-full min-w-0 max-w-6xl flex-1 items-center justify-center gap-1.5 pr-8 sm:gap-2.5 sm:pr-10">
           <Sparkles className="hidden h-3.5 w-3.5 shrink-0 text-[#D4AF37] sm:block" aria-hidden="true" />
           <div className="grid h-full min-w-0 flex-1 overflow-hidden sm:flex-none">
-            {TOP_BANNER_SLIDES.map((item, itemIndex) => {
-              const active = itemIndex === index;
-              return (
-                <p
-                  key={item.id}
-                  className={`col-start-1 row-start-1 flex items-center justify-center truncate text-center text-[11px] leading-none text-white/90 sm:text-sm ${
-                    reducedMotion
-                      ? ''
-                      : 'transition-[opacity,transform] duration-500 ease-out'
-                  } ${active ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-1.5 opacity-0'}`}
-                  aria-hidden={!active}
-                >
-                  <span className="truncate sm:hidden">{item.mobileHeadline}</span>
-                  <span className="hidden whitespace-nowrap sm:inline">{item.headline}</span>
-                </p>
-              );
-            })}
+            <p
+              className={`col-start-1 row-start-1 flex items-center justify-center truncate text-center text-[11px] leading-none text-white/90 sm:text-sm ${
+                reducedMotion ? '' : 'transition-opacity duration-500 ease-out'
+              } ${slideVisible ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+            >
+              <span className="truncate sm:hidden">{slide.mobileHeadline}</span>
+              <span className="hidden whitespace-nowrap sm:inline">{slide.headline}</span>
+            </p>
           </div>
           <Link
             to={slide.href}

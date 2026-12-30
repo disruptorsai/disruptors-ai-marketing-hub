@@ -14,6 +14,81 @@ export function withoutEmDash(value) {
     .replace(/&#x2014;/gi, ', ');
 }
 
+function tidyListingText(value) {
+  return withoutEmDash(value).replace(/\s+,/g, ',').replace(/\s+/g, ' ').trim();
+}
+
+function normalizeHeadline(value) {
+  return tidyListingText(value)
+    .replace(/#/g, '')
+    .replace(/[''`]/g, '')
+    .replace(/[^a-zA-Z0-9]+/g, ' ')
+    .trim()
+    .toLowerCase();
+}
+
+function stripPrefixByNormalizedHeadline(excerpt, headline) {
+  const target = normalizeHeadline(headline);
+  if (!target) return excerpt;
+  const words = excerpt.split(' ');
+  for (let i = 1; i <= words.length; i += 1) {
+    const prefixNorm = normalizeHeadline(words.slice(0, i).join(' '));
+    if (prefixNorm === target) {
+      return words.slice(i).join(' ').replace(/^[\s:.,;!?-]+/, '');
+    }
+    if (prefixNorm.length > target.length + 12) break;
+  }
+  return excerpt;
+}
+
+const LISTING_SENTENCE_START = /^(You're|You|Your|Most|The|This|That|If|In|It's|Here's|Stop|Picture|Sarah|You've|Every|Agentic)\b/;
+
+function looksLikeHeadlineStart(excerpt) {
+  const words = excerpt.split(' ').slice(0, 8);
+  return words.filter((w) => /^[A-Z0-9"'#]/.test(w)).length >= 6;
+}
+
+function remainderLooksLikeSentence(words) {
+  return words.slice(0, 8).filter((w) => /^[a-z]/.test(w)).length >= 2;
+}
+
+function stripAlternateLeadingHeadline(excerpt) {
+  if (!looksLikeHeadlineStart(excerpt)) return excerpt;
+  const words = excerpt.split(' ');
+  if (words.length < 10) return excerpt;
+  for (let i = Math.min(words.length - 4, 28); i >= 5; i -= 1) {
+    const prefix = words.slice(0, i).join(' ');
+    if (/[.!?]/.test(prefix)) continue;
+    const next = words[i];
+    if (!LISTING_SENTENCE_START.test(next) && !/^[A-Z][a-z]+$/.test(next)) continue;
+    if (!remainderLooksLikeSentence(words.slice(i))) continue;
+    if (prefix.split(' ').filter((w) => /^[A-Z0-9"'#]/.test(w)).length < 4) continue;
+    return words.slice(i).join(' ');
+  }
+  return excerpt;
+}
+
+/** Listing-card title only. Does not change the stored post title or SEO tags. */
+export function formatBlogListingTitle(title) {
+  return tidyListingText(title);
+}
+
+/** Listing-card excerpt only. Strips a repeated headline and display glitches. */
+export function formatBlogListingExcerpt(title, excerpt) {
+  let text = tidyListingText(excerpt);
+  if (/#\s*1\b/.test(String(title || '')) || /#1/.test(String(title || ''))) {
+    text = text.replace(/\bRanking 1\b/g, 'Ranking #1');
+    text = text.replace(/\bthat 1 ranking\b/gi, 'that #1 ranking');
+    text = text.replace(/(^|[^\d#])1 ranking\b/g, '$1#1 ranking');
+  }
+  text = text.replace(/^By Disruptors Media\s*[·•]\s*.+?\s*[·•]\s*\d+\s*min read\s*/i, '');
+  text = text.replace(/^Introduction\s+/i, '');
+  const strippedTitle = stripPrefixByNormalizedHeadline(text, title);
+  text = strippedTitle !== text ? strippedTitle : stripAlternateLeadingHeadline(text);
+  text = text.replace(/^Introduction\s+/i, '');
+  return text;
+}
+
 export function absoluteSiteUrl(pathOrUrl) {
   if (!pathOrUrl) return pathOrUrl;
   const value = String(pathOrUrl);

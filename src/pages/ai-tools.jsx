@@ -1,6 +1,7 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import DecorativeHeroVideo from '@/components/shared/DecorativeHeroVideo';
 import {
   Brain,
   MessageSquare,
@@ -80,7 +81,8 @@ const TOOL_CATEGORIES = [
         description: 'Paste a website URL for a live SEO and AI-search audit with real crawl signals and a prioritized fix list.',
         category: 'Marketing',
         icon: Search,
-        image: '/images/resource-icons/seo-optimizer.webp',        route: '/marketing-audit',
+        image: '/generated/seo-geo-icon-anachronistic.webp',
+        route: '/marketing-audit',
         isLive: true,
         badge: 'NEW'
       },
@@ -204,29 +206,6 @@ export default function AITools() {
   const navigate = useNavigate();
   const [selectedTool, setSelectedTool] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [videoLoaded, setVideoLoaded] = useState(false);
-  const videoRef = useRef(null);
-
-  // Lazy load video when component is visible
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && !videoLoaded) {
-            setVideoLoaded(true);
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-
-    if (videoRef.current) {
-      observer.observe(videoRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, [videoLoaded]);
-
   const handleToolClick = (tool) => {
     // If tool has a route and is live, navigate to it
     if (tool.isLive && tool.route) {
@@ -250,19 +229,12 @@ export default function AITools() {
   return (
     <div className="min-h-screen relative">
       {/* Full Screen Background Video - Optimized */}
-      <div ref={videoRef} className="fixed inset-0 z-0 bg-black">
-        {videoLoaded && (
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="metadata"
-            className="w-full h-full object-cover"
-            src="https://res.cloudinary.com/dvcvxhzmt/video/upload/v1759352555/airis_lk5i30.mp4"
-            poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect fill='%23000' width='100' height='100'/%3E%3C/svg%3E"
-          />
-        )}
+      <div className="fixed inset-0 z-0 bg-black">
+        <DecorativeHeroVideo
+          src="https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-videos/web/home/roman-army-painting.mp4"
+          poster="/site-videos/dmsite/home/how-we-work-poster.webp"
+          className="h-full w-full object-cover"
+        />
         {/* Black overlay with 85% opacity (15% transparency) */}
         <div className="absolute inset-0 bg-black/85"></div>
       </div>

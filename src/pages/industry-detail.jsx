@@ -5,6 +5,17 @@ import { INDUSTRY_BY_SLUG, INDUSTRY_RELATED, INDUSTRIES } from '@/data/industrie
 import { heroForIndustry } from '@/data/heroVideos';
 import NotFound from './404.jsx';
 
+const INDUSTRY_KEEP_CASE = /^(HVAC|B2B|SaaS|SEO|AI|CRM|GBP|CAIO|CMO|AEO|GEO)$/;
+
+/** Lowercase an industry name for mid-sentence use, keeping acronyms like HVAC, B2B, and SaaS. */
+export function industryNameInSentence(name) {
+  return String(name || '').replace(/[A-Za-z0-9]+/g, (word) => {
+    if (word === 'SaaS' || word.toUpperCase() === 'SAAS') return 'SaaS';
+    if (INDUSTRY_KEEP_CASE.test(word) || /^[A-Z0-9]{2,}$/.test(word)) return word;
+    return word.toLowerCase();
+  });
+}
+
 export default function IndustryDetail({ slug: slugProp }) {
   const params = useParams();
   const slug = slugProp || params.slug;
@@ -14,6 +25,7 @@ export default function IndustryDetail({ slug: slugProp }) {
   const path = `/industries/${industry.slug}`;
   const others = INDUSTRIES.filter((item) => item.slug !== industry.slug).slice(0, 4);
   const hero = heroForIndustry(industry.slug);
+  const industryLabel = industryNameInSentence(industry.name);
 
   return (
     <MarketingPage
@@ -38,7 +50,7 @@ export default function IndustryDetail({ slug: slugProp }) {
         ...others.map((item) => ({ kind: 'Industry', label: item.name, to: `/industries/${item.slug}`, desc: item.menuDesc })),
       ]}
     >
-      <Section eyebrow="01 · Fit" title={`Where ${industry.name.toLowerCase()} marketing usually stalls`}>
+      <Section eyebrow="01 · Fit" title={`Where ${industryLabel} marketing usually stalls`}>
         <div className="grid gap-4 sm:grid-cols-2">
           {industry.pairs.map((card) => (
             <div key={card.problem} className="rounded-[16px] border border-white/10 bg-[#0f0f14] p-6">
@@ -57,9 +69,9 @@ export default function IndustryDetail({ slug: slugProp }) {
         </Section>
       ) : null}
 
-      <Section eyebrow="03 · Deliverables" title={`What we build for ${industry.name.toLowerCase()} companies`}>
+      <Section eyebrow="03 · Deliverables" title={`What we build for ${industryLabel} companies`}>
         <p>
-          Paid advertising and SEO come first. Those are the channels that put {industry.name.toLowerCase()} companies in front of people who are ready to call, book, or request an estimate. Website, tracking, and follow-up work sit after that so the leads get answered.
+          Paid advertising and SEO come first. Those are the channels that put {industryLabel} companies in front of people who are ready to call, book, or request an estimate. Website, tracking, and follow-up work sit after that so the leads get answered.
         </p>
         <div className="mt-2 border-t border-white/10">
           {industry.deliverables.map((item, i) => (
@@ -90,7 +102,7 @@ export default function IndustryDetail({ slug: slugProp }) {
 
       <Section eyebrow="Other service businesses" title="We help all service-based businesses">
         <p>
-          This page covers {industry.name.toLowerCase()}. Disruptors Media also works with other service businesses, including professional services, clinics, and local or B2B service companies that need paid advertising, SEO, websites, lead generation, and follow-up.
+          This page covers {industryLabel}. Disruptors Media also works with other service businesses, including professional services, clinics, and local or B2B service companies that need paid advertising, SEO, websites, lead generation, and follow-up.
         </p>
         <p>
           <Link to="/industries" className="text-[#BF953F] underline underline-offset-4">See all industries</Link>
