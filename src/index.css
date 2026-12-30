@@ -29,6 +29,13 @@ html.site-bg-ready {
   background-image: var(--site-paper-image);
 }
 
+/* Below-fold homepage markup stays in the document for crawlers and first
+   paint, but the browser can skip layout and paint until it nears the viewport. */
+[data-home-deferred] {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 7200px;
+}
+
 /* Neue Montreal Font Family */
 @font-face {
   font-family: 'Neue Montreal';

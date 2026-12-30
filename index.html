@@ -61,6 +61,8 @@
     <!-- Performance: Preconnect to critical third-party origins -->
     <!-- Primary asset origin: marketing media (videos/images) is served from this Supabase bucket -->
     <link rel="preconnect" href="https://ulfnzcniivkjtfaoxfmi.supabase.co" crossorigin>
+    <link rel="preload" href="/fonts/NeueMontreal-Regular.otf" as="font" type="font/otf" crossorigin>
+    <link rel="preload" href="/fonts/NeueMontreal-Bold.otf" as="font" type="font/otf" crossorigin>
 
     <!-- Performance: DNS prefetch for other services -->
     <link rel="dns-prefetch" href="https://images.unsplash.com">
@@ -204,7 +206,9 @@
     <!-- Meta Pixel. Skipped for automated browsers (prerender and headless tests),
          Global Privacy Control, and the Do Not Sell or Share opt-out stored as
          localStorage "dm-do-not-share" (same key as src/lib/analytics.js).
-         No noscript image: that fallback cannot read either signal. -->
+         Loaded after the first pointer, key, or scroll so it stays off the
+         first-load main thread. No noscript image: that fallback cannot read
+         either signal. -->
     <script>
     (function () {
       if (navigator.webdriver) return;
@@ -214,16 +218,24 @@
       } catch (e) {
         return;
       }
-      !function(f,b,e,v,n,t,s)
-      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-      n.queue=[];t=b.createElement(e);t.async=!0;
-      t.src=v;s=b.getElementsByTagName(e)[0];
-      s.parentNode.insertBefore(t,s)}(window, document,'script',
-      'https://connect.facebook.net/en_US/fbevents.js');
-      fbq('init', '1680018939936011');
-      fbq('track', 'PageView');
+      var loaded = false;
+      function loadPixel() {
+        if (loaded) return;
+        loaded = true;
+        !function(f,b,e,v,n,t,s)
+        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+        n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t,s)}(window, document,'script',
+        'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '1680018939936011');
+        fbq('track', 'PageView');
+      }
+      ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (type) {
+        window.addEventListener(type, loadPixel, { once: true, passive: true });
+      });
     })();
     </script>
     <!-- End Meta Pixel Code -->

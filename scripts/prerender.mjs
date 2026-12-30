@@ -183,9 +183,10 @@ async function render(path) {
     // The homepage shell already ships that canonical, and the toaster mounts before the
     // lazy route, so also wait for a real heading instead of any #root child.
     await page.waitForFunction(
-      (want) => document.querySelector('link[rel="canonical"]')?.getAttribute('href') === want
-        && Boolean(document.querySelector('#root h1, #root main')),
-      expected,
+      ({ want, home }) => document.querySelector('link[rel="canonical"]')?.getAttribute('href') === want
+        && Boolean(document.querySelector('#root h1, #root main'))
+        && (!home || Boolean(document.querySelector('#home-faq-heading'))),
+      { want: expected, home: path === '/' },
       { timeout: PAGE_TIMEOUT_MS },
     );
     // Scroll through the page so lazy and in-view sections mount, then settle.
@@ -253,15 +254,18 @@ function optimizePrerenderedHtml(html) {
   return out;
 }
 
-function buildHtml(snap) {
+function buildHtml(snap, path) {
   const schema = snap.schema
     .map((json) => `<script type="application/ld+json" data-page-schema data-prerendered>${json.replace(/<\//g, '<\\/')}</script>`)
     .join('\n    ');
+  const homePreload = path === '/'
+    ? '    <link rel="preload" href="/site-videos/dmsite/home/website-demo-reel-poster.webp" as="image" type="image/webp" fetchpriority="high">\n'
+    : '';
   return optimizePrerenderedHtml(
     SHELL
       .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(snap.title)}</title>`)
       .replace(MANAGED_TAG_RE, '')
-      .replace('</head>', `    ${snap.tags.join('\n    ')}\n    ${schema}\n  </head>`)
+      .replace('</head>', `${homePreload}    ${snap.tags.join('\n    ')}\n    ${schema}\n  </head>`)
       .replace('<div id="root"></div>', `<div id="root">${snap.root}</div>`),
   );
 }
@@ -286,7 +290,7 @@ async function worker() {
     const path = queue.shift();
     try {
       const snap = await render(path);
-      const html = buildHtml(snap);
+      const html = buildHtml(snap, path);
       if (path === '/') {
         homeHtml = html; // written last: the server falls back to the shell until we finish
       } else {
