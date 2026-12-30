@@ -13,11 +13,11 @@ export const TERMS = [
   {
     slug: 'how-to-rank-in-chatgpt',
     term: 'How to rank in ChatGPT',
-    seoTitle: 'How to Rank in ChatGPT and Get Recommended to Buyers',
-    seoDescription: 'Learn how ChatGPT chooses which businesses to name and link to, what you can improve on your site and how to track it. Book a free strategy call.',
+    seoTitle: 'How to Rank in ChatGPT: Steps to Get Recommended',
+    seoDescription: 'Learn how to get ChatGPT to name and link to your business: allow its search crawlers, publish readable pages, and track mentions honestly.',
     definition:
       'Ranking in ChatGPT means getting ChatGPT to name and link to your business when people ask for recommendations in your category. When ChatGPT searches the web it reads live pages and search results, so the levers are pages its crawlers can access, direct answers to the questions buyers ask, and mentions of the business on other trusted sites.',
-    links: [{ label: 'GEO services', to: '/solutions-geo' }],
+    links: [{ label: 'AI SEO services', to: '/solutions-seo-geo' }],
   },
   {
     slug: 'google-ai-mode',
@@ -57,6 +57,8 @@ export const TERMS = [
   {
     slug: 'featured-snippet',
     term: 'Featured snippet',
+    seoTitle: 'What Is a Featured Snippet and How Do You Win One?',
+    seoDescription: 'A featured snippet is a short excerpt Google shows near the top of search results. Learn how Google picks one and how to write pages that can win one.',
     definition:
       'A featured snippet is a short excerpt from a web page that Google shows near the top of the results to answer a question directly, with a link to the source page. It is usually a paragraph, list or table pulled from a page that already ranks on the first page.',
     links: [],
@@ -92,6 +94,8 @@ export const TERMS = [
   {
     slug: 'knowledge-panel',
     term: 'Knowledge panel',
+    seoTitle: 'What Is a Knowledge Panel? Google Panels Explained',
+    seoDescription: 'A knowledge panel is the information box Google shows about a person, organization, place or thing. See how it differs from a Google Business Profile.',
     definition:
       'A knowledge panel is the information box Google shows beside or above search results for a person, organization, place or thing, built from Google\'s Knowledge Graph. For local businesses, the box usually comes from the Google Business Profile instead.',
     links: [],
@@ -106,6 +110,8 @@ export const TERMS = [
   {
     slug: 'crawling-and-indexing',
     term: 'Crawling and indexing',
+    seoTitle: 'What Is Crawling and Indexing in SEO?',
+    seoDescription: 'Crawling is when search bots fetch pages; indexing is when search engines store them. See why some pages aren\'t indexed and how to help them get found.',
     definition:
       'Crawling is a search engine\'s bots fetching pages; indexing is storing and understanding them so they can appear in results. A page has to be crawled and indexed before it can rank, and not every crawled page gets indexed.',
     links: [],
@@ -120,8 +126,9 @@ export const TERMS = [
   {
     slug: 'javascript-seo',
     term: 'JavaScript SEO',
-    seoTitle: 'What Is JavaScript SEO? Make Your Pages Easy to Crawl',
-    seoDescription: 'Make sure search engines and AI crawlers can read your JavaScript pages. Learn how rendering affects visibility and how to fix it. Book a free strategy call.',
+    seoTitle: 'What Is JavaScript SEO? Rendering Fixes and Checks',
+    seoDescription: 'JavaScript SEO helps search engines and AI crawlers read pages built with JavaScript. See common rendering problems, fixes and ways to check your pages.',
+    h1: 'What is JavaScript SEO?',
     definition:
       'JavaScript SEO is making sure pages built with JavaScript frameworks can be read by search engines and AI crawlers. If content only appears after scripts run in the browser, crawlers that don\'t run JavaScript see an empty page, so sites often prerender or server-render their HTML.',
     links: [],
@@ -157,8 +164,8 @@ export const TERMS = [
   {
     slug: 'internal-linking',
     term: 'Internal linking',
-    seoTitle: 'Internal Linking: Help Visitors and Google Find Pages',
-    seoDescription: 'Guide visitors and search engines to your most important pages with a simple link structure. Learn which common mistakes to avoid. Book a free strategy call.',
+    seoTitle: 'Internal Linking for SEO: Structure and Common Mistakes',
+    seoDescription: 'Learn what internal linking is, how to structure links on a service business website, how to write descriptive anchor text and which mistakes to avoid.',
     definition:
       'Internal linking is linking from one page of your site to another. Internal links help visitors and crawlers find pages, show which pages matter most, and tell search engines what a page is about through the link text.',
     links: [],

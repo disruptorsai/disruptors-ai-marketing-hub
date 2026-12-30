@@ -10,6 +10,7 @@ import ServicePagePro from '../components/solutions/ServicePagePro';
 const service = {
   title: 'Paid Advertising Automations',
   seoTitle: 'Paid Ads Management with AI Automation | Disruptors Media',
+  seoDescription: 'Paid ads management with AI automation across Google and social. Campaigns are built in your accounts, tested, and tied to booked leads.',
   eyebrow: 'Paid Advertising',
   headline: 'Turn ad spend into predictable pipeline.',
   headlineAccent: 'predictable',
@@ -91,6 +92,14 @@ const service = {
       answer: 'Yes on both. We produce everything the engine needs (copywriting, design, video, and AI-generated variations) and welcome any assets you already have. We work with local Utah businesses and national brands alike, and can tune campaigns for Utah geo-targeting or nationwide reach depending on where your customers are.',
     },
   ],
+
+  related: {
+    links: [
+      { kind: 'Service', label: 'Lead generation', to: '/solutions-lead-generation', desc: 'Turn ad interest into booked calls.' },
+      { kind: 'Industry', label: 'HVAC', to: '/industries/hvac', desc: 'Ads and SEO for install season and repair.' },
+      { kind: 'Service', label: 'Conversion rate optimization', to: '/services/conversion-rate-optimization', desc: 'Turn more visits into calls and forms.' },
+    ],
+  },
 
   cta_label: 'Book a free strategy call',
   cta_link: 'free-proposal',

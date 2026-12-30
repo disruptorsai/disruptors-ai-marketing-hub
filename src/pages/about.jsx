@@ -97,9 +97,9 @@ const TeamMemberCard = ({ member, delay }) => (
 
 export default function About() {
   usePageMeta({
-    title: 'About Disruptors Media: Fractional CAIO & CMO Team',
+    title: 'About Disruptors Media | Our Fractional CAIO & CMO Team',
     description:
-      'Meet Disruptors Media, a fractional Chief AI Officer (CAIO) and CMO service that installs AI-powered marketing systems inside your business.',
+      'Meet the Disruptors Media team, based in Utah and serving brands nationwide. We install AI-powered marketing systems as a fractional CAIO and CMO.',
     path: '/about',
     jsonLd: [
       breadcrumb('About', '/about'),
@@ -120,7 +120,13 @@ export default function About() {
   const partnershipData = [
     {
       headline: "Based in Utah. Serving Brands Nationwide.",
-      body: "We work with brands in Utah and across the globe. We also host live and digital events that bring leaders together.",
+      body: (
+        <>
+          We work with brands in Utah and across the globe, including{' '}
+          <Link to="/utah" className="underline underline-offset-4">fractional CMO and CAIO services in Utah</Link>.
+          {' '}We also host live and digital events that bring leaders together.
+        </>
+      ),
       image: "https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-images/about/utah-digital-globe.png",
       imageAlt: "Partnership and collaboration visualization",
       backgroundColor: "bg-transparent backdrop-blur-sm",
@@ -177,7 +183,7 @@ export default function About() {
               About <span className="text-gold-shine inline-block pr-[0.08em] -mr-[0.08em]">Us</span>
             </h2>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/65 sm:text-xl">
-              A fractional Chief AI Officer and CMO team, building AI-powered marketing systems for real businesses.
+              A fractional Chief AI Officer and CMO team, building AI-powered marketing systems for real businesses. Learn how a <Link to="/glossary/knowledge-panel" className="text-gold-shine underline underline-offset-4">Google knowledge panel</Link> presents a company in search, or start from the <Link to="/" className="text-gold-shine underline underline-offset-4">Disruptors Media AI marketing agency</Link> homepage.
             </p>
           </motion.div>
         </div>

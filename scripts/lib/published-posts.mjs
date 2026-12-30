@@ -16,7 +16,7 @@ export async function fetchPublishedPosts() {
 
   try {
     const res = await fetch(
-      `${url}/rest/v1/posts?select=slug,published_at,updated_at,created_at&is_published=eq.true&order=published_at.desc`,
+      `${url}/rest/v1/posts?select=slug,title,excerpt,category,featured_image,tags,published_at,updated_at,created_at&is_published=eq.true&order=published_at.desc`,
       { headers: { apikey: key, Authorization: `Bearer ${key}` } }
     );
     if (!res.ok) throw new Error(`HTTP ${res.status}`);

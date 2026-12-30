@@ -192,7 +192,7 @@ export const PAGES = {
 - Send by text and email, and handle replies quickly, often with an AI agent qualifying and booking.
 - Book interested contacts and update the CRM.`],
       ['Why it works', `These contacts already know the business, and acquiring them has already been paid for. Even a modest response rate across a large list can produce booked work quickly, without new ad spend.`],
-      ['Do it responsibly', `Only message people who gave consent, honor opt-outs immediately, clean bounced emails and wrong numbers first, and don't blast the whole list at once from a new number, because carriers and inbox providers may filter it.`],
+      ['Do it responsibly', `Only message people who gave consent, honor opt-outs immediately, clean bounced emails and wrong numbers first, and don't blast the whole list at once from a new number, because carriers and inbox providers may filter it. Teams that run this in-house often use [custom app development](/solutions-custom-apps) when the CRM cannot send and track the campaign cleanly.`],
     ],
     related: ['lead-nurturing', 'sms-marketing', 'customer-lifetime-value', 'ai-appointment-setter'],
   },

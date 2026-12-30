@@ -6,7 +6,7 @@ import { usePageMeta, breadcrumb } from '@/hooks/usePageMeta';
 
 export default function ResourcesAiSuitcaseTermsDecoded() {
   usePageMeta({
-    title: 'AI Suitcase Terms, Decoded: Agent, RAG, Autonomy | Disruptors Media',
+    title: 'AI Suitcase Terms Decoded | Disruptors Media',
     description: 'Agent, RAG, and autonomy are terms that carry too many meanings. Here’s what leaders actually need to know about each one to make decisions.',
     path: '/resources-ai-suitcase-terms-decoded',
     jsonLd: [

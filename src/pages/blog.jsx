@@ -128,10 +128,20 @@ export default function Blog() {
     const fetchBlogPosts = async () => {
       try {
         setLoading(true);
-        // Fetch all published posts from Supabase posts table
-        const allPosts = await customClient.entities.Post.filter({
-          is_published: true
-        });
+        // Prefer the build-time listing so the prerendered /blog HTML includes post links.
+        // Fall back to Supabase when the listing file is absent (local vite without a full build).
+        let allPosts = [];
+        try {
+          const listing = await fetch('/blog-index.json');
+          if (listing.ok) allPosts = await listing.json();
+        } catch {
+          allPosts = [];
+        }
+        if (!Array.isArray(allPosts) || allPosts.length === 0) {
+          allPosts = await customClient.entities.Post.filter({
+            is_published: true
+          });
+        }
 
         // Sort by publish date (newest first)
         const sortedPosts = (allPosts || []).sort((a, b) => {
@@ -148,8 +158,8 @@ export default function Blog() {
           excerpt: post.excerpt,
           category: post.category,
           author: post.author_id ? `User ${post.author_id.substring(0, 8)}` : 'Disruptors Team',
-          publishDate: post.published_at || post.created_at,
-          image: post.featured_image,
+          publishDate: post.publishDate || post.published_at || post.created_at,
+          image: post.featured_image || post.image,
           content: post.content,
           tags: post.tags
         }));

@@ -111,7 +111,7 @@ export default function ServiceArea() {
                     <div aria-hidden="true" className="pointer-events-none absolute -left-12 -top-12 h-60 w-60 rounded-full bg-[#BF953F]/[0.12] blur-[60px]" />
                     <Crumbs trail={[{ name: 'Service areas', path: '/service-areas' }, { name: `${c.name}, ${c.st}`, path }]} />
                     <h1 className="mt-6 max-w-[20ch] text-[clamp(34px,6.4vw,72px)] font-bold leading-[1.04] tracking-tight">
-                        AI marketing agency in <em className="text-gold-shine italic font-normal inline-block pr-[0.08em] -mr-[0.08em]">{c.name}</em>, {c.st}.
+                        AI marketing agency in <em className="text-gold-shine italic font-normal">{c.name},</em> {c.st}.
                     </h1>
                     <p className="mt-[18px] max-w-[38rem] text-[clamp(16px,2.2vw,19px)] leading-relaxed text-white/70">
                         We help {c.name} businesses get found on Google and in AI answers, respond to every lead, and automate the follow-up, all built in your own accounts. {where(c)}
@@ -143,6 +143,14 @@ export default function ServiceArea() {
                         <h2 className="text-[clamp(24px,3.2vw,36px)] font-bold leading-tight tracking-tight lg:col-span-4">What it means for your marketing.</h2>
                         <div className="space-y-5 text-[16.5px] leading-relaxed text-black/85 lg:col-span-8">
                             {insights.map((p) => <p key={p.slice(0, 40)}>{p}</p>)}
+                            {c.slug === 'boise-id' && (
+                                <p>
+                                    Nearby buyers often start with <Link to="/glossary/near-me-searches" className="font-semibold underline decoration-[#8a6a1f]/50 underline-offset-4">near me searches</Link>, so the Business Profile and reviews matter as much as the website.
+                                </p>
+                            )}
+                            <p>
+                                Industry playbooks for trades and local services are on the <Link to="/industries" className="font-semibold underline decoration-[#8a6a1f]/50 underline-offset-4">industries</Link> pages.
+                            </p>
                         </div>
                     </div>
                 </div>
@@ -207,7 +215,7 @@ export default function ServiceArea() {
                                     {c.st === 'UT' && (
                                         <>
                                             <span className="mx-3 text-white/30">·</span>
-                                            <Link to="/utah" className="font-mono text-[12px] uppercase tracking-[0.12em] text-[#BF953F] hover:underline">Disruptors in Utah →</Link>
+                                            <Link to="/utah" className="font-mono text-[12px] uppercase tracking-[0.12em] text-[#BF953F] hover:underline">AI marketing agency in Utah</Link>
                                         </>
                                     )}
                                 </p>
@@ -222,7 +230,7 @@ export default function ServiceArea() {
                                     {c.st === 'UT' && (
                                         <>
                                             <span className="mx-3 text-white/30">·</span>
-                                            <Link to="/utah" className="font-mono text-[12px] uppercase tracking-[0.12em] text-[#BF953F] hover:underline">Disruptors in Utah →</Link>
+                                            <Link to="/utah" className="font-mono text-[12px] uppercase tracking-[0.12em] text-[#BF953F] hover:underline">AI marketing agency in Utah</Link>
                                         </>
                                     )}
                                 </p>

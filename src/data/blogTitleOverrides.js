@@ -78,6 +78,8 @@ export const BLOG_TITLE_OVERRIDES = {
     'Marketing Automation Tools Worth Paying For',
   'how-to-rank-in-chatgpt-the-playbook-for-getting-recommended-by-ai-search':
     'How to Rank in ChatGPT and AI Search | Disruptors Media',
+  'what-is-the-difference-between-seo-aeo-and-geo':
+    'SEO vs AEO vs GEO: Differences Explained (2027 Guide)',
   'the-6-ai-agents-every-service-business-should-deploy-before-the-end-of-the-quart':
     '6 AI Agents Every Service Business Needs | Disruptors Media',
   'lead-generation-is-broken-for-service-businesses-here-s-the-system-that-actually':

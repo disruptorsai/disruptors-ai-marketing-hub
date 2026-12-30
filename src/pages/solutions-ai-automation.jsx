@@ -14,9 +14,9 @@ import ServicePagePro from '../components/solutions/ServicePagePro';
 // links to that post instead of competing with it.
 const service = {
   title: 'AI Automation Agency Services',
-  seoTitle: 'AI Automation Agency & Services | Disruptors Media',
+  seoTitle: 'AI Automation Agency for Service Businesses | Disruptors',
   seoDescription:
-    'Disruptors Media is an AI automation agency: we find the repetitive work in your business, automate it, and install it in your own accounts so you own it.',
+    'An AI automation agency that builds lead follow-up, booking and reporting automations in your own accounts, so you own every system we install.',
   eyebrow: 'AI Automation Agency',
   headline: 'An AI automation agency that builds systems you own.',
   headlineAccent: 'own',

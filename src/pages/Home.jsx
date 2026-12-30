@@ -77,7 +77,7 @@ export default function Home() {
     // powered marketing agency. Brand stays in the title; CAIO/CMO positioning stays in both.
     title: 'AI Marketing Agency & Fractional CAIO/CMO | Disruptors Media',
     description:
-      'Disruptors Media is an AI marketing agency and fractional CAIO/CMO service. We build AI-powered content, SEO, lead gen and follow-up inside your business.',
+      'Disruptors Media is an AI marketing agency and fractional CAIO and CMO service. We build AI-powered content, SEO, lead gen and follow-up in your business.',
     path: '/',
     // The four process steps stay visible in the FAQ ("How does Disruptors Media work?").
     // HowTo structured data was removed: Google retired HowTo rich results in 2023.

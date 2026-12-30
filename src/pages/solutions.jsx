@@ -27,12 +27,21 @@ const frameworkSteps = [
 
 export default function Solutions() {
   usePageMeta({
-    title: 'AI Marketing Solutions & Services | Disruptors Media',
+    title: 'Disruptors Media Services: AI Marketing & Automation',
     description:
-      "Disruptors Media's AI-powered marketing solutions: SEO & GEO, AI automation, social, paid ads, lead generation, content, and fractional CMO.",
+      "Explore Disruptors Media's services: SEO and GEO, AI automation, social media, paid ads, lead generation, content and fractional CMO for your business.",
     path: '/solutions',
     jsonLd: [
       breadcrumb('Solutions', '/solutions'),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: 'AI marketing and automation services',
+        description: "Explore Disruptors Media's services: SEO and GEO, AI automation, social media, paid ads, lead generation, content and fractional CMO for your business.",
+        provider: { '@id': 'https://disruptorsmedia.com/#organization' },
+        areaServed: { '@type': 'Country', name: 'United States' },
+        url: 'https://disruptorsmedia.com/solutions',
+      },
     ],
   });
 

@@ -15,9 +15,9 @@ import ServicePagePro from '../components/solutions/ServicePagePro';
 // confirmed for use on a service page.
 const service = {
   title: 'Fractional Chief AI Officer',
-  seoTitle: 'Fractional Chief AI Officer (CAIO) | Disruptors Media',
+  seoTitle: 'Fractional Chief AI Officer Services for SMBs | Disruptors',
   seoDescription:
-    'A fractional Chief AI Officer (CAIO) is part-time, senior AI leadership that installs AI systems across your marketing, sales and operations.',
+    'Hire a fractional Chief AI Officer who builds, not just advises. AI marketing, SEO and lead follow-up installed in your accounts, so you own it.',
   eyebrow: 'Fractional CAIO',
   headline: 'A fractional Chief AI Officer who builds, not advises.',
   headlineAccent: 'builds',

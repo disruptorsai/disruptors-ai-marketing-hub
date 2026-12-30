@@ -201,7 +201,7 @@ const BASE = [
         term: 'Fractional CMO',
         definition:
           'A fractional CMO (fractional chief marketing officer) is a senior marketing executive who leads a company\'s marketing part-time or on contract, owning the strategy, budget, team and results without the company making a full-time executive hire.',
-        links: [{ label: 'Fractional CMO services', to: '/solutions-fractional-cmo' }],
+        links: [{ label: 'fractional CMO services', to: '/solutions-fractional-cmo' }],
       },
       {
         slug: 'fractional-cmo-cost',
@@ -232,7 +232,7 @@ const BASE = [
         term: 'Fractional marketing',
         definition:
           'Fractional marketing is getting marketing leadership or a marketing function on a part-time basis, such as a fractional CMO, marketing director or small team, sized to the company\'s stage instead of hired full-time.',
-        links: [{ label: 'Fractional CMO services', to: '/solutions-fractional-cmo' }],
+        links: [{ label: 'fractional CMO services', to: '/solutions-fractional-cmo' }],
       },
       {
         slug: 'outsourced-cmo',
@@ -311,11 +311,15 @@ const BASE = [
       {
         slug: 'database-reactivation',
         term: 'Database reactivation',
-        seoTitle: 'Database Reactivation: Win Back Old Leads and Customers',
-        seoDescription: 'Reconnect with old leads and past customers already in your CRM. Learn how to segment your contacts and plan a campaign. Book a free strategy call.',
+        seoTitle: 'Database Reactivation Campaigns: How to Win Back Old Leads',
+        seoDescription: 'Plan a database reactivation campaign for old leads and past customers in your CRM. Learn how to segment contacts and run the campaign responsibly.',
         definition:
           'Database reactivation is re-engaging old leads and past customers already in your CRM with a targeted campaign, to win back business without paying for new leads.',
-        links: [{ label: 'How to reactivate dead leads', to: B('your-crm-is-a-gold-mine-how-to-reactivate-dead-leads-for-almost-nothing') }],
+        links: [
+          { label: 'How to reactivate dead leads', to: B('your-crm-is-a-gold-mine-how-to-reactivate-dead-leads-for-almost-nothing') },
+          { label: 'Email automation sequences that nurture leads', to: B('the-email-automation-sequences-that-actually-nurture-leads-not-annoy-them') },
+          { label: 'Marketing automation tools in 2026', to: B('the-marketing-automation-tools-worth-paying-for-in-2026-and-the-ones-that-ll-was') },
+        ],
       },
       {
         slug: 'mql-vs-sql',
@@ -461,7 +465,7 @@ export const termBySlug = (slug) => INDEX.get(String(slug || '').toLowerCase());
 export const termPath = (t) => `/glossary/${t.slug}`;
 
 // Terms whose first word stays capitalized mid-sentence ("What is Google AI Mode?").
-const KEEP_CASE = /^(Google|ChatGPT|GoHighLevel|Meta|LinkedIn|IndexNow|HubSpot|Perplexity|Chief|Core)\b/;
+const KEEP_CASE = /^(Google|ChatGPT|GoHighLevel|Meta|LinkedIn|IndexNow|HubSpot|Perplexity|Chief|Core|JavaScript|Local)\b/;
 const lowerFirst = (s) => (KEEP_CASE.test(s) || /^.[A-Z]/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1));
 
 // Grammar for the default "What is …?" heading: an article, or "are" for plural terms.
@@ -469,7 +473,7 @@ const ARTICLE = {
   a: ['fractional-cmo', 'large-language-model', 'multi-agent-system', 'webhook', 'vector-database', 'context-window', 'sales-pipeline', 'drip-campaign', 'lead-magnet', 'sales-funnel', 'landing-page', 'featured-snippet', 'knowledge-panel', 'canonical-tag', 'fractional-executive', 'content-calendar', 'content-strategy', 'personal-brand', 'ugc-creator', 'hook', 'case-study', 'marketing-audit', 'marketing-budget', 'marketing-strategy', 'go-to-market-strategy', 'google-business-profile', 'service-area-business', 'conversion-rate', 'chief-ai-officer', 'fractional-caio'],
   an: ['ai-agent', 'ai-receptionist', 'ai-chatbot', 'ai-voice-agent', 'ai-employee', 'api', 'ai-appointment-setter', 'ai-readiness-assessment', 'ai-roadmap', 'ai-hallucination', 'outsourced-cmo', 'ideal-customer-profile', 'xml-sitemap', 'ai-strategy'],
   the: ['local-pack'],
-  are: ['ai-citations', 'ai-crawlers', 'google-ai-overviews', 'meta-ads', 'utm-parameters', 'location-pages', 'local-citations', 'local-ranking-factors', 'backlinks', 'core-web-vitals', 'appointment-reminders', 'content-pillars'],
+  are: ['ai-citations', 'ai-crawlers', 'google-ai-overviews', 'meta-ads', 'utm-parameters', 'location-pages', 'local-citations', 'local-ranking-factors', 'backlinks', 'core-web-vitals', 'appointment-reminders', 'content-pillars', 'local-services-ads'],
 };
 const ARTICLE_BY_SLUG = new Map(Object.entries(ARTICLE).flatMap(([a, slugs]) => slugs.map((s) => [s, a])));
 

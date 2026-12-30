@@ -65,7 +65,8 @@ export const TERMS = [
     slug: 'local-services-ads',
     term: 'Local Services Ads',
     seoTitle: 'What Are LSA Ads? Google Local Services Ads Explained',
-    seoDescription: 'See how Google Local Services Ads work, how Google screens advertisers and how these pay-per-lead ads differ from Google Ads. Book a free strategy call.',
+    seoDescription: 'LSA ads are Google Local Services Ads, where service businesses pay per lead after Google screens them. See how they work and differ from Google Ads.',
+    h1: 'What are Local Services Ads?',
     definition:
       'Local Services Ads (LSAs) are Google ads for service businesses that appear at the very top of some local searches. Advertisers go through Google\'s screening, can earn a "Google Guaranteed" or "Google Screened" badge, and pay per lead (a call, message or booking) rather than per click.',
     links: [{ label: 'Paid advertising', to: '/solutions-paid-advertising' }],
@@ -73,8 +74,8 @@ export const TERMS = [
   {
     slug: 'service-area-business',
     term: 'Service-area business',
-    seoTitle: 'Service Area Business: Google Profile and Local SEO Guide',
-    seoDescription: 'If you travel to customers, learn how to set up your Google Business Profile and show the cities you serve on your website. Book a free strategy call.',
+    seoTitle: 'What Is a Service Area Business? Local SEO Basics',
+    seoDescription: 'A service area business travels to its customers. Learn how to set up its Google Business Profile and show the cities it serves on its website.',
     definition:
       'A service-area business is one that travels to its customers, such as a plumber, cleaner or mobile mechanic, rather than serving them at its own address. On Google Business Profile it can hide its street address and list the cities or areas it serves instead.',
     links: [],
@@ -82,8 +83,8 @@ export const TERMS = [
   {
     slug: 'near-me-searches',
     term: '"Near me" searches',
-    seoTitle: 'Near Me Searches: How Google Chooses Local Businesses',
-    seoDescription: 'Learn how Google answers local searches and why your business profile, location and reputation matter more than repeating phrases. Book a free strategy call.',
+    seoTitle: 'What Are Near Me Searches? How Google Chooses Results',
+    seoDescription: '"Near me" searches are local searches using "near me" or "nearby". Learn how Google answers them and why your business profile and reputation matter.',
     definition:
       '"Near me" searches are local searches that include words like "near me" or "nearby", such as "roofers near me". Google uses the searcher\'s location to answer them, so the business\'s profile, proximity and prominence matter far more than having "near me" on the website.',
     links: [],

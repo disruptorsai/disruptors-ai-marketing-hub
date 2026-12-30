@@ -64,9 +64,9 @@ const FAQS = [
 
 export default function Utah() {
   usePageMeta({
-    title: 'Utah Fractional CAIO & CMO | Disruptors Media',
+    title: 'Utah Fractional CMO & CAIO Services | Disruptors Media',
     description:
-      'Utah-based fractional Chief AI Officer & CMO serving Salt Lake City and nationwide. AI marketing, SEO, and lead-gen systems built inside your business.',
+      'Disruptors Media provides fractional CMO and Chief AI Officer services in Utah, including AI content, marketing automation, SEO and lead generation.',
     path: '/utah',
     jsonLd: [
       breadcrumb('Utah', '/utah'),
@@ -91,6 +91,7 @@ export default function Utah() {
           addressCountry: 'US',
         },
         areaServed: [{ '@type': 'City', name: 'Salt Lake City' }, { '@type': 'State', name: 'Utah' }],
+        founder: { '@type': 'Person', name: 'Tyler Gordon' },
         url: 'https://disruptorsmedia.com/utah',
       },
     ],
@@ -98,7 +99,7 @@ export default function Utah() {
 
   return (
     <div className="bg-[#080a0d]">
-      <h1 className="sr-only">Fractional Chief AI Officer (CAIO) &amp; CMO in Utah | Disruptors Media</h1>
+      <h1 className="sr-only">Utah Fractional CMO and CAIO Services</h1>
 
       {/* ===== HERO ===== */}
       <section className="relative overflow-hidden bg-[#080a0d] pt-[clamp(96px,16vw,150px)] pb-[clamp(48px,8vw,80px)]">
@@ -141,7 +142,7 @@ export default function Utah() {
           <div className="mb-10 max-w-2xl">
             <Eyebrow>What We Do Here</Eyebrow>
             <h2 className="mt-4 text-[clamp(26px,3.6vw,40px)] font-bold tracking-tight text-white">Serving Salt Lake City & Utah businesses</h2>
-            <p className="mt-3 text-white/75">The same AI-powered marketing systems we build nationwide, from a team you can meet in person.</p>
+            <p className="mt-3 text-white/75">The same AI-powered marketing systems we build nationwide, from a team you can meet in person. Local service businesses can also use <Link to="/glossary/local-services-ads" className="text-[#BF953F] underline underline-offset-4">Google Local Services Ads (LSA)</Link>.</p>
           </div>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {LOCAL_SERVICES.map((s) => (
@@ -158,6 +159,16 @@ export default function Utah() {
               </Link>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="bg-[#080a0d] pb-[clamp(40px,7vw,80px)]">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <Eyebrow>AI content</Eyebrow>
+          <h2 className="mt-4 text-[clamp(26px,3.6vw,40px)] font-bold tracking-tight text-white">AI content marketing for Utah service businesses</h2>
+          <p className="mt-4 text-[16.5px] leading-relaxed text-white/75">
+            Utah service businesses can use AI to draft pages, posts and follow-up, then have a person edit for local detail and accuracy. See <Link to="/glossary/ai-content" className="text-[#BF953F] underline underline-offset-4">what AI content is</Link> and where it helps or falls short.
+          </p>
         </div>
       </section>
 
@@ -200,7 +211,12 @@ export default function Utah() {
           label: c.name,
         }))}
         footer={(
-          <Link to="/service-areas" className="inline-block font-mono text-xs uppercase tracking-[0.14em] text-[#BF953F] hover:underline">All service areas →</Link>
+          <>
+            <p className="text-[15px] text-white/75">
+              If you travel to customers, see what a <Link to="/glossary/service-area-business" className="text-[#BF953F] underline underline-offset-4">service area business</Link> needs on Google Business Profile.
+            </p>
+            <Link to="/service-areas" className="mt-4 inline-block font-mono text-xs uppercase tracking-[0.14em] text-[#BF953F] hover:underline">All service areas →</Link>
+          </>
         )}
       />
 

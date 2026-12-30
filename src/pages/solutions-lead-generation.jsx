@@ -9,6 +9,7 @@ import ServicePagePro from '../components/solutions/ServicePagePro';
 const service = {
   title: 'Lead Generation',
   seoTitle: 'AI Lead Generation Services | Disruptors Media',
+  seoDescription: 'AI lead generation for service businesses: research, outreach, qualification, and follow-up that turns prospects into booked calls.',
   eyebrow: 'Lead Generation',
   headline: 'Fill your pipeline. Talk to buyers, not tire-kickers.',
   headlineAccent: 'buyers',
@@ -90,6 +91,14 @@ const service = {
       answer: 'Both. We handle the complete process: prospect research, list building, messaging, AI personalization, deliverability infrastructure, campaign management, and qualified meetings booked on your calendar. You focus on closing deals. Because you own everything we build, the pipeline keeps working even after our engagement ends.',
     },
   ],
+
+  related: {
+    links: [
+      { kind: 'Service', label: 'CRM management', to: '/solutions-crm-management', desc: 'Keep every new lead in one pipeline.' },
+      { kind: 'Service', label: 'Paid advertising', to: '/solutions-paid-advertising', desc: 'Paid campaigns tied to booked leads.' },
+      { kind: 'Industry', label: 'B2B and technology', to: '/industries/b2b-and-technology', desc: 'Ads and SEO for demos and consults.' },
+    ],
+  },
 
   cta_label: 'Book a free strategy call',
   cta_link: 'free-proposal',
