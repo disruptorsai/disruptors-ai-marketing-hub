@@ -58,10 +58,13 @@ export default function ServiceAreas() {
                     <div aria-hidden="true" className="pointer-events-none absolute -left-12 -top-12 h-60 w-60 rounded-full bg-[#BF953F]/[0.12] blur-[60px]" />
                     <Crumbs trail={[{ name: 'Service areas', path: '/service-areas' }]} />
                     <h1 className="mt-6 max-w-[18ch] text-[clamp(34px,6.6vw,72px)] font-bold leading-[1.05] tracking-tight">
-                        Where we <em className="text-gold-shine italic font-normal inline-block pr-[0.08em] -mr-[0.08em]">work</em>.
+                        Where we <em className="text-gold-shine italic font-normal">work.</em>
                     </h1>
                     <p className="mt-[18px] max-w-[40rem] text-[clamp(16px,2.2vw,19px)] leading-relaxed text-white/80">
                         We&rsquo;re based in North Salt Lake, Utah, and build AI marketing systems for service businesses across the country: local and AI search, lead follow-up, CRM and automation, set up in your own accounts. Scroll or pinch to zoom, pick a state to jump to it, then open a city for its local market figures.
+                    </p>
+                    <p className="mt-4 max-w-[40rem] text-[15px] leading-relaxed text-white/70">
+                        Start with the <Link to="/service-areas/paterson-nj" className="text-[#BF953F] underline underline-offset-4">AI marketing agency in Paterson, NJ</Link>, the <Link to="/service-areas/boise-id" className="text-[#BF953F] underline underline-offset-4">AI marketing agency in Boise</Link>, <Link to="/service-areas/jersey-city-nj" className="text-[#BF953F] underline underline-offset-4">AI marketing services in Jersey City, NJ</Link>, the <Link to="/service-areas/baton-rouge-la" className="text-[#BF953F] underline underline-offset-4">AI search agency in Baton Rouge, LA</Link>, the <Link to="/service-areas/eugene-or" className="text-[#BF953F] underline underline-offset-4">AI marketing agency in Eugene, OR</Link>, or the <Link to="/service-areas/huntsville-al" className="text-[#BF953F] underline underline-offset-4">AI marketing agency in Huntsville, AL</Link>.
                     </p>
                     <div className="mt-10">
                         <InteractiveMap />

@@ -8,7 +8,9 @@ import ServicePagePro from '../components/solutions/ServicePagePro';
 // sentence, Utah long-tail woven in; FAQs are self-contained, liftable answers.
 const service = {
   title: 'Custom Apps',
-  seoTitle: 'Custom App Development, Built with AI | Disruptors Media',
+  seoTitle: 'Custom Web Apps, Mobile Apps & Internal Tools',
+  seoDescription:
+    'Disruptors Media uses AI to build custom web apps, mobile apps and internal tools around your business. You own the code, and we support you as you grow.',
   eyebrow: 'Custom Apps',
   headline: 'Turn your idea into software. Ship it in weeks.',
   headlineAccent: 'weeks',
@@ -29,7 +31,7 @@ const service = {
   platform: {
     label: 'The Build',
     title: 'Software shaped to your business.',
-    body: "Off-the-shelf tools force you into someone else's workflow. We build the opposite: apps and internal tools designed around how you already operate, powered by AI, and handed to you to keep.",
+    body: "Off-the-shelf tools force you into someone else's workflow. We build the opposite: apps and internal tools designed around how you already operate, powered by AI, and handed to you to keep. Pages built this way still need [JavaScript SEO](/glossary/javascript-seo) so search engines can read them.",
     features: [
       { num: '01', title: 'Working in weeks', desc: 'AI-accelerated development takes you from a concept to a live, working prototype in a fraction of the usual time. Then we refine it with you in the loop.', viz: 'terminal' },
       { num: '02', title: 'Connected to Everything', desc: 'Your new app talks to the tools you already use (CRM, payments, data feeds) through clean APIs. Everything stays in sync, nothing lives on an island.', viz: 'routing' },
@@ -90,6 +92,14 @@ const service = {
       answer: 'Yes. You own the code and can host it anywhere, but most clients choose our managed hosting and maintenance for peace of mind. That covers server management, security updates, bug fixes, and new features. Your app is meant to grow with your business, and we keep improving it long after launch day.',
     },
   ],
+
+  related: {
+    links: [
+      { kind: 'Service', label: 'Website design', to: '/services/website-design', desc: 'Marketing sites built to convert and rank.' },
+      { kind: 'Service', label: 'AI automation', to: '/solutions-ai-automation', desc: 'Automations installed in accounts you own.' },
+      { kind: 'Guide', label: 'JavaScript SEO', to: '/glossary/javascript-seo', desc: 'Make JavaScript pages easy for crawlers to read.' },
+    ],
+  },
 
   cta_label: 'Book a free strategy call',
   cta_link: 'free-proposal',

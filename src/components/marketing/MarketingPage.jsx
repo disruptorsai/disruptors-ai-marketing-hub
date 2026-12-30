@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { proposalHrefForPath } from '@/data/helpTopics';
 import { motion } from 'framer-motion';
-import { usePageMeta, breadcrumb } from '@/hooks/usePageMeta';
+import { usePageMeta } from '@/hooks/usePageMeta';
+import { breadcrumbTrail } from '@/components/shared/SeoPageParts';
 import { SITE_PAPER_BG } from '@/utils/site-background';
 import HeroBackground from '@/components/shared/HeroBackground';
 import DecorativeHeroVideo from '@/components/shared/DecorativeHeroVideo';
@@ -61,7 +62,7 @@ export default function MarketingPage({
   const { pathname } = useLocation();
   const proposalTo = proposalHrefForPath(pathname);
   const jsonLd = [
-    breadcrumb(crumbs?.[crumbs.length - 1]?.name || title, path),
+    breadcrumbTrail((crumbs || []).filter((c) => c.path !== '/').map((c) => ({ name: c.name, path: c.path }))),
     ...(serviceName
       ? [{
           '@context': 'https://schema.org',
@@ -162,7 +163,7 @@ export default function MarketingPage({
                       <h3 className="text-[clamp(16px,2.2vw,22px)] font-bold tracking-tight text-[#fafafa] transition-colors group-hover:text-[#BF953F]">{faq.question}</h3>
                       <span className="flex-shrink-0 text-2xl leading-none text-[#BF953F] transition-transform duration-300" style={{ transform: isOpen ? 'rotate(45deg)' : 'none' }}>+</span>
                     </button>
-                    <p className={`max-w-[46rem] pb-6 text-[15px] leading-relaxed text-white/70 ${isOpen ? '' : 'hidden'}`}>{faq.answer}</p>
+                    <p className={`max-w-[46rem] pb-6 text-[15px] leading-relaxed text-white/70 ${isOpen ? '' : 'sr-only'}`}>{faq.answer}</p>
                   </div>
                 );
               })}

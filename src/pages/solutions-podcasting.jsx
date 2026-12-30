@@ -10,6 +10,7 @@ import ServicePagePro from '../components/solutions/ServicePagePro';
 const service = {
   title: 'Podcast Production',
   seoTitle: 'Podcast Production & Studio Services | Disruptors Media',
+  seoDescription: 'Podcast production and studio services: record in our Utah studio, then turn each session into clips, show notes, and posts you own.',
   eyebrow: 'Podcast Production',
   headline: 'Record once. Show up everywhere.',
   headlineAccent: 'everywhere',
@@ -91,6 +92,14 @@ const service = {
       answer: 'From concept to launch is usually three to four weeks, including strategy, branding, first recordings, and platform setup. We recommend launching with three to five episodes so new listeners have content to binge. After that, a weekly or bi-weekly cadence is sustainable, and the AI repurposing keeps you visible between episodes.',
     },
   ],
+
+  related: {
+    links: [
+      { kind: 'Service', label: 'Podcast', to: '/podcast', desc: 'The Disruptors Media show and studio.' },
+      { kind: 'Service', label: 'Video production', to: '/services/video-production', desc: 'Brand, proof, and campaign video.' },
+      { kind: 'Service', label: 'Social media', to: '/solutions-social-media', desc: 'Clips and posts from each recording.' },
+    ],
+  },
 
   cta_label: 'Book a free strategy call',
   cta_link: 'free-proposal',

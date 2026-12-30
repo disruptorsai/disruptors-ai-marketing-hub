@@ -197,6 +197,9 @@ async function render(path) {
       }
       window.scrollTo(0, 0);
     });
+    if (path === '/blog') {
+      await page.waitForSelector('a[href^="/blog/"]', { timeout: 45_000 });
+    }
     await page.waitForTimeout(500);
 
     const snap = await page.evaluate(() => {
@@ -309,6 +312,21 @@ if (homeHtml) writeFileSync(join(DIST, 'index.html'), homeHtml);
 
 await browser.close();
 server.close();
+
+const blogIndexPath = join(DIST, 'blog.html');
+if (existsSync(blogIndexPath)) {
+  const blogHtml = readFileSync(blogIndexPath, 'utf8');
+  const blogLinks = (blogHtml.match(/href="\/blog\/[^"]+"/g) || []).length;
+  log(`blog index contains ${blogLinks} post link(s).`);
+  if (blogLinks < 40) {
+    const message = `blog index has ${blogLinks} post links; expected at least 40.`;
+    if (STRICT || process.env.VITE_SUPABASE_URL) {
+      console.error(`[prerender] FAILED: ${message}`);
+      process.exit(1);
+    }
+    warn(message);
+  }
+}
 
 log(`prerendered ${done}/${routes.length} URL(s) in ${((Date.now() - started) / 1000).toFixed(1)}s.`);
 if (failures.length) {

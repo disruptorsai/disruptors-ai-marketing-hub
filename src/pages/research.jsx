@@ -43,7 +43,7 @@ export default function ResearchHub() {
             <Eyebrow>Research</Eyebrow>
           </div>
           <h1 className="mt-4 max-w-[16ch] text-[clamp(34px,6.6vw,72px)] font-bold leading-[1.05] tracking-tight">
-            Reports you can <em className="text-gold-shine italic font-normal inline-block pr-[0.08em] -mr-[0.08em]">cite</em>.
+            Reports you can <em className="text-gold-shine italic font-normal">cite.</em>
           </h1>
           <p className="mt-[18px] max-w-[40rem] text-[clamp(16px,2.2vw,19px)] leading-relaxed text-white/80">
             This hub collects sourced marketing statistics for service businesses. Each report names the original publisher, year, and link. None of these pages present Disruptors client results as industry data.

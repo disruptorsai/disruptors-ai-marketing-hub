@@ -130,9 +130,11 @@ function Headline({ text, accent }) {
     const cls = 'mt-4 max-w-[16ch] text-[clamp(34px,6.6vw,72px)] font-bold leading-[1.05] tracking-tight text-[#fafafa]';
     if (!accent || !text.includes(accent)) return <h1 className={cls}>{text}</h1>;
     const [before, after] = text.split(accent);
+    const punct = after.match(/^[.,!?;:]+/)?.[0] || '';
+    const rest = punct ? after.slice(punct.length) : after;
     return (
         <h1 className={cls}>
-            {before}<em className="text-gold-shine italic font-normal inline-block pr-[0.08em] -mr-[0.08em]">{accent}</em>{after}
+            {before}<em className="text-gold-shine italic font-normal">{accent}{punct}</em>{rest}
         </h1>
     );
 }
@@ -517,7 +519,7 @@ export default function ServicePagePro({ service }) {
                                 <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#BF953F]">{platform.label || 'The Engine'}</span>
                             </div>
                             <h2 className="mb-3.5 text-[clamp(24px,3.2vw,34px)] font-bold tracking-tight text-[#fafafa]">{platform.title}</h2>
-                            <p className="text-sm leading-relaxed text-white/70">{platform.body}</p>
+                            <p className="text-sm leading-relaxed text-white/70"><RichText text={platform.body} /></p>
                         </div>
                         <div className="grid grid-cols-1 md:col-span-8 sm:grid-cols-2">
                             {(platform.features || []).map((f, i) => (

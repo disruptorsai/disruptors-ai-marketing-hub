@@ -73,8 +73,8 @@ export function usePageMeta({
       if (title && title.length > 60) {
         console.warn(`[usePageMeta] Title is ${title.length} characters (max 60): ${title}`);
       }
-      if (description && description.length > 160) {
-        console.warn(`[usePageMeta] Description is ${description.length} characters (max 160) on ${path}`);
+      if (description && description.length > 155) {
+        console.warn(`[usePageMeta] Description is ${description.length} characters (max 155) on ${path}`);
       }
     }
 

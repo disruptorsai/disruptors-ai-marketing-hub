@@ -19,8 +19,8 @@ export const TERMS = [
   {
     slug: 'ai-content',
     term: 'AI content',
-    seoTitle: 'AI Content: What It Is, Where It Helps and Where It Fails',
-    seoDescription: 'See where AI content saves time, where it falls short and how Google treats it, so you can publish useful work with care. Book a free strategy call.',
+    seoTitle: 'What Is AI Content? Uses, Limits and Google\'s Rules',
+    seoDescription: 'AI content is text, images, audio or video made with generative AI. See where it helps, where it fails and how to review it before publishing.',
     definition:
       'AI content is text, images, audio or video created with generative AI tools, usually from a prompt or source material. Used well, AI speeds up drafting and repurposing; published without human editing and fact-checking, it tends to be generic and can contain errors.',
     links: [],
@@ -51,8 +51,8 @@ export const TERMS = [
   {
     slug: 'social-proof',
     term: 'Social proof',
-    seoTitle: 'Social Proof: How Reviews and Testimonials Build Trust',
-    seoDescription: 'Help buyers feel confident choosing your business. See where reviews and testimonials work best and how to keep them honest. Book a free strategy call.',
+    seoTitle: 'What Is Social Proof? Examples and Where to Use Them',
+    seoDescription: 'Social proof includes reviews, ratings, testimonials and case studies. See examples, learn where to show them and how to keep them honest.',
     definition:
       'Social proof is evidence that other people trust and choose a business, such as reviews, ratings, testimonials, case studies, customer counts, logos and awards. Buyers lean on it to reduce risk when choosing between options they can\'t easily judge.',
     links: [],
@@ -230,9 +230,11 @@ export const PAGES = {
 - First drafts that an expert then edits.
 - Repurposing: turning transcripts into articles, posts and clips.
 - Variations for ads and [A/B testing](${G('ab-testing')}).
-- Image and video assets for testing.`],
+- Image and video assets for testing.
+- Clearer [prompt engineering](${G('prompt-engineering')}) so drafts start closer to the brief.
+- [AI social media marketing services](/solutions-social-media) that turn approved drafts into videos, carousels and captions.`],
       ['Where it falls short', `AI writes the average of what already exists. It lacks first-hand experience, local detail and original data, which are exactly what search engines, AI answer engines and readers value (see [E-E-A-T](${G('eeat')})). It can also state wrong facts confidently (see [AI hallucination](${G('ai-hallucination')})).`],
-      ['Google\'s position', `Google has said it rewards helpful, reliable content regardless of how it's produced, but that using automation to mass-produce pages mainly to manipulate rankings violates its spam policies. The safe approach: use AI to work faster, and have an expert add experience, check facts and own the result.`],
+      ['Google\'s position', `Google has said it rewards helpful, reliable content regardless of how it's produced, but that using automation to mass-produce pages mainly to manipulate rankings violates its spam policies. The safe approach: use AI to work faster, and have an expert add experience, check facts and own the result. Pages still have to get through [crawling and indexing](${G('crawling-and-indexing')}) before they can rank.`],
     ],
     related: ['generative-ai', 'eeat', 'brand-voice', 'content-repurposing'],
   },
@@ -268,11 +270,11 @@ export const PAGES = {
     sections: [
       ['Forms of social proof', `- Reviews and star ratings, especially on Google.
 - Testimonials with names, photos or video.
-- [Case studies](${G('case-study')}) with real results.
+- [Case studies](${G('case-study')}) with real results, including [Disruptors Media client case studies](/work).
 - Numbers: jobs completed, years in business, customers served.
 - Certifications, awards, licenses and association memberships.
 - Recognizable clients or partners.`],
-      ['Where to show it', `Next to every decision point: on service pages, beside forms and booking buttons, in ads, in follow-up emails and in sales proposals, not only on a separate reviews page.`],
+      ['Where to show it', `Next to every decision point: on service pages, beside forms and booking buttons, in ads, in follow-up emails and in sales proposals, not only on a separate reviews page. A clear answer page can also earn a [featured snippet](${G('featured-snippet')}) when the question matches how buyers search.`],
       ['Keep it real', `Use genuine, verifiable proof with permission. Fake or unsubstantiated reviews and testimonials are illegal under FTC rules, and buyers increasingly spot them. Specific beats generic: "fixed our AC the same afternoon" persuades more than "great service".`],
     ],
     related: ['review-generation', 'case-study', 'ugc', 'eeat'],

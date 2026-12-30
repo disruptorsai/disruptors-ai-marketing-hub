@@ -8,7 +8,7 @@ export const TERMS = [
     term: 'Fractional Chief AI Officer',
     definition:
       'A fractional Chief AI Officer (fractional CAIO) is an experienced AI leader who sets and runs a company\'s AI strategy part-time: choosing where AI will pay off, overseeing the build of AI systems, setting rules for responsible use and measuring results, without a full-time executive hire.',
-    links: [{ label: 'Fractional CAIO', to: '/solutions-fractional-caio' }],
+    links: [{ label: 'fractional Chief AI Officer services', to: '/solutions-fractional-caio' }],
   },
   {
     slug: 'fractional-cmo-vs-agency',
@@ -55,8 +55,8 @@ export const TERMS = [
   {
     slug: 'marketing-strategy',
     term: 'Marketing strategy',
-    seoTitle: 'Marketing Strategies: How to Build a Plan That Works',
-    seoDescription: 'Learn how to choose your customers, offer and channels, and how strategy differs from daily tactics. Book a free strategy call to plan yours.',
+    seoTitle: 'Marketing Strategies: A One-Page Plan for Your Business',
+    seoDescription: 'See how to build a marketing strategy around your customers, offer and channels, use a one-page planning format, and separate strategy from tactics.',
     definition:
       'A marketing strategy is the plan for how a business will win customers: who it targets, what it offers them and why they should choose it, which channels it uses to reach them, how much it spends, and how it measures results.',
     links: [{ label: 'Fractional CMO services', to: '/solutions-fractional-cmo' }],
@@ -276,7 +276,7 @@ Each item names an owner, a cost, a success metric and its dependencies.`],
 - What's the path from first contact to customer, and where does it leak?
 - How much can we spend to win a customer, and how will we measure it?`],
       ['Strategy vs. tactics', `Strategy is the choices: target, message, channels, budget. Tactics are the execution: the ads, posts, emails and pages. Most marketing problems come from jumping to tactics without the choices, which shows up as busy activity with unclear results.`],
-      ['A practical format', `One page: target customer, positioning, three priority channels, the funnel and follow-up, budget, and the five numbers that will be tracked monthly. Revisit it every quarter.`],
+      ['A practical format', `One page: target customer, positioning, three priority channels, the funnel and follow-up, budget, and the five numbers that will be tracked monthly. The page should also say how you will use [AI content](${G('ai-content')}), keep [internal linking](${G('internal-linking')}) clear, and measure results in [Google Analytics 4 (GA4)](${G('google-analytics-4')}). Revisit it every quarter.`],
     ],
     related: ['go-to-market-strategy', 'ideal-customer-profile', 'positioning', 'marketing-budget'],
   },

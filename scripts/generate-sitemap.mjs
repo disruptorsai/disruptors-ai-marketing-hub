@@ -104,6 +104,21 @@ if (existsSync(ROUTES)) {
 
 writeFileSync(SITEMAP, xml, 'utf8');
 
+// Listing data for the prerendered /blog index. Titles and links only; post bodies stay in Supabase.
+const blogIndex = posts
+  .filter((p) => p.slug && !redirected.has(`/blog/${p.slug}`.toLowerCase()))
+  .map((p) => ({
+    slug: p.slug,
+    title: p.title || p.slug,
+    excerpt: p.excerpt || '',
+    category: p.category || '',
+    image: p.featured_image || '',
+    tags: Array.isArray(p.tags) ? p.tags : [],
+    publishDate: p.published_at || p.created_at || '',
+  }));
+writeFileSync(join(ROOT, 'dist', 'blog-index.json'), JSON.stringify(blogIndex), 'utf8');
+console.log(`[sitemap] wrote ${blogIndex.length} blog listing row(s) to dist/blog-index.json.`);
+
 console.log(`[sitemap] added ${entries.length} blog URL(s) to dist/sitemap.xml.`);
 console.log(`[sitemap] added ${dataEntries.length} service-area / glossary URL(s).`);
 if (publicAdded) console.log(`[sitemap] added ${publicAdded} public route(s) missing from the sitemap.`);

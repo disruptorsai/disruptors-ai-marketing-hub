@@ -15,9 +15,9 @@ import ServicePagePro from '../components/solutions/ServicePagePro';
 // no longer claim it.
 const service = {
   title: 'Fractional CMO Services',
-  seoTitle: 'Fractional CMO Services | Disruptors Media',
+  seoTitle: 'Fractional CMO Services & Fractional CMO Agency | Disruptors',
   seoDescription:
-    'A fractional CMO is a part-time chief marketing officer who owns your strategy, team and results. What a fractional CMO does and when to hire one.',
+    'Fractional CMO services for service businesses: strategy, ads, SEO and lead generation run by a senior CMO, measured in booked jobs and calls.',
   eyebrow: 'Fractional CMO',
   headline: 'Fractional CMO leadership, without the executive salary.',
   headlineAccent: 'without',
@@ -144,6 +144,7 @@ const service = {
       { kind: 'Service', label: 'Fractional Chief AI Officer', to: '/solutions-fractional-caio', desc: 'Senior AI leadership that installs systems across marketing, sales and operations.' },
       { kind: 'Guide', label: 'What a fractional CMO really costs', to: '/blog/what-a-fractional-cmo-really-costs-in-2026-and-how-to-tell-if-you-re-overpaying', desc: 'How pricing works and how to tell if you\'re overpaying.' },
       { kind: 'Guide', label: 'Fractional CMO vs. full-time CMO vs. agency', to: '/blog/fractional-cmo-vs-full-time-vs-agency-which-one-your-business-actually-needs', desc: 'Which model fits your stage of growth.' },
+      { kind: 'Location', label: 'fractional CMO in Utah', to: '/utah', desc: 'Utah fractional CMO and CAIO services from the North Salt Lake team.' },
     ],
   },
 

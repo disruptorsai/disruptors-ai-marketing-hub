@@ -9,7 +9,9 @@ import ServicePagePro from '../components/solutions/ServicePagePro';
 // FAQs are self-contained, liftable answers.
 const service = {
   title: 'Social Media Marketing',
-  seoTitle: 'AI Social Media Marketing Services | Disruptors Media',
+  seoTitle: 'AI Social Media Marketing: Video, Carousels & Captions',
+  seoDescription:
+    'Disruptors Media turns your expertise into videos, carousels and captions, manages comments and tracks results through a system your business keeps.',
   eyebrow: 'Social Media Marketing',
   headline: 'Show up daily. Turn attention into pipeline.',
   headlineAccent: 'attention',
@@ -30,7 +32,7 @@ const service = {
   platform: {
     label: 'The Engine',
     title: 'One content engine, every platform.',
-    body: "Your voice, captured once and reshaped into dozens of native posts: Reels, Shorts, carousels, threads. AI handles the volume. Our team guards the taste. You keep the system and the audience it builds.",
+    body: "Your voice, captured once and reshaped into dozens of native posts: Reels, Shorts, carousels, threads. AI handles the volume. Our team guards the taste. You keep the system and the audience it builds. Longer conversations can start on the [Disruptors Media podcast and studio](/podcast).",
     features: [
       { num: '01', title: 'From idea to feed, fast', desc: 'A single filming day or voice note becomes weeks of platform-ready content. AI drafts, our editors polish, and it ships on schedule.', viz: 'terminal' },
       { num: '02', title: 'Right post, right platform', desc: 'Every asset is cut, captioned, and formatted for where it lands (TikTok, Reels, LinkedIn, YouTube), so nothing gets posted flat or ignored.', viz: 'routing' },
@@ -107,6 +109,14 @@ const service = {
       answer: 'You will see reach and engagement climb within 30 to 60 days as the calendar fills and the content library grows. Meaningful audience growth and steady lead flow typically take 3 to 6 months, because social compounds. Every post keeps working long after it goes live.',
     },
   ],
+
+  related: {
+    links: [
+      { kind: 'Service', label: 'Disruptors Media podcast and studio', to: '/podcast', desc: 'Long-form conversations and studio production.' },
+      { kind: 'Service', label: 'Video production', to: '/services/video-production', desc: 'Brand, proof, and campaign video.' },
+      { kind: 'Guide', label: 'AI content', to: '/glossary/ai-content', desc: 'Where AI helps and where it falls short.' },
+    ],
+  },
 
   cta_label: 'Book a free strategy call',
   cta_link: 'free-proposal',

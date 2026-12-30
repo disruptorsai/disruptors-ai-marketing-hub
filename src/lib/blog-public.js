@@ -365,6 +365,11 @@ export const BLOG_SEO_OVERRIDES = {
     description:
       'Review repetitive tasks and rank them by impact so you know which business processes to automate before you choose any tools. Book a free strategy call.',
   },
+  'what-is-the-difference-between-seo-aeo-and-geo': {
+    title: 'SEO vs AEO vs GEO: Differences Explained (2027 Guide)',
+    description:
+      'SEO ranks pages on Google, AEO wins direct answers, and GEO gets you cited by ChatGPT and AI Overviews. See how they differ and what to do for each.',
+  },
 };
 
 const CONTENT_LINK_REWRITES = [
@@ -377,6 +382,8 @@ const CONTENT_LINK_REWRITES = [
   [/https?:\/\/(?:www\.)?searchenginejournal\.com\/ai-content-seo\/?/gi, 'https://developers.google.com/search/docs/fundamentals/creating-helpful-content'],
   [/https?:\/\/(?:www\.)?salesforce\.com\/resources\/articles\/marketing-intelligence\/?/gi, 'https://www.salesforce.com/marketing/intelligence/'],
   [/https?:\/\/(?:www\.)?salesforce\.com\/resources\/research-reports\/marketing-automation\/?/gi, 'https://www.salesforce.com/marketing/automation/'],
+  [/https?:\/\/(?:www\.)?disruptorsmedia\.com\/book-strategy-session\/?/gi, '/free-proposal'],
+  [/\/book-strategy-session\/?/gi, '/free-proposal'],
 ];
 
 export function rewriteBlogContentLinks(content) {

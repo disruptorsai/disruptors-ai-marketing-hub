@@ -10,6 +10,7 @@ import ServicePagePro from '../components/solutions/ServicePagePro';
 const service = {
   title: 'CRM Management',
   seoTitle: 'CRM Setup & Management Services | Disruptors Media',
+  seoDescription: 'CRM setup and management for service businesses: clean pipelines, automated follow-up, and reporting in a system your team owns.',
   eyebrow: 'CRM Management',
   headline: 'Your pipeline, finally running itself.',
   headlineAccent: 'itself',
@@ -91,6 +92,14 @@ const service = {
       answer: 'A traditional agency rents you services and keeps the systems. We act as your fractional Chief AI Officer and build the CRM infrastructure inside your business. You own the platform, the data, and every automation we install. You get full-agency capability without the permanent retainer or the vendor lock-in.',
     },
   ],
+
+  related: {
+    links: [
+      { kind: 'Service', label: 'Email and CRM automation', to: '/services/email-automation', desc: 'Nurture, reminders, and follow-up sequences.' },
+      { kind: 'Service', label: 'Lead generation', to: '/solutions-lead-generation', desc: 'Fill the pipeline with people ready to book.' },
+      { kind: 'Industry', label: 'Home services', to: '/industries/home-services', desc: 'Ads, SEO, and follow-up for home service companies.' },
+    ],
+  },
 
   cta_label: 'Book a free strategy call',
   cta_link: 'free-proposal',

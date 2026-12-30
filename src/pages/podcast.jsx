@@ -31,8 +31,8 @@ const corporateStudioImages = [
 
 export default function Podcast() {
   usePageMeta({
-    title: 'Podcast: AI, Marketing & Business Growth | Disruptors Media',
-    description: 'The Disruptors Media podcast: conversations on AI, marketing, and building businesses that win in the new search era.',
+    title: 'Disruptors Media Podcast and Podcast Studio Services',
+    description: 'The Disruptors Media podcast covers AI, marketing and business growth. See how our podcast studio takes a show from concept to distribution.',
     path: '/podcast',
     jsonLd: breadcrumb('Podcast', '/podcast'),
   });

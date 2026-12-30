@@ -495,9 +495,9 @@ function VideoTestimonialModal({ item, onClose }) {
 
 export default function Work() {
   usePageMeta({
-    title: 'Our Work: Client Case Studies | Disruptors Media',
+    title: 'Disruptors Media Case Studies and Client Results',
     description:
-      'See how Disruptors Media drives results with AI-powered marketing. Case studies across healthcare, finance, construction, tech, and more.',
+      'Explore Disruptors Media client case studies and video testimonials across healthcare, finance, construction, technology and other industries.',
     path: '/work',
     jsonLd: breadcrumb('Work', '/work'),
   });
@@ -566,7 +566,7 @@ export default function Work() {
             <div className="max-w-2xl">
               <Eyebrow>In Their Words</Eyebrow>
               <h2 className="mt-4 text-[clamp(26px,3.6vw,40px)] font-bold tracking-tight text-white">Client video testimonials</h2>
-              <p className="mt-3 text-white/75">Hear directly from the business owners behind the results.</p>
+              <p className="mt-3 text-white/75">Hear directly from the business owners behind the results. This is one form of proof; see <Link to="/glossary/social-proof" className="text-[#BF953F] underline underline-offset-4">what social proof means</Link>.</p>
             </div>
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/70">Swipe · Click to watch</p>
           </div>
@@ -642,7 +642,7 @@ export default function Work() {
             Ready to be the next <span className="text-gold-shine">success story</span>?
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-white/60">
-            Book a free strategy call and we'll map the highest-impact systems to install in your business first.
+            Book a free strategy call and we'll map the highest-impact systems to install in your business first. You can also review our <Link to="/solutions" className="text-[#BF953F] underline underline-offset-4">AI marketing and automation services</Link> or <Link to="/about" className="text-[#BF953F] underline underline-offset-4">meet the Disruptors Media team</Link>.
           </p>
           <Link
             to={createPageUrl('free-proposal')}

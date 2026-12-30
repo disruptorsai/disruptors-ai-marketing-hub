@@ -161,7 +161,7 @@ export default function FreeResources() {
             </h1>
 
             <p className="text-xl text-white/70 max-w-2xl mx-auto mb-8">
-              Open printable checklists for local SEO, AI search, conversion, and reporting.
+              Open printable checklists for local SEO, AI search, conversion, and reporting. For a short glossary of overloaded AI terms, read <Link to="/resources-ai-suitcase-terms-decoded" className="text-[#BF953F] underline underline-offset-4">AI suitcase terms, decoded</Link>.
             </p>
 
             {/* Search Bar */}
@@ -227,6 +227,8 @@ export default function FreeResources() {
               </select>
             </div>
           </motion.div>
+
+          <h2 className="mb-3 text-2xl font-bold text-white">Checklists and guides</h2>
 
           {/* Results Count */}
           <div className="text-white/70 text-sm mb-6">

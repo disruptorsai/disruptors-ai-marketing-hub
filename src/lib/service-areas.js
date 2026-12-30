@@ -188,32 +188,44 @@ export function cityInsights(c) {
 // generated defaults below. H1s and body copy are unchanged.
 const CITY_SEO = {
     'huntsville-al': {
-        title: 'AI Marketing Huntsville, AL: Get Found and Follow Up',
-        description: 'Help your Huntsville service business get found on Google and in AI answers, with automated follow-up for new leads. Book a free strategy call.',
+        title: 'AI Marketing Agency in Huntsville, AL | Disruptors Media',
+        description: 'Huntsville service businesses can work with Disruptors Media to get found on Google and in AI answers and automate follow-up with new leads.',
     },
     'baton-rouge-la': {
         title: 'AI Search Agency Baton Rouge, LA | Disruptors Media',
-        description: 'Help Baton Rouge customers find your service business on Google and through AI assistants, and follow up with leads automatically. Book a free strategy call.',
+        description: 'Find out how Disruptors Media helps Baton Rouge service businesses appear on Google and in AI assistants, and follows up with new leads automatically.',
     },
     'ogden-ut': {
         title: 'Northern Utah AI Advertising for Ogden Service Businesses',
-        description: 'Connect with customers in Ogden and Northern Utah through AI marketing, local SEO and automated lead follow-up. See if it\'s a fit. Book a free strategy call.',
+        description: 'Connect with customers in Ogden and Northern Utah through AI marketing, local SEO and automated lead follow-up. Book a free strategy call.',
     },
     'paterson-nj': {
-        title: 'AI Marketing Agency NJ for Paterson Service Businesses',
-        description: 'Improve how customers find your New Jersey service business on Google and in AI search, and automate follow-up with new leads. Book a free strategy call.',
+        title: 'AI Marketing Agency NJ | Paterson, NJ | Disruptors Media',
+        description: 'Disruptors Media helps Paterson and New Jersey service businesses get found on Google and in AI search, and automates follow-up with new leads.',
     },
     'boise-id': {
-        title: 'AI Marketing Agency Boise, ID for Service Businesses',
-        description: 'Connect with Boise customers on Google and in AI answers, and follow up with new leads automatically in your own accounts. Book a free strategy call.',
+        title: 'AI Marketing Agency Boise | SEO & Lead Follow-Up',
+        description: 'Disruptors Media helps Boise, ID service businesses get found on Google and in AI answers, respond to leads and automate follow-up in their own accounts.',
     },
     'st-louis-mo': {
         title: 'AI Marketing Company St. Louis, MO | Disruptors Media',
-        description: 'Help St. Louis customers find your service business and make sure new inquiries get a response with local SEO and lead automation. Book a free strategy call.',
+        description: 'Help St. Louis customers find your service business and make sure new inquiries get a response with local SEO and lead automation.',
     },
     'toledo-oh': {
         title: 'Marketing Automation Agency Toledo, OH: Better Follow-Up',
         description: 'Respond to Toledo leads, book appointments and keep every inquiry in one place with automation built in your own accounts. Book a free strategy call.',
+    },
+    'jersey-city-nj': {
+        title: 'AI Marketing Services New Jersey | Jersey City, NJ',
+        description: 'Disruptors Media offers Jersey City, NJ businesses local SEO, AI search visibility, lead follow-up and automation, built in your own accounts.',
+    },
+    'eugene-or': {
+        title: 'Artificial Intelligence Marketing in Eugene, OR',
+        description: 'Disruptors Media brings artificial intelligence marketing to Eugene, OR businesses: local SEO, AI search visibility, lead follow-up and automation.',
+    },
+    'salt-lake-city-ut': {
+        title: 'AI Marketing Agency Salt Lake City | Disruptors Media',
+        description: 'Salt Lake City AI marketing agency and fractional CMO for local service businesses: local SEO, AI search visibility, ads and automated lead follow-up.',
     },
 };
 
@@ -227,7 +239,7 @@ export function cityTitle(c) {
 
 export function cityDescription(c) {
     if (CITY_SEO[c.slug]?.description) return CITY_SEO[c.slug].description;
-    return `AI marketing for ${c.name}, ${c.st} businesses: local SEO, AI search visibility, lead follow-up and automation, built in your accounts. Book a call with Kyle.`;
+    return `AI marketing for ${c.name}, ${c.st} businesses: local SEO, AI search visibility, and lead follow-up in accounts you own. Book a call.`;
 }
 
 export function cityHasCustomSeo(c) {
