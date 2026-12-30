@@ -233,6 +233,7 @@ export default function Layout({ children, currentPageName }) {
         {
           name: "Learn",
           children: [
+            { name: "Research", path: "research", desc: "Sourced marketing statistics and reports." },
             { name: "Glossary", path: "glossary", desc: "AI marketing terms, explained." },
             { name: "Blog", path: "blog", desc: "Guides and insights." },
             { name: "Videos", path: "videos", desc: "Long-form AI marketing videos." },

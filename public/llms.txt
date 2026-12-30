@@ -38,6 +38,8 @@
 - [Conversion rate optimization](https://disruptorsmedia.com/services/conversion-rate-optimization): Turn more website visits into calls, forms, and booked jobs
 - [AI mention monitoring](https://disruptorsmedia.com/services/ai-mention-monitoring): Track whether ChatGPT, Gemini, Perplexity, Grok, and Google AI Overviews name the business
 - [AI Marketing Glossary](https://disruptorsmedia.com/glossary): Plain-English definitions of 158 AI search, local SEO, AI agent, fractional leadership, CRM, paid ads and content terms; each term has its own page at /glossary/<term>
+- [Research](https://disruptorsmedia.com/research): Sourced marketing statistics and reports for service businesses
+- [AI search and local marketing statistics for service businesses (2027)](https://disruptorsmedia.com/research/ai-search-and-local-marketing-statistics-2027): Forty-four published figures on AI search, Google Business Profile, reviews, paid search, lead follow-up, and mobile websites, each tied to the original source
 
 ## Locations
 - [Utah](https://disruptorsmedia.com/utah): Fractional Chief AI Officer (CAIO) and CMO based in North Salt Lake, serving Salt Lake City and Utah businesses
@@ -52,4 +54,5 @@
 - [Podcast](https://disruptorsmedia.com/podcast): Episodes and interviews
 - [Videos](https://disruptorsmedia.com/videos): Long-form AI marketing videos from Kyle Painter
 - [Free Resources](https://disruptorsmedia.com/free-resources): Free downloadable marketing guides and templates
+- [Research](https://disruptorsmedia.com/research): Sourced marketing statistics and reports for service businesses
 - [Billboard](https://disruptorsmedia.com/billboard): Landing page for the Disruptors Media physical billboard campaign
