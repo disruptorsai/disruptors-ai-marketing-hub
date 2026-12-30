@@ -1,39 +1,71 @@
-# Cloudflare-compatible redirects.
+# Cloudflare static-asset redirects. These run without invoking the Worker,
+# including when a leftover prerendered HTML file still exists at the old URL.
 #
-# SPA routing is configured in wrangler.jsonc with
-# assets.not_found_handling = "single-page-application". Do not add a
-# `/* /index.html 200` rewrite here; combining both mechanisms causes Wrangler
-# to reject the deployment as an infinite loop.
+# Do not add a `/* /index.html 200` rewrite here. Unknown URLs are handled by
+# worker/index.js so real app routes get the SPA shell and everything else
+# gets a real 404.
 #
-# Cloudflare _redirects files do not support 404 rewrites. Scanner and exploit
-# paths should be blocked with Cloudflare WAF rules or a Worker request handler.
+# Trailing-slash 301s for ordinary pages are listed after the canonical
+# redirects so /pricing/ goes straight to /free-proposal.
 
 /free-business-audit   /marketing-audit   301
+/free-business-audit/  /marketing-audit   301
 /tools-seo-audit       /marketing-audit   301
+/tools-seo-audit/      /marketing-audit   301
 /gallery               /work              301
+/gallery/              /work              301
 /privacy-policy        /privacy           301
+/privacy-policy/       /privacy           301
 /pricing               /free-proposal     301
+/pricing/              /free-proposal     301
 /book-strategy-session /free-proposal     301
 /book-strategy-session/ /free-proposal    301
+/home                  /                  301
+/home/                 /                  301
+/resources             /ai-tools          301
+/resources/            /ai-tools          301
 /work-granite-paving   /work              301
+/work-granite-paving/  /work              301
 /work-timber-view-financial  /work         301
+/work-timber-view-financial/ /work         301
 /work-auto-trim-utah   /work              301
+/work-auto-trim-utah/  /work              301
 /work-muscle-works     /work              301
+/work-muscle-works/    /work              301
 /work-neuro-mastery    /work              301
+/work-neuro-mastery/   /work              301
 /work-saas-content-engine  /work          301
+/work-saas-content-engine/ /work          301
 /work-sound-corrections  /work            301
+/work-sound-corrections/ /work            301
 /work-the-wellness-way  /work             301
+/work-the-wellness-way/ /work             301
 /work-tradeworx-usa    /work              301
+/work-tradeworx-usa/   /work              301
 /work-joxel-group      /work              301
+/work-joxel-group/     /work              301
 /do-not-sell           /privacy#your-privacy-choices   301
+/do-not-sell/          /privacy#your-privacy-choices   301
 /do-not-sell-or-share  /privacy#your-privacy-choices   301
+/do-not-sell-or-share/ /privacy#your-privacy-choices   301
 /ccpa                  /privacy#your-privacy-choices   301
+/ccpa/                 /privacy#your-privacy-choices   301
 
 # Blog merges from the SEO keyword map (Rico, SOP-SEO-01, decided by Camilo 2026-11-21 to 11-25).
 # The source posts compete for the same searches as their targets. scripts/generate-sitemap.mjs
 # reads this file and leaves redirected posts out of the sitemap (and so out of the prerender).
 /blog/what-a-fractional-cmo-actually-does-and-why-founders-are-skipping-the-full-time-   /solutions-fractional-cmo   301
+/blog/what-a-fractional-cmo-actually-does-and-why-founders-are-skipping-the-full-time-/  /solutions-fractional-cmo   301
 # ON HOLD (2026-12-03): enable once the Salmon HVAC example has been moved into the SEO/AEO/GEO
 # comparison post in the blog admin; until then the GEO-vs-SEO post stays live. Remove the "# " to enable.
 # /blog/geo-vs-seo-why-ranking-1-on-google-won-t-save-you-in-the-ai-search-era   /blog/what-is-the-difference-between-seo-aeo-and-geo   301
 /blog/the-role-of-a-chief-ai-officer-what-every-business-owner-needs-to-know   /blog/meet-the-fractional-chief-ai-officer-the-role-every-smb-will-wish-it-hired-first   301
+/blog/the-role-of-a-chief-ai-officer-what-every-business-owner-needs-to-know/  /blog/meet-the-fractional-chief-ai-officer-the-role-every-smb-will-wish-it-hired-first   301
+
+# Slashless canonical URLs. Cloudflare html_handling would 307 these; the
+# Worker used to 301 them. Keep 301 without invoking the Worker.
+/:a/                 /:a                 301
+/:a/:b/              /:a/:b              301
+/:a/:b/:c/           /:a/:b/:c           301
+/:a/:b/:c/:d/        /:a/:b/:c/:d        301
+/:a/:b/:c/:d/:e/     /:a/:b/:c/:d/:e     301
