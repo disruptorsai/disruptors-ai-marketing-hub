@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { SITE_PAPER_BG } from '@/utils/site-background';
+import RelatedLinksGrid from '@/components/shared/RelatedLinksGrid';
 
 // Shared pieces for the programmatic SEO pages (service areas, glossary terms), styled to match
 // ServicePagePro and /glossary: dark hero, paper content sections, gold accents.
@@ -95,22 +96,7 @@ export function FaqList({ faqs, eyebrow = 'Questions', title = 'Frequently asked
     );
 }
 
-/** Grid of link cards on paper. links: [{ to, label, desc?, kind? }] */
-export function LinkCards({ links, columns = 3 }) {
-    const cols = columns === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3';
-    return (
-        <div className={`grid grid-cols-1 gap-4 ${cols}`}>
-            {links.map((l) => (
-                <Link
-                    key={l.to}
-                    to={l.to}
-                    className="group flex flex-col rounded-[16px] border border-black/10 bg-white p-6 transition-colors hover:border-[#8a6a1f]/60"
-                >
-                    {l.kind && <span className="font-mono text-[11px] uppercase tracking-[0.16em]" style={{ color: GOLD_DEEP }}>{l.kind}</span>}
-                    <span className="mt-1 text-lg font-bold tracking-tight text-[#0b0b0c] transition-colors group-hover:text-[#8a6a1f]">{l.label}</span>
-                    {l.desc && <span className="mt-2 text-sm leading-relaxed text-black/75">{l.desc}</span>}
-                </Link>
-            ))}
-        </div>
-    );
+/** Grid of related-link cards. links: [{ to, label, desc?, kind? }] */
+export function LinkCards({ links }) {
+    return <RelatedLinksGrid items={links} bare />;
 }

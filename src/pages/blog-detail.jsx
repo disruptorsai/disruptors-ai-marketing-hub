@@ -9,6 +9,7 @@ import usePageMeta, { truncateDescription } from '@/hooks/usePageMeta';
 import { useParams } from 'react-router-dom';
 import { resolveBlogImage, resolveBlogImageAbsolute, resolveBlogImageSize, rewriteBlogContentLinks, relatedBlogPosts, BLOG_SEO_OVERRIDES, normalizeBlogHeadings, blogTitleOverride } from '@/lib/blog-public';
 import { Link } from 'react-router-dom';
+import RelatedLinksGrid from '@/components/shared/RelatedLinksGrid';
 
 const ORG_ID = 'https://disruptorsmedia.com/#organization';
 
@@ -463,18 +464,19 @@ export default function BlogDetail() {
                 )}
 
                 {relatedBlogPosts(post.slug).length > 0 && (
-                    <nav className="mt-16 border-t border-white/10 pt-8" aria-label="Related articles">
-                        <h2 className="mb-4 text-2xl font-bold text-[#fafafa]">Related articles</h2>
-                        <ul className="space-y-3">
-                            {relatedBlogPosts(post.slug).map((item) => (
-                                <li key={item.slug}>
-                                    <Link to={item.href} className="text-[#BF953F] hover:underline">
-                                        {item.label}
-                                    </Link>
-                                </li>
-                            ))}
-                        </ul>
-                    </nav>
+                    <div className="mt-16">
+                        <RelatedLinksGrid
+                            id="related-articles"
+                            title="Related articles"
+                            items={relatedBlogPosts(post.slug).map((item) => ({
+                                to: item.href,
+                                label: item.label,
+                                desc: item.desc,
+                                kind: 'Article',
+                            }))}
+                            contained={false}
+                        />
+                    </div>
                 )}
 
                 {/* Share Buttons */}

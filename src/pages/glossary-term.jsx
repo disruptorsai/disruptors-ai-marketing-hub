@@ -3,7 +3,8 @@ import { Link, useParams } from 'react-router-dom';
 import { usePageMeta, truncateDescription } from '@/hooks/usePageMeta';
 import NotFound from './404.jsx';
 import BookWithKyle from '@/components/shared/BookWithKyle';
-import { SITE_URL, DARK_BG, PAPER_BG, GOLD_DEEP, breadcrumbTrail, Crumbs, Eyebrow, LinkCards } from '@/components/shared/SeoPageParts';
+import { SITE_URL, DARK_BG, PAPER_BG, breadcrumbTrail, Crumbs, Eyebrow } from '@/components/shared/SeoPageParts';
+import RelatedLinksGrid from '@/components/shared/RelatedLinksGrid';
 import { termBySlug, termHeading, termTitle, termPath } from '@/data/glossary';
 
 // One page per glossary term: /glossary/<slug> (Tyler, 3 Dec 2026: glossary terms as separate
@@ -131,41 +132,51 @@ export default function GlossaryTerm() {
                     {t.links?.length > 0 && (
                         <div>
                             <h2 className="text-[clamp(20px,2.6vw,26px)] font-bold tracking-tight">Go deeper</h2>
-                            <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
-                                {t.links.map((l) => (
-                                    <li key={l.to}>
-                                        <Link to={l.to} className="font-mono text-[12px] uppercase tracking-[0.1em] hover:underline" style={{ color: GOLD_DEEP }}>{l.label} →</Link>
-                                    </li>
-                                ))}
-                            </ul>
+                            <div className="mt-4">
+                                <RelatedLinksGrid
+                                    bare
+                                    items={t.links.map((l) => ({
+                                        to: l.to,
+                                        label: l.label,
+                                        desc: 'Open the page that covers this in more detail.',
+                                        kind: 'Guide',
+                                    }))}
+                                />
+                            </div>
                         </div>
                     )}
                 </article>
             </section>
 
-            {/* ===== RELATED TERMS (paper) ===== */}
             {related.length > 0 && (
-                <section className="border-t border-black/10 py-[clamp(48px,7vw,80px)] text-[#0b0b0c]" style={PAPER_BG}>
-                    <div className="mx-auto max-w-6xl px-[clamp(18px,5vw,24px)]">
-                        <Eyebrow light>Related terms</Eyebrow>
-                        <div className="mt-6">
-                            <LinkCards links={related.map((r) => ({ to: termPath(r), label: r.term, desc: truncateDescription(r.definition, 120) }))} />
-                        </div>
-                        <div className="mt-10">
-                            <h2 className="text-[17px] font-bold tracking-tight">More in {group.title}</h2>
-                            <ul className="mt-3 flex flex-wrap gap-2">
-                                {siblings.map((s) => (
-                                    <li key={s.slug}>
-                                        <Link to={termPath(s)} className="inline-flex rounded-full border border-black/15 bg-white px-3.5 py-1.5 text-[14px] transition-colors hover:border-[#8a6a1f] hover:text-[#8a6a1f]">{s.term}</Link>
-                                    </li>
-                                ))}
-                            </ul>
-                            <p className="mt-6">
-                                <Link to="/glossary" className="font-mono text-[12px] uppercase tracking-[0.12em] hover:underline" style={{ color: GOLD_DEEP }}>Full glossary →</Link>
-                            </p>
-                        </div>
-                    </div>
-                </section>
+                <>
+                    <RelatedLinksGrid
+                        id="related-terms"
+                        eyebrow="Related terms"
+                        title="Related glossary terms"
+                        items={related.map((r) => ({
+                            to: termPath(r),
+                            label: r.term,
+                            desc: truncateDescription(r.definition, 120),
+                            kind: 'Term',
+                        }))}
+                        contained={false}
+                    />
+                    <RelatedLinksGrid
+                        id="glossary-siblings"
+                        title={`More in ${group.title}`}
+                        items={siblings.map((s) => ({
+                            to: termPath(s),
+                            label: s.term,
+                            desc: truncateDescription(s.definition, 120),
+                            kind: 'Term',
+                        }))}
+                        contained={false}
+                        footer={(
+                            <Link to="/glossary" className="font-mono text-[12px] uppercase tracking-[0.12em] text-[#BF953F] hover:underline">Full glossary →</Link>
+                        )}
+                    />
+                </>
             )}
 
             <BookWithKyle source="glossary_term" heading="Put it to work. Talk it through with Kyle." />

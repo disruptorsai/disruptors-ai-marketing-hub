@@ -6,6 +6,7 @@ import { SITE_PAPER_BG } from '@/utils/site-background';
 import HeroBackground from '@/components/shared/HeroBackground';
 import DecorativeHeroVideo from '@/components/shared/DecorativeHeroVideo';
 import { heroForService } from '@/data/serviceHeroVideos';
+import RelatedLinksGrid from '@/components/shared/RelatedLinksGrid';
 
 const GOLD = '#BF953F';
 const GOLD_DEEP = '#8a6a1f';
@@ -165,25 +166,13 @@ export default function MarketingPage({
       )}
 
       {related.length > 0 && (
-        <section className="pb-[clamp(48px,8vw,90px)]">
-          <div className="mx-auto max-w-6xl px-[clamp(18px,5vw,24px)]">
-            <Eyebrow>Keep reading</Eyebrow>
-            <h2 className="mt-3.5 text-[clamp(24px,3.2vw,34px)] font-bold tracking-tight">Related services and guides</h2>
-            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
-              {related.map((item) => (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  className="group flex flex-col rounded-[16px] border border-white/10 p-6 transition-colors hover:border-[#BF953F]/60 hover:bg-white/[0.02]"
-                >
-                  {item.kind && <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#BF953F]">{item.kind}</span>}
-                  <span className="mt-2 text-lg font-bold tracking-tight text-[#fafafa] transition-colors group-hover:text-[#BF953F]">{item.label}</span>
-                  {item.desc && <span className="mt-2 text-sm leading-relaxed text-white/60">{item.desc}</span>}
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
+        <RelatedLinksGrid
+          id="related"
+          eyebrow="Keep reading"
+          title="Related services and guides"
+          items={related}
+          contained={false}
+        />
       )}
 
       <section className="py-[clamp(56px,9vw,110px)] text-[#0b0b0c]" style={PAPER_BG}>

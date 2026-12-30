@@ -11,6 +11,7 @@ import {
     Cpu, Vault, GraduationCap, ClockCountdown, UsersThree, PlugsConnected, ListChecks, Lightning, ArrowsClockwise, HourglassSimple, ChartLineUp, Keyboard, BellRinging, Funnel, SealCheck, Broom, Binoculars, Brain, Blueprint, RocketLaunch, PuzzlePiece, Trophy, Target, Robot, Handshake, Presentation, CurrencyCircleDollar, Compass, Engine, UserFocus, PaperPlaneTilt, ChartBar, FlowArrow, FastForward, Flask, FunnelSimple, TrendDown, Medal, NotePencil, FilmStrip, Crown, ShareNetwork, CalendarCheck, Ranking, ChatCenteredText, Code, MagnifyingGlass, Magnet, TrendUp, MagicWand, FrameCorners, ChartPieSlice, Broadcast, Megaphone,
 } from './duotoneIcons';
 import { usePageMeta, breadcrumb, truncateDescription } from '@/hooks/usePageMeta';
+import RelatedLinksGrid from '@/components/shared/RelatedLinksGrid';
 
 /**
  * ServicePagePro — Hybrid service-page template (locked direction).
@@ -682,26 +683,13 @@ export default function ServicePagePro({ service }) {
 
             {/* ===== RELATED (dark) — optional internal links to sibling services and guides ===== */}
             {related?.links?.length > 0 && (
-                <section id="related" className="pb-[clamp(48px,8vw,90px)]">
-                    <div className="mx-auto max-w-6xl px-[clamp(18px,5vw,24px)]">
-                        <motion.div {...reveal} className="max-w-[44rem]">
-                            <Eyebrow>{related.eyebrow || 'Keep reading'}</Eyebrow>
-                            <h2 className="mt-3.5 text-[clamp(24px,3.2vw,34px)] font-bold tracking-tight text-[#fafafa]">{related.title || 'Related services and guides.'}</h2>
-                        </motion.div>
-                        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
-                            {related.links.map((l) => (
-                                <Link
-                                    key={l.to} to={l.to}
-                                    className="group flex flex-col rounded-[16px] border border-white/10 p-6 transition-colors hover:border-[#BF953F]/60 hover:bg-white/[0.02]"
-                                >
-                                    {l.kind && <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#BF953F]">{l.kind}</span>}
-                                    <span className="mt-2 text-lg font-bold tracking-tight text-[#fafafa] transition-colors group-hover:text-[#BF953F]">{l.label}</span>
-                                    {l.desc && <span className="mt-2 text-sm leading-relaxed text-white/60">{l.desc}</span>}
-                                </Link>
-                            ))}
-                        </div>
-                    </div>
-                </section>
+                <RelatedLinksGrid
+                    id="related"
+                    eyebrow={related.eyebrow || 'Keep reading'}
+                    title={related.title || 'Related services and guides.'}
+                    items={related.links}
+                    contained={false}
+                />
             )}
 
             <div className="h-6" />

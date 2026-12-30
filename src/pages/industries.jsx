@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import MarketingPage, { Section, CardGrid } from '@/components/marketing/MarketingPage';
+import RelatedLinksGrid from '@/components/shared/RelatedLinksGrid';
 import { HOME_SERVICE_TRADE_INDUSTRIES, CONSTRUCTION_REMODEL_INDUSTRIES, PROFESSIONAL_INDUSTRY_PAGES } from '@/data/industries';
 import { HERO_VIDEOS } from '@/data/heroVideos';
 
@@ -57,41 +58,45 @@ export default function IndustriesHub() {
         <p>
           Home service buyers search locally, compare a short list, and call whoever looks credible and answers. Paid ads and SEO cover that buying pattern, then follow-up books the job.
         </p>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {HOME_SERVICE_TRADE_INDUSTRIES.map((item) => (
-            <Link key={item.slug} to={`/industries/${item.slug}`} className="group rounded-[16px] border border-[#BF953F]/40 bg-[#0f0f14] p-6 transition-colors hover:border-[#BF953F]">
-              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#BF953F]">{item.eyebrow}</span>
-              <h3 className="mt-2 text-xl font-bold tracking-tight group-hover:text-[#BF953F]">{item.name}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-white/60">{item.menuDesc}</p>
-            </Link>
-          ))}
+        <div className="mt-6">
+          <RelatedLinksGrid
+            bare
+            items={HOME_SERVICE_TRADE_INDUSTRIES.map((item) => ({
+              to: `/industries/${item.slug}`,
+              label: item.name,
+              desc: item.menuDesc,
+              kind: item.eyebrow,
+            }))}
+          />
         </div>
       </Section>
 
       <Section eyebrow="Construction and remodeling" title="Construction and remodeling">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {CONSTRUCTION_REMODEL_INDUSTRIES.map((item) => (
-            <Link key={item.slug} to={`/industries/${item.slug}`} className="group rounded-[16px] border border-white/10 p-6 transition-colors hover:border-[#BF953F]/60 hover:bg-white/[0.02]">
-              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#BF953F]">{item.eyebrow}</span>
-              <h3 className="mt-2 text-lg font-bold tracking-tight group-hover:text-[#BF953F]">{item.name}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-white/75">{item.menuDesc}</p>
-            </Link>
-          ))}
-        </div>
+        <RelatedLinksGrid
+          bare
+          items={CONSTRUCTION_REMODEL_INDUSTRIES.map((item) => ({
+            to: `/industries/${item.slug}`,
+            label: item.name,
+            desc: item.menuDesc,
+            kind: item.eyebrow,
+          }))}
+        />
       </Section>
 
       <Section eyebrow="Professional, medical, and commercial" title="Professional, medical, and commercial">
         <p>
           Disruptors Media also works with clinics, professional firms, commercial service companies, schools, and B2B or technology businesses. These pages cover those buyers.
         </p>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {PROFESSIONAL_INDUSTRY_PAGES.map((item) => (
-            <Link key={item.slug} to={`/industries/${item.slug}`} className="group rounded-[16px] border border-white/10 p-6 transition-colors hover:border-[#BF953F]/60 hover:bg-white/[0.02]">
-              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#BF953F]">{item.eyebrow}</span>
-              <h3 className="mt-2 text-lg font-bold tracking-tight group-hover:text-[#BF953F]">{item.name}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-white/75">{item.menuDesc}</p>
-            </Link>
-          ))}
+        <div className="mt-6">
+          <RelatedLinksGrid
+            bare
+            items={PROFESSIONAL_INDUSTRY_PAGES.map((item) => ({
+              to: `/industries/${item.slug}`,
+              label: item.name,
+              desc: item.menuDesc,
+              kind: item.eyebrow,
+            }))}
+          />
         </div>
       </Section>
 
