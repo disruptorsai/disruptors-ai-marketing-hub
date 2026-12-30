@@ -39,15 +39,18 @@ const clientLogos = [
 
 export default function ClientLogoMarquee({
   logos = clientLogos,
-  title = 'Businesses We Are Trusted By',
+  title = 'Trusted by',
   showHeading = true,
 }) {
   return (
-    <section className="overflow-hidden bg-[#191919] py-8 md:py-10" aria-label={title}>
+    <section
+      className={`overflow-hidden bg-[#191919] ${showHeading ? 'pt-6 pb-8 md:pt-7 md:pb-10' : 'py-8 md:py-10'}`}
+      aria-label={title}
+    >
       {showHeading ? (
-        <h2 className="mb-5 px-4 text-center font-sans text-2xl font-bold tracking-tight text-white sm:mb-6 sm:text-3xl md:text-4xl">
+        <p className="mb-3 px-4 text-center font-sans text-[13px] font-medium uppercase leading-none tracking-[0.2em] text-[#B3B3B3]">
           {title}
-        </h2>
+        </p>
       ) : null}
 
       <Marquee
