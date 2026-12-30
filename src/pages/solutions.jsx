@@ -8,7 +8,7 @@ import { usePageMeta, breadcrumb } from '@/hooks/usePageMeta';
 import FastVideo from '@/components/shared/FastVideo';
 import DecorativeHeroVideo from '@/components/shared/DecorativeHeroVideo';
 import { heroForService } from '@/data/serviceHeroVideos';
-import { optimizeCloudinaryVideo, getVideoThumbnail } from '@/utils/cloudinary-optimizer';
+import { optimizeCloudinaryVideo } from '@/utils/cloudinary-optimizer';
 import { SITE_PAPER_BG } from '@/utils/site-background';
 import { ArrowUpRight, Search, Crosshair, Cpu, Rocket, SlidersHorizontal } from 'lucide-react';
 const PAPER_BG = SITE_PAPER_BG;
@@ -95,10 +95,7 @@ export default function Solutions() {
               'https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-videos/web/home/gallery-bg.mp4',
               { width: 1920, quality: 'auto' }
             )}
-            poster={getVideoThumbnail(
-              'https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-videos/web/home/gallery-bg.mp4',
-              { width: 1920 }
-            )}
+            poster="/site-videos/dmsite/home/industries-bg.webp"
             autoplay
             loop
             muted

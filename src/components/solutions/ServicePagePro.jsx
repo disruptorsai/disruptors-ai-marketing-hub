@@ -154,7 +154,7 @@ function StatCounter({ value, prefix = '', suffix = '', display, label }) {
                     ? <span>{display}{suffix}</span>
                     : <span>{prefix}<motion.span>{text}</motion.span>{suffix}</span>}
             </div>
-            <div className="mt-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-black/50">{label}</div>
+            <div className="mt-2.5 font-mono text-[13px] uppercase tracking-[0.14em] text-black/70 sm:text-[14px]">{label}</div>
         </div>
     );
 }

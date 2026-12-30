@@ -246,6 +246,7 @@ export default function Layout({ children, currentPageName }) {
   ];
   const [openMenu, setOpenMenu] = React.useState(null);
   const [dropdownTop, setDropdownTop] = React.useState(96);
+  const [headerBottom, setHeaderBottom] = React.useState(96);
   const headerBarRef = React.useRef(null);
   const menuCloseTimer = React.useRef(null);
   // After picking an item the menu closes and stays closed until the pointer leaves it, so it
@@ -380,8 +381,15 @@ export default function Layout({ children, currentPageName }) {
 
   React.useEffect(() => {
     const updateDropdownTop = () => {
-      const rect = headerBarRef.current?.getBoundingClientRect();
-      if (rect) setDropdownTop(rect.bottom);
+      const bar = headerBarRef.current;
+      const rect = bar?.getBoundingClientRect();
+      if (!bar || !rect) return;
+      // backdrop-filter on the header makes position:fixed relative to that bar,
+      // while getBoundingClientRect() is still viewport-based.
+      const containing = bar.closest('.backdrop-blur-sm, .backdrop-blur-md') || bar;
+      const containingTop = containing.getBoundingClientRect().top;
+      setHeaderBottom(rect.bottom);
+      setDropdownTop(rect.bottom - containingTop);
     };
     updateDropdownTop();
     window.addEventListener('scroll', updateDropdownTop, { passive: true });
@@ -424,7 +432,7 @@ export default function Layout({ children, currentPageName }) {
             <div className={`w-full text-white transition-all duration-500 ease-in-out ${
               scrolled ? 'bg-black/70 backdrop-blur-md' : isHomePage ? 'bg-black/30 backdrop-blur-sm' : 'bg-black/70 backdrop-blur-md'
             }`}>
-            <div className="px-3 sm:px-4 md:px-6 lg:px-4 xl:px-6 2xl:px-8">
+            <div className="px-3 sm:px-4 md:px-6 lg:px-3 xl:px-6 2xl:px-8">
               <div
                 ref={headerBarRef}
                 className={`flex justify-between items-center transition-all duration-500 ease-in-out ${
@@ -442,13 +450,13 @@ export default function Layout({ children, currentPageName }) {
                       height="46"
                       fetchpriority="high"
                       className={`object-contain object-left h-auto brightness-0 invert transition-all duration-500 ease-in-out ${
-                        scrolled ? 'w-24 sm:w-32' : 'w-40 sm:w-52 lg:w-40 xl:w-48 2xl:w-64'
+                        scrolled ? 'w-24 sm:w-32' : 'w-40 sm:w-52 lg:w-36 xl:w-48 2xl:w-64'
                       }`}
                     />
                   </div>
                 </Link>
 
-                <nav className="desktop-primary-nav hidden lg:flex items-center space-x-3 xl:space-x-4 2xl:space-x-8">
+                <nav className="desktop-primary-nav hidden lg:flex items-center space-x-2 xl:space-x-4 2xl:space-x-8">
                   {navItems.map((item) => (item.children || item.groups) ? (
                     <div
                       key={item.name}
@@ -482,9 +490,10 @@ export default function Layout({ children, currentPageName }) {
                             animate={{ opacity: 1, y: 0, x: '-50%' }}
                             exit={{ opacity: 0, y: -6, x: '-50%' }}
                             transition={{ duration: 0.15 }}
-                            className="fixed left-1/2 z-[60] px-4 pt-3"
+                            className="fixed left-1/2 z-[60] px-4 pt-2"
                             style={{
                               top: dropdownTop,
+                              maxHeight: `calc(100dvh - ${headerBottom}px - 4px)`,
                               width: item.groups && item.groups.length >= 5
                                 ? 'min(96vw, 1360px)'
                                 : item.groups && item.groups.length >= 3
@@ -494,8 +503,11 @@ export default function Layout({ children, currentPageName }) {
                                   : 'min(92vw, 560px)',
                             }}
                           >
-                            <div className="flex flex-col overflow-visible rounded-2xl border border-white/10 bg-[#0b0b0c] shadow-2xl">
-                              <div className="p-2.5">
+                            <div
+                              className="flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0b0b0c] shadow-2xl"
+                              style={{ maxHeight: `calc(100dvh - ${headerBottom}px - 16px)` }}
+                            >
+                              <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-2.5">
                               <div className={item.groups ? (item.groups.length >= 5 ? 'grid grid-cols-5 gap-x-2' : item.groups.length >= 4 ? 'grid grid-cols-4 gap-x-3' : item.groups.length === 3 ? 'grid grid-cols-3 gap-x-4' : 'grid grid-cols-2 gap-x-5') : ''}>
                               {(item.groups || [{ name: null, children: item.children }]).map((group) => (
                                 <div key={group.name || 'items'}>
@@ -519,9 +531,9 @@ export default function Layout({ children, currentPageName }) {
                               </div>
                               </div>
                               {item.note && (
-                                <div className="shrink-0 border-t border-white/10 px-5 py-3">
-                                  <p className="text-[14px] leading-relaxed text-[#c8c8c8]">{item.note.text}</p>
-                                  <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
+                                <div className="shrink-0 border-t border-white/10 px-5 py-2">
+                                  <p className="text-[14px] leading-snug text-[#c8c8c8]">{item.note.text}</p>
+                                  <div className="mt-1.5 flex flex-wrap gap-x-5 gap-y-1">
                                     {item.note.links.map((link) => (
                                       <Link
                                         key={link.path}
@@ -575,7 +587,7 @@ export default function Layout({ children, currentPageName }) {
                   <a href="/services/video-production">Video production</a>
                 </nav>
 
-                <div className="hidden lg:flex items-center gap-2.5 xl:gap-4">
+                <div className="hidden lg:flex items-center gap-2 xl:gap-4">
                    {/* User Profile Dropdown */}
                    <UserProfileDropdown />
 
@@ -599,7 +611,7 @@ export default function Layout({ children, currentPageName }) {
                    {/* CTA Button */}
                    <Link
                      to={createPageUrl('book-strategy-session')}
-                     className="font-supply group relative inline-flex items-center justify-center h-12 px-4 xl:px-5 2xl:px-8 text-sm xl:text-base font-bold text-gold-shine uppercase bg-transparent border-2 border-[#BF953F] hover:bg-[#BF953F]/10 touch-manipulation transition-all duration-300 whitespace-nowrap"
+                     className="font-supply group relative inline-flex shrink-0 items-center justify-center h-12 px-3 xl:px-5 2xl:px-8 text-sm xl:text-base font-bold text-gold-shine uppercase bg-transparent border-2 border-[#BF953F] hover:bg-[#BF953F]/10 touch-manipulation transition-all duration-300 whitespace-nowrap"
                      style={{
                        clipPath: 'polygon(0 0, 100% 0, 100% 70%, 90% 100%, 0 100%)',
                        animation: 'goldPulse 3s ease-in-out infinite',
