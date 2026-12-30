@@ -47,6 +47,15 @@ console.log('✅ [MAIN.JSX] All imports complete, rendering app...');
 
 const rootElement = document.getElementById('root');
 
+// Homepage prerender wraps everything below the hero in [data-home-deferred].
+// createRoot() replaces #root, so stash that markup first. Home restores it
+// into a placeholder and only mounts the interactive sections when they near
+// the viewport. Crawlers still get the full prerendered HTML.
+const deferredHome = rootElement?.querySelector('[data-home-deferred]');
+if (deferredHome) {
+  window.__HOME_DEFERRED_HTML__ = deferredHome.innerHTML;
+}
+
 const appTree = (
   <ChunkErrorBoundary>
     <App />
