@@ -125,10 +125,10 @@ export default function Utah() {
             </p>
             <div className="mt-9">
               <Link
-                to={createPageUrl('book-strategy-session')}
+                to={createPageUrl('free-proposal')}
                 className="inline-flex rounded-[3px] bg-[#BF953F] px-7 py-3.5 text-center font-medium text-[#0b0b0c] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#AA771C]"
               >
-                Book a Strategy Session
+                Book a free strategy call
               </Link>
             </div>
           </motion.div>

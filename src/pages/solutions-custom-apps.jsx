@@ -9,7 +9,7 @@ import ServicePagePro from '../components/solutions/ServicePagePro';
 const service = {
   title: 'Custom Apps',
   seoTitle: 'Custom App Development, Built with AI | Disruptors Media',
-  eyebrow: 'Fractional Chief AI Officer',
+  eyebrow: 'Custom Apps',
   headline: 'Turn your idea into software. Ship it in weeks.',
   headlineAccent: 'weeks',
   heroImage: '/site-assets/videos/dmsite/services/heroes-2026-12-28/solutions-custom-apps.webp',
@@ -91,8 +91,8 @@ const service = {
     },
   ],
 
-  cta_label: 'Book a Strategy Session',
-  cta_link: 'book-strategy-session',
+  cta_label: 'Book a free strategy call',
+  cta_link: 'free-proposal',
 };
 
 export default function CustomApps() {

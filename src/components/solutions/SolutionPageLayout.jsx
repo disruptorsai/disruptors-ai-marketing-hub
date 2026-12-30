@@ -111,8 +111,8 @@ export default function SolutionPageLayout({ service }) {
         faqs = [],
         testimonials = [],
         successStoriesTitle = 'Client Success Stories',
-        cta_label = 'Book a Strategy Session',
-        cta_link = 'book-strategy-session'
+        cta_label = 'Book a free strategy call',
+        cta_link = 'free-proposal'
     } = service;
 
     const toggleFaq = (index) => {

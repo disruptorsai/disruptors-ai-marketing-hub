@@ -13,6 +13,14 @@ import {
 } from 'lucide-react';
 import { usePageMeta, breadcrumb } from '@/hooks/usePageMeta';
 import { trackLead } from '@/lib/analytics';
+import WhatYouGetList from '@/components/shared/WhatYouGetList';
+
+const WHAT_YOU_GET = [
+  'An SEO and AI-search score for the live homepage.',
+  'The top issues holding the site back.',
+  'A prioritized list of fixes.',
+  'Checks for technical SEO, on-page signals, and conversion paths.',
+];
 
 const STEPS = [
   'Fetching live website',
@@ -256,6 +264,11 @@ function HeroView({ url, setUrl, error, onSubmit }) {
           </div>
         ))}
       </div>
+
+      <section className="mx-auto mt-12 max-w-3xl rounded-2xl border border-white/10 bg-[#0f0f14] p-6 text-left">
+        <h2 className="text-xl font-bold text-white">What you get</h2>
+        <WhatYouGetList items={WHAT_YOU_GET} />
+      </section>
     </motion.div>
   );
 }
@@ -498,20 +511,14 @@ function ResultsView({
           <section className="rounded-2xl border border-[#BF953F]/35 bg-[#0f0f14] p-6 sm:p-8 text-center">
             <h2 className="text-2xl font-bold mb-3">Want these fixes implemented?</h2>
             <p className="text-white/65 mb-6 max-w-2xl mx-auto">
-              Book a strategy session or request a proposal. We will walk through this report and the first changes worth making.
+              Book a free strategy call. We will walk through this report and the first changes worth making.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Link
-                to="/book-strategy-session"
+                to="/free-proposal"
                 className="px-6 py-3.5 rounded-[3px] bg-[#BF953F] text-[#0b0b0c] font-semibold hover:bg-[#AA771C]"
               >
-                Book a strategy session
-              </Link>
-              <Link
-                to="/free-proposal"
-                className="px-6 py-3.5 rounded-[3px] border border-white/20 text-white font-semibold hover:border-[#BF953F] hover:text-[#BF953F]"
-              >
-                Request a free proposal
+                Book a free strategy call
               </Link>
               <button
                 type="button"

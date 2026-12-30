@@ -20,7 +20,7 @@ export default function IndustriesHub() {
       faqs={[
         { question: 'Does Disruptors Media only work with contractors?', answer: 'No. We help all service-based businesses. Home services and construction have dedicated pages because those buyers search and book in a specific way. Clinics, professional practices, and other local or B2B service companies use the same core systems.' },
         { question: 'Which industries have dedicated pages?', answer: 'Home services, construction, roofing, HVAC, plumbing, electrical, general contractors, landscaping, pest control, windows and doors, solar, deck builders, handyman, flooring, pool builders, painting, concrete and masonry, garage doors, healthcare and wellness, financial and insurance, legal and professional services, real estate and property management, senior care, veterinary clinics, commercial services, automotive and local services, education and schools, B2B and technology, cleaning and janitorial, and security and alarm.' },
-        { question: 'What if my business is not listed?', answer: 'Book a strategy call. If you sell a service and need to be found, convert inquiries, and follow up, we can map the work to your market even without a dedicated industry page.' },
+        { question: 'What if my business is not listed?', answer: 'Book a free strategy call. If you sell a service and need to be found, convert inquiries, and follow up, we can map the work to your market even without a dedicated industry page.' },
         { question: 'What services do industry clients usually need?', answer: 'Paid advertising, SEO, Google Business Profile, AI search visibility, a converting website, lead generation, and follow-up. The mix depends on the business.' },
         { question: 'Do you run paid ads as well as SEO?', answer: 'Yes. We run paid advertising and SEO so service businesses can get leads from Google, Maps, social, and AI search, then follow up fast enough to book the call.' },
       ]}
@@ -102,7 +102,7 @@ export default function IndustriesHub() {
 
       <Section paper eyebrow="All service-based businesses" title="Work in another service business?">
         <p>
-          If you run a clinic, professional practice, local service company, B2B service firm, or another business that depends on being found and followed up with, the same systems apply. Book a strategy call and we will map the work to your market.
+          If you run a clinic, professional practice, local service company, B2B service firm, or another business that depends on being found and followed up with, the same systems apply. Book a free strategy call and we will map the work to your market.
         </p>
         <CardGrid
           paper
@@ -114,7 +114,7 @@ export default function IndustriesHub() {
           ]}
         />
         <p className="flex flex-wrap gap-4">
-          <Link to="/free-proposal" className="font-medium underline decoration-[#8a6a1f]/50 underline-offset-[3px] hover:text-[#8a6a1f]">Book a strategy call</Link>
+          <Link to="/free-proposal" className="font-medium underline decoration-[#8a6a1f]/50 underline-offset-[3px] hover:text-[#8a6a1f]">Book a free strategy call</Link>
           <Link to="/solutions" className="font-medium underline decoration-[#8a6a1f]/50 underline-offset-[3px] hover:text-[#8a6a1f]">See all services</Link>
         </p>
       </Section>

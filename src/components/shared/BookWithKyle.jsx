@@ -5,7 +5,7 @@ import GhlCalendarEmbed from '@/components/shared/GhlCalendarEmbed';
  * "Schedule with Kyle" block for the bottom of the service-area and glossary-term pages
  * (Tyler, 3 Dec 2026: "at the bottom give them the ability to schedule with Kyle").
  *
- * Uses the same GoHighLevel strategy-session calendar as /book-strategy-session (confirmed as
+ * Uses the same GoHighLevel strategy-session calendar as /free-proposal (confirmed as
  * Kyle's by Camilo, 3 Dec 2026). The iframe is mounted only when the block scrolls near the
  * viewport, so hundreds of SEO pages don't each load the booking widget on arrival.
  */
@@ -66,7 +66,7 @@ export default function BookWithKyle({ source, heading = 'Talk it through with K
                         <div className="absolute inset-3 flex flex-col items-center justify-center gap-4 rounded-2xl bg-white text-center sm:inset-5" aria-hidden={show}>
                             <span className="h-8 w-8 animate-spin rounded-full border-2 border-gray-200 border-t-[#BF953F]" />
                             <span className="text-sm text-gray-600">Loading Kyle&rsquo;s calendar&hellip;</span>
-                            <a href="/book-strategy-session" className="text-sm font-semibold text-gray-900 underline">Open the booking page instead</a>
+                            <a href="/free-proposal" className="text-sm font-semibold text-gray-900 underline">Open the booking page instead</a>
                         </div>
                         <div className="relative">
                             {show ? <GhlCalendarEmbed source={source} minHeight={640} frameClass="bg-transparent" /> : <div className="min-h-[640px]" />}

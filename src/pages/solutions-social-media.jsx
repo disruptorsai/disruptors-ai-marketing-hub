@@ -10,7 +10,7 @@ import ServicePagePro from '../components/solutions/ServicePagePro';
 const service = {
   title: 'Social Media Marketing',
   seoTitle: 'AI Social Media Marketing Services | Disruptors Media',
-  eyebrow: 'Fractional Chief AI Officer',
+  eyebrow: 'Social Media Marketing',
   headline: 'Show up daily. Turn attention into pipeline.',
   headlineAccent: 'attention',
   heroImage: '/site-assets/videos/dmsite/services/heroes-2026-12-28/solutions-social-media.webp',
@@ -108,8 +108,8 @@ const service = {
     },
   ],
 
-  cta_label: 'Book a Strategy Session',
-  cta_link: 'book-strategy-session',
+  cta_label: 'Book a free strategy call',
+  cta_link: 'free-proposal',
 };
 
 export default function SocialMedia() {

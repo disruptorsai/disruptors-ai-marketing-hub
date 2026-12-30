@@ -174,10 +174,10 @@ export default function Billboard() {
             className="flex flex-col sm:flex-row gap-4 justify-center"
           >
             <Link
-              to={createPageUrl('book-strategy-session')}
+              to={createPageUrl('free-proposal')}
               className="inline-flex items-center justify-center px-8 py-4 bg-[#BF953F] hover:bg-[#AA771C] text-black font-bold rounded-lg transition-colors text-lg"
             >
-              Book a Strategy Session
+              Book a free strategy call
             </Link>
             <a
               href="#case-studies"

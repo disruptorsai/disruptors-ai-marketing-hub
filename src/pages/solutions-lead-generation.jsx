@@ -9,7 +9,7 @@ import ServicePagePro from '../components/solutions/ServicePagePro';
 const service = {
   title: 'Lead Generation',
   seoTitle: 'AI Lead Generation Services | Disruptors Media',
-  eyebrow: 'Fractional Chief AI Officer',
+  eyebrow: 'Lead Generation',
   headline: 'Fill your pipeline. Talk to buyers, not tire-kickers.',
   headlineAccent: 'buyers',
   heroImage: '/site-assets/videos/dmsite/services/heroes-2026-12-28/solutions-lead-generation.webp',
@@ -91,8 +91,8 @@ const service = {
     },
   ],
 
-  cta_label: 'Book a Strategy Session',
-  cta_link: 'book-strategy-session',
+  cta_label: 'Book a free strategy call',
+  cta_link: 'free-proposal',
 };
 
 export default function LeadGeneration() {

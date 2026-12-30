@@ -48,7 +48,7 @@ export default function MobileCtaBar({ hidden = false }) {
           aria-label="Book a free call"
           className="inline-flex min-h-[48px] flex-[1.4] items-center justify-center rounded-[3px] bg-[#BF953F] px-3 text-sm font-semibold text-[#0b0b0c] shadow-[0_0_18px_rgba(191,149,63,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FCF6BA]"
         >
-          Book a free call
+          Book a free strategy call
         </Link>
       </div>
     </div>

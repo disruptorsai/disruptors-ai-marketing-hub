@@ -167,12 +167,11 @@ export const PROBLEM_PAGES = [
     faqs: [
       { question: 'How often should an agency report?', answer: 'Often enough that you can see lead flow and spend without waiting a quarter. Weekly or monthly can both work if the numbers are real and the next actions are clear.' },
       { question: 'Is a long contract a red flag by itself?', answer: 'Not always. The red flags are missing access, missing lead reporting, and work you cannot inspect. Read the agreement for ownership and cancellation terms.' },
-      { question: 'What if we want a second opinion?', answer: 'Book a strategy session or request a proposal. We will look at the current site, search presence, and lead path and tell you what we would change.' },
+      { question: 'What if we want a second opinion?', answer: 'Book a free strategy call or request a proposal. We will look at the current site, search presence, and lead path and tell you what we would change.' },
     ],
     related: [
       { kind: 'Company', label: 'Process & reporting', to: '/process', desc: 'How Disruptors Media works and what we report.' },
-      { kind: 'Offer', label: 'Free proposal', to: '/free-proposal', desc: 'Request a proposal for your business.' },
-      { kind: 'Offer', label: 'Book a strategy session', to: '/book-strategy-session', desc: 'Talk through the current site, search presence, and lead path.' },
+      { kind: 'Offer', label: 'Book a free strategy call', to: '/free-proposal', desc: 'Talk through the current site, search presence, and lead path.' },
     ],
   },
 ];

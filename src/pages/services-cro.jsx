@@ -45,7 +45,7 @@ const service = {
     { question: 'What is conversion rate optimization?', answer: 'CRO is the work of turning a higher share of website visitors into a desired action, such as a call, form, or booking. It uses page changes, clearer offers, and measurement.' },
     { question: 'Do you only change the website?', answer: 'The website is the core. Follow-up matters too: a form that sits unanswered is still a lost lead.' },
     { question: 'Is CRO only for large traffic sites?', answer: 'No. Service businesses with modest traffic still lose jobs when the mobile page is slow or the phone number is hard to tap.' },
-    { question: 'How do we start?', answer: 'Book a strategy session or request a proposal. We review the current path from visit to lead before recommending a rebuild.' },
+    { question: 'How do we start?', answer: 'Book a free strategy call or request a proposal. We review the current path from visit to lead before recommending a rebuild.' },
   ],
   related: {
     links: [
