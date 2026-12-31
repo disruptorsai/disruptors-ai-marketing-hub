@@ -6,6 +6,7 @@ import { usePageMeta, breadcrumb } from '@/hooks/usePageMeta';
 import { SITE_PAPER_BG } from '@/utils/site-background';
 import HeroBackground from '@/components/shared/HeroBackground';
 import DecorativeHeroVideo from '@/components/shared/DecorativeHeroVideo';
+import PageAtmosphere from '@/components/shared/PageAtmosphere';
 import { heroForService } from '@/data/serviceHeroVideos';
 import RelatedLinksGrid from '@/components/shared/RelatedLinksGrid';
 
@@ -55,6 +56,8 @@ export default function MarketingPage({
   ctaBody = 'Book a free strategy call, or start with a marketing audit.',
   heroVideo,
   heroPoster,
+  atmosphereSrc,
+  atmospherePoster,
   hideHeroCtas = false,
 }) {
   const [openFaq, setOpenFaq] = useState(null);
@@ -80,9 +83,19 @@ export default function MarketingPage({
   const serviceHero = heroForService(path);
 
   return (
-    <div className="overflow-hidden bg-[#080a0d] font-sans text-[#fafafa]">
+    <div className={`relative overflow-hidden font-sans text-[#fafafa] ${atmosphereSrc || atmospherePoster ? '' : 'bg-[#080a0d]'}`}>
+      {(atmosphereSrc || atmospherePoster) && (
+        <PageAtmosphere src={atmosphereSrc} poster={atmospherePoster} />
+      )}
+      <div className="relative z-10">
       <section className="relative overflow-hidden pt-[clamp(112px,14vw,152px)] pb-[clamp(40px,7vw,72px)]">
-        {serviceHero ? (
+        {atmosphereSrc || atmospherePoster ? (
+          <div
+            aria-hidden="true"
+            className="absolute inset-0"
+            style={{ background: 'linear-gradient(180deg, rgba(8,10,13,.18) 0%, rgba(8,10,13,.42) 58%, rgba(8,10,13,.55) 100%)' }}
+          />
+        ) : serviceHero ? (
           <div aria-hidden="true" className="absolute inset-0 z-0">
             <DecorativeHeroVideo
               src={serviceHero.src}
@@ -195,6 +208,7 @@ export default function MarketingPage({
           </div>
         </div>
       </section>
+      </div>
     </div>
   );
 }

@@ -12,13 +12,16 @@ export const HERO_VIDEOS = {
     poster: '/site-videos/dmsite/home/website-demo-reel-poster.webp',
   },
   handshake: {
-    src: `${HOME}/handshake-landscape.mp4`,
+    src: '/site-videos/dmsite/pages/handshake-bg.mp4',
+    poster: '/site-videos/dmsite/pages/handshake-bg.webp',
   },
   romanArmy: {
-    src: `${HOME}/roman-army-painting.mp4`,
+    src: '/site-videos/dmsite/pages/roman-army-bg.mp4',
+    poster: '/site-videos/dmsite/pages/roman-army-bg.webp',
   },
   gallery: {
-    src: `${HOME}/gallery-bg.mp4`,
+    src: '/site-videos/dmsite/pages/gallery-bg.mp4',
+    poster: '/site-videos/dmsite/pages/gallery-bg.webp',
   },
   seoGeo: {
     src: '/site-assets/videos/dmsite/services/seo-geo.mp4',

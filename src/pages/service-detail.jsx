@@ -1,6 +1,7 @@
 import React from 'react';
 import { useParams } from 'react-router-dom';
 import MarketingPage, { Section } from '@/components/marketing/MarketingPage';
+import VideoProductionShowcase from '@/components/solutions/VideoProductionShowcase';
 import { EXTRA_SERVICE_BY_SLUG } from '@/data/extraServices';
 import { heroForService } from '@/data/serviceHeroVideos';
 import NotFound from './404.jsx';
@@ -37,6 +38,9 @@ export default function ServiceDetail({ slug: slugProp }) {
           {section.body.map((para) => (
             <p key={para}>{para}</p>
           ))}
+          {slug === 'video-production' && section.title === 'What this work covers' ? (
+            <VideoProductionShowcase />
+          ) : null}
         </Section>
       ))}
     </MarketingPage>

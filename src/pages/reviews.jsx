@@ -77,8 +77,8 @@ export default function ReviewsPage() {
       headline="Client reviews and video testimonials."
       subhead="Watch client video testimonials and read our Google reviews."
       crumbs={[{ name: 'Home', path: '/' }, { name: 'Reviews', path: '/reviews' }]}
-      heroVideo={HERO_VIDEOS.handshake.src}
-      heroPoster={HERO_VIDEOS.handshake.poster}
+      atmosphereSrc={HERO_VIDEOS.handshake.src}
+      atmospherePoster={HERO_VIDEOS.handshake.poster}
       related={[
         { kind: 'Work', label: 'Case studies', to: '/work', desc: 'Project write-ups and the original video section.' },
         { kind: 'Offer', label: 'Book a free strategy call', to: '/free-proposal', desc: 'Talk through your marketing with the team.' },

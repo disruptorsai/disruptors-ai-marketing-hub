@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Mail, MapPin, Phone } from 'lucide-react';
 import { usePageMeta, breadcrumb } from '@/hooks/usePageMeta';
-import HeroBackground from '@/components/shared/HeroBackground';
+import PageAtmosphere from '@/components/shared/PageAtmosphere';
 import { HERO_VIDEOS } from '@/data/heroVideos';
 
 const PHONE_DISPLAY = '(435) 264-8667';
@@ -53,13 +53,13 @@ export default function Contact() {
   });
 
   return (
-    <div className="overflow-x-hidden bg-[#080a0d] text-[#fafafa]">
+    <div className="relative overflow-x-hidden text-[#fafafa]">
+      <PageAtmosphere src={HERO_VIDEOS.handshake.src} poster={HERO_VIDEOS.handshake.poster} />
       <section className="relative overflow-hidden pt-[clamp(112px,14vw,152px)] pb-[clamp(40px,7vw,72px)]">
-        <HeroBackground src={HERO_VIDEOS.handshake.src} poster={HERO_VIDEOS.handshake.poster} />
         <div
           aria-hidden="true"
           className="absolute inset-0"
-          style={{ background: 'linear-gradient(180deg, rgba(8,10,13,.32) 0%, rgba(8,10,13,.72) 58%, #080a0d 100%)' }}
+          style={{ background: 'linear-gradient(180deg, rgba(8,10,13,.18) 0%, rgba(8,10,13,.42) 58%, rgba(8,10,13,.2) 100%)' }}
         />
         <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-gold-shine">Contact</p>
@@ -86,7 +86,7 @@ export default function Contact() {
         </div>
       </section>
 
-      <section className="bg-[#080a0d] pb-16 sm:pb-24">
+      <section className="relative z-10 pb-16 sm:pb-24">
         <div className="mx-auto grid max-w-6xl gap-6 px-4 sm:px-6 lg:grid-cols-2">
           <div className="rounded-2xl border border-white/10 bg-[#0f0f14] p-6 sm:p-8">
             <h2 className="text-2xl font-semibold tracking-tight">Reach the team</h2>

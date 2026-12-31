@@ -7,6 +7,7 @@ import FastVideo from '@/components/shared/FastVideo';
 import DecorativeHeroVideo from '@/components/shared/DecorativeHeroVideo';
 import { heroForService } from '@/data/serviceHeroVideos';
 import { Play, Mic, Headphones, Video, ArrowRight, Radio, Users, Sparkles, Crown, Shield } from 'lucide-react';
+import YoutubeFacade from '@/components/shared/YoutubeFacade';
 import PageTitle from '../components/shared/PageTitle';
 import { usePageMeta, breadcrumb } from '@/hooks/usePageMeta';
 import gsap from 'gsap';
@@ -43,7 +44,6 @@ export default function Podcast() {
   const [startX, setStartX] = useState(0);
   const [scrollLeft, setScrollLeft] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
-  const [highlightPlaying, setHighlightPlaying] = useState(false);
   const animationRef = useRef(null);
 
   // Auto-scroll animation
@@ -485,35 +485,13 @@ export default function Podcast() {
             viewport={{ once: true }}
           >
             <div className="relative aspect-video rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
-              {highlightPlaying ? (
-                <iframe
-                  src="https://www.youtube.com/embed/UU4a5VOucJg?autoplay=1"
-                  title="Podcast Highlight Video"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                  className="absolute inset-0 w-full h-full"
-                />
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => setHighlightPlaying(true)}
-                  className="absolute inset-0"
-                  aria-label="Play podcast highlight video"
-                >
-                  <img
-                    src="https://i.ytimg.com/vi/UU4a5VOucJg/hqdefault.jpg"
-                    alt=""
-                    width="480"
-                    height="360"
-                    className="h-full w-full object-cover"
-                  />
-                  <span className="absolute inset-0 flex items-center justify-center bg-black/25">
-                    <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#BF953F] text-black shadow-lg">
-                      <Play className="h-7 w-7 fill-current" aria-hidden="true" />
-                    </span>
-                  </span>
-                </button>
-              )}
+              <YoutubeFacade
+                id="UU4a5VOucJg"
+                title="Podcast Highlight Video"
+                poster="/images/podcast/highlight-UU4a5VOucJg.webp"
+                playLabel="Play podcast highlight video"
+                className="absolute inset-0"
+              />
             </div>
             <p className="mt-4 text-center text-lg font-semibold text-white">Podcast Highlight Video</p>
           </motion.div>
