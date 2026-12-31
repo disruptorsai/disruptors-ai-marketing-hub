@@ -16,6 +16,7 @@
     "build:prerender": "node --env-file-if-exists=.env scripts/generate-route-manifest.mjs && vite build && node --env-file-if-exists=.env scripts/generate-sitemap.mjs && node scripts/prerender.mjs --strict",
     "analyze:bundle": "npx --yes source-map-explorer 'dist/assets/*.js'",
     "lint": "eslint .",
+    "test:seo-audit": "node --test tests/seo-audit.test.mjs",
     "preview": "vite preview",
     "auto-commit": "node scripts/auto-commit.js commit",
     "auto-commit:watch": "node scripts/auto-commit.js watch",
