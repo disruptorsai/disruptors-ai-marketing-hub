@@ -114,7 +114,7 @@ export default function MarketingPage({
               ))}
             </nav>
           )}
-          <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55 }} className="max-w-3xl">
+          <motion.div initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55 }} className="max-w-3xl">
             {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
             <h1 className="mt-5 text-[clamp(34px,6vw,64px)] font-bold leading-[1.02] tracking-tight text-[#fafafa]">
               {headline}

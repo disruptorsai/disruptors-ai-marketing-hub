@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { trackBookingView } from '@/lib/analytics';
 import { serializeHelp } from '@/data/helpTopics';
 
@@ -19,6 +19,10 @@ import { serializeHelp } from '@/data/helpTopics';
  * - utm_content: captured on calendar booking as Latest Attribution UTM Content
  *   with no extra GHL setting. If the landing URL already has utm_content, that
  *   value is kept and the help choice stays on `help`.
+ *
+ * The iframe and form_embed.js stay off the first load until the calendar is near
+ * the viewport or the visitor interacts with it. The reserved box and fallback
+ * link stay in place so the layout does not jump.
  */
 const CALENDAR_ID = 'zPiztAHoDfZ3lh2EuGqe';
 const CALENDAR_URL = `https://api.leadconnectorhq.com/widget/booking/${CALENDAR_ID}`;
@@ -54,6 +58,12 @@ export function buildCalendarUrl(help) {
   return url.toString();
 }
 
+function shouldLoadImmediately() {
+  if (typeof window === 'undefined') return false;
+  if (window.location.hash === '#booking-calendar' || window.location.hash === '#book') return true;
+  return false;
+}
+
 // `frameClass`: the box behind the iframe. BookWithKyle passes a transparent one so its own
 // "Loading Kyle's calendar…" state shows through until the calendar paints.
 export default function GhlCalendarEmbed({
@@ -64,9 +74,44 @@ export default function GhlCalendarEmbed({
   help = '',
 }) {
   const calendarUrl = useMemo(() => buildCalendarUrl(help), [help]);
+  const rootRef = useRef(null);
+  const [active, setActive] = useState(shouldLoadImmediately);
+
+  useEffect(() => {
+    if (active) return undefined;
+    const el = rootRef.current;
+    if (!el) return undefined;
+
+    const activate = () => setActive(true);
+    const maybeActivate = () => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight + 800 && rect.bottom > -200) activate();
+    };
+
+    if (!('IntersectionObserver' in window)) {
+      activate();
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(() => {
+      maybeActivate();
+    }, { rootMargin: '800px 0px', threshold: 0 });
+    observer.observe(el);
+    window.addEventListener('scroll', maybeActivate, { passive: true });
+    el.addEventListener('pointerdown', activate, { once: true });
+    el.addEventListener('focusin', activate, { once: true });
+    maybeActivate();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', maybeActivate);
+      el.removeEventListener('pointerdown', activate);
+      el.removeEventListener('focusin', activate);
+    };
+  }, [active]);
 
   // form_embed.js resizes the iframe to the calendar's height. Loaded once per mount.
   useEffect(() => {
+    if (!active) return undefined;
     const existing = document.querySelector(`script[src="${EMBED_SCRIPT}"]`);
     if (existing) return undefined;
     const script = document.createElement('script');
@@ -77,22 +122,27 @@ export default function GhlCalendarEmbed({
     return () => {
       if (script.parentNode) script.parentNode.removeChild(script);
     };
-  }, []);
+  }, [active]);
 
   useEffect(() => {
+    if (!active) return;
     trackBookingView({ source });
-  }, [source]);
+  }, [active, source]);
 
   return (
-    <div className={className}>
+    <div className={className} ref={rootRef}>
       <div className={`${frameClass} rounded-2xl overflow-hidden`} style={{ minHeight: `${minHeight}px` }}>
-        <iframe
-          src={calendarUrl}
-          style={{ width: '100%', border: 'none', overflow: 'hidden', minHeight: `${minHeight}px` }}
-          scrolling="no"
-          id={`ghl-calendar-${source}`}
-          title="Free strategy call"
-        />
+        {active ? (
+          <iframe
+            src={calendarUrl}
+            style={{ width: '100%', border: 'none', overflow: 'hidden', minHeight: `${minHeight}px` }}
+            scrolling="no"
+            id={`ghl-calendar-${source}`}
+            title="Free strategy call"
+          />
+        ) : (
+          <div style={{ minHeight: `${minHeight}px` }} aria-hidden="true" />
+        )}
       </div>
       <p className="text-xs text-gray-500 mt-4 text-center">
         Can&apos;t see the calendar?{' '}

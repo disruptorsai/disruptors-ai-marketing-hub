@@ -440,6 +440,10 @@ export default function ServicePagePro({ service }) {
                             <img
                                 src={optimizeSupabaseImage(heroImage, { width: 1200, height: 1200, quality: 72 })}
                                 alt=""
+                                width="1200"
+                                height="1200"
+                                fetchPriority="high"
+                                decoding="async"
                                 className="h-full w-full object-cover opacity-[0.78] grayscale-[.3] contrast-105"
                                 style={heroPosition ? { objectPosition: heroPosition } : undefined}
                             />
@@ -451,21 +455,21 @@ export default function ServicePagePro({ service }) {
                     <div aria-hidden="true" className="pointer-events-none absolute -left-12 -top-12 h-60 w-60 rounded-full bg-[#BF953F]/[0.12] blur-[60px]" />
                     <div className="relative z-10 flex flex-col gap-7 md:flex-row md:items-end md:justify-between md:gap-10">
                         <div className="max-w-[40rem]">
-                            <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.05 }}>
+                            <motion.div initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.05 }}>
                                 <Eyebrow>{eyebrow}</Eyebrow>
                             </motion.div>
-                            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.15 }}>
+                            <motion.div initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.15 }}>
                                 <Headline text={headline} accent={headlineAccent} />
                             </motion.div>
                             <motion.p
-                                initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.28 }}
+                                initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.28 }}
                                 className="mt-[18px] max-w-[32rem] text-[clamp(16px,2.2vw,18px)] leading-relaxed text-white/70"
                             >
                                 {subhead}
                             </motion.p>
                         </div>
                         <motion.div
-                            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.4 }}
+                            initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.4 }}
                             className="flex w-full flex-shrink-0 flex-col gap-3 sm:flex-row sm:items-center md:w-auto"
                         >
                             <Link to={cta_link === 'free-proposal' || cta_link === '/free-proposal' ? proposalTo : createPageUrl(cta_link)} className="rounded-[3px] bg-[#BF953F] px-7 py-3.5 text-center font-medium text-[#0b0b0c] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#AA771C]">
@@ -474,7 +478,7 @@ export default function ServicePagePro({ service }) {
                         </motion.div>
                     </div>
                     {chips.length > 0 && (
-                        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.55 }} className="relative z-10 mt-7 flex flex-wrap gap-2">
+                        <motion.div initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.55 }} className="relative z-10 mt-7 flex flex-wrap gap-2">
                             {chips.map((chip) => (
                                 <span key={chip} className="rounded-full border border-white/10 px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.08em] text-white/70 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#BF953F] hover:text-[#BF953F]">
                                     {chip}

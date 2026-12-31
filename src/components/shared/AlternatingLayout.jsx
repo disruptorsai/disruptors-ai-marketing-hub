@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { useImageParallax } from '@/hooks/useParallax';
 import FastVideo from '@/components/shared/FastVideo';
-import { optimizeSupabaseImage } from '@/utils/supabase-media-optimizer';
+import { generateSupabaseSrcSet, optimizeSupabaseImage } from '@/utils/supabase-media-optimizer';
 
 export default function AlternatingLayout({ sections = [] }) {
   return (
@@ -51,14 +51,29 @@ function ParallaxSection({ section, textOnLeft }) {
             />
           </div>
         ) : section.image ? (
-          <img
-            ref={imageRef}
-            src={optimizeSupabaseImage(section.image, { width: 1400, height: 788, quality: 72 })}
-            alt={section.imageAlt || section.headline || 'Section image'}
-            className="w-full h-full object-cover scale-110"
-            loading="lazy"
-            fetchpriority="high"
-          />
+          <picture className="contents">
+            <source
+              type="image/avif"
+              srcSet={generateSupabaseSrcSet(section.image, [700, 1400], { height: 788, quality: 68, format: 'avif' })}
+              sizes="(max-width: 768px) 100vw, 700px"
+            />
+            <source
+              type="image/webp"
+              srcSet={generateSupabaseSrcSet(section.image, [700, 1400], { height: 788, quality: 72, format: 'webp' })}
+              sizes="(max-width: 768px) 100vw, 700px"
+            />
+            <img
+              ref={imageRef}
+              src={optimizeSupabaseImage(section.image, { width: 1400, height: 788, quality: 72, format: 'webp' })}
+              alt={section.imageAlt || section.headline || 'Section image'}
+              width="1400"
+              height="788"
+              className="w-full h-full object-cover scale-110"
+              loading="lazy"
+              decoding="async"
+              fetchpriority="low"
+            />
+          </picture>
         ) : (
           <div
             ref={imageRef}

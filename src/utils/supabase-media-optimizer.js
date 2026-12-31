@@ -32,7 +32,16 @@ function parseSupabaseUrl(url) {
   if (match) {
     return {
       bucket: match[1],
-      path: match[2]
+      path: match[2].split('?')[0]
+    };
+  }
+
+  // Already-transformed render URLs still carry the original object path.
+  const rendered = url.match(/\/storage\/v1\/render\/image\/public\/([^/]+)\/([^?]+)/);
+  if (rendered) {
+    return {
+      bucket: rendered[1],
+      path: rendered[2]
     };
   }
 
@@ -51,7 +60,7 @@ export function getSupabaseImageUrl(bucket, path, options = {}) {
     width,
     height,
     quality = 80,
-    format = 'origin', // 'origin' enables automatic WebP/AVIF selection
+    format = 'webp', // Default to WebP; origin often stays PNG/JPEG and is much larger
     resize = 'cover', // 'cover', 'contain', 'fill'
   } = options;
 

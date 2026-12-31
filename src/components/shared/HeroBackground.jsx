@@ -28,6 +28,10 @@ export default function HeroBackground({ src, poster, className = '' }) {
           <img
             src={resolvedPoster}
             alt=""
+            width="1200"
+            height="1200"
+            fetchPriority="high"
+            decoding="async"
             className="h-full w-full object-cover opacity-[0.75] grayscale-[.3] contrast-105"
           />
         ) : (

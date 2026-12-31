@@ -1,6 +1,6 @@
 
 
-import React from "react";
+import React, { Suspense } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { Menu, X, ArrowRight, ChevronDown, Phone } from "lucide-react";
@@ -14,10 +14,8 @@ import TopAnnouncementBanner, { TOP_BANNER_HEIGHT_PX, TOP_BANNER_STORAGE_KEY } f
 import MobileCtaBar from "@/components/shared/MobileCtaBar";
 import SiteBackground from "@/components/shared/SiteBackground";
 import Footer from "@/components/shared/Footer";
-import UserProfileDropdown from "@/components/shared/UserProfileDropdown";
 import { useSecretAccess } from "@/hooks/useSecretAccess";
-import { INDUSTRY_MENU } from "@/data/industries";
-import { useSmartPreloading } from "@/hooks/useSmartPreloading";
+import { INDUSTRY_MENU } from "@/data/industryMenu";
 import { initResourcePriority } from "@/lib/resource-priority-manager";
 
 const CALL_PHONE_DISPLAY = "(435) 264-8667";
@@ -27,6 +25,7 @@ const CALL_PHONE_ARIA = "Call Disruptors Media at (435) 264-8667";
 // Admin panel is loaded only when an admin logs in, keeping it out of the public bundle.
 const DisruptorsAdmin = lazyWithRetry(() => import("@/components/admin/DisruptorsAdmin"));
 const MatrixLogin = lazyWithRetry(() => import("@/components/admin/MatrixLogin"));
+const UserProfileDropdown = lazyWithRetry(() => import("@/components/shared/UserProfileDropdown"));
 
 export default function Layout({ children, currentPageName }) {
   const location = useLocation();
@@ -290,10 +289,7 @@ export default function Layout({ children, currentPageName }) {
     };
   }, [openMenu]);
 
-  // Initialize performance optimizations
-  useSmartPreloading();
-
-  // Initialize resource priority manager
+  // Preload only the homepage LCP poster. Other routes set their own LCP image.
   React.useEffect(() => {
     initResourcePriority();
   }, []);
@@ -448,7 +444,8 @@ export default function Layout({ children, currentPageName }) {
                       alt="Disruptors Media Logo"
                       width="198"
                       height="46"
-                      fetchpriority="high"
+                      loading="eager"
+                      decoding="async"
                       className={`object-contain object-left h-auto brightness-0 invert transition-all duration-500 ease-in-out ${
                         scrolled ? 'w-24 sm:w-32' : 'w-40 sm:w-52 lg:w-36 xl:w-48 2xl:w-64'
                       }`}
@@ -589,7 +586,9 @@ export default function Layout({ children, currentPageName }) {
 
                 <div className="hidden lg:flex items-center gap-2 xl:gap-4">
                    {/* User Profile Dropdown */}
-                   <UserProfileDropdown />
+                   <Suspense fallback={null}>
+                     <UserProfileDropdown />
+                   </Suspense>
 
                    {/* Click-to-call */}
                    <a
@@ -639,7 +638,9 @@ export default function Layout({ children, currentPageName }) {
 
                   {/* Mobile User Profile */}
                   <div className="block lg:hidden">
-                    <UserProfileDropdown />
+                    <Suspense fallback={null}>
+                      <UserProfileDropdown />
+                    </Suspense>
                   </div>
 
                   {/* Mobile Menu Button */}

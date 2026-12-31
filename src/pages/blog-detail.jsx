@@ -10,13 +10,25 @@ import { useParams } from 'react-router-dom';
 import { resolveBlogImage, resolveBlogImageAbsolute, resolveBlogImageSize, rewriteBlogContentLinks, relatedBlogPosts, BLOG_SEO_OVERRIDES, normalizeBlogHeadings, blogTitleOverride } from '@/lib/blog-public';
 import { Link } from 'react-router-dom';
 import RelatedLinksGrid from '@/components/shared/RelatedLinksGrid';
+import ResponsivePicture from '@/components/shared/ResponsivePicture';
 
 const ORG_ID = 'https://disruptorsmedia.com/#organization';
 
+function readBlogBootstrap(slug) {
+    if (typeof window === 'undefined' || !slug || !window.__BLOG_POST_BOOTSTRAP__) return null;
+    try {
+        const data = JSON.parse(window.__BLOG_POST_BOOTSTRAP__);
+        return data?.slug === slug ? data : null;
+    } catch {
+        return null;
+    }
+}
+
 export default function BlogDetail() {
     const { slug: routeSlug } = useParams();
-    const [post, setPost] = useState(null);
-    const [loading, setLoading] = useState(true);
+    const boot = readBlogBootstrap(routeSlug);
+    const [post, setPost] = useState(boot);
+    const [loading, setLoading] = useState(!boot);
     const [error, setError] = useState(null);
 
     useEffect(() => {
@@ -37,11 +49,11 @@ export default function BlogDetail() {
                 });
                 if (posts && posts.length > 0) {
                     setPost(posts[0]);
-                } else {
+                } else if (!boot) {
                     setError("Post not found.");
                 }
             } catch (err) {
-                setError("Failed to fetch post.");
+                if (!boot) setError("Failed to fetch post.");
                 console.error(err);
             } finally {
                 setLoading(false);
@@ -50,6 +62,19 @@ export default function BlogDetail() {
 
         fetchPost();
     }, [routeSlug]);
+
+    useEffect(() => {
+        if (!post) return undefined;
+        let el = document.getElementById('blog-post-bootstrap');
+        if (!el) {
+            el = document.createElement('script');
+            el.id = 'blog-post-bootstrap';
+            el.type = 'application/json';
+            document.getElementById('root')?.appendChild(el);
+        }
+        el.textContent = JSON.stringify(post).replace(/</g, '\\u003c');
+        return undefined;
+    }, [post]);
 
     // Per-post SEO/GEO metadata + BlogPosting JSON-LD. Called unconditionally (before the
     // loading/error early-returns) so hook order stays stable; emits nothing until `post` loads.
@@ -219,7 +244,7 @@ export default function BlogDetail() {
                     className="rounded-2xl overflow-hidden shadow-2xl bg-black"
                     style={{ aspectRatio: `${heroSize.width} / ${heroSize.height}` }}
                 >
-                    <img
+                    <ResponsivePicture
                         src={resolveBlogImage(post.featured_image, post.slug)}
                         alt={post.title}
                         width={heroSize.width}
@@ -227,6 +252,7 @@ export default function BlogDetail() {
                         loading="eager"
                         fetchPriority="high"
                         decoding="async"
+                        sizes="(max-width: 768px) 100vw, 960px"
                         className="h-full w-full object-cover"
                     />
                 </div>
@@ -436,6 +462,13 @@ export default function BlogDetail() {
                         rehypePlugins={[rehypeRaw]}
                         components={{
                             h1: 'h2',
+                            img: ({ node, ...props }) => (
+                                <img
+                                    {...props}
+                                    loading={props.loading || 'lazy'}
+                                    decoding={props.decoding || 'async'}
+                                />
+                            ),
                             table: ({ node, ...props }) => (
                                 <div className="my-8 overflow-x-auto">
                                     <table {...props} />

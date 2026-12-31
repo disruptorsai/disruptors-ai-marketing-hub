@@ -56,6 +56,13 @@ if (deferredHome) {
   window.__HOME_DEFERRED_HTML__ = deferredHome.innerHTML;
 }
 
+// Blog snapshots include the post JSON so the first client render can skip the
+// loading skeleton. createRoot() clears #root, so stash the payload first.
+const blogBoot = rootElement?.querySelector('#blog-post-bootstrap');
+if (blogBoot?.textContent) {
+  window.__BLOG_POST_BOOTSTRAP__ = blogBoot.textContent;
+}
+
 const appTree = (
   <ChunkErrorBoundary>
     <App />
@@ -72,10 +79,24 @@ ReactDOM.createRoot(rootElement).render(appTree);
 
 console.log('✅ [MAIN.JSX] App rendered successfully!');
 
-// Load GA4 (no-op unless VITE_GA4_MEASUREMENT_ID is set). Meta Pixel loads from index.html.
+// Load GA4 after load or the first interaction (no-op unless VITE_GA4_MEASUREMENT_ID is set).
+// Events fired before that, including help_need_select, queue in analytics.js and flush on init.
+// Meta Pixel loads from index.html after the first pointer, key, or scroll.
 import { initAnalytics } from '@/lib/analytics';
 
-initAnalytics();
+const startAnalytics = () => initAnalytics();
+const scheduleAnalytics = () => {
+  if (typeof window.requestIdleCallback === 'function') {
+    window.requestIdleCallback(startAnalytics, { timeout: 4000 });
+  } else {
+    startAnalytics();
+  }
+};
+if (document.readyState === 'complete') scheduleAnalytics();
+else window.addEventListener('load', scheduleAnalytics, { once: true });
+['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach((type) => {
+  window.addEventListener(type, startAnalytics, { once: true, passive: true });
+});
 
 // Register service worker for Presentation Mode
 import { registerServiceWorker } from '@/lib/register-sw';
