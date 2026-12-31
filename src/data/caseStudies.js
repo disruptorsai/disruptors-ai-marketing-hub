@@ -519,10 +519,9 @@ export const caseStudies = [
     heroImage: null,
     video: null,
     industry: "Tax Credits & Incentives",
-    overview: "Disruptors Media works with Hull & Knarr LLP, a firm specializing in tax credits and incentives, providing cold outreach, LinkedIn Outreach and web development.",
+    overview: "Disruptors Media works with Hull & Knarr LLP, a firm specializing in tax credits and incentives, providing LinkedIn Outreach and web development.",
     results: [],
     services: [
-      { name: "Cold Outreach" },
       { name: "LinkedIn Outreach" },
       { name: "Web Development" },
     ],
@@ -537,11 +536,10 @@ export const caseStudies = [
     heroImage: null,
     video: null,
     industry: "Medical Technology",
-    overview: "Disruptors Media works with NanoPass, a medical technology company, providing AI Agents and cold outreach.",
+    overview: "Disruptors Media works with NanoPass, a medical technology company, providing AI Agents.",
     results: [],
     services: [
       { name: "AI Agents" },
-      { name: "Cold Outreach" },
     ],
   },
   {

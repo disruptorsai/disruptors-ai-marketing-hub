@@ -50,7 +50,7 @@ const service = {
   related: {
     links: [
       { kind: 'Page', label: 'Traffic not converting', to: '/website-traffic-not-converting', desc: 'When visits arrive and leads do not.' },
-      { kind: 'Service', label: 'Lead generation', to: '/solutions-lead-generation', desc: 'Fill the pipeline with qualified prospects.' },
+      { kind: 'Service', label: 'Lead generation', to: '/solutions-lead-generation', desc: 'Search, ads, and follow-up for booked jobs and calls.' },
       { kind: 'Offer', label: 'Free proposal', to: '/free-proposal', desc: 'Request a proposal for CRO and related work.' },
     ],
   },

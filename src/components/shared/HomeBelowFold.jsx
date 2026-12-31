@@ -259,7 +259,7 @@ export default function HomeBelowFold() {
                     Lead Generation
                   </h3>
                   <p className="text-gray-300 text-base leading-relaxed">
-                    Systematic approach to filling your pipeline with qualified prospects ready to buy
+                    We help residential home service companies get more booked jobs and other service businesses get more customer calls through search, ads, and follow-up.
                   </p>
                 </div>
               </div>

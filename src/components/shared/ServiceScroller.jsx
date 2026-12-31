@@ -28,7 +28,7 @@ const FALLBACK_SERVICES = [
   },
   {
     title: "Lead Generation",
-    hook: "Fill your sales pipeline with high-quality, ready-to-convert prospects through proven multi-channel strategies. We identify your ideal customers, craft compelling offers, and deploy targeted campaigns that consistently deliver qualified leads to fuel your growth.",
+    hook: "We help residential home service companies get more booked jobs and other service businesses get more customer calls through search, ads, and follow-up.",
     slug: "solutions-lead-generation",
     image: "https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-assets/videos/v1/dmsite/services/lead-generation.jpg"
   },

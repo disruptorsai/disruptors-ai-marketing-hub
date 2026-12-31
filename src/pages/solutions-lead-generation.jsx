@@ -2,61 +2,60 @@ import React from 'react';
 import ServicePagePro from '../components/solutions/ServicePagePro';
 
 // Lead Generation on the locked Hybrid template (ServicePagePro).
-// Framing: outcome-led — a full pipeline of qualified, sales-ready conversations, not raw list
-// volume. Positioning: fractional Chief AI Officer applying an AI lens to prospecting,
-// qualification, and follow-up. SEO/GEO: "Lead generation" leads the subhead's first sentence;
-// Utah long-tail woven naturally; FAQs are self-contained, liftable answers.
+// Framing: local SEO, paid ads, landing pages, and automated follow-up that turn
+// interest into booked jobs and customer calls. SEO/GEO: "Lead generation" leads
+// the subhead's first sentence; FAQs are self-contained, liftable answers.
+const INTRO =
+  'We help service businesses turn interest into customer conversations. We use local SEO, ads, landing pages, and automated follow-up to get residential home service companies more booked jobs and help other service businesses get more customer calls.';
+
 const service = {
   title: 'Lead Generation',
   seoTitle: 'AI Lead Generation Services | Disruptors Media',
+  seoDescription: INTRO,
   eyebrow: 'Lead Generation',
-  headline: 'Fill your pipeline. Talk to buyers, not tire-kickers.',
-  headlineAccent: 'buyers',
+  headline: 'Turn more interest into booked jobs and customer calls.',
+  headlineAccent: 'booked jobs',
   heroImage: '/site-assets/videos/dmsite/services/heroes-2026-12-28/solutions-lead-generation.webp',
   heroVideo: '/site-assets/videos/dmsite/services/heroes-2026-12-28/solutions-lead-generation.mp4',
   ogImage: 'https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-assets/videos/v1/dmsite/services/lead-generation.jpg',
   stats: [
-    { display: '10 – 50', suffix: ' /mo', label: 'Qualified meetings' },
-    { display: '40 – 60', suffix: '%', label: 'Email open rates' },
-    { value: 5, suffix: ' days', label: 'To first conversations' },
     { value: 100, suffix: '%', label: 'Owned by you' },
   ],
-  subhead:
-    'Lead generation is how we put your offer in front of the right decision-makers and turn cold prospects into booked calls, using AI to research, personalize, and follow up at a scale no team could match by hand. We run it for Utah businesses and beyond, and you keep every list, sequence, and system we build.',
+  subhead: INTRO,
 
-  chips: ['Cold Email', 'LinkedIn', 'ICP Targeting', 'Qualification', 'Follow-Up', 'Booked Calls'],
+  chips: ['Local SEO', 'Paid Ads', 'Landing Pages', 'Follow-Up', 'Booked Jobs'],
 
   platform: {
     label: 'The Engine',
-    title: 'One system that never stops prospecting.',
-    body: 'AI finds the right accounts, writes the first line that earns a reply, and keeps following up until a real conversation happens. One connected outbound engine, and you own the lists, copy, and infrastructure we build.',
+    title: 'One system that brings in customers and follows up.',
+    body: 'We help customers find you through search and ads, capture their inquiries, and follow up until they book. Everything runs in your accounts, and you own it.',
     features: [
-      { num: '01', title: 'Live in days', desc: 'Warmed domains and proven sequence templates mean campaigns start sending fast, from kickoff to first replies in a fraction of the usual time.', viz: 'terminal' },
-      { num: '02', title: 'Smart Qualification', desc: 'Every reply is scored and routed by intent: hot buyers to your calendar, maybes to nurture, wrong-fit filtered out. Nothing slips.', viz: 'routing' },
+      { num: '01', title: 'Built around your customers', desc: 'We start with the jobs, services, and areas you want to grow, then build campaigns around them.', viz: 'terminal' },
+      { num: '02', title: 'Fast follow-up', desc: 'When a customer calls or fills out a form, your system records the inquiry and starts the follow-up, so your team can focus on booking the work.', viz: 'routing' },
     ],
     mini: [
-      { icon: 'personalize', title: 'AI Personalization', desc: 'Researched, not templated.' },
-      { icon: 'own', title: 'You Own It', desc: 'Lists + systems you keep.' },
-      { icon: 'outreach', title: 'Always-On Outreach', desc: 'Pipeline while you sleep.' },
-      { icon: 'report', title: 'Full Reporting', desc: 'Live outreach dashboards.' },
+      { icon: 'visible', title: 'Search and ads', desc: 'Reach people looking for your services.' },
+      { icon: 'own', title: 'You own it', desc: 'Campaigns and data stay yours.' },
+      { icon: 'followup', title: 'Follow-up', desc: 'Keep every inquiry moving.' },
+      { icon: 'report', title: 'Clear reporting', desc: 'See which marketing leads to booked jobs and calls.' },
     ],
   },
 
   outcomesEyebrow: '02 · Outcomes',
   outcomesTitle: 'What it changes.',
   outcomes: [
-    { icon: 'predictable', title: 'A predictable pipeline', desc: 'Know how many qualified conversations to expect each month instead of guessing where the next deal comes from.' },
-    { icon: 'fastbuild', title: 'Skip the slow build', desc: 'Start conversations with in-market buyers now, without waiting months for SEO or content to compound.' },
-    { icon: 'team', title: 'Sell more without hiring', desc: 'AI does the prospecting, qualifying, and chasing of an entire SDR team, so your closers only talk to people worth their time.' },
+    { icon: 'predictable', title: 'More booked jobs', desc: 'For residential home service companies, we focus on getting more jobs onto your schedule.' },
+    { icon: 'fastbuild', title: 'More customer calls', desc: 'For other service businesses, we focus on getting more customer calls from people who already want the work.' },
+    { icon: 'team', title: 'Less manual follow-up', desc: 'Automated follow-up keeps new inquiries and open estimates from being forgotten.' },
   ],
 
   processEyebrow: '03 · Process',
   processTitle: 'How we install it.',
   process: [
-    { title: 'ICP & List Building', description: 'We define your ideal buyer and build targeted lists of accounts that match your exact criteria.' },
-    { title: 'Messaging & AI Setup', description: 'We write sequences and train AI to personalize each opener, then warm domains for deliverability.' },
-    { title: 'Multi-Channel Launch', description: 'Coordinated email and LinkedIn outreach goes live, tested and optimized as replies come in.' },
-    { title: 'Qualify & Hand Off', description: 'We manage follow-ups, qualify replies, and book meetings straight to your calendar. You keep the system.' },
+    { title: 'Set the goal', description: "We agree on the customers you want and how we'll measure success." },
+    { title: 'Build the campaign', description: 'We create the search campaigns, ads, and landing pages you need.' },
+    { title: 'Launch', description: 'We launch your campaigns and track calls, forms, and bookings.' },
+    { title: 'Follow up and improve', description: "We follow up with inquiries and put more effort into what's working." },
   ],
 
   successStory: {
@@ -70,29 +69,25 @@ const service = {
   faqsTitle: 'Frequently asked.',
   faqs: [
     {
-      question: 'What is lead generation?',
-      answer: 'Lead generation is the process of finding potential customers and starting conversations that turn them into sales opportunities. For B2B, that usually means identifying the right decision-makers, reaching out with a relevant message, and qualifying who is genuinely interested, so your sales team spends time closing instead of hunting. We use AI to handle the research, personalization, and follow-up at scale.',
+      question: 'What does your lead generation service include?',
+      answer: 'We use SEO, paid ads, landing pages, and CRM follow-up to help customers find you and take the next step.',
     },
     {
-      question: 'How is this different from a traditional agency?',
-      answer: 'A traditional agency rents you outreach services and keeps the lists, copy, and infrastructure. We act as your fractional Chief AI Officer and build the outbound engine inside your business. You own every prospect list, sequence, and system we install. That means full-agency output and an AI-driven pipeline without the endless retainer or dependency.',
+      question: 'Who is this for?',
+      answer: 'Residential home service companies that want more booked jobs, and other service businesses that want more customer calls.',
     },
     {
-      question: 'How many qualified meetings can I expect per month?',
-      answer: 'Results vary by industry, offer, and target market, but most campaigns book 10–50 qualified meetings per month. We optimize for quality over raw volume, getting you in front of decision-makers who actually need what you sell, not just filling your calendar with unqualified calls.',
-    },
-    {
-      question: 'Is cold outreach still effective, and how do you stay out of spam?',
-      answer: 'Yes. Targeted, personalized outreach still consistently earns 40–60% open rates and 5–15% reply rates. We protect deliverability with domain warming, SPF, DKIM, and DMARC configuration, multiple sending domains, and CAN-SPAM compliance, so messages land in inboxes, not spam folders.',
+      question: 'What results should I expect?',
+      answer: "For residential home services, we measure booked jobs. For other service businesses, we measure customer calls. We'll set a realistic goal together based on your market and budget.",
     },
     {
       question: 'Do you provide the leads or just the system?',
-      answer: 'Both. We handle the complete process: prospect research, list building, messaging, AI personalization, deliverability infrastructure, campaign management, and qualified meetings booked on your calendar. You focus on closing deals. Because you own everything we build, the pipeline keeps working even after our engagement ends.',
+      answer: 'Both. We run the campaigns and build the follow-up system in your accounts, so you keep it after we finish working together.',
     },
   ],
 
   cta_label: 'Book a free strategy call',
-  cta_link: 'free-proposal',
+  cta_link: '/free-proposal',
 };
 
 export default function LeadGeneration() {

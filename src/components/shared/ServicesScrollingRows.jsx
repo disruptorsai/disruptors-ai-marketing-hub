@@ -37,7 +37,7 @@ const SERVICES = [
   },
   {
     title: "Lead Generation",
-    description: "Fill your pipeline with high-quality prospects ready to buy. We deploy multi-channel lead generation systems that attract, capture, and nurture your ideal customers. From landing pages to email sequences, we build conversion machines that deliver consistent, predictable growth.",
+    description: "We help residential home service companies get more booked jobs and other service businesses get more customer calls through search, ads, and follow-up.",
     slug: "solutions-lead-generation",
     image: "https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-assets/videos/v1/dmsite/services/lead-generation.jpg"
   },

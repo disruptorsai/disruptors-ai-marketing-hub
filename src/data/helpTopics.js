@@ -19,7 +19,6 @@ export const HELP_SLUGS = new Set(HELP_TOPICS.map((topic) => topic.slug));
 const PATH_TO_HELP = {
   '/solutions-seo-geo': 'seo-local',
   '/services/local-seo': 'seo-local',
-  '/solutions-lead-generation': 'seo-local',
   '/services/reputation-management': 'seo-local',
   '/solutions-geo': 'geo',
   '/services/ai-mention-monitoring': 'geo',

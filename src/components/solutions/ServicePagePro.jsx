@@ -468,7 +468,7 @@ export default function ServicePagePro({ service }) {
                             initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.4 }}
                             className="flex w-full flex-shrink-0 flex-col gap-3 sm:flex-row sm:items-center md:w-auto"
                         >
-                            <Link to={cta_link === 'free-proposal' || cta_link === '/free-proposal' ? proposalTo : createPageUrl(cta_link)} className="rounded-[3px] bg-[#BF953F] px-7 py-3.5 text-center font-medium text-[#0b0b0c] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#AA771C]">
+                            <Link to={cta_link === '/free-proposal' ? '/free-proposal' : cta_link === 'free-proposal' ? proposalTo : createPageUrl(cta_link)} className="rounded-[3px] bg-[#BF953F] px-7 py-3.5 text-center font-medium text-[#0b0b0c] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#AA771C]">
                                 {cta_label}
                             </Link>
                         </motion.div>

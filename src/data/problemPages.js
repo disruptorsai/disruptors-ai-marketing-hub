@@ -125,7 +125,7 @@ export const PROBLEM_PAGES = [
     ],
     related: [
       { kind: 'Service', label: 'Conversion rate optimization', to: '/services/conversion-rate-optimization', desc: 'Turn more visits into calls, forms, and booked jobs.' },
-      { kind: 'Service', label: 'Lead generation', to: '/solutions-lead-generation', desc: 'Build a pipeline of qualified prospects.' },
+      { kind: 'Service', label: 'Lead generation', to: '/solutions-lead-generation', desc: 'Search, ads, and follow-up for booked jobs and calls.' },
       { kind: 'Page', label: 'Traffic dropping', to: '/website-traffic-dropping', desc: 'Diagnose a decline before you rebuild.' },
     ],
   },

@@ -184,7 +184,7 @@ export const EXTRA_SERVICES = [
     related: [
       { kind: 'Service', label: 'CRM management', to: '/solutions-crm-management', desc: 'Pipeline setup, hygiene, and reporting.' },
       { kind: 'Service', label: 'Brand strategy', to: '/services/brand-strategy', desc: 'Positioning and messaging the rest of the marketing can follow.' },
-      { kind: 'Service', label: 'Lead generation', to: '/solutions-lead-generation', desc: 'Fill the pipeline with people ready to buy.' },
+      { kind: 'Service', label: 'Lead generation', to: '/solutions-lead-generation', desc: 'Search, ads, and follow-up for booked jobs and calls.' },
       { kind: 'Service', label: 'AI automation', to: '/solutions-ai-automation', desc: 'Automate repetitive work in systems you own.' },
     ],
   },
