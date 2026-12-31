@@ -91,7 +91,7 @@ export default function Layout({ children, currentPageName }) {
           name: "Growth & Conversion",
           children: [
             { name: "Conversion Rate Optimization", path: "services/conversion-rate-optimization", desc: "Turn more visits into calls and booked jobs." },
-            { name: "Lead Generation", path: "solutions-lead-generation", desc: "Fill the pipeline with people ready to buy." },
+            { name: "Lead Generation", path: "solutions-lead-generation", desc: "Search, ads, and follow-up for booked jobs and calls." },
             { name: "Paid Advertising", path: "solutions-paid-advertising", desc: "Campaigns across Google, Meta, and more." },
             { name: "CRM Management", path: "solutions-crm-management", desc: "Follow-up and pipeline tracking you control." },
             { name: "Email & CRM Automation", path: "services/email-automation", desc: "Nurture, reminders, and follow-up sequences." },
@@ -619,7 +619,7 @@ export default function Layout({ children, currentPageName }) {
                      }}
                    >
                       <GsapScrambleText
-                        text="Let's Talk"
+                        text="Book a free strategy call"
                         as="span"
                         className="whitespace-nowrap"
                       />
@@ -738,7 +738,7 @@ export default function Layout({ children, currentPageName }) {
                      </a>
                      <Button asChild className="mt-3 h-12 w-full bg-white text-base text-black hover:bg-gray-200 touch-manipulation">
                         <Link to={createPageUrl('free-proposal')} onClick={() => setMobileMenuOpen(false)} className="whitespace-nowrap">
-                          Let's Talk
+                          Book a free strategy call
                         </Link>
                      </Button>
                   </div>

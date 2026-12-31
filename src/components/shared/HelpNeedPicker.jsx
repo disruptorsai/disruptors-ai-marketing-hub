@@ -36,7 +36,7 @@ export default function HelpNeedPicker({ selected = [], onToggle, onSkip }) {
         onClick={onSkip}
         className="mt-4 inline-flex min-h-[44px] items-center text-sm text-white/70 underline decoration-white/30 underline-offset-4 hover:text-[#FCF6BA]"
       >
-        Skip and pick a time
+        See available times
       </button>
     </div>
   );

@@ -127,12 +127,12 @@ function Eyebrow({ children, light = false, className = '' }) {
 }
 
 function Headline({ text, accent }) {
-    const cls = 'mt-4 max-w-[16ch] text-[clamp(34px,6.6vw,72px)] font-bold leading-[1.05] tracking-tight text-[#fafafa]';
+    const cls = 'mt-4 max-w-[22ch] text-[clamp(34px,6.6vw,72px)] font-bold leading-[1.05] tracking-tight text-[#fafafa]';
     if (!accent || !text.includes(accent)) return <h1 className={cls}>{text}</h1>;
     const [before, after] = text.split(accent);
     return (
         <h1 className={cls}>
-            {before}<em className="text-gold-shine italic font-normal inline-block pr-[0.08em] -mr-[0.08em]">{accent}</em>{after}
+            {before}<em className="text-gold-shine italic font-normal">{accent}</em>{after}
         </h1>
     );
 }
@@ -468,7 +468,7 @@ export default function ServicePagePro({ service }) {
                             initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.4 }}
                             className="flex w-full flex-shrink-0 flex-col gap-3 sm:flex-row sm:items-center md:w-auto"
                         >
-                            <Link to={cta_link === 'free-proposal' || cta_link === '/free-proposal' ? proposalTo : createPageUrl(cta_link)} className="rounded-[3px] bg-[#BF953F] px-7 py-3.5 text-center font-medium text-[#0b0b0c] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#AA771C]">
+                            <Link to={cta_link === '/free-proposal' ? '/free-proposal' : cta_link === 'free-proposal' ? proposalTo : createPageUrl(cta_link)} className="rounded-[3px] bg-[#BF953F] px-7 py-3.5 text-center font-medium text-[#0b0b0c] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#AA771C]">
                                 {cta_label}
                             </Link>
                         </motion.div>
@@ -683,6 +683,31 @@ export default function ServicePagePro({ service }) {
                     </div>
                 </section>
             )}
+
+            <section className="border-t border-white/10 py-[clamp(48px,8vw,90px)]">
+                <div className="mx-auto max-w-3xl px-[clamp(18px,5vw,24px)] text-center">
+                    <h2 className="text-[clamp(28px,4.4vw,44px)] font-bold tracking-tight text-[#fafafa]">
+                        Let&apos;s find out where your business can grow.
+                    </h2>
+                    <p className="mt-4 text-white/70">
+                        Book a free 30-minute call. We&apos;ll look at your current marketing and tell you what we&apos;d do first.
+                    </p>
+                    <div className="mt-8 flex flex-wrap justify-center gap-3">
+                        <Link
+                            to={proposalTo}
+                            className="rounded-[3px] bg-[#BF953F] px-7 py-3.5 font-medium text-[#0b0b0c] hover:bg-[#AA771C]"
+                        >
+                            Book a free strategy call
+                        </Link>
+                        <a
+                            href="tel:+14352648667"
+                            className="rounded-[3px] border border-[#BF953F] px-7 py-3.5 font-medium text-[#BF953F] hover:bg-[#BF953F] hover:text-[#0b0b0c]"
+                        >
+                            Call (435) 264-8667
+                        </a>
+                    </div>
+                </div>
+            </section>
 
             {/* ===== RELATED (dark) — optional internal links to sibling services and guides ===== */}
             {related?.links?.length > 0 && (

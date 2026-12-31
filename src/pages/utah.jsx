@@ -35,7 +35,7 @@ const LOCAL_SERVICES = [
   { title: 'Fractional CMO', desc: 'Executive marketing leadership for Utah businesses, without the full-time salary.', slug: 'solutions-fractional-cmo' },
   { title: 'AI Agents & Automation', desc: 'Agentic systems that qualify leads, follow up, and run your ops 24/7.', slug: 'solutions-ai-agents' },
   { title: 'SEO & GEO', desc: 'Rank on Google and get cited inside AI answers like ChatGPT and AI Overviews.', slug: 'solutions-seo-geo' },
-  { title: 'Lead Generation', desc: 'Multi-channel systems that fill your pipeline with qualified prospects.', slug: 'solutions-lead-generation' },
+  { title: 'Lead Generation', desc: 'Search, ads, and follow-up that turn interest into booked jobs and customer calls.', slug: 'solutions-lead-generation' },
   { title: 'Paid Advertising', desc: 'AI-optimized ad campaigns across Google, Meta, and beyond.', slug: 'solutions-paid-advertising' },
   { title: 'CRM Management', desc: 'CRM setup and automation so no lead falls through the cracks.', slug: 'solutions-crm-management' },
   { title: 'Social Media Marketing', desc: 'Content and community management across every major platform.', slug: 'solutions-social-media' },

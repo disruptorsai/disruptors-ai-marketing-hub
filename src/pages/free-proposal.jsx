@@ -69,7 +69,16 @@ export default function FreeProposal() {
       path="/free-proposal"
       eyebrow="Free proposal"
       headline="Book a free strategy call."
-      subhead="Pick a time on the calendar below. We will talk through the business, the market, and what you want marketing to produce, then map a proposal from that conversation."
+      subhead="Choose a time for your free 30-minute call with Kyle Painter. We'll find out where you're losing customers and tell you what we'd fix first. There's no obligation."
+      heroExtra={(
+        <a
+          href="#booking-calendar"
+          className="mt-5 inline-flex min-h-[44px] items-center text-sm font-semibold text-[#BF953F] underline underline-offset-4 hover:text-[#FCF6BA]"
+        >
+          Skip to available times
+        </a>
+      )}
+      ctaPrimaryHref="#booking-calendar"
       crumbs={[{ name: 'Home', path: '/' }, { name: 'Free proposal', path: '/free-proposal' }]}
       heroVideo={HERO_VIDEOS.handshake.src}
       heroPoster={HERO_VIDEOS.handshake.poster}
@@ -104,14 +113,14 @@ export default function FreeProposal() {
         <div
           ref={calendarRef}
           id="booking-calendar"
-          className={`mt-6 grid items-start gap-6 rounded-2xl lg:grid-cols-12 ${
+          className={`mt-6 grid scroll-mt-28 items-start gap-6 rounded-2xl lg:grid-cols-12 ${
             calendarReady ? 'ring-2 ring-[#BF953F] ring-offset-4 ring-offset-[#080a0d]' : ''
           }`}
         >
-          <div className="lg:col-span-5">
+          <div className="order-2 lg:order-1 lg:col-span-5">
             <BookingProof />
           </div>
-          <div className="overflow-hidden rounded-2xl border border-white/10 bg-white p-2 lg:col-span-7">
+          <div className="order-1 overflow-hidden rounded-2xl border border-white/10 bg-white p-2 lg:order-2 lg:col-span-7">
             <GhlCalendarEmbed source="free_proposal" help={helpValue} />
           </div>
         </div>

@@ -18,14 +18,14 @@ export const FAQ_ITEMS = [
       "Disruptors Media is a fractional Chief AI Officer (CAIO) and Chief Marketing Officer service. We build AI-powered marketing and sales systems (content, SEO, lead generation, and follow-up) directly inside your business, so you own everything we install. You get agency-level output without a bloated retainer or the dependency.",
   },
   {
-    question: 'What is a fractional Chief AI Officer (CAIO)?',
+    question: 'How much does it cost?',
     answer:
-      'A fractional Chief AI Officer gives you senior AI and marketing leadership without a full-time executive salary. Instead of selling you a single deliverable, we embed AI strategy and systems directly into your business and operate them alongside your team, so your marketing and operations keep improving over time.',
+      "Pricing depends on the services you need and the size of your project. We'll scope your needs on a free 30-minute strategy call and send you a proposal. Booking a call doesn't obligate you to hire us.",
   },
   {
-    question: 'What services does Disruptors Media offer?',
+    question: 'How long until I see results?',
     answer:
-      'Disruptors Media offers AI-powered marketing services including SEO and GEO, AI automation, social media marketing, paid advertising, lead generation, content creation, podcasting, custom apps, CRM management, and fractional CMO leadership.',
+      'It depends on the service. Paid ads usually show early signs within 7 to 14 days. SEO and AI search usually show early traction within 3 to 4 months.',
   },
   {
     question: 'How is Disruptors Media different from a traditional marketing agency?',
@@ -33,9 +33,9 @@ export const FAQ_ITEMS = [
       'Traditional agencies rent you deliverables and keep the systems. Disruptors Media installs AI-powered marketing systems inside your business that you own, so you get the output of a full agency without the bloated retainer or the dependency.',
   },
   {
-    question: 'How does Disruptors Media work?',
+    question: 'Do I own what you build?',
     answer:
-      "Disruptors Media installs AI-powered marketing systems inside your business in four steps. 1) Audit: we map your current marketing, systems, and data to find the highest-impact opportunities. 2) Research competitors: we analyze your market and competitors to define how you win on search, content, and conversion. 3) Create AI systems: we build and install AI-powered systems for content, SEO, lead generation, and follow-up that you own. 4) Track and optimize: we measure performance with live dashboards and keep improving what's working.",
+      'Yes. We build in your accounts, and you keep the systems we install.',
   },
   {
     question: 'Who does Disruptors Media work with?',

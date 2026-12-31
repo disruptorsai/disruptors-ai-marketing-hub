@@ -19,7 +19,7 @@ const service = {
   seoDescription:
     'A fractional Chief AI Officer (CAIO) is part-time, senior AI leadership that installs AI systems across your marketing, sales and operations.',
   eyebrow: 'Fractional CAIO',
-  headline: 'A fractional Chief AI Officer who builds, not advises.',
+  headline: 'A part-time Chief AI Officer who builds your AI systems.',
   headlineAccent: 'builds',
   // Hero: the "survey device" clip from the August service-video set (never used live) — a team
   // setting up and running a new instrument, i.e. an operator who builds, not advises.

@@ -13,7 +13,7 @@ export default function HelpNeedEntry() {
           id="home-help-heading"
           className="text-center text-lg font-semibold tracking-tight text-white sm:text-xl"
         >
-          What do you need help with?
+          What would you like to talk about on your call?
         </h2>
         <div className="mt-4 flex flex-wrap justify-center gap-2">
           {HELP_TOPICS.map((topic) => (

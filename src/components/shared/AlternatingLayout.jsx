@@ -168,6 +168,26 @@ function ParallaxSection({ section, textOnLeft }) {
                 </Button>
               </motion.div>
             )}
+
+            {section.links?.length > 0 && (
+              <motion.div
+                className="mt-4 flex flex-col items-center gap-2 md:items-start"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.6, duration: 0.8 }}
+                viewport={{ once: true }}
+              >
+                {section.links.map((link) => (
+                  <Link
+                    key={link.to}
+                    to={link.to}
+                    className="text-sm font-semibold text-[#BF953F] underline underline-offset-4 hover:text-[#8a6a1f]"
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+              </motion.div>
+            )}
           </motion.div>
         </div>
       </div>

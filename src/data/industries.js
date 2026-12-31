@@ -10,7 +10,7 @@ const SERVICE_LINKS = [
   { kind: 'Service', label: 'Paid advertising', to: '/solutions-paid-advertising', desc: 'Google, Meta, and other paid ads tied to booked leads.' },
   { kind: 'Service', label: 'AI SEO & local SEO', to: '/solutions-seo-geo', desc: 'Rank on Google and get named in AI search.' },
   { kind: 'Service', label: 'Generative engine optimization', to: '/solutions-geo', desc: 'Get cited in ChatGPT, Perplexity, Gemini, and AI Overviews.' },
-  { kind: 'Service', label: 'Lead generation', to: '/solutions-lead-generation', desc: 'Fill the pipeline with people ready to book.' },
+  { kind: 'Service', label: 'Lead generation', to: '/solutions-lead-generation', desc: 'Search, ads, and follow-up for booked jobs and calls.' },
   { kind: 'Service', label: 'CRM management', to: '/solutions-crm-management', desc: 'Follow-up and pipeline tracking in systems you own.' },
   { kind: 'Offer', label: 'Free proposal', to: '/free-proposal', desc: 'Schedule a call and we will map the work to your market.' },
   { kind: 'Industries', label: 'All service-based businesses', to: '/industries', desc: 'We work with service businesses beyond the trades listed here.' },

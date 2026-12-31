@@ -11,21 +11,27 @@ import HomeHowWeWork from './HomeHowWeWork';
 import HomeIndustries from './HomeIndustries';
 import HomeVideoTestimonials from './HomeVideoTestimonials';
 import HomeResourcesStrip from './HomeResourcesStrip';
+import HelpNeedEntry from './HelpNeedEntry';
+import HomeClosingCta from './HomeClosingCta';
 
 const alternatingData = [
   {
     kicker: "",
-    headline: "More Than an Agency. Your Growth Partner.",
-    body: "We help companies generate leads, clean up operations, and scale with AI-powered systems. You can see the work, and you stay in control.",
+    headline: "Senior Marketing and AI Leadership, Without a Full-Time Hire",
+    body: "We act as your fractional Chief AI Officer and Chief Marketing Officer. We plan your marketing, build the systems in your own accounts, and help your team run them.",
     video: "https://ulfnzcniivkjtfaoxfmi.supabase.co/storage/v1/object/public/site-videos/web/home/handshake-landscape.mp4",
     imageAlt: "Growth Partnership Visualization",
     backgroundColor: "bg-transparent backdrop-blur-sm",
     textColor: "text-black",
     videoStyle: { transform: "scale(0.8)" },
     cta: {
-      label: "Partner With Us",
+      label: "Book a free strategy call",
       link: "free-proposal"
-    }
+    },
+    links: [
+      { label: "Explore fractional Chief AI Officer services", to: "/solutions-fractional-caio" },
+      { label: "Explore fractional CMO services", to: "/solutions-fractional-cmo" }
+    ]
   }
 ];
 
@@ -37,13 +43,15 @@ export default function HomeBelowFold() {
         <ClientLogoMarquee />
       </div>
 
-      {/* Billboard Banner (below client logos) */}
+      <HomeVideoTestimonials />
+
+      {/* Billboard Banner (below video testimonials) */}
       <Link to="/billboard" className="group relative block overflow-hidden bg-black">
         <div className="relative max-w-5xl mx-auto px-4 py-6 sm:py-8 flex items-center justify-between gap-3 sm:gap-4">
           <div className="flex min-w-0 items-center gap-3 sm:gap-6">
             <img
               src="/billboard.webp"
-              alt="Your marketing sucks billboard"
+              alt="Disruptors Media billboard"
               width="800"
               height="225"
               loading="lazy"
@@ -58,20 +66,18 @@ export default function HomeBelowFold() {
               </p>
               <p className="text-white text-sm sm:text-base font-semibold
                             group-hover:text-gold-shine transition-colors">
-                Learn what we can do for your business
+                Find out where your business is losing customers.
               </p>
             </div>
           </div>
           <div className="flex items-center gap-2 text-[#BF953F] group-hover:text-[#FCF6BA] transition-colors">
-            <span className="hidden sm:inline text-sm font-semibold uppercase tracking-wide">View</span>
+            <span className="text-sm font-semibold tracking-wide">See how it works</span>
             <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
             </svg>
           </div>
         </div>
       </Link>
-
-      <HomeVideoTestimonials />
 
       {/* PARTNERSHIP Section */}
       <AlternatingLayout sections={alternatingData} />
@@ -253,7 +259,7 @@ export default function HomeBelowFold() {
                     Lead Generation
                   </h3>
                   <p className="text-gray-300 text-base leading-relaxed">
-                    Systematic approach to filling your pipeline with qualified prospects ready to buy
+                    We help residential home service companies get more booked jobs and other service businesses get more customer calls through search, ads, and follow-up.
                   </p>
                 </div>
               </div>
@@ -322,6 +328,8 @@ export default function HomeBelowFold() {
 
       <HomeHowWeWork />
 
+      <HelpNeedEntry />
+
       {/* Google Reviews Section */}
       <GoogleReviewsSection />
 
@@ -349,6 +357,8 @@ export default function HomeBelowFold() {
           </div>
         </div>
       </section>
+
+      <HomeClosingCta />
     </>
   );
 }
