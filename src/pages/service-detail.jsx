@@ -1,9 +1,12 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import { useParams } from 'react-router-dom';
 import MarketingPage, { Section } from '@/components/marketing/MarketingPage';
 import { EXTRA_SERVICE_BY_SLUG } from '@/data/extraServices';
+
 import { heroForService } from '@/data/serviceHeroVideos';
 import NotFound from './404.jsx';
+
+const VideoProductionShowcase = lazy(() => import('@/components/solutions/VideoProductionShowcase'));
 
 export default function ServiceDetail({ slug: slugProp }) {
   const params = useParams();
@@ -37,6 +40,11 @@ export default function ServiceDetail({ slug: slugProp }) {
           {section.body.map((para) => (
             <p key={para}>{para}</p>
           ))}
+          {slug === 'video-production' && section.title === 'What this work covers' ? (
+            <Suspense fallback={<div className="min-h-[280px]" aria-hidden="true" />}>
+              <VideoProductionShowcase />
+            </Suspense>
+          ) : null}
         </Section>
       ))}
     </MarketingPage>
