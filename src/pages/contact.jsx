@@ -54,7 +54,7 @@ export default function Contact() {
 
   return (
     <div className="relative overflow-x-hidden text-[#fafafa]">
-      <PageAtmosphere src={HERO_VIDEOS.handshake.src} poster={HERO_VIDEOS.handshake.poster} />
+      <PageAtmosphere src={HERO_VIDEOS.handshake.src} poster="/site-videos/dmsite/pages/handshake-bg-800.webp" />
       <section className="relative overflow-hidden pt-[clamp(112px,14vw,152px)] pb-[clamp(40px,7vw,72px)]">
         <div
           aria-hidden="true"

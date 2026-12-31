@@ -78,7 +78,7 @@ export default function ReviewsPage() {
       subhead="Watch client video testimonials and read our Google reviews."
       crumbs={[{ name: 'Home', path: '/' }, { name: 'Reviews', path: '/reviews' }]}
       atmosphereSrc={HERO_VIDEOS.handshake.src}
-      atmospherePoster={HERO_VIDEOS.handshake.poster}
+      atmospherePoster="/site-videos/dmsite/pages/handshake-bg-800.webp"
       related={[
         { kind: 'Work', label: 'Case studies', to: '/work', desc: 'Project write-ups and the original video section.' },
         { kind: 'Offer', label: 'Book a free strategy call', to: '/free-proposal', desc: 'Talk through your marketing with the team.' },

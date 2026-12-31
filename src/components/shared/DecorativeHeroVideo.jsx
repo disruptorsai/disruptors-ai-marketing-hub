@@ -10,6 +10,7 @@ export default function DecorativeHeroVideo({
   poster,
   className = '',
   style,
+  priority = 'high',
 }) {
   const playVideo = useDecorativeVideoEnabled();
   const videoRef = useRef(null);
@@ -50,7 +51,7 @@ export default function DecorativeHeroVideo({
         aria-hidden="true"
         width="1600"
         height="900"
-        fetchpriority="high"
+        fetchpriority={priority}
         decoding="async"
         className={mediaClass}
         style={style}
@@ -67,7 +68,7 @@ export default function DecorativeHeroVideo({
           aria-hidden="true"
           width="1600"
           height="900"
-          fetchpriority="high"
+          fetchpriority={priority}
           decoding="async"
           className={mediaClass}
           style={style}

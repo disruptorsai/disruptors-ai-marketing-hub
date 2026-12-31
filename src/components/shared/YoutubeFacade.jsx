@@ -75,15 +75,16 @@ export default function YoutubeFacade({
       <img
         ref={imgRef}
         src={src}
-        srcSet={step === 0
+        srcSet={step === 0 && !poster
           ? `${youtubeThumbUrl(id, 'sddefault')} 640w, ${youtubeThumbUrl(id, 'maxresdefault')} 1280w`
           : undefined}
-        sizes={step === 0 ? '(min-width: 768px) 640px, 100vw' : undefined}
+        sizes={step === 0 && !poster ? '(min-width: 768px) 640px, 100vw' : undefined}
         alt=""
         width="1280"
         height="720"
         loading="lazy"
         decoding="async"
+        fetchPriority="low"
         className="h-full w-full object-cover"
         onLoad={(event) => {
           if (event.currentTarget.naturalWidth > 0 && event.currentTarget.naturalWidth < 200) {

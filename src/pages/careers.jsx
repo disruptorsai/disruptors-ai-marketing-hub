@@ -19,7 +19,7 @@ export default function CareersPage() {
       subhead="We are a marketing and AI team based in North Salt Lake, Utah. We don't have open roles posted right now. If you'd like to be considered for future work, email us."
       crumbs={[{ name: 'Home', path: '/' }, { name: 'Careers', path: '/careers' }]}
       atmosphereSrc={HERO_VIDEOS.romanArmy.src}
-      atmospherePoster={HERO_VIDEOS.romanArmy.poster}
+      atmospherePoster="/site-videos/dmsite/pages/roman-army-bg-800.webp"
       faqs={[
         { question: 'Are there open roles listed?', answer: "We don't have open roles posted right now. Email us if you'd like to be considered for future work." },
         { question: 'Where is the company located?', answer: 'Disruptors Media LLC, 650 N Main St, North Salt Lake, UT 84054.' },
