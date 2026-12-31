@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { ArrowRight, Mail, Phone, MapPin, Instagram, Linkedin, Shield } from 'lucide-react';
 import { proposalHrefForPath } from '@/data/helpTopics';
+import ResponsivePicture from '@/components/shared/ResponsivePicture';
 
 const SERVICES = [
   { name: 'AI SEO & Local SEO', path: 'solutions-seo-geo' },
@@ -77,12 +78,13 @@ export default function Footer() {
         <div className="grid grid-cols-2 gap-x-6 gap-y-7 lg:grid-cols-12 lg:gap-8">
           <div className="col-span-2 lg:col-span-3">
             <Link to={createPageUrl('')} className="inline-block">
-              <img
+              <ResponsivePicture
                 src="/images/gold-logo-banner.webp"
                 alt="Disruptors Media"
                 width="520"
                 height="297"
                 loading="lazy"
+                sizes="160px"
                 className="h-10 w-auto"
               />
             </Link>

@@ -5,22 +5,35 @@ import { ArrowUpRight } from 'lucide-react';
 import { TeamMember } from '@/api/entities';
 import FastVideo from '@/components/shared/FastVideo';
 import AlternatingLayout from '../components/shared/AlternatingLayout';
-import { optimizeSupabaseImage } from '@/utils/supabase-media-optimizer';
 import { SITE_PAPER_BG_FIXED } from '@/utils/site-background';
 import { usePageMeta, breadcrumb } from '@/hooks/usePageMeta';
 import { createPageUrl } from '@/utils';
+import ResponsivePicture from '@/components/shared/ResponsivePicture';
 
 // Names that must not render on the public About page. Matching is case-insensitive
 // and applied to both the Supabase roster and the fallback below, so a row that is
 // still in team_members is left in the database but never prerendered or shown.
 const HIDDEN_PUBLIC_TEAM = ['william welsh', 'kimball'];
 
+const LOCAL_HEADSHOTS = {
+  'josh patel': '/images/team/josh-patel.jpg',
+  'kyle painter': '/images/team/kyle.jpg',
+  'tyler gordon': '/images/team/tyler.jpg',
+  'camilo montejo': '/images/team/camilo-montejo.jpg',
+};
+
+function localHeadshot(member) {
+  const name = String(member?.name || '').toLowerCase();
+  const match = Object.keys(LOCAL_HEADSHOTS).find((key) => name.includes(key));
+  return match ? LOCAL_HEADSHOTS[match] : member.headshot;
+}
+
 function visibleTeamMembers(members) {
   return (members || []).filter((member) => {
     if (!member?.is_active) return false;
     const name = String(member.name || '').toLowerCase();
     return !HIDDEN_PUBLIC_TEAM.some((hidden) => name.includes(hidden));
-  });
+  }).map((member) => ({ ...member, headshot: localHeadshot(member) }));
 }
 
 // Local fallback roster — used only when the Supabase team_members fetch fails or is
@@ -75,13 +88,14 @@ const TeamMemberCard = ({ member, delay }) => (
     className="group overflow-hidden rounded-lg border border-white/10 bg-[#121212] shadow-lg"
   >
     <div className="aspect-square w-full overflow-hidden bg-gray-100">
-      <img
-        src={optimizeSupabaseImage(member.headshot, { width: 500, height: 500, quality: 74 })}
+      <ResponsivePicture
+        src={member.headshot}
         alt={member.name}
         width="500"
         height="500"
         loading="lazy"
         decoding="async"
+        sizes="(max-width: 768px) 90vw, 280px"
         className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
       />
     </div>
@@ -171,7 +185,7 @@ export default function About() {
         </div>
         <div aria-hidden="true" className="pointer-events-none absolute -left-16 top-10 z-[1] h-80 w-80 rounded-full blur-3xl" style={{ background: 'radial-gradient(circle, rgba(191,149,63,.14) 0%, transparent 70%)' }} />
         <div className="relative z-10 w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="max-w-3xl text-left">
+          <motion.div initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="max-w-3xl text-left">
             <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#BF953F]">Who We Are</span>
             <h2 className="mt-6 text-5xl font-bold leading-[0.98] tracking-tight text-[#fafafa] sm:text-7xl lg:text-8xl">
               About <span className="text-gold-shine inline-block pr-[0.08em] -mr-[0.08em]">Us</span>

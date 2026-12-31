@@ -41,20 +41,29 @@ export function adsMeasurementAllowed() {
   return !saleShareOptOutActive();
 }
 
-// Load gtag.js. Call once at startup (src/main.jsx).
+const pendingEvents = [];
+
+// Load gtag.js. Safe to call more than once. Events recorded before the tag is
+// ready stay in pendingEvents and flush here so help_need_select is not lost.
 export const initAnalytics = () => {
-  if (typeof window === 'undefined' || !GA_MEASUREMENT_ID || !adsMeasurementAllowed() || window.gtag) return;
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = function gtag() {
-    window.dataLayer.push(arguments);
-  };
-  window.gtag('js', new Date());
-  // Page views are sent manually on every route change (Layout.jsx), so disable the automatic one.
-  window.gtag('config', GA_MEASUREMENT_ID, { send_page_view: false });
-  const script = document.createElement('script');
-  script.async = true;
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
-  document.head.appendChild(script);
+  if (typeof window === 'undefined' || !GA_MEASUREMENT_ID || !adsMeasurementAllowed()) return;
+  if (!window.gtag) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function gtag() {
+      window.dataLayer.push(arguments);
+    };
+    window.gtag('js', new Date());
+    // Page views are sent manually on every route change (Layout.jsx), so disable the automatic one.
+    window.gtag('config', GA_MEASUREMENT_ID, { send_page_view: false });
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
+    document.head.appendChild(script);
+  }
+  while (pendingEvents.length) {
+    const [eventName, eventParams] = pendingEvents.shift();
+    window.gtag('event', eventName, eventParams);
+  }
 };
 
 // Help-topic chip on /free-proposal. Records the choice; it is not a lead event.
@@ -81,9 +90,12 @@ export const trackBookingView = ({ source }) => {
 
 // Core event tracking function
 export const trackEvent = (eventName, eventParams = {}) => {
-  if (typeof window !== 'undefined' && window.gtag && adsMeasurementAllowed()) {
-    window.gtag('event', eventName, eventParams);
+  if (typeof window === 'undefined' || !adsMeasurementAllowed()) return;
+  if (!window.gtag) {
+    pendingEvents.push([eventName, eventParams]);
+    return;
   }
+  window.gtag('event', eventName, eventParams);
 };
 
 // Page view tracking for SPA navigation

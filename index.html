@@ -61,8 +61,12 @@
     <!-- Performance: Preconnect to critical third-party origins -->
     <!-- Primary asset origin: marketing media (videos/images) is served from this Supabase bucket -->
     <link rel="preconnect" href="https://ulfnzcniivkjtfaoxfmi.supabase.co" crossorigin>
-    <link rel="preload" href="/fonts/NeueMontreal-Regular.otf" as="font" type="font/otf" crossorigin>
-    <link rel="preload" href="/fonts/NeueMontreal-Bold.otf" as="font" type="font/otf" crossorigin>
+    <link rel="preload" href="/fonts/NeueMontreal-Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/NeueMontreal-Bold.woff2" as="font" type="font/woff2" crossorigin>
+    <style>
+      html,body{margin:0;background:#080a0d;color:#fafafa}
+      body{font-family:'Neue Montreal',ui-sans-serif,system-ui,sans-serif}
+    </style>
 
     <!-- Performance: DNS prefetch for other services -->
     <link rel="dns-prefetch" href="https://images.unsplash.com">

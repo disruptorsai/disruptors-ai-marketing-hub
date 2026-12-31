@@ -39,8 +39,7 @@ export const RESOURCE_TYPE = {
  * These affect LCP (Largest Contentful Paint) and FCP (First Contentful Paint)
  */
 const CRITICAL_RESOURCES = [
-  // Critical images (hero, logo). The homepage poster is only useful on /.
-  '/images/gold-logo-banner.webp',
+  // Homepage poster is the mobile LCP image. Other routes preload their own LCP asset.
 ];
 
 /**

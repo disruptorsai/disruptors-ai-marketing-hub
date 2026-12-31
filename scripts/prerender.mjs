@@ -243,7 +243,8 @@ function optimizePrerenderedHtml(html) {
       .replace(/\ssrc="[^"]*"/gi, '');
     return `<video${cleaned} preload="none">`;
   });
-  out = out.replace(/<source\b[^>]*>/gi, '');
+  // Drop video <source> tags only. Picture <source> tags are the AVIF/WebP srcset.
+  out = out.replace(/<video\b[\s\S]*?<\/video>/gi, (block) => block.replace(/<source\b[^>]*>/gi, ''));
   // A booking iframe in the snapshot starts the calendar widget before React mounts.
   // The live page adds the iframe again after load. Keep the fallback booking link.
   out = out.replace(/<iframe\b[^>]*>[\s\S]*?<\/iframe>/gi, '');
@@ -261,11 +262,21 @@ function buildHtml(snap, path) {
   const homePreload = path === '/'
     ? '    <link rel="preload" href="/site-videos/dmsite/home/website-demo-reel-poster.webp" as="image" type="image/webp" fetchpriority="high">\n'
     : '';
+  const lcpMatch = snap.root.match(/<img\b[^>]*fetchpriority=["']high["'][^>]*>/i)
+    || snap.root.match(/<img\b[^>]*fetchPriority=["']high["'][^>]*>/i);
+  const lcpSrc = lcpMatch ? (lcpMatch[0].match(/\ssrc=["']([^"']+)["']/i) || [])[1] : '';
+  const serviceHero = path.startsWith('/solutions-') || path.startsWith('/services/')
+    ? `/site-assets/videos/dmsite/services/heroes-2026-12-28/${path.replace(/^\//, '').replace(/\//g, '-')}.webp`
+    : '';
+  const preloadHref = (lcpSrc && lcpSrc.startsWith('/') ? lcpSrc : '') || '';
+  const lcpPreload = path !== '/' && (preloadHref || serviceHero)
+    ? `    <link rel="preload" href="${preloadHref || serviceHero}" as="image" fetchpriority="high">\n`
+    : '';
   return optimizePrerenderedHtml(
     SHELL
       .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(snap.title)}</title>`)
       .replace(MANAGED_TAG_RE, '')
-      .replace('</head>', `${homePreload}    ${snap.tags.join('\n    ')}\n    ${schema}\n  </head>`)
+      .replace('</head>', `${homePreload}${lcpPreload}    ${snap.tags.join('\n    ')}\n    ${schema}\n  </head>`)
       .replace('<div id="root"></div>', `<div id="root">${snap.root}</div>`),
   );
 }

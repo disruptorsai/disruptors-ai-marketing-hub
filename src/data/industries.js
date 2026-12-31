@@ -949,8 +949,4 @@ export const CONSTRUCTION_REMODEL_INDUSTRIES = INDUSTRIES.filter((item) => [
   'solar',
   'deck-builders',
 ].includes(item.slug));
-export const INDUSTRY_MENU = INDUSTRIES.map((item) => ({
-  name: item.menuName || item.name,
-  path: `industries/${item.slug}`,
-  desc: item.menuDesc,
-}));
+export { INDUSTRY_MENU } from './industryMenu';

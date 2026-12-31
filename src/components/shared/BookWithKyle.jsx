@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import GhlCalendarEmbed from '@/components/shared/GhlCalendarEmbed';
+import ResponsivePicture from '@/components/shared/ResponsivePicture';
 
 /**
  * "Schedule with Kyle" block for the bottom of the service-area and glossary-term pages
@@ -46,12 +47,13 @@ export default function BookWithKyle({ source, heading = 'Talk it through with K
                             'Pick a time for a free 30-minute strategy session. We look at your marketing, find the biggest opportunities, and map out what to build, whether we work together or not.'}
                     </p>
                     <div className="mt-8 flex items-center gap-4">
-                        <img
+                        <ResponsivePicture
                             src="/images/team/kyle.jpg"
                             alt="Kyle Painter"
                             width="64"
                             height="64"
                             loading="lazy"
+                            sizes="64px"
                             className="h-16 w-16 rounded-full border border-white/15 object-cover"
                         />
                         <div>
