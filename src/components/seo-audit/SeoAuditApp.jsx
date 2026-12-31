@@ -17,8 +17,8 @@ import WhatYouGetList from '@/components/shared/WhatYouGetList';
 
 const WHAT_YOU_GET = [
   'An SEO and AI-search score for the live homepage.',
-  'The top issues holding the site back.',
-  'A prioritized list of fixes.',
+  'The top three issues holding the site back.',
+  'A full improvement list in the emailed report.',
   'Checks for technical SEO, on-page signals, and conversion paths.',
 ];
 
@@ -143,18 +143,22 @@ export default function SeoAuditApp({ path = '/marketing-audit' }) {
   const copyReport = async () => {
     if (!report) return;
     const lines = [
-      `SEO & AI Search Audit for ${report.domain}`,
+      `SEO and AI Search Audit for ${report.domain}`,
       `Overall score: ${report.overallScore}/100`,
       `Technical SEO: ${report.categories.technical}`,
-      `On-Page & Content: ${report.categories.onPage}`,
+      `On-Page and Content: ${report.categories.onPage}`,
       `AI Search / GEO: ${report.categories.geo}`,
-      `Conversion & Trust: ${report.categories.conversion}`,
+      `Conversion and Trust: ${report.categories.conversion}`,
       '',
       report.overview,
       '',
-      'Fix this first:',
-      ...(report.actionPlan || []).map((item) => `${item.priority}. ${item.detail}`),
+      'Top issues:',
+      ...(report.topFindings || []).map((item, index) => `${index + 1}. ${item.title}. ${item.detail}`),
     ];
+    if (sent) {
+      lines.push('', 'Full improvement list:');
+      lines.push(...(report.actionPlan || []).map((item) => `${item.priority}. ${item.title}. ${item.detail}`));
+    }
     try {
       await navigator.clipboard.writeText(lines.join('\n'));
       setCopied(true);
@@ -395,9 +399,9 @@ function ResultsView({
       </div>
 
       <section className="bg-[#0f0f14] border border-white/10 rounded-2xl p-6">
-        <h2 className="text-2xl font-bold mb-3">What&apos;s holding your site back</h2>
+        <h2 className="text-2xl font-bold mb-3">What is holding your site back</h2>
         <p className="text-white/75 leading-relaxed mb-5">{report.overview}</p>
-        <h3 className="text-lg font-semibold mb-3">What&apos;s wrong</h3>
+        <h3 className="text-lg font-semibold mb-3">Top issues</h3>
         <ul className="space-y-3">
           {(report.topFindings || []).map((finding) => (
             <li key={finding.id} className="flex items-start gap-3 rounded-xl border border-white/10 bg-black/25 p-4">
@@ -413,7 +417,7 @@ function ResultsView({
 
       <section className="rounded-2xl border border-[#BF953F]/50 bg-[#0f0f14] p-6 sm:p-8">
           <h2 className="text-2xl font-bold mb-2">Want the full report and a free strategy call? Send it to my inbox.</h2>
-          <p className="text-white/65 mb-5">Optional. The report on this page stays visible either way.</p>
+          <p className="text-white/65 mb-5">The score and top three issues stay on this page. The full improvement list is included in the emailed report.</p>
           {sent ? (
             <p className="text-[#BF953F]">Thanks. Your request is in. We will follow up at the email you entered.</p>
           ) : (
@@ -465,48 +469,51 @@ function ResultsView({
           {error && <p className="mt-3 text-sm text-[#C96F4C]">{error}</p>}
         </section>
 
-        <>
-          <section className="bg-[#0f0f14] border border-white/10 rounded-2xl p-6">
-            <h2 className="text-2xl font-bold mb-4">Fix this first</h2>
-            <ol className="space-y-3">
-              {(report.actionPlan || []).map((item) => (
-                <li key={`${item.priority}-${item.title}`} className="flex gap-3">
-                  <span className="w-7 h-7 rounded-full bg-[#BF953F] text-[#0b0b0c] text-sm font-bold flex items-center justify-center shrink-0">
-                    {item.priority}
-                  </span>
-                  <div>
-                    <p className="font-medium">{item.title}</p>
-                    <p className="text-sm text-white/65">{item.detail}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </section>
-
-          {[
-            ['Technical SEO', report.checks.technical],
-            ['On-Page & Content', report.checks.onPage],
-            ['AI Search / GEO', report.checks.geo],
-            ['Conversion & Trust', report.checks.conversion],
-          ].map(([label, checks]) => (
-            <section key={label} className="bg-[#0f0f14] border border-white/10 rounded-2xl p-6">
-              <h2 className="text-xl font-bold mb-4">{label}</h2>
-              <ul className="space-y-3">
-                {checks.map((item) => (
-                  <li key={item.id} className="flex items-start gap-3 border-b border-white/5 pb-3 last:border-0 last:pb-0">
-                    <StatusIcon status={item.status} />
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <p className="font-medium">{item.label}</p>
-                        <span className="text-[11px] uppercase tracking-wide text-white/40">{item.status}</span>
-                      </div>
-                      <p className="text-sm text-white/65 mt-1 break-words">{item.detail}</p>
+        {sent ? (
+          <>
+            <section className="bg-[#0f0f14] border border-white/10 rounded-2xl p-6">
+              <h2 className="text-2xl font-bold mb-4">Full improvement list</h2>
+              <ol className="space-y-3">
+                {(report.actionPlan || []).map((item) => (
+                  <li key={`${item.priority}-${item.title}`} className="flex gap-3">
+                    <span className="w-7 h-7 rounded-full bg-[#BF953F] text-[#0b0b0c] text-sm font-bold flex items-center justify-center shrink-0">
+                      {item.priority}
+                    </span>
+                    <div>
+                      <p className="font-medium">{item.title}</p>
+                      <p className="text-sm text-white/65">{item.detail}</p>
                     </div>
                   </li>
                 ))}
-              </ul>
+              </ol>
             </section>
-          ))}
+
+            {[
+              ['Technical SEO', report.checks.technical],
+              ['On-Page and Content', report.checks.onPage],
+              ['AI Search / GEO', report.checks.geo],
+              ['Conversion and Trust', report.checks.conversion],
+            ].map(([label, checks]) => (
+              <section key={label} className="bg-[#0f0f14] border border-white/10 rounded-2xl p-6">
+                <h2 className="text-xl font-bold mb-4">{label}</h2>
+                <ul className="space-y-3">
+                  {checks.map((item) => (
+                    <li key={item.id} className="flex items-start gap-3 border-b border-white/5 pb-3 last:border-0 last:pb-0">
+                      <StatusIcon status={item.status} />
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <p className="font-medium">{item.label}</p>
+                          <span className="text-[11px] uppercase tracking-wide text-white/40">{item.status}</span>
+                        </div>
+                        <p className="text-sm text-white/65 mt-1 break-words">{item.detail}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </>
+        ) : null}
 
           <section className="rounded-2xl border border-[#BF953F]/35 bg-[#0f0f14] p-6 sm:p-8 text-center">
             <h2 className="text-2xl font-bold mb-3">Want these fixes implemented?</h2>
@@ -528,17 +535,18 @@ function ResultsView({
                 <Copy className="w-4 h-4" />
                 {copied ? 'Copied' : 'Copy report'}
               </button>
-              <button
-                type="button"
-                onClick={() => window.print()}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-[3px] border border-white/20 text-white font-semibold hover:border-[#BF953F] hover:text-[#BF953F]"
-              >
-                <Printer className="w-4 h-4" />
-                Print report
-              </button>
+              {sent ? (
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-[3px] border border-white/20 text-white font-semibold hover:border-[#BF953F] hover:text-[#BF953F]"
+                >
+                  <Printer className="w-4 h-4" />
+                  Print report
+                </button>
+              ) : null}
             </div>
           </section>
-        </>
     </motion.div>
   );
 }

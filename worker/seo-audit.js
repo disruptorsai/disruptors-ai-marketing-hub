@@ -9,12 +9,14 @@
  */
 
 const USER_AGENT =
-  'Mozilla/5.0 (compatible; DisruptorsMediaAudit/1.0; +https://disruptorsmedia.com/marketing-audit)';
-const HOME_TIMEOUT_MS = 8000;
-const SIDE_TIMEOUT_MS = 4000;
-const MAX_HTML_BYTES = 1_500_000;
+  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+const HOME_TIMEOUT_MS = 12000;
+const SIDE_TIMEOUT_MS = 6000;
+const MAX_HTML_BYTES = 2_500_000;
 const MAX_SIDE_BYTES = 250_000;
-const MAX_REDIRECTS = 5;
+const MAX_REDIRECTS = 8;
+const SELF_HOSTS = new Set(['disruptorsmedia.com', 'www.disruptorsmedia.com']);
+const TRANSIENT_STATUSES = new Set([520, 521, 522, 523, 524]);
 
 const AI_CRAWLERS = ['GPTBot', 'ClaudeBot', 'PerplexityBot', 'OAI-SearchBot'];
 const SEARCH_CRAWLERS = ['Googlebot', 'Bingbot'];
@@ -80,24 +82,28 @@ export async function runSeoAudit(targetUrl, env = {}) {
     timeoutMs: HOME_TIMEOUT_MS,
     maxBytes: MAX_HTML_BYTES,
     accept: 'text/html,application/xhtml+xml;q=0.9,*/*;q=0.8',
+    env,
   });
   const robotsPromise = fetchPublic(`${origin}/robots.txt`, {
     timeoutMs: SIDE_TIMEOUT_MS,
     maxBytes: MAX_SIDE_BYTES,
     accept: 'text/plain,*/*;q=0.8',
     allowHttpError: true,
+    env,
   });
   const sitemapPromise = fetchPublic(`${origin}/sitemap.xml`, {
     timeoutMs: SIDE_TIMEOUT_MS,
     maxBytes: MAX_SIDE_BYTES,
     accept: 'application/xml,text/xml,*/*;q=0.8',
     allowHttpError: true,
+    env,
   });
   const llmsPromise = fetchPublic(`${origin}/llms.txt`, {
     timeoutMs: SIDE_TIMEOUT_MS,
     maxBytes: MAX_SIDE_BYTES,
     accept: 'text/plain,*/*;q=0.8',
     allowHttpError: true,
+    env,
   });
 
   const [homepage, robots, sitemap, llms] = await Promise.all([
@@ -109,6 +115,9 @@ export async function runSeoAudit(targetUrl, env = {}) {
 
   if (!homepage.ok && homepage.status === 0) {
     throw new Error(homepage.error || 'Could not fetch that website.');
+  }
+  if (isUnusableHomepage(homepage)) {
+    throw new Error('Could not read the homepage HTML. The site returned an error page instead of its content.');
   }
 
   const html = homepage.body || '';
@@ -169,7 +178,6 @@ export async function runSeoAudit(targetUrl, env = {}) {
     extracted: signals.extracted,
     actionPlan: findings
       .filter((f) => f.status !== 'pass')
-      .slice(0, 8)
       .map((f, i) => ({
         priority: i + 1,
         title: f.title,
@@ -177,6 +185,63 @@ export async function runSeoAudit(targetUrl, env = {}) {
         category: f.category,
         status: f.status,
       })),
+  };
+}
+
+export function auditHtmlDocument({
+  html,
+  url = 'https://example.com/',
+  robotsTxt = 'User-agent: *\nAllow: /\n',
+  sitemapXml = '<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>',
+  llmsTxt = '',
+  status = 200,
+  bytes,
+  elapsedMs = 180,
+} = {}) {
+  const body = String(html || '');
+  const signals = extractSignals({
+    requestedUrl: url,
+    finalUrl: url,
+    status,
+    headers: {},
+    html: body,
+    bytes: bytes ?? new TextEncoder().encode(body).length,
+    elapsedMs,
+    robots: { ok: Boolean(robotsTxt), status: robotsTxt ? 200 : 404, body: robotsTxt, headers: { 'content-type': 'text/plain' } },
+    sitemap: { ok: Boolean(sitemapXml), status: sitemapXml ? 200 : 404, body: sitemapXml, headers: { 'content-type': 'application/xml' } },
+    llms: { ok: Boolean(llmsTxt), status: llmsTxt ? 200 : 404, body: llmsTxt, headers: { 'content-type': 'text/plain' } },
+  });
+  const categories = scoreCategories(signals);
+  const overallScore = Math.round(
+    categories.technical.score * 0.3 +
+      categories.onPage.score * 0.3 +
+      categories.geo.score * 0.2 +
+      categories.conversion.score * 0.2,
+  );
+  const findings = collectFindings(categories);
+  return {
+    ok: true,
+    url,
+    finalUrl: url,
+    domain: signals.domain,
+    overallScore,
+    categories: {
+      technical: categories.technical.score,
+      onPage: categories.onPage.score,
+      geo: categories.geo.score,
+      conversion: categories.conversion.score,
+    },
+    overview: buildOverview(signals, categories, overallScore, findings),
+    topFindings: findings.filter((f) => f.status !== 'pass').slice(0, 3),
+    findings,
+    checks: {
+      technical: categories.technical.checks,
+      onPage: categories.onPage.checks,
+      geo: categories.geo.checks,
+      conversion: categories.conversion.checks,
+    },
+    extracted: signals.extracted,
+    signals,
   };
 }
 
@@ -299,24 +364,16 @@ async function resolveHost(hostname) {
   }
 }
 
-async function fetchPublic(url, { timeoutMs, maxBytes, accept, allowHttpError = false }) {
+async function fetchPublic(url, { timeoutMs, maxBytes, accept, allowHttpError = false, env = {} }) {
   const started = Date.now();
   let current = url;
+  let retriedTransient = false;
   try {
     for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
       const parsed = new URL(current);
       await assertPublicUrl(parsed);
 
-      const res = await fetch(parsed.href, {
-        method: 'GET',
-        redirect: 'manual',
-        headers: {
-          'User-Agent': USER_AGENT,
-          Accept: accept,
-          'Accept-Language': 'en-US,en;q=0.8',
-        },
-        signal: AbortSignal.timeout(timeoutMs),
-      });
+      const res = await fetchTarget(parsed.href, { timeoutMs, accept, env });
 
       if ([301, 302, 303, 307, 308].includes(res.status)) {
         const location = res.headers.get('location');
@@ -324,6 +381,12 @@ async function fetchPublic(url, { timeoutMs, maxBytes, accept, allowHttpError = 
           return failFetch(started, res.status, 'Redirect missing a Location header.');
         }
         current = new URL(location, parsed.href).href;
+        continue;
+      }
+
+      if (!retriedTransient && TRANSIENT_STATUSES.has(res.status)) {
+        retriedTransient = true;
+        hop -= 1;
         continue;
       }
 
@@ -356,6 +419,54 @@ async function fetchPublic(url, { timeoutMs, maxBytes, accept, allowHttpError = 
   } catch (err) {
     return failFetch(started, 0, err?.name === 'AbortError' ? 'Request timed out.' : err?.message || 'Fetch failed.');
   }
+}
+
+async function fetchTarget(href, { timeoutMs, accept, env }) {
+  const headers = {
+    'User-Agent': USER_AGENT,
+    Accept: accept,
+    'Accept-Language': 'en-US,en;q=0.8',
+  };
+
+  if (env?.ASSETS && isOwnSiteUrl(href)) {
+    return env.ASSETS.fetch(new Request(canonicalOwnSiteUrl(href), {
+      method: 'GET',
+      redirect: 'manual',
+      headers,
+    }));
+  }
+
+  return fetch(href, {
+    method: 'GET',
+    redirect: 'manual',
+    headers,
+    signal: AbortSignal.timeout(timeoutMs),
+  });
+}
+
+function isOwnSiteUrl(href) {
+  try {
+    return SELF_HOSTS.has(new URL(href).hostname.replace(/\.$/, '').toLowerCase());
+  } catch {
+    return false;
+  }
+}
+
+function canonicalOwnSiteUrl(href) {
+  const parsed = new URL(href);
+  parsed.protocol = 'https:';
+  parsed.hostname = 'disruptorsmedia.com';
+  parsed.hash = '';
+  return parsed.href;
+}
+
+function isUnusableHomepage(fetchResult) {
+  if (!fetchResult) return true;
+  const body = String(fetchResult.body || '').trim();
+  if (TRANSIENT_STATUSES.has(fetchResult.status) || fetchResult.status >= 500) return true;
+  if (/^error code:\s*\d+/i.test(body) && body.length < 64) return true;
+  if (fetchResult.bytes > 0 && fetchResult.bytes < 64 && !/<html|<title|<body/i.test(body)) return true;
+  return false;
 }
 
 function failFetch(started, status, error) {
@@ -449,12 +560,12 @@ function extractSignals(input) {
     crawlerStatus[bot] = robotsTxt.present ? crawlerAccess(robotsTxt.body, bot) : 'unknown';
   }
 
-  const telLinks = links.filter((l) => l.href.toLowerCase().startsWith('tel:'));
-  const phonesInText = text.match(/(?:\+?1[-.\s]?)?(?:\(?\d{3}\)?[-.\s]?)\d{3}[-.\s]?\d{4}/g) || [];
+  const telLinks = detectTelLinks(html, links);
+  const phonesInText = detectPhones(text, jsonLd, telLinks);
   const cta = detectCta(html, links);
   const form = detectForm(html, links);
   const trust = detectTrust(html, text, jsonLd);
-  const social = detectSocial(links);
+  const social = detectSocial(links, html, jsonLd);
   const address = detectAddress(html, text, jsonLd);
   const https = finalUrl.startsWith('https://');
 
@@ -518,6 +629,7 @@ function extractSignals(input) {
       responseTimeMs: input.elapsedMs,
       htmlBytes: input.bytes,
       telLink: telLinks[0]?.href || null,
+      phone: phonesInText[0] || jsonLd.telephone || null,
       cta: cta.label || null,
       hasForm: form.present,
       trustSignals: trust.signals,
@@ -537,73 +649,73 @@ function scoreCategories(s) {
 
 function scoreTechnical(s) {
   const checks = [];
-  checks.push(check('https', 'HTTPS', s.https ? 'pass' : 'fail', 15, s.https ? `Final URL is ${s.finalUrl}` : `Final URL is not HTTPS: ${s.finalUrl}`));
+  checks.push(check('https', 'HTTPS', s.https ? 'pass' : 'fail', 15, s.https ? `The final URL uses HTTPS: ${s.finalUrl}.` : `The final URL is not HTTPS: ${s.finalUrl}.`));
   const statusOk = s.status >= 200 && s.status < 400;
-  checks.push(check('status', 'HTTP status', statusOk ? 'pass' : 'fail', 15, s.status ? `Homepage returned HTTP ${s.status}` : 'Homepage could not be fetched'));
+  checks.push(check('status', 'HTTP status', statusOk ? 'pass' : 'fail', 15, s.status ? `The homepage returned HTTP ${s.status}.` : 'The homepage could not be fetched.'));
   let timeStatus = 'fail';
   if (s.elapsedMs > 0 && s.elapsedMs <= 2000) timeStatus = 'pass';
   else if (s.elapsedMs <= 4000) timeStatus = 'warning';
-  checks.push(check('speed', 'Response time', timeStatus, 10, `Homepage responded in ${s.elapsedMs} ms`));
+  checks.push(check('speed', 'Response time', timeStatus, 10, `The homepage responded in ${s.elapsedMs} ms.`));
   let sizeStatus = 'pass';
   if (s.bytes > 1_000_000) sizeStatus = 'fail';
   else if (s.bytes > 500_000) sizeStatus = 'warning';
-  checks.push(check('html-size', 'HTML payload size', s.bytes ? sizeStatus : 'fail', 5, s.bytes ? `HTML payload is ${formatBytes(s.bytes)}` : 'No HTML payload received'));
-  checks.push(check('canonical', 'Canonical tag', s.canonical ? 'pass' : 'fail', 10, s.canonical ? `Canonical: ${s.canonical}` : 'No <link rel="canonical"> found'));
-  checks.push(check('viewport', 'Mobile viewport', s.viewport ? 'pass' : 'fail', 15, s.viewport ? `Viewport: ${s.viewport}` : 'No <meta name="viewport"> found'));
-  checks.push(check('robots', 'robots.txt', s.robotsTxt.present ? 'pass' : 'fail', 10, s.robotsTxt.present ? 'robots.txt is reachable' : 'No robots.txt found at /robots.txt'));
+  checks.push(check('html-size', 'HTML payload size', s.bytes ? sizeStatus : 'fail', 5, s.bytes ? `The HTML payload is ${formatBytes(s.bytes)}.` : 'No HTML payload was received.'));
+  checks.push(check('canonical', 'Canonical tag', s.canonical ? 'pass' : 'fail', 10, s.canonical ? `A canonical tag points to ${s.canonical}.` : 'No canonical link tag was found.'));
+  checks.push(check('viewport', 'Mobile viewport', s.viewport ? 'pass' : 'fail', 15, s.viewport ? `A mobile viewport tag is present: ${s.viewport}.` : 'No mobile viewport meta tag was found.'));
+  checks.push(check('robots', 'robots.txt', s.robotsTxt.present ? 'pass' : 'fail', 10, s.robotsTxt.present ? 'robots.txt is reachable.' : 'No robots.txt file was found at /robots.txt.'));
   const google = s.crawlerStatus.Googlebot;
   let googleStatus = 'warning';
   if (google === 'allowed') googleStatus = 'pass';
   if (google === 'blocked') googleStatus = 'fail';
-  checks.push(check('googlebot', 'Search crawler access', googleStatus, 10, google === 'blocked' ? 'robots.txt blocks Googlebot from crawling /' : google === 'allowed' ? 'robots.txt allows Googlebot' : 'Could not confirm Googlebot access from robots.txt'));
-  checks.push(check('sitemap', 'sitemap.xml', s.sitemapOk ? 'pass' : 'fail', 10, s.sitemapOk ? 'sitemap.xml is reachable and looks like a sitemap' : 'No valid sitemap.xml found'));
+  checks.push(check('googlebot', 'Search crawler access', googleStatus, 10, google === 'blocked' ? 'robots.txt blocks Googlebot from crawling the homepage.' : google === 'allowed' ? 'robots.txt allows Googlebot to crawl the homepage.' : 'Googlebot access could not be confirmed from robots.txt.'));
+  checks.push(check('sitemap', 'sitemap.xml', s.sitemapOk ? 'pass' : 'fail', 10, s.sitemapOk ? 'sitemap.xml is reachable and looks like a sitemap.' : 'No valid sitemap.xml file was found.'));
   return finishCategory('technical', 'Technical SEO', checks);
 }
 
 function scoreOnPage(s) {
   const checks = [];
-  if (!s.title) checks.push(check('title', 'Title tag', 'fail', 12, 'No <title> tag found'));
-  else if (s.title.length >= 30 && s.title.length <= 60) checks.push(check('title', 'Title tag', 'pass', 12, `Title is ${s.title.length} characters: "${s.title}"`));
-  else checks.push(check('title', 'Title tag', 'warning', 12, `Title tag is ${s.title.length} characters (recommended 30–60): "${s.title}"`));
+  if (!s.title) checks.push(check('title', 'Title tag', 'fail', 12, 'No title tag was found on the homepage.'));
+  else if (s.title.length >= 30 && s.title.length <= 60) checks.push(check('title', 'Title tag', 'pass', 12, `The title is ${s.title.length} characters: "${s.title}".`));
+  else checks.push(check('title', 'Title tag', 'warning', 12, `The title is ${s.title.length} characters. A length of 30 to 60 characters is recommended. Current title: "${s.title}".`));
 
-  if (!s.metaDescription) checks.push(check('description', 'Meta description', 'fail', 12, 'No meta description found'));
-  else if (s.metaDescription.length >= 120 && s.metaDescription.length <= 160) checks.push(check('description', 'Meta description', 'pass', 12, `Meta description is ${s.metaDescription.length} characters`));
-  else checks.push(check('description', 'Meta description', 'warning', 12, `Meta description is ${s.metaDescription.length} characters (recommended 120–160)`));
+  if (!s.metaDescription) checks.push(check('description', 'Meta description', 'fail', 12, 'No meta description was found.'));
+  else if (s.metaDescription.length >= 120 && s.metaDescription.length <= 160) checks.push(check('description', 'Meta description', 'pass', 12, `The meta description is ${s.metaDescription.length} characters.`));
+  else checks.push(check('description', 'Meta description', 'warning', 12, `The meta description is ${s.metaDescription.length} characters. A length of 120 to 160 characters is recommended.`));
 
-  if (s.h1s.length === 1) checks.push(check('h1', 'H1 heading', 'pass', 12, `One H1: "${s.h1s[0]}"`));
-  else if (s.h1s.length === 0) checks.push(check('h1', 'H1 heading', 'fail', 12, 'No H1 heading found'));
-  else checks.push(check('h1', 'H1 heading', 'warning', 12, `${s.h1s.length} H1 headings found (ideal is exactly 1). First: "${s.h1s[0]}"`));
+  if (s.h1s.length === 1) checks.push(check('h1', 'H1 heading', 'pass', 12, `The homepage has one H1: "${s.h1s[0]}".`));
+  else if (s.h1s.length === 0) checks.push(check('h1', 'H1 heading', 'fail', 12, 'No H1 heading was found.'));
+  else checks.push(check('h1', 'H1 heading', 'warning', 12, `${s.h1s.length} H1 headings were found. One H1 is ideal. The first H1 is "${s.h1s[0]}".`));
 
-  checks.push(check('h2', 'H2 headings', s.h2s.length >= 1 ? 'pass' : 'warning', 6, `${s.h2s.length} H2 heading${s.h2s.length === 1 ? '' : 's'} found`));
+  checks.push(check('h2', 'H2 headings', s.h2s.length >= 1 ? 'pass' : 'warning', 6, s.h2s.length === 1 ? '1 H2 heading was found.' : `${s.h2s.length} H2 headings were found.`));
 
   let wordStatus = 'fail';
   if (s.wordCount >= 300) wordStatus = 'pass';
   else if (s.wordCount >= 150) wordStatus = 'warning';
-  checks.push(check('words', 'Body word count', wordStatus, 12, `Homepage has about ${s.wordCount} visible words`));
+  checks.push(check('words', 'Body word count', wordStatus, 12, `The homepage has about ${s.wordCount} visible words.`));
 
   let altStatus = 'pass';
   if (s.images.length === 0) altStatus = 'warning';
   else if (s.missingAlt === s.images.length) altStatus = 'fail';
   else if (s.missingAlt > 0) altStatus = 'warning';
   const altDetail = s.images.length
-    ? `${s.missingAlt} of ${s.images.length} images missing alt text`
-    : 'No <img> tags found on the homepage';
+    ? `${s.missingAlt} of ${s.images.length} images are missing alt text.`
+    : 'No image tags were found on the homepage.';
   checks.push(check('alt', 'Image alt text', altStatus, 12, altDetail));
 
   const internalCount = s.internalLinks.length;
-  checks.push(check('internal-links', 'Internal links', internalCount >= 3 ? 'pass' : internalCount > 0 ? 'warning' : 'fail', 8, `${internalCount} internal link${internalCount === 1 ? '' : 's'} found`));
+  checks.push(check('internal-links', 'Internal links', internalCount >= 3 ? 'pass' : internalCount > 0 ? 'warning' : 'fail', 8, internalCount === 1 ? '1 internal link was found.' : `${internalCount} internal links were found.`));
 
   const ogCount = [s.og.title, s.og.description, s.og.image].filter(Boolean).length;
   let ogStatus = 'fail';
   if (ogCount === 3) ogStatus = 'pass';
   else if (ogCount > 0) ogStatus = 'warning';
   const ogMissing = ['og:title', 'og:description', 'og:image'].filter((key, i) => ![s.og.title, s.og.description, s.og.image][i]);
-  checks.push(check('open-graph', 'Open Graph tags', ogStatus, 10, ogCount === 3 ? 'og:title, og:description, and og:image are present' : `Missing ${ogMissing.join(', ')}`));
+  checks.push(check('open-graph', 'Open Graph tags', ogStatus, 10, ogCount === 3 ? 'Open Graph title, description, and image tags are present.' : `These Open Graph tags are missing: ${ogMissing.join(', ')}.`));
 
   if (s.robotsMeta && /noindex/i.test(s.robotsMeta)) {
-    checks.push(check('noindex', 'Indexability', 'fail', 16, `Meta robots is "${s.robotsMeta}"`));
+    checks.push(check('noindex', 'Indexability', 'fail', 16, `The robots meta tag is set to "${s.robotsMeta}".`));
   } else {
-    checks.push(check('noindex', 'Indexability', 'pass', 16, s.robotsMeta ? `Meta robots: ${s.robotsMeta}` : 'No noindex robots meta tag'));
+    checks.push(check('noindex', 'Indexability', 'pass', 16, s.robotsMeta ? `The robots meta tag is "${s.robotsMeta}".` : 'No noindex robots meta tag was found.'));
   }
 
   return finishCategory('onPage', 'On-Page & Content', checks);
@@ -611,12 +723,12 @@ function scoreOnPage(s) {
 
 function scoreGeo(s) {
   const checks = [];
-  checks.push(check('jsonld', 'JSON-LD structured data', s.jsonLd.types.length ? 'pass' : 'fail', 20, s.jsonLd.types.length ? `Detected schema types: ${s.jsonLd.types.join(', ')}` : 'No JSON-LD schema detected'));
+  checks.push(check('jsonld', 'JSON-LD structured data', s.jsonLd.types.length ? 'pass' : 'fail', 20, s.jsonLd.types.length ? `JSON-LD schema was detected for: ${s.jsonLd.types.join(', ')}.` : 'No JSON-LD schema was detected.'));
 
   const useful = s.jsonLd.types.filter((t) =>
-    /^(Organization|LocalBusiness|ProfessionalService|HomeAndConstructionBusiness|FAQPage|Service|WebSite|Corporation|Store)$/i.test(t),
+    /^(Organization|LocalBusiness|ProfessionalService|HomeAndConstructionBusiness|HVACBusiness|Plumber|Electrician|FAQPage|Service|WebSite|Corporation|Store)$/i.test(t),
   );
-  checks.push(check('schema-types', 'Business schema types', useful.length ? 'pass' : s.jsonLd.types.length ? 'warning' : 'fail', 15, useful.length ? `Useful types present: ${useful.join(', ')}` : 'No Organization, LocalBusiness, FAQPage, or Service schema detected'));
+  checks.push(check('schema-types', 'Business schema types', useful.length ? 'pass' : s.jsonLd.types.length ? 'warning' : 'fail', 15, useful.length ? `Business schema types are present: ${useful.join(', ')}.` : 'No Organization, LocalBusiness, FAQPage, or Service schema was detected.'));
 
   const blockedAi = AI_CRAWLERS.filter((bot) => s.crawlerStatus[bot] === 'blocked');
   const unknownAi = AI_CRAWLERS.filter((bot) => s.crawlerStatus[bot] === 'unknown');
@@ -624,30 +736,30 @@ function scoreGeo(s) {
   if (blockedAi.length) aiStatus = 'fail';
   else if (unknownAi.length === AI_CRAWLERS.length) aiStatus = 'warning';
   const aiDetail = blockedAi.length
-    ? `robots.txt blocks ${blockedAi.join(', ')}`
-    : `AI crawlers ${AI_CRAWLERS.map((bot) => `${bot}: ${s.crawlerStatus[bot]}`).join('; ')}`;
+    ? `robots.txt blocks ${blockedAi.join(', ')}.`
+    : `AI crawler access is ${AI_CRAWLERS.map((bot) => `${bot}: ${s.crawlerStatus[bot]}`).join(', ')}.`;
   checks.push(check('ai-crawlers', 'AI crawler access', aiStatus, 25, aiDetail));
 
-  checks.push(check('llms', '/llms.txt', s.llmsOk ? 'pass' : 'fail', 15, s.llmsOk ? '/llms.txt is present' : 'No /llms.txt file found'));
+  checks.push(check('llms', '/llms.txt', s.llmsOk ? 'pass' : 'fail', 15, s.llmsOk ? 'An /llms.txt file is present.' : 'No /llms.txt file was found.'));
 
   const entityBits = [];
-  if (s.telLinks.length || s.phonesInText.length) entityBits.push('phone');
-  if (s.address) entityBits.push('address/location');
-  if (s.social.length) entityBits.push('social links');
+  if (s.telLinks.length || s.phonesInText.length || s.jsonLd.telephone) entityBits.push('a phone number');
+  if (s.address) entityBits.push('an address');
+  if (s.social.length) entityBits.push('social profile links');
   let entityStatus = 'fail';
   if (entityBits.length >= 2) entityStatus = 'pass';
   else if (entityBits.length === 1) entityStatus = 'warning';
-  checks.push(check('entity', 'Entity & local signals', entityStatus, 25, entityBits.length ? `Found ${entityBits.join(', ')}` : 'No phone, address, or social profile signals found'));
+  checks.push(check('entity', 'Entity and local signals', entityStatus, 25, entityBits.length ? `The homepage includes ${joinList(entityBits)}.` : 'No phone, address, or social profile signals were found.'));
 
   return finishCategory('geo', 'AI Search / GEO', checks);
 }
 
 function scoreConversion(s) {
   const checks = [];
-  checks.push(check('tel', 'Clickable phone link', s.telLinks.length ? 'pass' : s.phonesInText.length ? 'warning' : 'fail', 25, s.telLinks.length ? `Found ${s.telLinks[0].href}` : s.phonesInText.length ? `Phone number appears as text (${s.phonesInText[0]}) but no tel: link` : 'No clickable tel: link found'));
-  checks.push(check('cta', 'Primary CTA', s.cta.present ? 'pass' : 'fail', 25, s.cta.present ? `CTA detected: ${s.cta.label}` : 'No clear primary CTA or booking link found'));
-  checks.push(check('form', 'Form or contact path', s.form.present ? 'pass' : 'fail', 25, s.form.present ? s.form.detail : 'No form or contact path found on the homepage'));
-  checks.push(check('trust', 'Trust / review indicators', s.trust.present ? 'pass' : 'warning', 25, s.trust.present ? `Trust signals: ${s.trust.signals.join(', ')}` : 'No review, rating, or trust indicators detected'));
+  checks.push(check('tel', 'Clickable phone link', s.telLinks.length ? 'pass' : s.phonesInText.length ? 'warning' : 'fail', 25, s.telLinks.length ? `A clickable phone link was found: ${s.telLinks[0].href}.` : s.phonesInText.length ? `A phone number appears as text (${s.phonesInText[0]}), but there is no tel: link.` : 'No clickable phone link was found.'));
+  checks.push(check('cta', 'Primary CTA', s.cta.present ? 'pass' : 'fail', 25, s.cta.present ? `A primary call to action was found: ${s.cta.label}.` : 'No clear primary call to action or booking link was found.'));
+  checks.push(check('form', 'Form or contact path', s.form.present ? 'pass' : 'fail', 25, s.form.present ? s.form.detail : 'No form or contact path was found on the homepage.'));
+  checks.push(check('trust', 'Trust and review indicators', s.trust.present ? 'pass' : 'warning', 25, s.trust.present ? `Trust signals were found: ${s.trust.signals.join(', ')}.` : 'No review, rating, or trust indicators were detected.'));
   return finishCategory('conversion', 'Conversion & Trust', checks);
 }
 
@@ -678,8 +790,8 @@ function collectFindings(categories) {
       all.push({
         id: c.id,
         category: cat.label,
-        title: c.label,
-        detail: c.detail,
+        title: findingTitle(c),
+        detail: ensureSentence(c.detail),
         status: c.status,
         weight: c.weight,
       });
@@ -689,23 +801,86 @@ function collectFindings(categories) {
   return all;
 }
 
+function findingTitle(checkItem) {
+  const titles = {
+    fail: {
+      https: 'The site is not using HTTPS',
+      status: 'The homepage did not load successfully',
+      speed: 'The homepage is slow to respond',
+      'html-size': 'The HTML payload is too large',
+      canonical: 'The canonical tag is missing',
+      viewport: 'The mobile viewport tag is missing',
+      robots: 'robots.txt is missing',
+      googlebot: 'Googlebot is blocked',
+      sitemap: 'sitemap.xml is missing',
+      title: 'The title tag needs work',
+      description: 'The meta description is missing',
+      h1: 'The H1 heading is missing',
+      h2: 'H2 headings are missing',
+      words: 'The homepage has too little visible text',
+      alt: 'Images are missing alt text',
+      'internal-links': 'Internal links are missing',
+      'open-graph': 'Open Graph tags are missing',
+      noindex: 'The homepage is blocked from indexing',
+      jsonld: 'JSON-LD structured data is missing',
+      'schema-types': 'Business schema is missing',
+      'ai-crawlers': 'AI crawlers are blocked',
+      llms: 'The llms.txt file is missing',
+      entity: 'Phone, address, or social signals are missing',
+      tel: 'The phone number is not clickable',
+      cta: 'A primary call to action is missing',
+      form: 'A contact path is missing',
+      trust: 'Trust signals are missing',
+    },
+    warning: {
+      speed: 'The homepage response time is only fair',
+      'html-size': 'The HTML payload is large',
+      googlebot: 'Googlebot access could not be confirmed',
+      title: 'The title length is outside the recommended range',
+      description: 'The meta description length is outside the recommended range',
+      h1: 'The homepage has more than one H1',
+      h2: 'H2 headings are missing',
+      words: 'The homepage has limited visible text',
+      alt: 'Some images are missing alt text',
+      'internal-links': 'The homepage has few internal links',
+      'open-graph': 'Some Open Graph tags are missing',
+      'schema-types': 'Business schema is incomplete',
+      'ai-crawlers': 'AI crawler access could not be confirmed',
+      entity: 'Local business signals are incomplete',
+      tel: 'The phone number is not a clickable link',
+      trust: 'Trust signals are limited',
+    },
+  };
+  if (checkItem.status === 'pass') return checkItem.label;
+  return titles[checkItem.status]?.[checkItem.id] || checkItem.label;
+}
+
 function buildOverview(signals, categories, overallScore, findings) {
-  const issues = findings.filter((f) => f.status !== 'pass').slice(0, 4);
-  const strengths = findings.filter((f) => f.status === 'pass').slice(0, 3);
+  const issues = findings.filter((f) => f.status !== 'pass').slice(0, 3);
   const weakest = Object.values(categories).sort((a, b) => a.score - b.score)[0];
   const lines = [];
   lines.push(
-    `${signals.domain} scored ${overallScore}/100 on this live homepage scan. The weakest area is ${weakest.label} at ${weakest.score}/100.`,
+    `${signals.domain} scored ${overallScore}/100 on this live homepage scan.`,
   );
+  lines.push(`The weakest area is ${weakest.label} at ${weakest.score}/100.`);
   if (issues.length) {
-    lines.push(`What is holding the site back: ${issues.map((i) => i.detail).join(' ')}`);
+    lines.push('The top issues are listed below.');
   } else {
     lines.push('The homepage cleared the core technical, on-page, AI-search, and conversion checks in this scan.');
   }
-  if (strengths.length) {
-    lines.push(`Already in place: ${strengths.map((s) => s.detail).join(' ')}`);
-  }
   return lines.join(' ');
+}
+
+function ensureSentence(value) {
+  const text = String(value || '').replace(/[\u2014\u2013]/g, '-').trim();
+  if (!text) return '';
+  return /[.!?]$/.test(text) ? text : `${text}.`;
+}
+
+function joinList(items) {
+  if (items.length === 1) return items[0];
+  if (items.length === 2) return `${items[0]} and ${items[1]}`;
+  return `${items.slice(0, -1).join(', ')}, and ${items[items.length - 1]}`;
 }
 
 async function maybeEnrichOverview(overview, signals, findings, env) {
@@ -717,7 +892,7 @@ async function maybeEnrichOverview(overview, signals, findings, env) {
     .slice(0, 8)
     .map((f) => `- ${f.detail}`)
     .join('\n');
-  const prompt = `Write a concise 90-120 word executive overview for a business owner. Use only these real findings from ${signals.domain}. Do not invent metrics, rankings, or traffic. Findings:\n${issueText || 'No major issues.'}\nExisting overview:\n${overview}`;
+  const prompt = `Write a concise 90-120 word executive overview for a business owner. Use only these real findings from ${signals.domain}. Do not invent metrics, rankings, or traffic. Use plain English, complete sentences, and standard punctuation. Do not use em dashes. Findings:\n${issueText || 'No major issues.'}\nExisting overview:\n${overview}`;
 
   try {
     if (env.OPENAI_API_KEY) {
@@ -737,7 +912,7 @@ async function maybeEnrichOverview(overview, signals, findings, env) {
       if (res.ok) {
         const data = await res.json();
         const text = data?.choices?.[0]?.message?.content?.trim();
-        if (text) return text;
+        if (text) return sanitizeCopy(text);
       }
     } else if (env.XAI_API_KEY) {
       const res = await fetch('https://api.x.ai/v1/chat/completions', {
@@ -756,7 +931,7 @@ async function maybeEnrichOverview(overview, signals, findings, env) {
       if (res.ok) {
         const data = await res.json();
         const text = data?.choices?.[0]?.message?.content?.trim();
-        if (text) return text;
+        if (text) return sanitizeCopy(text);
       }
     } else if (env.ANTHROPIC_API_KEY) {
       const res = await fetch('https://api.anthropic.com/v1/messages', {
@@ -776,13 +951,17 @@ async function maybeEnrichOverview(overview, signals, findings, env) {
       if (res.ok) {
         const data = await res.json();
         const text = data?.content?.[0]?.text?.trim();
-        if (text) return text;
+        if (text) return sanitizeCopy(text);
       }
     }
   } catch {
     /* keep deterministic overview */
   }
   return overview;
+}
+
+function sanitizeCopy(value) {
+  return String(value || '').replace(/[\u2014\u2013]/g, '-').trim();
 }
 
 function looksLikeRobots(fetchResult) {
@@ -921,7 +1100,6 @@ function extractImages(html) {
 }
 
 function extractLinks(html, baseUrl) {
-  const tags = html.match(/<a\b[^>]*>/gi) || [];
   const origin = (() => {
     try {
       return new URL(baseUrl).origin;
@@ -930,9 +1108,10 @@ function extractLinks(html, baseUrl) {
     }
   })();
   const links = [];
-  for (const tag of tags) {
+  const re = /<a\b([^>]*)>([\s\S]*?)<\/a>/gi;
+  for (const match of html.matchAll(re)) {
+    const tag = `<a${match[1]}>`;
     const raw = getAttr(tag, 'href');
-    if (!raw) continue;
     if (!raw || raw.startsWith('javascript:') || raw === '#') continue;
     let href = raw;
     let internal = raw.startsWith('/') || raw.startsWith('#') || raw.startsWith('?');
@@ -943,13 +1122,9 @@ function extractLinks(html, baseUrl) {
     } catch {
       /* keep raw */
     }
-    const text = '';
-    links.push({ href, raw, internal, text, tag });
-  }
-  // Attach nearby anchor text when possible
-  const withText = [...html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)];
-  for (let i = 0; i < Math.min(links.length, withText.length); i++) {
-    links[i].text = decodeEntities(stripTags(withText[i][2])).trim();
+    const text = decodeEntities(stripTags(match[2])).replace(/\s+/g, ' ').trim();
+    const aria = getAttr(tag, 'aria-label');
+    links.push({ href, raw, internal, text: text || aria, aria, tag });
   }
   return links;
 }
@@ -957,57 +1132,118 @@ function extractLinks(html, baseUrl) {
 function extractJsonLd(html) {
   const blocks = [...html.matchAll(/<script\b[^>]*type\s*=\s*(?:"application\/ld\+json"|'application\/ld\+json'|application\/ld\+json)[^>]*>([\s\S]*?)<\/script>/gi)];
   const types = new Set();
+  const sameAs = [];
+  let telephone = '';
+  let address = '';
+  const areaServed = [];
   for (const block of blocks) {
     const raw = block[1].trim();
     if (!raw) continue;
     try {
-      collectTypes(JSON.parse(raw), types);
+      collectJsonLd(JSON.parse(raw), { types, sameAs, areaServed, telephone: (value) => { if (!telephone && value) telephone = value; }, address: (value) => { if (!address && value) address = value; } });
     } catch {
       const loose = raw.match(/"@type"\s*:\s*"([^"]+)"/g) || [];
       for (const item of loose) {
         const t = item.split(':')[1].replace(/"/g, '').trim();
         if (t) types.add(t);
       }
+      const phone = raw.match(/"telephone"\s*:\s*"([^"]+)"/i);
+      if (!telephone && phone) telephone = phone[1];
+      const street = raw.match(/"streetAddress"\s*:\s*"([^"]+)"/i);
+      if (!address && street) address = street[1];
+      const same = [...raw.matchAll(/"sameAs"\s*:\s*(\[[^\]]*\]|"[^"]+")/gi)];
+      for (const item of same) {
+        const urls = item[1].match(/https?:\/\/[^"'\s]+/g) || [];
+        sameAs.push(...urls);
+      }
     }
   }
-  return { count: blocks.length, types: [...types] };
+  return {
+    count: blocks.length,
+    types: [...types],
+    telephone,
+    address,
+    sameAs: [...new Set(sameAs)],
+    areaServed: [...new Set(areaServed)],
+  };
 }
 
-function collectTypes(node, types) {
+function collectJsonLd(node, bag) {
   if (!node) return;
   if (Array.isArray(node)) {
-    node.forEach((item) => collectTypes(item, types));
+    node.forEach((item) => collectJsonLd(item, bag));
     return;
   }
   if (typeof node !== 'object') return;
   const t = node['@type'];
-  if (typeof t === 'string') types.add(t);
-  if (Array.isArray(t)) t.forEach((item) => typeof item === 'string' && types.add(item));
-  if (node['@graph']) collectTypes(node['@graph'], types);
+  if (typeof t === 'string') bag.types.add(t);
+  if (Array.isArray(t)) t.forEach((item) => typeof item === 'string' && bag.types.add(item));
+  if (typeof node.telephone === 'string') bag.telephone(node.telephone);
+  if (node.address) {
+    if (typeof node.address === 'string') bag.address(node.address);
+    else if (typeof node.address === 'object') {
+      const street = node.address.streetAddress;
+      const locality = node.address.addressLocality;
+      const region = node.address.addressRegion;
+      const postal = node.address.postalCode;
+      if (street || locality) {
+        bag.address([street, locality, region, postal].filter(Boolean).join(', '));
+      }
+    }
+  }
+  const area = node.areaServed;
+  if (!bag.areaServed) bag.areaServed = [];
+  if (typeof area === 'string') bag.areaServed.push(area);
+  if (Array.isArray(area)) area.forEach((item) => typeof item === 'string' && bag.areaServed.push(item));
+  if (area && typeof area === 'object' && typeof area.name === 'string') bag.areaServed.push(area.name);
+  const sameAs = node.sameAs;
+  if (typeof sameAs === 'string') bag.sameAs.push(sameAs);
+  if (Array.isArray(sameAs)) sameAs.forEach((item) => typeof item === 'string' && bag.sameAs.push(item));
+  if (node['@graph']) collectJsonLd(node['@graph'], bag);
   for (const value of Object.values(node)) {
-    if (value && typeof value === 'object') collectTypes(value, types);
+    if (value && typeof value === 'object') collectJsonLd(value, bag);
   }
 }
 
+function detectTelLinks(html, links) {
+  const found = links.filter((l) => String(l.href || l.raw || '').toLowerCase().startsWith('tel:'));
+  if (found.length) return found;
+  const raw = [...html.matchAll(/href\s*=\s*(?:"(tel:[^"]+)"|'(tel:[^']+)'|(tel:[^\s>]+))/gi)];
+  return raw.map((match) => ({ href: match[1] || match[2] || match[3], raw: match[1] || match[2] || match[3], text: '' }));
+}
+
+function detectPhones(text, jsonLd, telLinks) {
+  const phones = [];
+  const pattern = /(?:\+?1[-.\s]?)?(?:\(?\d{3}\)?[-.\s]?)\d{3}[-.\s]?\d{4}/g;
+  for (const match of String(text || '').match(pattern) || []) phones.push(match.trim());
+  if (jsonLd.telephone) phones.push(jsonLd.telephone);
+  for (const link of telLinks) {
+    const digits = String(link.href || '').replace(/^tel:/i, '');
+    if (digits) phones.push(digits);
+  }
+  return [...new Set(phones)].slice(0, 5);
+}
+
 function detectCta(html, links) {
-  const ctaRe = /\b(book|schedule|contact|get a quote|get quote|free estimate|request|proposal|call now|get started|talk to|hire)\b/i;
+  const ctaRe = /\b(book|schedule|contact|get a quote|get quote|free estimate|request|proposal|call now|call us|get started|talk to|let'?s talk|hire|get help)\b/i;
   for (const link of links) {
-    const hay = `${link.text} ${link.raw} ${link.href}`;
-    if (ctaRe.test(hay) || /\/(book|contact|schedule|quote|proposal)/i.test(link.href)) {
-      return { present: true, label: link.text || link.href };
+    const hay = `${link.text} ${link.aria || ''} ${link.raw} ${link.href}`;
+    if (ctaRe.test(hay) || /\/(book|contact|schedule|quote|proposal|free-proposal)/i.test(link.href)) {
+      return { present: true, label: link.text || link.aria || link.href };
     }
   }
-  if (/<button\b[^>]*>[\s\S]*?(book|schedule|contact|quote|call)/i.test(html)) {
-    return { present: true, label: 'Button CTA on the homepage' };
+  const button = html.match(/<(?:button|a)\b[^>]*>[\s\S]{0,180}?(book|schedule|contact|quote|call|let'?s talk|get a quote)[\s\S]{0,80}?<\/(?:button|a)>/i);
+  if (button) {
+    return { present: true, label: decodeEntities(stripTags(button[0])).replace(/\s+/g, ' ').trim() || 'Homepage call to action' };
   }
   return { present: false, label: '' };
 }
 
 function detectForm(html, links) {
-  if (/<form\b/i.test(html)) return { present: true, detail: 'A <form> element is present on the homepage' };
-  if (/<input\b[^>]*type\s*=\s*(?:"email"|'email'|email)/i.test(html)) return { present: true, detail: 'An email input is present on the homepage' };
+  if (/<form\b/i.test(html)) return { present: true, detail: 'A form element is present on the homepage.' };
+  if (/<input\b[^>]*type\s*=\s*(?:"email"|'email'|email)/i.test(html)) return { present: true, detail: 'An email input is present on the homepage.' };
   const contact = links.find((l) => /contact|quote|estimate/i.test(`${l.text} ${l.href}`));
-  if (contact) return { present: true, detail: `Contact path: ${contact.text || contact.href}` };
+  if (contact) return { present: true, detail: `A contact path was found: ${contact.text || contact.href}.` };
   return { present: false, detail: '' };
 }
 
@@ -1020,12 +1256,18 @@ function detectTrust(html, text, jsonLd) {
   return { present: signals.length > 0, signals };
 }
 
-function detectSocial(links) {
-  const hosts = ['facebook.com', 'instagram.com', 'linkedin.com', 'twitter.com', 'x.com', 'youtube.com', 'tiktok.com'];
+function detectSocial(links, html, jsonLd) {
+  const hosts = ['facebook.com', 'instagram.com', 'linkedin.com', 'twitter.com', 'x.com', 'youtube.com', 'tiktok.com', 'yelp.com'];
   const found = [];
-  for (const link of links) {
+  const candidates = [
+    ...links.map((link) => link.href),
+    ...(jsonLd.sameAs || []),
+    ...[...String(html || '').matchAll(/https?:\/\/(?:www\.)?(?:facebook|instagram|linkedin|twitter|x|youtube|tiktok|yelp)\.com\/[^"'\\\s<]*/gi)].map((m) => m[0]),
+  ];
+  for (const href of candidates) {
     try {
-      const host = new URL(link.href).hostname.replace(/^www\./, '');
+      const host = new URL(href, 'https://example.com').hostname.replace(/^www\./, '');
+      if (host === 'connect.facebook.net') continue;
       if (hosts.some((h) => host === h || host.endsWith(`.${h}`))) found.push(host);
     } catch {
       /* skip */
@@ -1035,13 +1277,20 @@ function detectSocial(links) {
 }
 
 function detectAddress(html, text, jsonLd) {
-  if (jsonLd.types.some((t) => /PostalAddress|LocalBusiness/i.test(t))) {
+  if (jsonLd.address && jsonLd.address.length > 2) return jsonLd.address;
+  if (jsonLd.types.some((t) => /PostalAddress|LocalBusiness|ProfessionalService|HVACBusiness|Plumber/i.test(t))) {
     const street = html.match(/"streetAddress"\s*:\s*"([^"]+)"/i);
     if (street) return street[1];
-    return 'LocalBusiness or PostalAddress schema';
   }
-  const match = text.match(/\d{1,5}\s+[A-Z][A-Za-z0-9.'\s]{3,40}(?:Street|St|Avenue|Ave|Road|Rd|Boulevard|Blvd|Drive|Dr|Lane|Ln|Way)\b/);
-  return match ? match[0].trim() : '';
+  const street = text.match(/\d{1,5}\s+[A-Za-z0-9.'#-]+(?:\s+[A-Za-z0-9.'#-]+){0,5}\s+(?:Street|St|Avenue|Ave|Road|Rd|Boulevard|Blvd|Drive|Dr|Lane|Ln|Way|Highway|Hwy|US-?\d+)\b\.?(?:,?\s+[A-Za-z .'-]+)?(?:,?\s+[A-Z]{2})?(?:\s+\d{5}(?:-\d{4})?)?/i);
+  if (street) return street[0].replace(/\s+/g, ' ').trim();
+  const cityState = text.match(/\b\d{1,5}\s+[A-Za-z0-9.'# -]{3,40},\s*[A-Za-z .'-]+,\s*[A-Z]{2}(?:\s+\d{5}(?:-\d{4})?)?\b/);
+  if (cityState) return cityState[0].replace(/\s+/g, ' ').trim();
+  const servedList = (jsonLd.areaServed || []).filter((item) => /,\s*[A-Z]{2}\b/.test(item));
+  const served = servedList.find((item) => text.toLowerCase().includes(item.split(',')[0].toLowerCase())) || servedList[0];
+  if (served) return served;
+  const locality = text.match(/\b(?!IN\b|AT\b|OF\b|FOR\b|THE\b)[A-Z][A-Za-z.'-]+(?:\s+[A-Z][A-Za-z.'-]+){0,3},\s*[A-Z]{2}(?:\s+\d{5}(?:-\d{4})?)?\b/);
+  return locality ? locality[0].replace(/\s+/g, ' ').trim() : '';
 }
 
 function visibleText(html) {
